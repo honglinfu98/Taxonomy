@@ -104,19 +104,48 @@ later work (Part 3).
 ## Task B: is-a hierarchy
 
 ```bash
-python -m taxonomy.establishment.is_a         # all 93 children, 4 parallel requests
-python -m taxonomy.establishment.is_a --only asset --limit 3   # smoke test
+python -m taxonomy.establishment.is_a --dry-run                 # print the first prompt; no API call
+python -m taxonomy.establishment.is_a --only asset --limit 3 --out-dir output/establishment/smoke   # smoke test
+python -m taxonomy.establishment.is_a                           # all 93 children x 5 orders, DeepSeek token probabilities
+python -m taxonomy.establishment.is_a --provider anthropic      # the verbalised Haiku 5.5 run of 2026-10-26
 ```
 
-Flags: `--k` (max entries per distribution incl. `none`, default 6), `--workers`,
-`--only <categories>`, `--limit N`, `--model`, `--effort`.
+Flags: `--provider` (`deepseek`, the default, or `anthropic`), `--model` (default
+`deepseek-flash` or `claude-haiku-5-5`), `--k` (max entries per distribution incl. `none`,
+default 6), `--orders` (DeepSeek: option orders averaged per child, default 5), `--min-p`
+(DeepSeek: drop options below this probability, default 0.01), `--temperature` (default 1.0),
+`--top-logprobs` (default 20, the API maximum), `--seed`, `--workers`, `--only <categories>`,
+`--limit N`, `--out-dir` (write somewhere other than `output/establishment`), `--dry-run`,
+`--effort` (Anthropic only). The DeepSeek path needs `DEEPSEEK_API_KEY` in `.env`; it uses
+only the standard library (`taxonomy/llm_deepseek.py`).
 
-- Context = system instructions + cached corpus + a second cached block holding the
-  Task A catalogue (id, name, category, question, values, aliases of every term type),
-  so each per-child call reads ~251K tokens from cache and sends only the child's full
-  record and the candidate list (the other term types in its category).
-- The model returns `{"child", "distribution": [{"parent", "probability", "rationale",
-  "citations"}]}`. The runner drops parents not in the candidate set, merges duplicates,
+- Context = system instructions + corpus + a second block holding the Task A catalogue (id,
+  name, category, question, values, aliases of every term type), cached across calls, so each
+  per-child call sends only the child's full record and its options (the other term types in
+  its category, plus `none`).
+- **Where the probabilities come from.** With `--provider deepseek` they are token
+  probabilities. The options are listed under one-character labels (A-Z, then a-z, then 0-9
+  for categories of more than 26 options) and the model writes the label of its choice as the
+  first value of its JSON answer, before any rationale, then a `support` list with a rationale
+  and citations for up to `k` plausible options (`TASK_B_LOGPROB_PROMPT`). It never states a
+  probability. The API returns the top 20 alternatives of the label token, so the probability
+  of each option is the probability of its label at that position, renormalised over the
+  labels. Every answer is made to start with the same text (`{"choice": "`, via DeepSeek's chat
+  prefix completion), so the label is the first generated token after a fixed context. Each child
+  is asked five times with the options in a different seeded order, and the five distributions are
+  averaged: this cancels any preference for a label or a position, and the serving noise of
+  DeepSeek's log probabilities (repeats of one identical request moved the top option between
+  0.59 and 0.77 in a test). Sampling stays at temperature 1, because DeepSeek reports log
+  probabilities after temperature scaling; lower temperatures sharpen them and 0 makes them one-hot.
+  Options below 0.01 are dropped and at most `k` kept, as the verbalised prompt asked; a kept
+  parent's rationale and citations come from the ordering that rated it highest. Thinking is
+  disabled. Each record keeps the full averaged distribution (`token_distribution`) and, per
+  ordering, the labels, its own distribution `p`, the label written, `p_other` (mass on alternatives that spell no label)
+  and `p_unseen` (mass outside the top 20, non-zero only above 20 options); the run summary
+  under `run.checks` reports their means. With `--provider anthropic` the model writes
+  `{"child", "distribution": [{"parent", "probability", "rationale", "citations"}]}` itself
+  (`TASK_B_PROMPT`), since Claude returns no log probabilities.
+- Either way the runner drops parents not in the candidate set, merges duplicates,
   renormalises to sum 1, and verifies citations exactly as in Task A.
 - **Consolidation into a DAG.** The model's `none` entry is removed and each child's
   weights are renormalised over its candidate parents so they sum to exactly 1 (the
@@ -143,14 +172,32 @@ Flags: `--k` (max entries per distribution incl. `none`, default 6), `--workers`
   These are reported overall and per category, and for every display weight so Part 3
   can trade information gain against depth and leaf count when choosing edges.
 
-Results (2026-10-26, 93 children, 104 s, ~23M cached tokens read, 213/253 citations
-verified). Full DAG: 279 of 401 weighted edges kept, 119 dropped for cycles, 5 roots (one
+Results of the verbalised Haiku 5.5 run (2026-10-26, 93 children, 104 s, ~23M cached tokens
+read, 213/253 citations verified). Full DAG: 279 of 401 weighted edges kept, 119 dropped for cycles, 5 roots (one
 per category), 18 leaves, max depth 14; 90.5 bits total, 4.72 bits per descent; AUC 0.835,
 expected depth 2.81; 14.0 effective leaves, 12 leaves hold 90% of descents. Hiding edges
 below 0.4 leaves 64 edges and 30 roots. The model's weights are coarse (top values
 0.3/0.42/0.55/0.62), so treat them as rankings.
 
 ## Reviewing the DAG
+
+`python -m taxonomy.establishment.radial_dashboard` writes `output/establishment/is_a_radial.html`:
+the current DAG as a radial tree, with DLT at the centre linked to the five categories, each
+category's root term types on the next ring, term types with children on the ring of their depth
+under their primary parent, and every leaf on the outer ring. All DAG edges are drawn and weighted,
+primary parents solid and extra parents dashed. Names are placed without overlap and the rest show
+on hover; the page has a category highlight, a display weight, zoom, the DAG figures, a detail panel
+and a table of every edge. `--run` takes another `is_a.json`.
+
+`python -m taxonomy.establishment.compare_dashboard` writes `output/establishment/is_a_compare.html`
+(published copy: https://claude.ai/artifact/VQ8T25tHoaZnc3y4ko8qa5): the current Task B run
+against the verbalised Haiku 5.5 run of 2026-10-26, kept in `output/establishment/repeats/is_a.haiku.json`.
+It replays `consolidate()` and `dag_metrics` for both runs, with one category filter and one
+display weight for every section: the two runs' metrics side by side, the best-parent weight per
+term type, every edge's weight in one run against the other, four metrics across the display
+weight, either DAG with a detail panel that shows a term type's distribution in both runs, and
+each term type's primary parent in both. `--current` and `--baseline` take other `is_a.json` files.
+
 
 `python -m taxonomy.establishment.dashboard` writes `output/establishment/is_a_dashboard.html` (published copy:
 https://claude.ai/artifact/4fCD72T7CAUmyLzjmcpFne). It carries every distribution and

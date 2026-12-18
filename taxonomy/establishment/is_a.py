@@ -1,25 +1,46 @@
 """Task B runner: is-a hierarchy over the Task A term types.
 
-    python -m taxonomy.establishment.is_a [--workers 4] [--k 6] [--only asset,actor] [--limit N] [--render-only]
+    python -m taxonomy.establishment.is_a [--provider deepseek|anthropic] [--orders 3] [--workers N]
+        [--only asset,actor] [--limit N] [--out-dir DIR] [--dry-run] [--render-only]
 
-For every term type X in output/term_types.json, asks the model (same cached corpus, plus the
-Task A catalogue as a second cached system block) for a probability distribution over
-"X is-a Y" with Y ranging over the other term types in X's category, plus "none".
-Writes output/is_a.json (all distributions, verified citations), output/is_a_edges.csv
-(child, parent, probability) and output/is_a.md: per category, the consolidated DAG.
+For every term type X in output/establishment/term_types.json, asks the model (cached corpus
+plus the Task A catalogue as a second cached block) which term type in X's category X is-a, or
+"none", and records a probability distribution over those parents.
 
-Consolidation into a DAG. The model's "none" entry is removed and each child's weights are
-renormalised over its candidate parents so they sum to exactly 1 (the original P(none) is
-kept as `p_none` for reference). No probability threshold is applied: every weighted edge
-is kept, in decreasing weight, unless it would close a cycle (a mutual pair resolves to the
-stronger direction; an exact tie resolves by id order and is listed under "ties"). The
-first kept edge is the primary parent, later ones are extra parents. --render-only redoes
-this step from the saved is_a.json without calling the API.
+Where the probabilities come from (--provider):
+- deepseek (default): token probabilities. The options (the candidate parents and "none") are
+  listed under one-character labels, and the model writes the label of its choice as the first
+  value of its JSON answer, before any rationale (TASK_B_LOGPROB_PROMPT); it never states a
+  probability. The API returns the top 20 alternatives of that token, so the probability of an
+  option is the probability of its label at that position, renormalised over the labels
+  (choice_probs). Each child is asked --orders times with the options in a different seeded
+  random order and the distributions are averaged, which cancels any preference for a label or
+  a position. As in the verbalised prompt, options below --min-p are dropped and at most --k
+  entries (incl. none) are kept. A kept parent's rationale and citations are those the model
+  wrote under "support" in the ordering that gave it the highest probability. Thinking is
+  disabled. Each record also keeps the full averaged distribution (`token_distribution`) and,
+  per ordering, the label map, the label written, the mass on alternatives that spell no label
+  (`p_other`) and the mass outside the returned alternatives (`p_unseen`).
+- anthropic: verbalised probabilities. Claude returns no log probabilities, so the model writes
+  the distribution itself (TASK_B_PROMPT), one call per child; this reproduces the Haiku 5.5
+  run of 2026-10-26.
+
+Writes is_a.json (all distributions, verified citations), is_a_edges.csv (child, parent,
+probability) and is_a.md (per category, the consolidated DAG) to output/establishment, or to
+--out-dir.
+
+Consolidation into a DAG. The "none" entry is removed and each child's weights are
+renormalised over its candidate parents so they sum to exactly 1 (P(none) is kept as `p_none`
+for reference). No probability threshold is applied: every weighted edge is kept, in
+decreasing weight, unless it would close a cycle (a mutual pair resolves to the stronger
+direction; an exact tie resolves by id order and is listed under "ties"). The first kept edge
+is the primary parent, later ones are extra parents. --render-only redoes this step from the
+saved is_a.json without calling the API.
 
 Metrics (taxonomy/establishment/dag_metrics.py): information gain per node and per descent, AUC of the
 reach-a-leaf curve, expected depth, leaves and effective leaves; computed overall, per
-category, and (output/dag_metrics.json) for the sub-DAGs obtained by hiding edges below a
-display weight 0..1, for Part 3 to optimise.
+category, and (dag_metrics.json) for the sub-DAGs obtained by hiding edges below a display
+weight 0..1, for Part 3 to optimise.
 
 Outputs: is_a.json (distributions + dag), is_a_edges.csv (all weighted edges), is_a.md (tree
 view + metrics), taxonomy_dag.json (nodes/edges/metrics, verified acyclic), is_a.dot,
@@ -30,12 +51,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
+import random
 import re
+import string
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+from pathlib import Path
 
+from taxonomy import llm_deepseek as deepseek
 from taxonomy.establishment.dag_metrics import dag_metrics, summary
 from taxonomy.llm_context import ROOT, build_request, client, load_corpus
 from taxonomy.establishment.prompts import TASK_B_CATALOGUE_HEADER, TASKS
@@ -49,6 +75,20 @@ DAG_OUT = OUT_DIR / "taxonomy_dag.json"
 DOT_OUT = OUT_DIR / "is_a.dot"
 METRICS_OUT = OUT_DIR / "dag_metrics.json"
 CATEGORIES = ["asset", "technology", "actor", "activity", "obligation_or_risk"]
+PROVIDERS = {"deepseek": deepseek.DEFAULT_MODEL, "anthropic": "claude-haiku-5-5"}   # default model per provider
+LABELS = string.ascii_uppercase + string.ascii_lowercase + string.digits          # one-character option labels
+# Every DeepSeek answer is made to start with this text (chat prefix completion), so the label is
+# the first generated token and always follows the same context. Left to itself the model varies
+# the whitespace here, and the label distribution moves with it (by up to 0.09 in a test).
+CHOICE_PREFIX = '{\n  "choice": "'
+
+
+def set_out_dir(d: Path) -> None:
+    """Point every output path at folder d (e.g. a smoke test that must not overwrite the main run)."""
+    global OUT_DIR, JSON_OUT, EDGES_OUT, MD_OUT, DAG_OUT, DOT_OUT, METRICS_OUT
+    OUT_DIR = d
+    JSON_OUT, EDGES_OUT, MD_OUT = d / "is_a.json", d / "is_a_edges.csv", d / "is_a.md"
+    DAG_OUT, DOT_OUT, METRICS_OUT = d / "taxonomy_dag.json", d / "is_a.dot", d / "dag_metrics.json"
 
 
 def load_term_types() -> list[dict]:
@@ -139,6 +179,232 @@ def ask(cl, instructions: str, template: str, catalogue: str, child: dict, cands
                       "cache_read_input_tokens": u.cache_read_input_tokens}}
 
 
+def _tok(t: dict) -> str:
+    """Text of one logprobs token entry, from its UTF-8 bytes when the API gives them."""
+    b = t.get("bytes")
+    return bytes(b).decode("utf-8", "replace") if b else t.get("token", "")
+
+
+def option_order(child: dict, cands: list[dict], order: int, seed: int = 0) -> list[str]:
+    """The candidate ids and "none" in a seeded random order, one order per (seed, child, order)."""
+    ids = [c["id"] for c in cands] + ["none"]
+    random.Random(f"{seed}:{child['id']}:{order}").shuffle(ids)
+    return ids
+
+
+def options_text(ids: list[str], by_id: dict[str, dict]) -> str:
+    lines = []
+    for label, i in zip(LABELS, ids):
+        if i == "none":
+            lines.append(f"{label}. none: X has no more general term type among these options (a top-level dimension)")
+        else:
+            c = by_id[i]
+            lines.append(f'{label}. {c["id"]}: {c["name"]} — {c["question"]}')
+    return "\n".join(lines)
+
+
+def choice_probs(tokens: list[dict], labels: dict[str, str]) -> dict | None:
+    """Probability of every option at the token that writes the value of "choice".
+
+    `tokens` is the response's logprobs.content and `labels` maps label -> option id. The token
+    holding the first character of the value is located in the decoded output. Each of its
+    returned alternatives counts for option L when, after the part of the token that precedes the
+    value (a merged opening quote, say), it spells L, optionally followed by the closing quote.
+    Returns {"p": {option id: probability}, "sampled": option id written or None, "p_other": mass
+    on alternatives that spell no label, "p_unseen": mass outside the returned alternatives}, or
+    None when the output has no "choice" value."""
+    text, spans = "", []
+    for t in tokens:
+        s = _tok(t)
+        spans.append((len(text), len(text) + len(s)))
+        text += s
+    m = re.search(r'"choice"\s*:\s*"', text)
+    if not m:
+        return None
+    pos = m.end()
+    i = next((j for j, (a, b) in enumerate(spans) if a <= pos < b), None)
+    if i is None:
+        return None
+    prefix = text[spans[i][0]:pos]
+
+    def label_of(s: str) -> str | None:
+        if not s.startswith(prefix):
+            return None
+        lab = s[len(prefix):].split('"', 1)[0].strip()
+        return lab if lab in labels else None
+
+    p: dict[str, float] = {}
+    other = seen = 0.0
+    for alt in tokens[i].get("top_logprobs") or []:
+        q = math.exp(alt.get("logprob", -9999.0))
+        seen += q
+        lab = label_of(_tok(alt))
+        if lab is None:
+            other += q
+        else:
+            p[labels[lab]] = p.get(labels[lab], 0.0) + q
+    sampled = label_of(_tok(tokens[i]))
+    return {"p": p, "sampled": labels[sampled] if sampled else None, "p_other": other,
+            "p_unseen": max(0.0, 1.0 - seen)}
+
+
+def ask_deepseek(system: str, template: str, child: dict, ids: list[str], by_id: dict[str, dict], k: int,
+                 model: str, temperature: float, top_logprobs: int) -> dict:
+    """One ordering of one child: the options in the order `ids`, scored by token probability."""
+    labels = dict(zip(LABELS, ids))
+    prompt = template.format(child=child_text(child), options=options_text(ids, by_id), k=k)
+    resp = deepseek.chat([{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+                         model=model, max_tokens=4000, temperature=temperature, logprobs=True,
+                         top_logprobs=top_logprobs, assistant_prefix=CHOICE_PREFIX)
+    ch = resp["choices"][0]
+    u = resp.get("usage") or {}
+    hit = u.get("prompt_cache_hit_tokens") or 0
+    content = ch["message"].get("content") or ""
+    text = content if content.startswith(CHOICE_PREFIX) else CHOICE_PREFIX + content
+    tokens = ((ch.get("logprobs") or {}).get("content")) or []
+    return {"text": text, "stop_reason": ch.get("finish_reason"), "labels": labels,
+            "choice": choice_probs([{"token": CHOICE_PREFIX, "top_logprobs": []}, *tokens], labels),
+            "usage": {"input_tokens": u.get("prompt_cache_miss_tokens", (u.get("prompt_tokens") or 0) - hit),
+                      "output_tokens": u.get("completion_tokens") or 0,
+                      "cache_creation_input_tokens": 0, "cache_read_input_tokens": hit}}
+
+
+def combine_orders(child: dict, runs: list[dict], allowed: set[str], k: int, min_p: float) -> dict:
+    """One child's record from its orderings: average the per-ordering option distributions (each
+    renormalised over the labels), keep options with probability >= min_p, at most k incl. none,
+    and attach to each kept parent a support entry: from an ordering whose written choice it was, if
+    any (that rationale argues for it), else from the ordering that rated it highest."""
+    dists, orders, support = [], [], {}
+    for r in runs:
+        c = r["choice"]
+        info = {"labels": r["labels"], "stop_reason": r["stop_reason"]}
+        d: dict[str, float] = {}
+        if c and sum(c["p"].values()) > 0:
+            tot = sum(c["p"].values())
+            d = {o: q / tot for o, q in c["p"].items()}
+            dists.append(d)
+            info.update(sampled=c["sampled"], top=max(d, key=d.get), p_labels=round(tot, 6),
+                        p_other=round(c["p_other"], 6), p_unseen=round(c["p_unseen"], 6),
+                        p={o: round(q, 4) for o, q in sorted(d.items(), key=lambda x: -x[1]) if q >= 0.001})
+        else:
+            info["error"] = "no choice token in the output"
+        try:
+            for entry in extract_json(r["text"]).get("support") or []:
+                o = r["labels"].get(str(entry.get("option", "")).strip())
+                rank = (o == (c or {}).get("sampled"), d.get(o, 0.0))
+                if o and o != "none" and (o not in support or rank > support[o][0]):
+                    support[o] = (rank, entry)
+        except (json.JSONDecodeError, ValueError, AttributeError) as e:
+            info["support_error"] = f"unparseable: {e}"
+        orders.append(info)
+    full: dict[str, float] = {}
+    for d in dists:
+        for o, q in d.items():
+            full[o] = full.get(o, 0.0) + q / len(dists)
+    ranked = sorted(full.items(), key=lambda x: (-x[1], x[0]))
+    kept = [(o, q) for o, q in ranked if q >= min_p][:k]
+    entries = []
+    for o, q in kept:
+        if o == "none":
+            continue
+        s = support.get(o, (0.0, {}))[1]
+        entries.append({"parent": o, "probability": q, "rationale": s.get("rationale", ""),
+                        "citations": [c for c in (s.get("citations") or []) if isinstance(c, dict)]})
+    dist, p_none, dropped = normalise(entries + [{"parent": "none", "probability": full.get("none", 0.0)}], allowed)
+    return {"child": child["id"], "name": child["name"], "category": child["applies_to"], "distribution": dist,
+            "p_none": p_none, "dropped_parents": dropped,
+            "stop_reason": ",".join(sorted({str(r["stop_reason"]) for r in runs})),
+            "token_distribution": {o: round(q, 6) for o, q in ranked}, "orders": orders}
+
+
+def run_task_b(tts: list[dict], children: list[dict], docs, *, provider: str = "deepseek", model: str = "",
+               effort: str = "high", k: int = 6, workers: int = 0, orders: int = 5, temperature: float = 1.0,
+               top_logprobs: int = 20, min_p: float = 0.01, seed: int = 0) -> tuple[list[dict], dict, list[int]]:
+    """Ask Task B for every child over the catalogue `tts`; return (results, usage, [citations, verified]).
+    Shared with taxonomy.baselines.structure, so every catalogue gets the same hierarchy stage."""
+    model = model or PROVIDERS[provider]
+    by_id = {t["id"]: t for t in tts}
+    catalogue = catalogue_block(tts)
+
+    def cands(t: dict) -> list[dict]:
+        return [c for c in tts if c["applies_to"] == t["applies_to"] and c["id"] != t["id"]]
+
+    if provider == "anthropic":
+        cl, n_orders = client(), 1
+        instructions, template = TASKS["B"]
+
+        def job(t: dict, o: int) -> dict:
+            return ask(cl, instructions, template, catalogue, t, cands(t), k, model, effort)
+    else:
+        too_many = [t["id"] for t in children if len(cands(t)) + 1 > len(LABELS)]
+        if too_many:
+            raise SystemExit(f"{len(too_many)} children have more than {len(LABELS)} options (e.g. {too_many[0]}): "
+                             "extend LABELS or split the category")
+        if not 1 <= top_logprobs <= 20:
+            raise SystemExit("--top-logprobs must be between 1 and 20 (the DeepSeek maximum)")
+        instructions, template = TASKS["B-logprob"]
+        system, n_orders = deepseek.system_text(instructions, [catalogue]), max(1, orders)
+
+        def job(t: dict, o: int) -> dict:
+            return ask_deepseek(system, template, t, option_order(t, cands(t), o, seed), by_id, k, model,
+                                temperature, top_logprobs)
+
+    jobs = [(t, o) for t in children for o in range(n_orders)]
+    t0 = time.time()
+    first = job(*jobs[0])                                    # warm the prompt cache once before fanning out
+    u = first["usage"]
+    print(f"warm-up: {u['input_tokens']} uncached input tokens, {u['cache_creation_input_tokens']} written to cache, "
+          f"{u['cache_read_input_tokens']} read from cache ({time.time() - t0:.0f}s)", file=sys.stderr)
+    if provider == "deepseek":
+        time.sleep(5)                                        # DeepSeek builds the prefix cache within seconds
+    raw = {(jobs[0][0]["id"], jobs[0][1]): first}
+    with ThreadPoolExecutor(max_workers=workers or (16 if provider == "deepseek" else 4)) as ex:
+        futs = {ex.submit(job, t, o): (t["id"], o) for t, o in jobs[1:]}
+        for i, f in enumerate(as_completed(futs), 2):
+            raw[futs[f]] = f.result()
+            cid, o = futs[f]
+            print(f"  {i}/{len(jobs)} {cid}" + (f" (order {o + 1})" if n_orders > 1 else ""), file=sys.stderr)
+
+    results, n_cit = [], [0, 0]
+    usage = dict.fromkeys(("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"), 0)
+    for t in children:
+        runs = [raw[(t["id"], o)] for o in range(n_orders)]
+        for r in runs:
+            for key in usage:
+                usage[key] += r["usage"].get(key) or 0
+        allowed = {c["id"] for c in cands(t)} | {"none"}
+        if provider == "anthropic":
+            r = runs[0]
+            try:
+                dist, p_none, dropped = normalise(extract_json(r["text"]).get("distribution", []), allowed)
+            except (json.JSONDecodeError, ValueError) as e:
+                dist, p_none, dropped = [], 0.0, [f"unparseable: {e}"]
+            rec = {"child": t["id"], "name": t["name"], "category": t["applies_to"], "distribution": dist,
+                   "p_none": p_none, "dropped_parents": dropped, "stop_reason": r["stop_reason"]}
+        else:
+            rec = combine_orders(t, runs, allowed, k, min_p)
+        n, ok = verify_citations(rec["distribution"], docs)
+        n_cit[0] += n
+        n_cit[1] += ok
+        results.append(rec)
+    return results, usage, n_cit
+
+
+def logprob_summary(results: list[dict]) -> dict:
+    """Run-level checks on the token probabilities: orderings without a readable choice, and the
+    mean mass on alternatives that spell no label or fall outside the returned alternatives."""
+    orders = [o for r in results for o in r.get("orders", [])]
+    ok = [o for o in orders if "p_other" in o]
+
+    def mean(xs: list[float]) -> float | None:
+        return round(sum(xs) / len(xs), 4) if xs else None
+
+    return {"orderings": len(orders), "orderings_without_choice": len(orders) - len(ok),
+            "mean_p_other": mean([o["p_other"] for o in ok]), "mean_p_unseen": mean([o["p_unseen"] for o in ok]),
+            "max_p_unseen": max((o["p_unseen"] for o in ok), default=None),
+            "written_choice_was_most_probable": mean([float(o["sampled"] == o["top"]) for o in ok])}
+
+
 def consolidate(results: list[dict]) -> dict:
     """Greedy acyclic selection over every weighted edge.
     Returns {"nodes": {child: {"parents": [(parent, p), ...], "p_none": float}}, "ties": [...],
@@ -175,6 +441,7 @@ def consolidate(results: list[dict]) -> dict:
     for c, ps in parents.items():
         for q, _ in ps:
             kids.setdefault(q, []).append(c)
+            indeg.setdefault(q, 0)            # a parent outside a partial run (--only/--limit) has no recorded parents
     order, queue = [], [c for c, d in indeg.items() if d == 0]
     while queue:
         n = queue.pop()
@@ -183,7 +450,7 @@ def consolidate(results: list[dict]) -> dict:
             indeg[k] -= 1
             if indeg[k] == 0:
                 queue.append(k)
-    assert len(order) == len(parents), "consolidated graph is not acyclic"
+    assert len(order) == len(indeg), "consolidated graph is not acyclic"
     return {"nodes": {c: {"parents": ps, "p_none": p_none[c]} for c, ps in parents.items()},
             "ties": ties, "dropped_for_cycle": dropped}
 
@@ -281,17 +548,44 @@ def export_dag(results: list[dict], by_id: dict[str, dict], dag: dict, metrics: 
     DOT_OUT.write_text("\n".join(dot), encoding="utf-8")
 
 
+def dry_run(tts: list[dict], child: dict, provider: str, model: str, k: int, seed: int) -> None:
+    """Print the user message the first call would send, and what precedes it; send nothing."""
+    by_id = {t["id"]: t for t in tts}
+    cands = [c for c in tts if c["applies_to"] == child["applies_to"] and c["id"] != child["id"]]
+    if provider == "anthropic":
+        prompt = TASKS["B"][1].format(child=child_text(child), candidates=candidates_text(cands), child_id=child["id"], k=k)
+    else:
+        prompt = TASKS["B-logprob"][1].format(child=child_text(child), options=options_text(option_order(child, cands, 0, seed), by_id), k=k)
+    print(prompt)
+    print(f"[dry run] {provider} / {model}: the system message holds the instructions, the corpus "
+          f"({len(load_corpus()):,} characters) and the catalogue ({len(catalogue_block(tts)):,} characters); "
+          f"{len(cands) + 1} options for {child['id']}; nothing was sent.", file=sys.stderr)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--model", default="claude-haiku-5-5")
-    ap.add_argument("--effort", default="high", choices=["low", "medium", "high"])
+    ap.add_argument("--provider", default="deepseek", choices=sorted(PROVIDERS),
+                    help="deepseek: token probabilities (default); anthropic: probabilities written by the model")
+    ap.add_argument("--model", default="", help="default: deepseek-flash (deepseek) or claude-haiku-5-5 (anthropic)")
+    ap.add_argument("--effort", default="high", choices=["low", "medium", "high"],
+                    help="anthropic only; DeepSeek runs with thinking disabled")
     ap.add_argument("--k", type=int, default=6, help="max entries in each distribution, incl. none")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--orders", type=int, default=5,
+                    help="deepseek: random option orders averaged per child (repeats of one request vary by ~0.1)")
+    ap.add_argument("--min-p", type=float, default=0.01, help="deepseek: drop options below this probability")
+    ap.add_argument("--temperature", type=float, default=1.0,
+                    help="deepseek: sampling temperature; 1.0 leaves the model's distribution unscaled")
+    ap.add_argument("--top-logprobs", type=int, default=20, help="deepseek: alternatives returned per token (maximum 20)")
+    ap.add_argument("--seed", type=int, default=0, help="deepseek: seed of the option orders")
+    ap.add_argument("--workers", type=int, default=0, help="parallel requests (default 4 for anthropic, 16 for deepseek)")
     ap.add_argument("--only", default="", help="comma-separated categories to run")
     ap.add_argument("--limit", type=int, default=0, help="run only the first N children (smoke test)")
+    ap.add_argument("--out-dir", default="", help="write here instead of output/establishment; --render-only reads from it")
+    ap.add_argument("--dry-run", action="store_true", help="print the first prompt and stop, without calling the API")
     ap.add_argument("--render-only", action="store_true", help="rebuild the DAG and is_a.md from saved is_a.json")
     args = ap.parse_args()
-    OUT_DIR.mkdir(exist_ok=True)
+    if args.out_dir:
+        set_out_dir(Path(args.out_dir).resolve())
 
     tts = load_term_types()
     by_id = {t["id"]: t for t in tts}
@@ -304,52 +598,32 @@ def main() -> None:
             r["distribution"], r["p_none"] = dist, r.get("p_none", p_none)
         finish(results, by_id, saved)
         return
+    model = args.model or PROVIDERS[args.provider]
     cats = [c for c in args.only.split(",") if c] or CATEGORIES
     children = [t for t in tts if t["applies_to"] in cats][: args.limit or None]
-    instructions, template = TASKS["B"]
-    catalogue = catalogue_block(tts)
+    if args.dry_run:
+        dry_run(tts, children[0], args.provider, model, args.k, args.seed)
+        return
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     docs = parse_corpus(load_corpus())
-    cl = client()
-
-    # warm the caches once (corpus + catalogue) before fanning out
     t0 = time.time()
-    first = ask(cl, instructions, template, catalogue, children[0],
-                [t for t in tts if t["applies_to"] == children[0]["applies_to"] and t["id"] != children[0]["id"]],
-                args.k, args.model, args.effort)
-    print(f"warm-up: cache_creation={first['usage']['cache_creation_input_tokens']} "
-          f"cache_read={first['usage']['cache_read_input_tokens']} ({time.time() - t0:.0f}s)", file=sys.stderr)
-
-    raw: dict[str, dict] = {children[0]["id"]: first}
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(ask, cl, instructions, template, catalogue, t,
-                          [c for c in tts if c["applies_to"] == t["applies_to"] and c["id"] != t["id"]],
-                          args.k, args.model, args.effort): t["id"] for t in children[1:]}
-        for i, f in enumerate(as_completed(futs), 2):
-            raw[futs[f]] = f.result()
-            print(f"  {i}/{len(children)} {futs[f]}", file=sys.stderr)
-
-    results, n_cit = [], [0, 0]
-    usage = {"input_tokens": 0, "output_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
-    for t in children:
-        r = raw[t["id"]]
-        for key in usage:
-            usage[key] += r["usage"][key]
-        allowed = {c["id"] for c in tts if c["applies_to"] == t["applies_to"] and c["id"] != t["id"]} | {"none"}
-        try:
-            dist, p_none, dropped = normalise(extract_json(r["text"]).get("distribution", []), allowed)
-        except (json.JSONDecodeError, ValueError) as e:
-            dist, p_none, dropped = [], 0.0, [f"unparseable: {e}"]
-        n, ok = verify_citations(dist, docs)
-        n_cit[0] += n
-        n_cit[1] += ok
-        results.append({"child": t["id"], "name": t["name"], "category": t["applies_to"], "distribution": dist,
-                        "p_none": p_none, "dropped_parents": dropped, "stop_reason": r["stop_reason"]})
-
-    meta = {"task": "B", "model": args.model, "effort": args.effort, "k": args.k, "children": len(children),
+    results, usage, n_cit = run_task_b(tts, children, docs, provider=args.provider, model=model, effort=args.effort,
+                                       k=args.k, workers=args.workers, orders=args.orders, temperature=args.temperature,
+                                       top_logprobs=args.top_logprobs, min_p=args.min_p, seed=args.seed)
+    deep = args.provider == "deepseek"
+    meta = {"task": "B", "provider": args.provider, "model": model,
+            "effort": "none (thinking disabled)" if deep else args.effort, "k": args.k, "children": len(children),
+            "calls": len(children) * (max(1, args.orders) if deep else 1),
             "seconds": round(time.time() - t0, 1), "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "usage": usage, "citations": n_cit[0], "citations_verified": n_cit[1]}
+    if deep:
+        meta.update({"probability": "token probability of the option label written as the choice, averaged over orderings",
+                     "orders": max(1, args.orders), "min_p": args.min_p, "temperature": args.temperature,
+                     "top_logprobs": args.top_logprobs, "seed": args.seed, "checks": logprob_summary(results)})
     finish(results, by_id, {"run": meta, "is_a": results})
     print(f"citations {n_cit[1]}/{n_cit[0]} verified; usage {usage}; {meta['seconds']}s")
+    if deep:
+        print(f"token-probability checks: {meta['checks']}")
 
 
 def finish(results: list[dict], by_id: dict[str, dict], saved: dict) -> None:

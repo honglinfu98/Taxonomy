@@ -23,4 +23,6 @@ python -m taxonomy.retrieval.query --text "rug pull scam on a decentralised exch
 The request goes in one call to Haiku 5.5 by default. The call runs at low effort with thinking off and a 300-token output cap.
 The system prompt has two parts. A short instruction says to translate the request into a boolean query using only catalogue ids and value labels, and to answer with the query string only. The second part is the tagger's catalogue block: every term type with its question, its values and definitions, and its weighted is-a parents. That block is cached for an hour, so repeat calls are cheap.
 The reply is stripped of whitespace and backticks and printed as the routed query. It then goes into the normal search, so ranking, expansion and facets run as they would for a typed query.
-17. 
+17. ********The information retrieval is based on DAG of term type, value, and is-a relation which and information gain. Novelty.  
+18. bitset or bit space for retrieval 
+19. ????How term type and value edges construct as well as value and item edges construct

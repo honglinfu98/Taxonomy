@@ -18,6 +18,10 @@ PRICES = {  # USD per token (prompts <= 100K tokens)
     "claude-haiku-5-5": {"input": 0.10e-6, "output": 0.50e-6, "cache_read": 0.01e-6, "cache_write": 0.125e-6},
     "claude-sonnet-5-5": {"input": 2e-6, "output": 10e-6, "cache_read": 0.2e-6, "cache_write": 4e-6},
     "claude-opus-5-5": {"input": 4e-6, "output": 20e-6, "cache_read": 0.4e-6, "cache_write": 8e-6},
+    # DeepSeek list prices at peak hours (off-peak is half), any prompt length; "input" is the
+    # cache-miss rate, "cache_read" the cache-hit rate, and caching itself is not charged.
+    "deepseek-flash": {"input": 0.30e-6, "output": 1.20e-6, "cache_read": 0.006e-6, "cache_write": 0.0},
+    "deepseek-v4-pro": {"input": 1.32e-6, "output": 3.96e-6, "cache_read": 0.044e-6, "cache_write": 0.0},
 }
 NO_DISABLE = ("claude-opus-5-5", "claude-sonnet-5-5")   # thinking cannot be disabled on these; adaptive is used
 

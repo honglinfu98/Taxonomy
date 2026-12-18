@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radial Term Type DAG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  /* Layout: a sticky filter row, a compact row of DAG figures, the radial DAG with a sticky detail
+     panel beside it, then the legend, every edge as a table, and the sources. The five category
+     colours are validated neighbours around the circle, wrap-around included. */
+  --bg: #f6f7f4; --panel: #ffffff; --fg: #1d2420; --muted: #66706a; --line: #d9ded8; --accent: #0f6e68;
+  --accent-soft: #d6ebe8; --axis: #bcc3bd;
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100; --c5: #e87ba4;
+  --display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15191a; --panel: #1d2224; --fg: #e6eae6; --muted: #98a39c; --line: #313a3b; --accent: #5fc2b9;
+  --accent-soft: #1f3a38; --axis: #435052; --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15191a; --panel: #1d2224; --fg: #e6eae6; --muted: #98a39c; --line: #313a3b; --accent: #5fc2b9;
+  --accent-soft: #1f3a38; --axis: #435052; --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; color-scheme: dark; }
+
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--body); margin: 0; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+h1 { font: 600 24px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+h2 { font: 600 15px/1.3 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 12px/1.3 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+p { margin: 0; }
+.sub { color: var(--muted); max-width: 76ch; }
+.cap { color: var(--muted); font-size: 13px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: end;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.ctl { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ctl > label, .ctl > .lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ctl .row { display: flex; align-items: center; gap: 10px; }
+select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+input[type=range] { width: 220px; max-width: 60vw; accent-color: var(--accent); }
+input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+output { font: 500 17px var(--mono); min-width: 3.4ch; }
+.check { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.zoom { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.zoom button { font: 500 13px var(--body); color: var(--fg); background: var(--panel); border: 0; padding: 5px 11px; cursor: pointer; min-width: 34px; }
+.zoom button + button { border-left: 1px solid var(--line); }
+.zoom button:hover { background: var(--accent-soft); }
+
+.kpis { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.kpi b { font: 500 20px var(--mono); }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+@media (max-width: 1000px) { .main { grid-template-columns: 1fr; } .detail { position: static; max-height: none; } }
+.stagecard { padding: 8px; }
+.stage { overflow: auto; max-height: calc(100vh - 120px); border-radius: 6px; cursor: default; }
+.stage.pannable { cursor: grab; }
+.stage.panning { cursor: grabbing; }
+.stage svg { display: block; margin: 0 auto; touch-action: none; }
+.hint { color: var(--muted); font-size: 12px; padding: 6px 8px 2px; }
+
+/* the drawing */
+.ring { fill: none; stroke: var(--line); stroke-width: 1; }
+.se { fill: none; }
+.ed { fill: none; stroke-linecap: round; }
+.ed.k1 { stroke-dasharray: 5 4; }
+.off { display: none; }
+.nd, .cn, .center { cursor: pointer; }
+.nd .lb { font: 11px var(--body); fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+.nolabels .nd .lb { display: none; }
+.cn text { font: 600 14px var(--display); fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.center text { font: 600 14px var(--display); fill: var(--panel); }
+.nd.sel .dot { stroke: var(--fg); stroke-width: 2.5; }
+.nd.sel .lb { font-weight: 600; }
+svg.dim .ed:not(.on), svg.dim .se:not(.on) { opacity: .07; }
+svg.dim .nd:not(.on) { opacity: .22; }
+svg.dim .cn:not(.on) { opacity: .35; }
+.cdim { opacity: .14; }
+svg.dim .cdim.on { opacity: 1; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nd:focus-visible .dot { stroke: var(--accent); stroke-width: 3; }
+
+.detail { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow: auto; }
+.detail .id { color: var(--muted); font: 12px var(--mono); overflow-wrap: anywhere; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dotk { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.detail .q { margin: 8px 0 4px; }
+.detail .vals { color: var(--muted); font-size: 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.facts b { font: 500 12px var(--mono); color: var(--fg); }
+.rel { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; }
+.rel + .rel { margin-top: 6px; }
+.rel button.nm { all: unset; cursor: pointer; font-weight: 500; overflow-wrap: anywhere; }
+.rel button.nm:hover, .rel button.nm:focus-visible { text-decoration: underline; }
+.wrow { display: grid; grid-template-columns: minmax(0, 1fr) 4.2ch; align-items: center; gap: 8px; }
+.track { height: 6px; background: var(--line); border-radius: 3px; position: relative; }
+.track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.wrow b { font: 500 12px var(--mono); text-align: right; }
+.kind { font-size: 11px; color: var(--muted); }
+.why { font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); font-size: 13px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
+.legend .item { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+.legend .item small { color: var(--muted); font: 12px var(--mono); }
+.legend svg { display: block; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--panel); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tablewrap { overflow: auto; max-height: 520px; margin-top: 8px; }
+details summary { cursor: pointer; color: var(--accent); font-size: 13px; width: max-content; }
+.src { color: var(--muted); font-size: 13px; }
+.src h2 { color: var(--fg); margin-bottom: 6px; }
+
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 7px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 340px; }
+.tip .tt { font-weight: 600; margin-bottom: 3px; overflow-wrap: anywhere; }
+.tip .tr { color: var(--muted); }
+.tip .tr b { font: 600 12px var(--mono); color: var(--fg); }
+@media (prefers-reduced-motion: no-preference) { .ed, .nd, .se, .cn { transition: opacity .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Is-a DAG of crypto-asset term types, centred on DLT</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters for the drawing and the figures">
+    <div class="ctl"><label for="cat">Highlight category</label><select id="cat"></select></div>
+    <div class="ctl"><label for="thr">Hide edges with weight below</label>
+      <div class="row"><input type="range" id="thr" min="0" max="1" step="0.01" value="0"><output id="thr-val" for="thr">0.00</output></div></div>
+    <div class="ctl"><span class="lbl">Show</span>
+      <div class="row"><label class="check"><input type="checkbox" id="extra" checked>extra parents</label><label class="check"><input type="checkbox" id="labels" checked>term type names</label></div></div>
+    <div class="ctl"><span class="lbl">Zoom</span>
+      <div class="zoom" role="group" aria-label="Zoom"><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit">Fit</button><button type="button" id="zin" aria-label="Zoom in">+</button></div></div>
+  </div>
+
+  <div class="kpis" id="kpis" aria-label="DAG figures at this display weight"></div>
+
+  <div class="main">
+    <div class="card stagecard">
+      <div class="stage" id="stage"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+    <aside class="card detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <section class="card" aria-labelledby="h-leg">
+    <h2 id="h-leg">How to read it</h2>
+    <div class="legend" id="legend" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-tab">
+    <details><summary id="h-tab">Table view: every edge in the DAG</summary><div class="tablewrap" id="edgetable"></div></details>
+  </section>
+
+  <footer class="card src" id="src"></footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const DATA = __DATA__;
+const CATS = ["asset", "technology", "actor", "activity", "obligation_or_risk"];
+const CAT_LABEL = { asset: "Asset", technology: "Technology", actor: "Actor", activity: "Activity", obligation_or_risk: "Obligation or risk" };
+const CAT_VAR = { asset: "--c1", technology: "--c2", actor: "--c3", activity: "--c4", obligation_or_risk: "--c5" };
+const col = cat => `var(${CAT_VAR[cat]})`;
+const NODES = DATA.nodes, EDGES = DATA.edges, byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const parentsOf = Object.fromEntries(NODES.map(n => [n.id, []])), childrenOf = Object.fromEntries(NODES.map(n => [n.id, []]));
+EDGES.forEach((e, i) => { e.i = i; parentsOf[e.c].push(e); childrenOf[e.p].push(e); });
+
+// <pure> metrics: the same algorithm as dag_metrics.py and the other two dashboards
+function metrics(parents, ids) {
+  const set = new Set(ids || Object.keys(parents));
+  const kids = {}; set.forEach(i => kids[i] = []);
+  set.forEach(c => parents[c].forEach(([q, p]) => { if (set.has(q)) kids[q].push([c, p]); }));
+  const roots = [...set].filter(i => !parents[i].some(([q]) => set.has(q)));
+  const leaves = [...set].filter(i => !kids[i].length);
+  const H = ps => -ps.reduce((s, p) => p > 0 ? s + p * Math.log2(p) : s, 0);
+  const q = {}, ig = {};
+  set.forEach(y => { const tot = kids[y].reduce((s, [, p]) => s + p, 0); q[y] = tot > 0 ? kids[y].map(([c, p]) => [c, p / tot]) : []; ig[y] = H(q[y].map(([, w]) => w)); });
+  let mass = Object.fromEntries(roots.map(r => [r, 1 / roots.length])), reach = {}, stopped = [], bits = 0, depthSum = 0, d = 0;
+  while (Object.keys(mass).length) {
+    const nxt = {}; let st = 0;
+    for (const [y, m] of Object.entries(mass)) {
+      if (!q[y].length) { reach[y] = (reach[y] || 0) + m; st += m; depthSum += m * d; }
+      else { bits += m * ig[y]; q[y].forEach(([c, w]) => nxt[c] = (nxt[c] || 0) + m * w); }
+    }
+    stopped.push(st); mass = nxt; d++; if (d > set.size) break;
+  }
+  const D = stopped.length - 1, F = []; let acc = 0; stopped.forEach(x => { acc += x; F.push(acc); });
+  const auc = D === 0 ? 1 : F.slice(0, -1).reduce((s, f, i) => s + (f + F[i + 1]) / 2, 0) / D;
+  const r = Object.values(reach).sort((a, b) => b - a); const eff = Math.pow(2, H(r));
+  const edges = [...set].reduce((s, c) => s + parents[c].filter(([q]) => set.has(q)).length, 0);
+  return { nodes: set.size, edges, roots: roots.length, leaves: leaves.length, depth: D, bits, auc, expectedDepth: depthSum, eff, ig };
+}
+// </pure>
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const trunc = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+
+// ---------- radial layout over the primary-parent tree ----------
+const R_CAT = 92, GAP = 66, GAP_SLOTS = 2;
+const prim = Object.fromEntries(NODES.map(n => { const e = parentsOf[n.id].find(x => x.k === 0); return [n.id, e ? e.p : null]; }));
+const primW = id => { const e = parentsOf[id].find(x => x.k === 0); return e ? e.w : 0; };
+const tkids = Object.fromEntries(NODES.map(n => [n.id, []]));
+NODES.forEach(n => { if (prim[n.id]) tkids[prim[n.id]].push(n.id); });
+Object.values(tkids).forEach(ks => ks.sort((a, b) => primW(b) - primW(a) || byId[a].name.localeCompare(byId[b].name)));
+const catRoots = Object.fromEntries(CATS.map(c => [c, NODES.filter(n => n.cat === c && !prim[n.id]).map(n => n.id).sort((a, b) => byId[a].name.localeCompare(byId[b].name))]));
+const leafSeq = {}; let nLeaves = 0;
+for (const cat of CATS) { const seq = [], dfs = id => { if (!tkids[id].length) seq.push(id); else tkids[id].forEach(dfs); }; catRoots[cat].forEach(dfs); leafSeq[cat] = seq; nLeaves += seq.length; }
+const SLOT = 2 * Math.PI / (nLeaves + GAP_SLOTS * CATS.length);
+const P = {}, CP = {}, DEPTH = {};
+const setDepth = (id, d) => { DEPTH[id] = d; tkids[id].forEach(k => setDepth(k, d + 1)); };
+CATS.forEach(cat => catRoots[cat].forEach(id => setDepth(id, 0)));
+const MAXD = Math.max(...Object.values(DEPTH)), RMAX = R_CAT + (MAXD + 1) * GAP, HALF = RMAX + 200;
+let cursor = -Math.PI / 2 + SLOT * GAP_SLOTS / 2;
+for (const cat of CATS) {
+  const a0 = cursor;
+  leafSeq[cat].forEach(id => { P[id] = { t: cursor + SLOT / 2 }; cursor += SLOT; });
+  CP[cat] = { t: (a0 + cursor) / 2, r: R_CAT };
+  cursor += SLOT * GAP_SLOTS;
+}
+function place(id) {
+  tkids[id].forEach(place);
+  if (tkids[id].length) { const ts = tkids[id].map(k => P[k].t); P[id] = { t: (Math.min(...ts) + Math.max(...ts)) / 2, r: R_CAT + (DEPTH[id] + 1) * GAP }; }
+  else P[id].r = RMAX;                                    // every leaf sits on the outer ring
+}
+CATS.forEach(cat => catRoots[cat].forEach(place));
+const pt = (r, t) => [r * Math.cos(t), r * Math.sin(t)];
+const f1 = v => v.toFixed(1);
+function radial(r1, t1, r2, t2, rm) { const [x1, y1] = pt(r1, t1), [ax, ay] = pt(rm, t1), [bx, by] = pt(rm, t2), [x2, y2] = pt(r2, t2); return `M${f1(x1)} ${f1(y1)}C${f1(ax)} ${f1(ay)} ${f1(bx)} ${f1(by)} ${f1(x2)} ${f1(y2)}`; }
+
+// names that fit without overlap: leaves first (they never meet on the outer ring), then the rest
+// by depth and subtree size; a name that would cross another name, a dot or a category label is
+// left off the drawing and stays on hover, in the detail panel and in the table
+const CHAR_W = 6.1, LAB = {};
+const subtree = id => tkids[id].reduce((s, k) => s + 1 + subtree(k), 0);
+(function placeLabels() {
+  const occ = NODES.map(n => [...pt(P[n.id].r, P[n.id].t), n.id]);
+  for (const cat of CATS) {
+    const t = CP[cat].t, [x, y] = pt(R_CAT, t), c = Math.cos(t), sn = Math.sin(t), w = CAT_LABEL[cat].length * 8.6;
+    const x0 = c > 0.25 ? x + 15 : c < -0.25 ? x - 15 - w : x - w / 2, yy = (Math.abs(c) <= 0.25 ? (sn > 0 ? y + 26 : y - 18) : y + 5) - 5;
+    for (let xx = x0; xx <= x0 + w; xx += 6) occ.push([xx, yy, "cat"]);
+  }
+  const leaves = NODES.filter(n => !tkids[n.id].length).map(n => n.id);
+  const inner = NODES.filter(n => tkids[n.id].length).map(n => n.id).sort((a, b) => DEPTH[a] - DEPTH[b] || subtree(b) - subtree(a));
+  const blocked = (pts, id) => pts.some(([x, y]) => occ.some(([ox, oy, o]) => o !== id && (x - ox) ** 2 + (y - oy) ** 2 < 121));
+  const shapes = (id, text) => {
+    const { r, t } = P[id], w = text.length * CHAR_W, radialPts = [], tangentPts = [], [cx, cy] = pt(r - 14, t);
+    for (let d = r + 11; d <= r + 11 + w; d += 6) radialPts.push(pt(d, t));                 // outward from the dot
+    for (let d = -w / 2; d <= w / 2; d += 6) tangentPts.push([cx - Math.sin(t) * d, cy + Math.cos(t) * d]);   // along the ring, inside the dot
+    return [["r", radialPts, text], ["t", tangentPts, text]];
+  };
+  for (const id of [...leaves, ...inner]) {
+    const cands = tkids[id].length ? [...shapes(id, trunc(byId[id].name, 22)), ...shapes(id, trunc(byId[id].name, 14))]
+                                   : [shapes(id, trunc(byId[id].name, 30))[0]];
+    for (const [mode, pts, text] of cands) if (!blocked(pts, id)) { LAB[id] = { text, mode }; pts.forEach(([x, y]) => occ.push([x, y, id])); break; }
+  }
+})();
+const HIDDEN = NODES.length - Object.keys(LAB).length;
+
+// ---------- helpers ----------
+const tip = document.getElementById("tip");
+function showTip(ev, title, rows) {
+  tip.replaceChildren();
+  const h = document.createElement("div"); h.className = "tt"; h.textContent = title; tip.append(h);
+  rows.forEach(([lab, val]) => { const d = document.createElement("div"); d.className = "tr"; d.append(document.createTextNode(lab + " ")); const b = document.createElement("b"); b.textContent = val; d.append(b); tip.append(d); });
+  tip.hidden = false;
+  const pad = 14, w = tip.offsetWidth, h2 = tip.offsetHeight;
+  const x = ev.clientX ?? 0, y = ev.clientY ?? 0;
+  let left = x + pad, top = y + pad;
+  if (left + w > innerWidth - 8) left = x - w - pad;
+  if (top + h2 > innerHeight - 8) top = y - h2 - pad;
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+
+// ---------- state ----------
+const S = { cat: "all", thr: 0, extra: true, labels: true, zoom: 1, sel: null };
+try { Object.assign(S, JSON.parse(localStorage.getItem("isa.radial.v1") || "{}")); } catch (e) {}
+S.thr = Math.min(1, Math.max(0, +S.thr || 0)); if (!["all", ...CATS].includes(S.cat)) S.cat = "all";
+S.zoom = [1, 1.5, 2, 3, 4].includes(S.zoom) ? S.zoom : 1; S.extra = S.extra !== false; S.labels = S.labels !== false;
+const visible = e => e.w >= S.thr - 1e-12 && (S.extra || e.k === 0);
+const inDag = e => e.w >= S.thr - 1e-12;
+function parentsMap() { const m = Object.fromEntries(NODES.map(n => [n.id, []])); EDGES.forEach(e => { if (inDag(e)) m[e.c].push([e.p, e.w]); }); return m; }
+let M = metrics(parentsMap());
+if (!byId[S.sel]) S.sel = Object.entries(M.ig).sort((a, b) => b[1] - a[1])[0][0];
+
+// ---------- draw once ----------
+function draw() {
+  const parts = [];
+  for (let d = -1; d <= Math.max(...Object.values(DEPTH)); d++) parts.push(`<circle class="ring" r="${R_CAT + (d + 1) * GAP}"/>`);
+  for (const cat of CATS) {
+    const [x, y] = pt(R_CAT, CP[cat].t);
+    parts.push(`<line class="se" data-cat="${cat}" x1="0" y1="0" x2="${f1(x)}" y2="${f1(y)}" stroke="var(--muted)" stroke-width="2"/>`);
+    for (const id of catRoots[cat]) parts.push(`<path class="se" data-cat="${cat}" data-root="${esc(id)}" d="${radial(R_CAT, CP[cat].t, P[id].r, P[id].t, (R_CAT + P[id].r) / 2)}" stroke="${col(cat)}" stroke-width="1.6" opacity=".75"/>`);
+  }
+  const order = [...EDGES].sort((a, b) => b.k - a.k || a.w - b.w);       // extra parents first, light under heavy
+  for (const e of order) {
+    const a = P[e.p], b = P[e.c], cat = byId[e.c].cat;
+    const rm = e.k === 0 ? (a.r + b.r) / 2 : Math.max(R_CAT * 0.9, Math.min(a.r, b.r) - GAP * 0.8);
+    parts.push(`<path class="ed k${e.k}" data-i="${e.i}" d="${radial(a.r, a.t, b.r, b.t, rm)}" stroke="${col(cat)}" stroke-width="${(0.6 + e.w * 2.6).toFixed(2)}" opacity="${(0.3 + e.w * 0.65).toFixed(2)}"><title>${esc(byId[e.c].name)} is-a ${esc(byId[e.p].name)}: weight ${e.w.toFixed(2)}${e.k ? ", extra parent" : ""}</title></path>`);
+  }
+  for (const cat of CATS) {
+    const t = CP[cat].t, [x, y] = pt(R_CAT, t), c = Math.cos(t), s = Math.sin(t);
+    const anchor = c > 0.25 ? "start" : c < -0.25 ? "end" : "middle", dx = c > 0.25 ? 15 : c < -0.25 ? -15 : 0, dy = Math.abs(c) <= 0.25 ? (s > 0 ? 26 : -18) : 5;
+    parts.push(`<g class="cn" data-cat="${cat}" tabindex="0" role="button" aria-label="Highlight ${CAT_LABEL[cat]}"><circle cx="${f1(x)}" cy="${f1(y)}" r="16" fill="transparent"/><circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="${col(cat)}" stroke="var(--panel)" stroke-width="2"/><text x="${f1(x + dx)}" y="${f1(y + dy)}" text-anchor="${anchor}">${CAT_LABEL[cat]}</text></g>`);
+  }
+  for (const n of NODES) {
+    const { r, t } = P[n.id], deg = t * 180 / Math.PI, flip = Math.cos(t) < 0, root = !prim[n.id];
+    parts.push(`<g class="nd" data-id="${esc(n.id)}" data-cat="${n.cat}" transform="rotate(${deg.toFixed(2)}) translate(${r},0)" tabindex="0" role="button" aria-label="${esc(n.name)}, ${CAT_LABEL[n.cat]}">
+      <circle r="12" fill="transparent"/>${root ? `<circle r="8.5" fill="none" stroke="var(--fg)" stroke-width="1"/>` : ""}
+      <circle class="dot" r="${root ? 5.5 : 4.5}" fill="${col(n.cat)}" stroke="var(--panel)" stroke-width="2"/>
+      ${!LAB[n.id] ? "" : LAB[n.id].mode === "r"
+        ? `<text class="lb" x="${flip ? -11 : 11}" dy=".32em" text-anchor="${flip ? "end" : "start"}"${flip ? ' transform="rotate(180)"' : ""}>${esc(LAB[n.id].text)}</text>`
+        : `<text class="lb" transform="translate(-14,0) rotate(${Math.sin(t) < 0 ? 90 : -90})" text-anchor="middle" dy=".32em">${esc(LAB[n.id].text)}</text>`}</g>`);
+  }
+  parts.push(`<g class="center" tabindex="0" role="button" aria-label="DLT: show all categories"><circle r="24" fill="var(--fg)"/><text text-anchor="middle" dy=".35em">DLT</text><title>Distributed ledger technology: the domain every category belongs to</title></g>`);
+  document.getElementById("stage").innerHTML = `<svg id="g" viewBox="${-HALF} ${-HALF} ${2 * HALF} ${2 * HALF}" role="img" aria-label="Radial is-a DAG: DLT at the centre, five categories around it and ${NODES.length} term types on rings by depth, with ${EDGES.length} weighted is-a edges">${parts.join("")}</svg>`;
+}
+
+// ---------- state -> drawing ----------
+const G = () => document.getElementById("g");
+function lineage(id) {
+  const up = new Set([id]), down = new Set([id]), st = [id];
+  while (st.length) { const n = st.pop(); for (const e of parentsOf[n]) if (visible(e) && !up.has(e.p)) { up.add(e.p); st.push(e.p); } }
+  st.push(id);
+  while (st.length) { const n = st.pop(); for (const e of childrenOf[n]) if (visible(e) && !down.has(e.c)) { down.add(e.c); st.push(e.c); } }
+  const edges = new Set(EDGES.filter(e => visible(e) && ((up.has(e.c) && up.has(e.p)) || (down.has(e.c) && down.has(e.p)))).map(e => e.i));
+  return { nodes: new Set([...up, ...down]), edges, roots: [...up].filter(n => !prim[n]) };
+}
+function highlight(id) {
+  const g = G();
+  g.querySelectorAll(".on").forEach(el => el.classList.remove("on"));
+  if (!id) { g.classList.remove("dim"); return; }
+  const L = lineage(id);
+  g.classList.add("dim");
+  g.querySelectorAll(".nd").forEach(el => { if (L.nodes.has(el.dataset.id)) el.classList.add("on"); });
+  g.querySelectorAll(".ed").forEach(el => { if (L.edges.has(+el.dataset.i)) el.classList.add("on"); });
+  const cats = new Set([...L.nodes].map(n => byId[n].cat));
+  g.querySelectorAll(".se").forEach(el => { if (el.dataset.root ? L.roots.includes(el.dataset.root) : cats.has(el.dataset.cat)) el.classList.add("on"); });
+  g.querySelectorAll(".cn").forEach(el => { if (cats.has(el.dataset.cat)) el.classList.add("on"); });
+}
+function apply() {
+  const g = G();
+  document.getElementById("thr-val").textContent = S.thr.toFixed(2);
+  document.getElementById("thr").value = S.thr.toFixed(2);
+  document.getElementById("cat").value = S.cat;
+  document.getElementById("extra").checked = S.extra;
+  document.getElementById("labels").checked = S.labels;
+  g.classList.toggle("nolabels", !S.labels);
+  g.querySelectorAll(".ed").forEach(el => el.classList.toggle("off", !visible(EDGES[+el.dataset.i])));
+  g.querySelectorAll(".nd,.se,.cn,.ed").forEach(el => { const cat = el.dataset.cat || (el.dataset.i !== undefined ? byId[EDGES[+el.dataset.i].c].cat : null); el.classList.toggle("cdim", S.cat !== "all" && cat !== S.cat); });
+  g.querySelectorAll(".nd").forEach(el => el.classList.toggle("sel", el.dataset.id === S.sel));
+  M = metrics(parentsMap());
+  drawKpis(); drawDetail(); highlight(null); sizeStage();
+  try { localStorage.setItem("isa.radial.v1", JSON.stringify({ cat: S.cat, thr: S.thr, extra: S.extra, labels: S.labels, zoom: S.zoom, sel: S.sel })); } catch (e) {}
+}
+
+// ---------- figures ----------
+function drawKpis() {
+  const shown = EDGES.filter(inDag), extra = shown.filter(e => e.k === 1).length;
+  const tiles = [["Term types", NODES.length], ["Is-a edges", M.edges], ["Extra-parent edges", extra], ["Roots", M.roots], ["Leaves", M.leaves],
+                 ["Maximum depth", M.depth], ["Bits per descent", M.bits.toFixed(2)], ["Effective leaves", M.eff.toFixed(1)]];
+  const k = document.getElementById("kpis"); k.replaceChildren();
+  tiles.forEach(([l, v]) => { const d = document.createElement("div"); d.className = "kpi"; const s = document.createElement("span"); s.textContent = l; const b = document.createElement("b"); b.textContent = String(v); d.append(s, b); k.append(d); });
+}
+function relRow(e, other, isParent) {
+  const box = document.createElement("div"); box.className = "rel";
+  const nm = document.createElement("button"); nm.type = "button"; nm.className = "nm"; nm.textContent = byId[other].name; nm.dataset.go = other; box.append(nm);
+  const row = document.createElement("div"); row.className = "wrow";
+  const tr = document.createElement("div"); tr.className = "track"; const fill = document.createElement("i"); fill.style.width = (e.w * 100).toFixed(1) + "%"; fill.style.background = col(byId[e.c].cat); tr.append(fill);
+  const b = document.createElement("b"); b.textContent = e.w.toFixed(2); row.append(tr, b); box.append(row);
+  const kind = document.createElement("div"); kind.className = "kind";
+  kind.textContent = (e.k === 0 ? "Primary parent" : "Extra parent") + (isParent ? "" : ` of this child`) + (e.cn ? `; ${e.cv} of ${e.cn} citations verified` : "") + (inDag(e) ? "" : "; hidden by the display weight");
+  box.append(kind);
+  if (isParent && e.r) { const w = document.createElement("div"); w.className = "why"; w.textContent = e.r; box.append(w); }
+  return box;
+}
+function drawDetail() {
+  const el = document.getElementById("detail"), n = byId[S.sel];
+  el.replaceChildren();
+  const h = document.createElement("h2"); h.textContent = n.name;
+  const id = document.createElement("div"); id.className = "id"; const dk = document.createElement("i"); dk.className = "dotk"; dk.style.background = col(n.cat); id.append(dk, document.createTextNode(`${CAT_LABEL[n.cat]} · ${n.id}`));
+  const q = document.createElement("p"); q.className = "q"; q.textContent = n.q;
+  const v = document.createElement("p"); v.className = "vals"; v.textContent = "Values: " + n.vals.join("; ");
+  const facts = document.createElement("div"); facts.className = "facts";
+  [["Depth", String(DEPTH[n.id])], ["Information gain", `${(M.ig[n.id] || 0).toFixed(2)} bits`], ["P(none)", n.pn.toFixed(2)]].forEach(([l, val]) => { const s = document.createElement("span"); s.append(document.createTextNode(l + " ")); const b = document.createElement("b"); b.textContent = val; s.append(b); facts.append(s); });
+  el.append(h, id, q, v, facts);
+  const ps = parentsOf[n.id], cs = childrenOf[n.id];
+  const h3a = document.createElement("h3"); h3a.textContent = `Parents (${ps.length})`; el.append(h3a);
+  if (!ps.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = `A root of ${CAT_LABEL[n.cat]}: no term type in its category is more general.`; el.append(p); }
+  ps.forEach(e => el.append(relRow(e, e.p, true)));
+  const h3b = document.createElement("h3"); h3b.textContent = `Children (${cs.length})`; el.append(h3b);
+  if (!cs.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "A leaf: no term type refines it."; el.append(p); }
+  [...cs].sort((a, b) => b.w - a.w).forEach(e => el.append(relRow(e, e.c, false)));
+}
+function drawLegend() {
+  const L = document.getElementById("legend"); L.replaceChildren();
+  CATS.forEach(cat => { const it = document.createElement("span"); it.className = "item"; const d = document.createElement("i"); d.className = "dotk"; d.style.background = col(cat); const t = document.createElement("span"); t.textContent = CAT_LABEL[cat]; const s = document.createElement("small"); s.textContent = String(NODES.filter(n => n.cat === cat).length); it.append(d, t, s); L.append(it); });
+  const samples = [["Primary parent, weight 1.0", 0, 1], ["Primary parent, weight 0.3", 0, 0.3], ["Extra parent, weight 0.6", 1, 0.6]];
+  samples.forEach(([label, k, w]) => { const it = document.createElement("span"); it.className = "item";
+    it.innerHTML = `<svg width="38" height="12" aria-hidden="true"><line x1="2" y1="6" x2="36" y2="6" stroke="var(--fg)" stroke-width="${(0.6 + w * 2.6).toFixed(2)}" opacity="${(0.3 + w * 0.65).toFixed(2)}" stroke-linecap="round"${k ? ' stroke-dasharray="5 4"' : ""}/></svg>`;
+    const t = document.createElement("span"); t.textContent = label; it.append(t); L.append(it); });
+  const ro = document.createElement("span"); ro.className = "item"; ro.innerHTML = `<svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="var(--fg)"/><circle cx="10" cy="10" r="5.5" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/></svg>`;
+  const rt = document.createElement("span"); rt.textContent = "Root term type of its category"; ro.append(rt); L.append(ro);
+}
+function drawTable() {
+  const rows = [...EDGES].sort((a, b) => CATS.indexOf(byId[a.c].cat) - CATS.indexOf(byId[b.c].cat) || byId[a.c].name.localeCompare(byId[b.c].name) || b.w - a.w);
+  const t = document.createElement("table"), th = document.createElement("thead"), hr = document.createElement("tr");
+  ["Category", "Child", "Parent", "Weight", "Kind"].forEach((x, i) => { const c = document.createElement("th"); c.textContent = x; if (i === 3) c.className = "num"; hr.append(c); });
+  th.append(hr); t.append(th);
+  const tb = document.createElement("tbody");
+  rows.forEach(e => { const tr = document.createElement("tr"); [CAT_LABEL[byId[e.c].cat], byId[e.c].name, byId[e.p].name, e.w.toFixed(2), e.k ? "extra parent" : "primary parent"].forEach((v, i) => { const c = document.createElement("td"); c.textContent = v; if (i === 3) c.className = "num"; tr.append(c); }); tb.append(tr); });
+  t.append(tb); document.getElementById("edgetable").replaceChildren(t);
+}
+function drawChrome() {
+  const R = DATA.run;
+  document.getElementById("sub").textContent = `The ${NODES.length} term types of the Task A catalogue placed in an is-a DAG by ${R.label}, from ${R.method} (${R.date}). Line width and opacity follow each edge's weight; every edge of the DAG is drawn.`;
+  const sel = document.getElementById("cat");
+  [["all", "All categories"], ...CATS.map(c => [c, CAT_LABEL[c]])].forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; sel.append(o); });
+  const src = document.getElementById("src");
+  const h = document.createElement("h2"); h.textContent = "Where this comes from";
+  const p = document.createElement("p");
+  p.textContent = `Drawn from ${R.file}: ${R.label} (${R.model}), ${R.method}, ${R.date}. Every weighted edge is kept, heaviest first, unless it would close a cycle; ${R.dropped} edges were dropped that way and are not drawn. A term type with children sits on the ring of its depth under its primary parent, its heaviest kept parent, and every leaf sits on the outer ring; extra parents are the dashed curves. The figures above are recomputed in the page with the metrics of dag_metrics.py.`;
+  src.append(h, p);
+}
+
+// ---------- zoom and pan ----------
+const stage = document.getElementById("stage");
+function sizeStage() {
+  const fit = Math.max(320, stage.clientWidth - 2), w = Math.round(fit * S.zoom), g = G();
+  const before = { x: stage.scrollLeft + stage.clientWidth / 2, y: stage.scrollTop + stage.clientHeight / 2, w: g.clientWidth || w };
+  g.style.width = w + "px"; g.style.height = w + "px";
+  const k = w / before.w;
+  stage.scrollLeft = before.x * k - stage.clientWidth / 2; stage.scrollTop = before.y * k - stage.clientHeight / 2;
+  stage.classList.toggle("pannable", S.zoom > 1);
+}
+const ZOOMS = [1, 1.5, 2, 3, 4];
+document.getElementById("zin").onclick = () => { S.zoom = ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(S.zoom) + 1)]; apply(); };
+document.getElementById("zout").onclick = () => { S.zoom = ZOOMS[Math.max(0, ZOOMS.indexOf(S.zoom) - 1)]; apply(); };
+document.getElementById("zfit").onclick = () => { S.zoom = 1; apply(); };
+let pan = null;
+stage.addEventListener("pointerdown", ev => { if (S.zoom === 1 || ev.target.closest(".nd,.cn,.center")) return; pan = { x: ev.clientX, y: ev.clientY, l: stage.scrollLeft, t: stage.scrollTop }; stage.setPointerCapture(ev.pointerId); stage.classList.add("panning"); });
+stage.addEventListener("pointermove", ev => { if (pan) { stage.scrollLeft = pan.l - (ev.clientX - pan.x); stage.scrollTop = pan.t - (ev.clientY - pan.y); } });
+const endPan = () => { pan = null; stage.classList.remove("panning"); };
+stage.addEventListener("pointerup", endPan); stage.addEventListener("pointercancel", endPan);
+
+// ---------- events ----------
+function select(id) { S.sel = id; apply(); }
+stage.addEventListener("click", ev => {
+  const nd = ev.target.closest(".nd"), cn = ev.target.closest(".cn"), ce = ev.target.closest(".center");
+  if (nd) select(nd.dataset.id); else if (cn) { S.cat = S.cat === cn.dataset.cat ? "all" : cn.dataset.cat; apply(); } else if (ce) { S.cat = "all"; apply(); }
+});
+stage.addEventListener("keydown", ev => {
+  if (ev.key !== "Enter" && ev.key !== " ") return;
+  const nd = ev.target.closest(".nd"), cn = ev.target.closest(".cn"), ce = ev.target.closest(".center");
+  if (nd || cn || ce) ev.preventDefault();
+  if (nd) select(nd.dataset.id); else if (cn) { S.cat = S.cat === cn.dataset.cat ? "all" : cn.dataset.cat; apply(); } else if (ce) { S.cat = "all"; apply(); }
+});
+stage.addEventListener("pointerover", ev => {
+  const nd = ev.target.closest(".nd"); if (!nd || pan) return;
+  const id = nd.dataset.id, n = byId[id], pe = parentsOf[id].find(e => e.k === 0);
+  highlight(id);
+  showTip(ev, n.name, [["Category", CAT_LABEL[n.cat]], ["Primary parent", pe ? `${byId[pe.p].name} (${pe.w.toFixed(2)})` : "none, a root"], ["Extra parents", String(parentsOf[id].length - (pe ? 1 : 0))], ["Children", String(childrenOf[id].length)]]);
+});
+stage.addEventListener("pointermove", ev => { if (!tip.hidden && ev.target.closest(".nd")) { const r = tip.getBoundingClientRect(); let left = ev.clientX + 14, top = ev.clientY + 14; if (left + r.width > innerWidth - 8) left = ev.clientX - r.width - 14; if (top + r.height > innerHeight - 8) top = ev.clientY - r.height - 14; tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, top) + "px"; } });
+stage.addEventListener("pointerout", ev => { if (ev.target.closest(".nd") && !ev.relatedTarget?.closest?.(".nd")) { hideTip(); highlight(null); } });
+stage.addEventListener("focusin", ev => { const nd = ev.target.closest(".nd"); if (nd) highlight(nd.dataset.id); });
+stage.addEventListener("focusout", () => highlight(null));
+document.getElementById("detail").addEventListener("click", ev => { const b = ev.target.closest("button[data-go]"); if (b) select(b.dataset.go); });
+document.getElementById("cat").addEventListener("change", ev => { S.cat = ev.target.value; apply(); });
+document.getElementById("thr").addEventListener("input", ev => { S.thr = +ev.target.value; apply(); });
+document.getElementById("extra").addEventListener("change", ev => { S.extra = ev.target.checked; apply(); });
+document.getElementById("labels").addEventListener("change", ev => { S.labels = ev.target.checked; apply(); });
+let raf = 0; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sizeStage); }).observe(stage);
+
+drawChrome(); draw(); drawLegend(); drawTable(); apply();
+document.getElementById("hint").textContent = `Rings from the centre: DLT, the five categories, then term types by depth under their primary parent; every leaf sits on the outer ring. ${HIDDEN} of ${NODES.length} names would overlap and are left off the drawing: hover a dot to read one. Hover a term type to trace its ancestors and descendants, and click it for details. Click a category to highlight it, or DLT to show all.`;
+</script>
+</body>
+</html>

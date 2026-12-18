@@ -48,7 +48,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{muted}Steering the taxonomy with its maintenance metrics}
-\fancyhead[R]{\small\color{muted}Version 2, 6 November 2026}
+\fancyhead[R]{\small\color{muted}Version 2.1, 9 November 2026}
 \fancyfoot[C]{\small\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -73,23 +73,16 @@
 
 {\LARGE\bfseries Steering the taxonomy with its maintenance metrics:\\[0.15em] ideas and evidence\par}
 \vspace{0.5em}
-{\small\color{muted}Version 2, 6 November 2026. Prepared for Honglin Fu with Claude Code, from the repository's logged outputs. No model call was made for the analysis and no repository file was changed. Version 2 adds six replays of the ideas on the logs, each checked independently, and three reviews of the list.\par}
+{\small\color{muted}Version 2.1, 9 November 2026. Prepared for Honglin Fu with Claude Code, from the repository's logged outputs. No model call was made for the analysis and no repository file was changed. Version 2 added six replays of the ideas on the logs, each checked independently, and three reviews of the list; version 2.1 applies an independent fact-check of version 2.\par}
 \vspace{0.3em}
 \hrule
 \vspace{0.6em}
 
-The maintenance metrics cannot serve as objectives, and one tagging run is too noisy to steer by. The
-production tagger agrees with itself at an F1 of 0.54 to 0.56 on (node, value) tags, and every metric in
-the loop counts that noise as information.
+The maintenance metrics cannot serve as objectives. A single tagging run also does not repeat at the level of items: the production tagger agrees with itself at an F1 of 0.54 to 0.56 on (node, value) tags. Node-level quantities such as stop mass do repeat across batches (rank correlation 0.95 to 0.98). The loop does not separate the two, and bits per descent reads the noise as information: 7.38 to 7.40 for the production tagger against 7.17 for the gold labels on the same items.
 
-Replayed on the six logged iterations, four changes hold up: screening discovery targets by stop mass,
-labelling a random sample of the residual instead of trusting the ids the model lists, checking candidates
-for duplicates, and ordering facets by exact expected narrowing. Three do not: a single cost objective, a
-trigger on value dominance, and treating identically tagged items as a target. Probation works but changes
-little.
+Replayed on the logged iterations, two changes hold up: labelling a random sample of the residual instead of trusting the ids the model lists, and checking candidates for duplicates. A third, ordering facets by exact expected narrowing, was verified earlier on four batches. A fourth, screening discovery targets by stop mass, holds up only if acceptance is priced per node, a choice of objective the logs cannot make. Three ideas do not hold up: a single cost objective, a trigger on value dominance, and treating identically tagged items as a target. Probation works but, under today's acceptance test, changes little.
 
-The recommended first step is therefore not a steered iteration. It is a probe set tagged twice under the
-current catalogue, then a trial of the acceptance score against planted bad candidates
+The recommended first step is therefore not a steered iteration. After a set of free changes, it is a probe of 2,000 items tagged under the current catalogue, 500 of them twice, then a trial of the acceptance score against planted bad candidates
 (Section~\ref{sec:first}).
 
 \begin{rtable}{The eight ideas and their status after the replays.}
@@ -98,9 +91,9 @@ current catalogue, then a trial of the acceptance score against planted bad cand
 \# & Idea & Decision it changes & Status after the replays \\
 \midrule
 1 & Screen discovery targets by stop mass & Which nodes get discovery calls & Supported as a screen, when acceptance is priced by node; more calls at heavy nodes is untested \\
-2 & Rebuild the acceptance test & Which candidates are accepted & A random labelled sample and a duplicate check are supported; the price is a threshold on the node; the score has no null \\
-3 & Bring values into the metric & How values are measured and accepted & Measurement supported (93.7 effective cells); accept values on a stop-mass floor; dominance trigger and text clustering not supported \\
-4 & Put candidates on probation & Confirming or retiring an addition & Stable at 10 items; retires 1 to 3 of 31 nodes; saves 1.7\% of tagging cost \\
+2 & Rebuild the acceptance test & Which candidates are accepted & A random labelled sample and a duplicate check are supported; the price is a threshold on the node; one review shows the score has no null \\
+3 & Bring values into the metric & How values are measured and accepted & Measurement supported (93.7 effective cells); a stop-mass floor for values reproduces; dominance trigger and text clustering not supported \\
+4 & Put candidates on probation & Confirming or retiring an addition & Stable at 10 items; retires 1 to 3 of 31 nodes; saves 0.7 to 1.7\% of tagging cost \\
 5 & Separate edge plausibility from branching weight & Weights of new edges & Not replayed; the share is a batch statistic and should stay out of the stored weight \\
 6 & Identically tagged items & Where discovery looks & Not an objective; flags five stable nodes; mostly thinly tagged items \\
 7 & Order facets by exact expected narrowing & The next facet at retrieval time & Verified on four batches; the gain belongs to an oracle user \\
@@ -311,18 +304,17 @@ so tagging errors are invisible to it.
 \subsection{Tagging noise inside every signal}
 \label{sec:noise}
 
-Every signal in this report is read from one tagging run, and the run does not repeat. The figures below
-come from the 300 gold items, tagged three times by the production tagger under catalogue v6. The first two
+Every signal in this report is read from one tagging run, and at the level of items the run does not repeat. Unless a batch is named, the figures below come from the 300 gold items, tagged three times by the production tagger under catalogue v6. The first two
 were re-derived for this report; the others come from the reviews.
 
 \begin{itemize}
 \item \textbf{The tagger disagrees with itself.} Two runs agree at an F1 of 0.54 to 0.56 on (node, value) tags and 0.64 to 0.67 on nodes. An item receives an identical tag set in 6 to 9\% of cases.
 \item \textbf{Noise reads as information.} On the same items, bits per descent is 7.38 to 7.40 for the production tagger, 7.21 to 7.31 for the stronger model and 7.17 for the adjudicated gold labels. The least accurate tagger scores highest.
-\item \textbf{Nearly half the tags are weak.} 45 to 46\% of production tags carry a confidence below 0.5. On the gold items such tags are right about 14\% of the time, and the label space counts them like any other tag.
+\item \textbf{Nearly half the tags are weak.} 45 to 46\% of the tags of the full batches 2 to 5 carry a confidence below 0.5. On the gold items such tags are right about 14\% of the time, and the label space counts them like any other tag.
 \item \textbf{The residual is partly tagger error.} At internal nodes, the gold labels confirm 29\% of the placements that the tagger's own tags make residual (one review).
-\item \textbf{Navigation is an oracle benchmark.} On the gold items it succeeds for 95 to 100\% of targets when the simulated user answers from the index's own tags, and for 31 to 37\% when the answers come from a second run of the same tagger (two reviews agree).
-\item \textbf{The offline checks reward noise.} One coin-flip tag on every item raises navigation reach from 82.9\% to 87.3\% and cuts the share of identically tagged items from 9.5\% to about 7\%.
-\item \textbf{The edges are not distinguished.} Eight random DAGs with the same number of parents per node score $7.25 \pm 0.85$ bits per descent against 7.27, and navigate as well (one review).
+\item \textbf{Navigation is an oracle benchmark.} On the gold items it succeeds for 95 to 100\% of targets when the simulated user answers from the index's own tags, and for 31 to 38\% when the answers come from a second run of the same tagger (two reviews agree).
+\item \textbf{The offline checks reward noise.} On batch 5, one coin-flip tag on every item raises oracle navigation reach from 82.9\% to 87.3\% and cuts the share of identically tagged items from 9.5\% to about 7\%.
+\item \textbf{The edges are not distinguished.} On batch 5 under v4, eight random DAGs with the same number of parents per node score $7.25 \pm 0.85$ bits per descent against 7.27, and navigate as well (one review).
 \end{itemize}
 
 The consequence runs through the rest of the report. A signal should count only what a second tagging
@@ -336,7 +328,7 @@ Figure~\ref{fig:loop} shows where each idea acts in the loop.
 \begin{enumerate}
 \item \textbf{Steer decisions, not headline numbers.} Each of the three metrics has a cheap way up that helps nothing. Use metrics to rank and gate single decisions.
 \item \textbf{Prefer signals that are stable and known early.} Stop mass, reach and stop share are known before any discovery call and repeat across the full batches (rank correlation 0.95 to 0.98 for stop mass, 0.89 to 0.94 for stop share). Candidate-level estimates are coarse and biased.
-\item \textbf{Every gain needs a price, and a null.} Any split raises entropy, so a test without a cost per node cannot refuse. A price alone is not enough: a random half of the heaviest residual clears the proposed price 19 times over.
+\item \textbf{Every gain needs a price, and a null.} Any split raises entropy, so a test without a cost per node cannot refuse. A price alone is not enough: a random half of the heaviest residual clears the proposed price 19 times over (one review).
 \item \textbf{Measure, do not extrapolate.} New children drew about 1.7 times the items predicted at acceptance.
 \item \textbf{Count only what repeats.} A signal read from one tagging run counts tagging noise as benefit. Use what a second run reproduces.
 \item \textbf{Judge on the same items, with a check that noise cannot raise.} That means use that holds in two runs, agreement between runs at the changed nodes, navigation with a user who is not the index, or raters. Oracle navigation and the RQ7 classifier stay as do-no-harm checks.
@@ -381,9 +373,7 @@ decision. The dashed step does not exist today: re-tagging a fixed probe set und
 
 \subsection{Idea 1: Screen discovery targets by stop mass}
 
-Use stop mass to decide which nodes discovery visits, in place of the residual-fraction rule. Stop mass is
-the share of descents that end at a node; it caps what one new child there can add, in bits, and it is known
-before any discovery call. The replay supports it as a screen. It does not support the first version of this
+Use stop mass to decide which nodes discovery visits, in place of the residual-fraction rule. Stop mass is the share of descents that end at a node. With tags held fixed it caps what one new child there can add, in bits, and it is known before any discovery call. On the next batch, 10 to 13 of the 29 added children delivered more than their parent's stop mass at acceptance, up to 8 to 9 times. The replay supports it as a screen. It does not support the first version of this
 idea, more calls at the heaviest nodes, which the logs cannot test.
 
 \begin{figure}[!htb]
@@ -445,7 +435,7 @@ Write $b = \log_2(1 + 1/N)$ for the price of one node in a catalogue of $N$ node
 \item Target every node with at least 5 residual items and a stop mass of at least $b/2$. Drop the 0.3 residual-fraction test.
 \item Use the same factor in the acceptance price. At the full price, a candidate at a target below it could never be accepted.
 \item Drop a candidate that matches an existing value or child of its node, and pool the support of a label that is re-proposed at the same node on later batches.
-\item Remember success, not failure. A node that produced a child term type at its last visit produced another on 37\% of visits, against 14\% otherwise. Past failure predicts nothing.
+\item Remember success. A node that produced a child term type at its last visit produced another on 37\% of visits, against 14\% otherwise. One visit without an acceptance predicts nothing, but after three dry visits in a row 1 of 14 calls accepted.
 \item As a lighter change, keep today's number of targets and choose them by stop mass.
 \end{enumerate}
 
@@ -453,15 +443,15 @@ Write $b = \log_2(1 + 1/N)$ for the price of one node in a catalogue of $N$ node
 \begin{itemize}
 \item \textbf{Fewer calls, more mass.} The rule gives 24 to 29 targets per iteration against 32 to 45, covering 91 to 95\% of the stop mass against 82 to 87\%.
 \item \textbf{What it keeps.} 97 of the 187 logged calls, 19 of 34 accepted child term types, 37 of 52 accepted values, and 86 to 89\% of the bits those additions delivered on the next batch.
-\item \textbf{No miss among the additions that paid.} Ten child term types later cleared the price on the next batch. The rule keeps all ten; leaving one iteration out, nine.
+\item \textbf{No miss among the additions that paid.} Ten child term types later cleared the price on the next batch. The rule keeps all ten; leaving one iteration out, nine. This is partly built in: with tags fixed, a child cannot add more than its parent's stop mass.
 \item \textbf{What it gives up.} 15 accepted child term types and 15 values, among them 12 of the 27 children that meet today's 0.1-bit criterion on the next batch.
 \item \textbf{The lighter change.} Choosing today's number of targets by stop mass keeps 138 calls, 32 of 34 child term types and 47 of 52 values.
-\item \textbf{Nodes it adds.} Each iteration it brings in 3 to 6 heavy internal nodes that the 0.3 rule skips; they hold 5 to 12\% of the stop mass.
+\item \textbf{Nodes it adds.} Each iteration it brings in 5 to 10 internal nodes that the 0.3 rule skips, holding 8 to 15\% of the stop mass: 38 calls at 11 nodes over the five iterations, none with a logged outcome. Three to six of them per iteration are above the full price and hold 5 to 12\%.
 \end{itemize}
 
 \lab{What the replay does not support}
 \begin{itemize}
-\item \textbf{More calls at heavy nodes.} This is untested, not refuted: no batch has two calls at one node. The 12 calls at the three heaviest nodes returned no child term type.
+\item \textbf{More calls at heavy nodes.} This is untested, not refuted: no batch has two calls at one node. The 15 calls at the three heaviest nodes, 12 of them at a stop mass of 0.08 or more, returned no child term type.
 \item \textbf{Higher yield at heavier nodes.} A call yields a child term type on 17.8\% of calls above the price and 17.5\% below. Heavier nodes do yield more accepted values (30\% of calls against 16\%).
 \item \textbf{The screen under today's criterion.} It is supported only if success means clearing a price per node. Under the current 0.1-bit local criterion it gives up 44\% of the children that succeed.
 \item \textbf{The added nodes.} Calls at the newly included internal nodes are an experiment. After a child had been accepted at such a node, later calls there yielded 0.17 child term types per call.
@@ -469,8 +459,8 @@ Write $b = \log_2(1 + 1/N)$ for the price of one node in a catalogue of $N$ node
 
 \lab{Points from the reviews}
 \begin{itemize}
-\item \textbf{The legal side would starve.} A price skip cuts discovery targets in the actor, activity and obligation categories from 6 to 13 per iteration to 0 to 2, although those categories gave 21 of the 86 acceptances of iterations 2 to 6. A floor per category is needed.
-\item \textbf{A budget saves nothing.} A discovery call costs about \$0.001, 1\% of an iteration. Use stop mass to add evidence, not to cut calls.
+\item \textbf{The legal side would starve.} A skip at the full price cuts discovery targets in the actor, activity and obligation categories from 6 to 13 per iteration to 0 to 2; the half-price rule above leaves 2 to 4, none in the obligation category. Those categories gave 21 of the 86 acceptances of iterations 2 to 6, so a floor per category is needed.
+\item \textbf{A budget saves nothing.} A discovery call costs about \$0.001; all the calls of an iteration together cost \$0.04 to \$0.05, about 1\% of the iteration. Use stop mass to add evidence, not to cut calls.
 \item \textbf{Traffic that success cannot lower.} A new child is itself a leaf whose items all stop there, so the heaviest branch stays the top target however often it is split.
 \end{itemize}
 
@@ -485,7 +475,7 @@ threshold on the node, not a test of the candidate.
 \begin{itemize}
 \item \textbf{Three tests.} At least 5 supporting ids among at most 40 shown; a gain of at least 0.1 bits; an evidence span matched in a supporting item.
 \item \textbf{The count decides.} It caused 407 of 418 rejections, and 72 of the 94 accepted candidates list exactly 5 ids.
-\item \textbf{The share is extrapolated.} For the 311 candidates whose residual exceeds the 40 items shown, the listed ids are scaled up to the whole residual, by a median factor of 4 and up to 141.
+\item \textbf{The share is extrapolated.} For the 306 candidates of iterations 2 to 6 whose residual exceeds the 40 items shown, the listed ids are scaled up to the whole residual, by a median factor of 4 and up to 141; iteration 1 used the raw count.
 \item \textbf{Values get the same test.} A value cannot change the branching gain it is scored by.
 \end{itemize}
 
@@ -518,9 +508,9 @@ s\,h_2(f) \;\ge\; \log_2\!\left(1 + \tfrac{1}{N}\right) \approx 0.011 \text{ to 
 
 \lab{Evidence that stands from version 1}
 \begin{itemize}
-\item \textbf{The estimate is biased low.} New children drew about 1.7 times the predicted items on the next batch.
-\item \textbf{The count carries the signal.} The raw support count predicts next-batch use (rank correlation 0.62, interval 0.31 to 0.80). The gain in bits does not ($-0.08$). Both rest on 25 nodes.
-\item \textbf{Current additions are mostly real.} 23 of 25 child types accepted in iterations 2 to 4 delivered at least 0.1 bits at their parent on the next batch.
+\item \textbf{The item count is under-predicted.} New children drew about 1.7 times the predicted items on the next batch; as a share of the parent's residual the gap is smaller, 1.07 to 1.44 times.
+\item \textbf{No single predictor of use.} On the 25 nodes of iterations 2 to 4 the raw support count predicts next-batch use (rank correlation 0.62, interval 0.31 to 0.80), and so does the predicted score (0.42, interval 0.02 to 0.73); the gain in bits does not ($-0.08$). With the six pilot nodes included, the node's stop mass (0.63) and the predicted score (0.69) rank above the count (0.57).
+\item \textbf{Current additions are mostly used.} 23 of 25 child types accepted in iterations 2 to 4 delivered at least 0.1 bits at their parent on the next batch.
 \end{itemize}
 
 \lab{Cost}
@@ -531,7 +521,7 @@ Labelling 100 random residual items at each of the 45 targets of iteration 5 mea
 \subsection{Idea 3: Bring values into the metric}
 
 Measure where descents stop at the level of (node, value) cells, and accept a new value when its node
-carries enough stop mass. The replay supports the measurement and that simple floor. It does not support a
+carries enough stop mass. The replay supports the measurement, and shows that a simple floor reproduces. It does not support a
 trigger on dominance, or text clustering as a check before asking. This is the direction in the author's
 notes: information gain applied to values, and a value promoted to a term type.
 
@@ -542,7 +532,7 @@ stop distribution is then over (node, value) cells.
 \item \textbf{One identity.} Bits per descent and the logarithm of effective leaves both rise by the same amount: the value entropy of each residual, weighted by stop mass. Route multiplicity is untouched.
 \item \textbf{Iteration 5.} Bits per descent go from 7.27 to 9.19, and 24.8 effective leaves become 93.7 effective cells.
 \item \textbf{Over the iterations.} Effective cells are 33.3, 63.9, 77.4, 88.7, 93.7 and 93.1 in iterations 1 to 6.
-\item \textbf{Where the mass is.} 379 of the 491 catalogue cells receive stop mass and the top 25 hold 58\%. Cells the loop created hold 67.6\%.
+\item \textbf{Where the mass is (iteration 5).} 379 of the 491 cells of v4 receive stop mass and the top 25 hold 58\%. Cells the loop created hold 67.6\%.
 \item \textbf{Stability.} Cell masses persist between consecutive full batches (rank correlation 0.92 to 0.93).
 \end{itemize}
 The 8.95 bits and 98.7 leaves quoted in version 1 answer a different question: what if every value became a
@@ -554,10 +544,10 @@ child node.
 \item Put accepted values on probation (idea 4).
 \end{enumerate}
 \begin{itemize}
-\item \textbf{The floor on the logs.} It keeps 29 of the 48 values that can be checked on a next batch and is wrong for 10 to 17\% of them (10 to 23\% leaving one out). Accepting everything is wrong for 35 to 46\%.
+\item \textbf{The floor on the logs.} Of the 48 accepted values that can be checked on a next batch it keeps 29. Measured against a value-level price on the next batch, it is wrong for 10 to 17\% of them (10 to 23\% leaving one out); accepting everything is wrong for 35 to 46\%. That yardstick is itself weighted by stop mass, so the floor is a traffic rule that reproduces, not one checked against navigation or tagging quality.
 \item \textbf{The node does the work.} A value-level entropy score tracks the next batch better than the logged score (rank correlation 0.31 to 0.43 against 0.06) but improves no decision.
 \item \textbf{Values bring items.} Nodes that received values grew by a median factor of 1.15 on the next batch; comparable nodes shrank to 0.94 to 0.96. An accepted value therefore does move closure-based metrics later, through the tagger.
-\item \textbf{Weak values exist.} 6 of 31 added values attracted fewer than 5 items on the next full batch.
+\item \textbf{Weak values exist.} 6 of the 31 values added where they were proposed attracted fewer than 5 items on the next full batch.
 \end{itemize}
 
 \lab{Sub-questions under heavy cells}
@@ -576,7 +566,7 @@ child node.
 
 \lab{Points from the reviews}
 \begin{itemize}
-\item \textbf{Values are the least reproducible layer.} Two tagging runs agree less on values than on nodes (F1 0.54 to 0.56 against 0.64 to 0.67).
+\item \textbf{Values add disagreement on top of nodes.} Two tagging runs agree at an F1 of 0.64 to 0.67 on nodes and 0.54 to 0.56 on (node, value) tags.
 \item \textbf{The code has no promotion.} A value's items cannot move to a new node without re-tagging, and a value cannot be removed without renumbering the codes the tagger answers with.
 \item \textbf{Definitions are missing.} 178 values that arrived with new term types have no definition.
 \end{itemize}
@@ -584,14 +574,13 @@ child node.
 %----------------------------------------------------------------------
 \subsection{Idea 4: Put candidates on probation}
 
-Confirm or retire an addition by the items it attracts on later batches. The replay shows that the rule is
-stable and that it changes little: it is a way to undo a choice, not a lever on size, cost or metrics.
+Confirm or retire an addition by the items it attracts on later batches. The replay shows that the rule is stable and that, under today's acceptance test, it changes little: on the logs it is a way to undo a choice, not a lever on size, cost or metrics.
 Today nothing is ever removed, and no code acts on the candidate status.
 
 \lab{The rule the replay supports}
 \begin{enumerate}
 \item Count the items an addition attracts, scaled to the standard batch of 8,646 items and its source mix.
-\item Confirm at 10 items or more. Retire only when the count is below 10 with an interval that excludes it. Carry undecided cases forward and decide on the pooled count after three batches.
+\item Confirm when the interval of the standardised count lies at or above 10: 16 items or more on a full batch. Retire only when it lies below 10: 2 items or fewer. Carry the cases in between forward and decide on the pooled count after three batches.
 \item Apply the rule to new term types and to separately accepted values. Leave alone the values that arrive as the value list of a new term type.
 \item Let a batch of another size or mix confirm provisionally, never retire.
 \item Retired means hidden from the tagger's catalogue and kept in the version history. A seed node is never retired.
@@ -617,7 +606,7 @@ Today nothing is ever removed, and no code acts on the candidate status.
 
 \lab{Points from the reviews}
 \begin{itemize}
-\item \textbf{Use is not correctness.} The most used addition of iteration 4, \code{centralisation\_locus} with 304 items on the next batch, is among the least reproducible nodes measured. Agreement between two runs on a probe should be a second condition.
+\item \textbf{Use is not correctness.} The most used term type added in iteration 4, \code{centralisation\_locus} with 304 items on the next batch, is among the least reproducible nodes measured. Agreement between two runs on a probe should be a second condition.
 \item \textbf{No reader honours a status today.} The catalogue block and the validator would have to; history, label space and index can keep the node.
 \end{itemize}
 
@@ -670,7 +659,7 @@ stop. This was the ``item new topic'' line in the notes.
 \item \textbf{Size.} On iteration 5, 748 of 7,902 items (9.5\%) sit in groups of more than ten with an identical tag set. Across batches 2 to 5 the share is 8.0 to 10.5\%.
 \item \textbf{Thin tagging.} 85\% of these items carry one or two tags. An item with one tag is in such a group with probability 73\%; with four or more, never.
 \item \textbf{Few nodes.} Nine nodes hold all the stops, and \code{ledger\_purpose} holds 60 to 65\% in every batch.
-\item \textbf{Not an objective.} The same number of tags as the catalogue added since v1, placed on random items, gives a share of 7.0\% against 9.5\% for the real labels. One random bit per item gives 7.1\%. Dropping the least confident tags raises it to 14.6\%.
+\item \textbf{Not an objective.} The same number of tags as the catalogue added since v1, placed on random items anywhere, gives a share of 7.0\% against 9.5\% for the real labels; placed at random inside each label's own scope it gives 8.9 to 10.2\%. One random bit per item gives 7.1\%. Dropping the least confident tags raises it to 14.6\%.
 \item \textbf{Unstable for items.} An item in a large group is in one again after re-tagging with probability 0.60.
 \item \textbf{Stable for groups and nodes.} 60 of 87 large groups are large again on the next batch, and 14 tag sets that are large in all four batches hold 64 to 67\% of the mass.
 \item \textbf{Unseen by discovery.} Of 3,069 such items in iterations 2 to 6, 13 were among the items shown. 68\% sit at \code{ledger\_purpose}, behind a cap of 40 shown out of about 5,000.
@@ -681,7 +670,7 @@ stop. This was the ``item new topic'' line in the notes.
 \lab{The rule that survives}
 \begin{enumerate}
 \item On batches of fixed size and mix, flag a node when at least 20 such items have it as their deepest tagged node. This flags 5 or 6 nodes, and every flag recurred on the next batch (15 of 15, counted in sample).
-\item Show discovery the group itself, taking groups that were large on two consecutive batches. Neither the confidence order nor a random sample contains it.
+\item Show discovery the group itself, taking groups that were large on two consecutive batches (34 of 40 such groups were large again). Neither the confidence order nor a random sample contains it. Whether such a call yields an acceptable label is untested, and the evidence so far points to a low yield.
 \item Keep the support and evidence tests and the duplicate check. Do not score a candidate by the fall of the share.
 \item Report the share only at fixed size and mix, together with tags per item.
 \end{enumerate}
@@ -727,7 +716,7 @@ answer rule from the benchmark into the engine so that both use one definition.
 
 \lab{Open points}
 \begin{itemize}
-\item \textbf{The gain belongs to an oracle user.} The simulated user answers from the target's own tags. With answers from a second tagging run most walks lose their target (Section~\ref{sec:noise}); the exact ordering still asks fewer questions there, with no loss of reach (one review).
+\item \textbf{The gain belongs to an oracle user.} The simulated user answers from the target's own tags. With answers from a second tagging run most walks lose their target (Section~\ref{sec:noise}); the exact ordering still asks fewer questions there (3.3 against 4.3), with reach no lower on average (one review).
 \item \textbf{A step is not a label.} The benchmark counts a facet with 15 options as one step. Labels read per walk should be reported beside steps.
 \end{itemize}
 
@@ -737,7 +726,7 @@ None. It is a change to one scoring function, and any navigation-based validatio
 %----------------------------------------------------------------------
 \subsection{Idea 8: One cost objective}
 
-A single expected-cost objective cannot replace the three metrics. The replay computed it in three forms. No
+A single expected-cost objective cannot replace the three metrics. The replay computed it in four forms at two levels; three forms are followed here. No
 form has the right sign for every kind of edit, and its verdict on edge edits flips with one modelling
 choice. A price per label keeps two limited uses.
 
@@ -777,7 +766,7 @@ $K$, the cost of reading one label against one item & The one free parameter \\
 \item \textbf{What a price can do that entropy cannot.} At $K \ge 3$ the cost has an interior optimum over edge sets, and an addition can lose with tags held fixed.
 \item \textbf{As an acceptance rule it is a size filter.} At $K = 10$ it passes 141 of 512 candidates, 18\% of verdicts flip within the uncertainty of the share, and its verdict matches the next batch at chance level (22 and 15 of 35 nodes under the two tag assumptions).
 \item \textbf{A small $K$ accepts nearly everything.} At $K \le 1$ it passes 87 to 99\% of the logged candidates.
-\item \textbf{It rewards lost recall.} Keeping only each item's most specific tag gives 0.24 to 0.67 of the cost, with 90\% navigation failure. The cost follows one path per item.
+\item \textbf{It rewards lost recall.} Keeping only each item's most specific tag gives 0.24 to 0.67 of the cost at $K = 10$, with 90\% navigation failure. The cost follows one path per item.
 \item \textbf{Removal verdicts are unstable.} The list of nodes to remove changes with $K$. Only one node, with 8 items, is on it at $K = 3$, 10 and 30, and an item count finds that node.
 \end{itemize}
 
@@ -797,8 +786,7 @@ probe of Section~\ref{sec:first}.
 \section{Further ideas from the reviews}
 \label{sec:further}
 
-The three reviews proposed twelve changes the first list missed (Table~\ref{tab:further}). They are
-single-pass proposals and none has been replayed. Most rest on one observation: a second tagging run is the
+Table~\ref{tab:further} lists twelve of the changes the three reviews proposed beyond the first list. They are single-pass proposals and none has been replayed. Several rest on one observation: a second tagging run is the
 cheapest source of a null.
 
 \begin{rtable}{Ideas added by the reviews.\label{tab:further}}
@@ -824,10 +812,10 @@ cheapest source of a null.
 
 Four of them have numbers from the logs already.
 \begin{itemize}
-\item \textbf{The ledger (15).} Of 17 labels that recur at the same node and were never accepted, 8 reach five pooled supporting items with verified evidence.
+\item \textbf{The ledger (15).} Of 17 labels that recur at the same node, 8 were never accepted, and all 8 reach five pooled supporting items with verified evidence.
 \item \textbf{The confidence floor (14).} A floor of 0.4 removes 32\% of the tags of batch 5 and takes effective leaves from 24.8 to 20.6, while the stop-mass ranking barely moves (rank correlation 0.96, one review).
-\item \textbf{The descent prior (16).} Starting descents in proportion to content gives the three legal-side roots 7.9\% of the mass.
-\item \textbf{Verifying the residual (13).} At \code{ledger\_purpose}, 109 items of iteration 5 carry a tagger proposal for a missing value, and none is among the 40 shown to discovery (one review).
+\item \textbf{The descent prior (16).} Starting descents in proportion to content gives the three legal-side roots 7.9\% of the starting mass in iteration 5.
+\item \textbf{Verifying the residual (13).} At internal nodes the gold labels confirm 29\% of the placements that the tagger's own tags make residual (one review). At \code{ledger\_purpose}, 109 items of iteration 5 carry a tagger proposal for a missing value, and none is among the 40 shown to discovery (one review).
 \end{itemize}
 
 %======================================================================
@@ -858,10 +846,10 @@ The on-topic pool is exhausted: all 36,702 items have been tagged once. The prob
 drawn from items already tagged.
 \begin{itemize}
 \item \textbf{Draw.} 2,000 items from batches 2 to 4, at 43\% papers and 57\% patents, leaving out the 5,032 items ever shown to a discovery call and the 300 gold items.
-\item \textbf{Two runs.} Tag it twice under every version. One run cannot separate the catalogue from the tagger.
+\item \textbf{Two runs.} Tag at least 500 of it twice under every version, and all 2,000 for agreement figures beyond the heaviest nodes. One run cannot separate the catalogue from the tagger.
 \item \textbf{Two halves.} Use one half to choose edits and read the other once per version, so that the probe does not become a training set.
 \item \textbf{The legal side.} At the batch mix the probe holds little from the actor, activity and obligation branches; add items from those branches pooled over all batches.
-\item \textbf{Size.} About 1,000 items resolve a 0.1-bit difference at two standard errors. For the share of items that carry an addition, 2,000 items tagged twice resolve 2.5 points.
+\item \textbf{Size.} About 1,000 items resolve a 0.1-bit difference at two standard errors. For the share of items that carry an addition, the difference between two arms has a standard error of about 0.6 point with 2,000 items tagged twice (one review).
 \item \textbf{Cost.} About \$0.56 per 1,000 items per run.
 \end{itemize}
 A rule on logged levels alone would need a margin of 0.12 to 0.17 bits: two standard deviations of a
@@ -899,7 +887,7 @@ Gold-set retrieval score, to judge structure & Add edges & Node-query relevance 
 Fewer identically tagged items & Add any tag, even a random one & One random bit per item cuts the share from 9.5\% to 7.1\% \\
 Higher navigation reach with an oracle user & Add tags & One coin-flip tag per item raises reach from 82.9\% to 87.3\% (one review) \\
 The score $s\,h_2(f)$ against a price & Split the heaviest residual at random & A random half of the residual of \code{ledger\_purpose} scores 19 times the price \\
-Next-batch use alone & Add broad nodes under heavy parents & Use follows the parent's stop mass (rank correlation 0.63, one review), not correctness \\
+Next-batch use alone & Add broad nodes under heavy parents & Use follows the parent's stop mass once the six pilot additions are counted (rank correlation 0.63 on 31, one review; 0.34 on the 25 of iterations 2 to 4), not correctness \\
 A cost with a small price per label & Add anything & At $K \le 1$ it passes 87 to 99\% of the logged candidates \\
 \bottomrule
 \end{tabularx}
@@ -913,15 +901,15 @@ Bits per descent keeps one honest use, as a floor. Below about 3 bits it tracks 
 \section{What to run first}
 \label{sec:first}
 
-Run four steps in order (Table~\ref{tab:steps}). The first is free and the rest cost about \$18 together.
+Run four steps in order (Table~\ref{tab:steps}). The first is free and the rest cost about \$17 together, or about \$22 with a second model in step 2.
 Version 1 proposed going straight to a steered iteration; the replays and reviews show that such a run could
 not yet be read.
 
 \lab{Why not a steered iteration first}
 \begin{itemize}
 \item \textbf{Its outcome favours it by construction.} A rule that selects heavy nodes wins on ``items attracted per added node'', because use follows the parent's stop mass.
-\item \textbf{The effect is below the noise.} One iteration's additions are worth about 0.3 point of reach, under one standard error of a 2,000-item probe (0.5 to 1.1 point).
-\item \textbf{The proposed outcomes rise with noise.} Oracle reach, the identical-tag share and the entropy figures all improve when random tags are added.
+\item \textbf{The effect is below the noise.} One iteration's additions are worth at most about 0.3 point of reach, under one standard error of a 2,000-item probe (0.5 to 1.1 point; one review).
+\item \textbf{The proposed outcomes rise with noise.} Oracle reach and the identical-tag share improve when a coin-flip tag is added, and bits per descent is higher for the noisier tagger (7.38 to 7.40 against 7.17 for the gold labels).
 \item \textbf{The score has not passed its own null.} It accepts a random half of a heavy residual.
 \end{itemize}
 
@@ -931,8 +919,8 @@ not yet be read.
 Step & What & Cost & What it settles \\
 \midrule
 0 & Free changes: log stop mass and the value-level figures for every node, add the duplicate check, adopt the exact facet ordering, apply the text corrections of Appendix~\ref{app:sentences}, and add three tables from stored data & \$0 & Removes statements a reviewer could refute, and reports what the logs already support \\
-1 & The probe: 2,000 items tagged under v6, 500 of them twice & \$1.41 & The first measurement of v6 on the standard mix; agreement between runs for each node; navigation with an independent user \\
-2 & A trial of the acceptance score: the 42 targets and 106 stored candidates of iteration 4, three planted bad candidates per target, and up to 200 random residual items per target assigned twice & about \$1, or \$6 with a second model & Whether any score rejects planted candidates, and whether a measured share removes the 1.7-fold bias \\
+1 & The probe: 2,000 items tagged under v6, 500 of them twice & \$1.41 & The first measurement of v6 on the standard mix; agreement between runs for about a quarter of the nodes (about half if all 2,000 are tagged twice, \$2.26); navigation with an independent user \\
+2 & A trial of the acceptance score: the 42 targets and 106 stored candidates of iteration 4, three planted bad candidates per target, and up to 200 random residual items per target assigned twice & about \$0.70, or \$7 with a second model (assumed token counts) & Whether any score rejects planted candidates, and whether a measured share removes the 1.7-fold bias \\
 3 & Selection at equal size: six catalogues built from v4 and the stored candidates of iteration 5, the same number of additions in each, and 2,000 probe items tagged twice under each & about \$15 & Whether the acceptance rule selects anything, and whether measuring or weighting improves it \\
 \bottomrule
 \end{tabularx}
@@ -950,8 +938,7 @@ them. The realised behaviour of the 18 accepted candidates on batch 5 is already
 shows whether a share measured on a random sample predicts it.
 
 \lab{Step 3: the arms}
-Every arm starts from catalogue v4 and adds 5 child term types and 19 values, the number the logged rule
-accepted. Code writes each addition under the node that proposed it, with no consolidation call.
+Every arm starts from catalogue v4 and receives the same number of additions. The logged rule accepted 5 child term types and 19 values, but two of them duplicate entries already in v4, so code can write 4 term types and 18 values. Fix every arm at that size, write each addition under the node that proposed it with no consolidation call, and apply the duplicate check in every arm.
 
 \begin{htable}{Arms of the selection experiment. Each contrast changes one thing.}
 \begin{tabularx}{\linewidth}{@{}P{1.6cm} L L@{}}
@@ -959,7 +946,7 @@ accepted. Code writes each addition under the node that proposed it, with no con
 Arm & Additions & Contrast \\
 \midrule
 C0 & None: v4 unchanged & Baseline \\
-A1 & The 24 candidates the logged rule accepted & \\
+A1 & The 22 candidates the logged rule accepted that are not duplicates & \\
 A2a, A2b & Two random draws from the candidates the rule rejected & A1 against A2: does the rule select anything? \\
 A3 & The candidates that capture most of a random residual sample, assigned twice, after the duplicate check & A3 against A1: does measuring help? \\
 A4 & As A3, ranked by stop mass times the entropy of the measured split & A4 against A3: does the weighting add anything? \\
@@ -1026,9 +1013,7 @@ acceptance test. Appendix~\ref{app:sentences} reproduces them. It also proposes 
 the metrics are not optimised: ``shape statistics'' for the three, ``branching entropy'' for the gain, and
 ``stop entropy'' and ``route entropy'' for the two parts of bits per descent.
 
-The same review points to two positives the draft could report from stored data. 32 of the 35 added
-dimensions receive at least five items on the next batch. And added dimensions are tagged about as
-accurately as seed leaves (F1 against the gold labels 0.61 against 0.55).
+The same review points to two positives the draft could report from stored data. 30 of the 31 dimensions added in iterations 1 to 4 receive at least five items on the next full batch. And added dimensions are tagged about as accurately as seed leaves: term-type F1 against the gold labels is 0.61 against 0.55, though 0.50 without ledger purpose.
 
 \lab{Positioning}
 \begin{itemize}
@@ -1058,7 +1043,7 @@ no steering rule has been run, and no outcome exists for a candidate that was re
 \item Identically tagged items are not an objective.
 \end{itemize}
 
-\lab{Needing the twice-tagged probe}
+\lab{Needing the probe (step 1) or the trial (step 2)}
 \begin{itemize}
 \item How reliable is each node and value, and do the unreliable ones explain the residual?
 \item Does navigation with an independent user rank catalogue versions differently from the oracle?
@@ -1069,17 +1054,17 @@ no steering rule has been run, and no outcome exists for a candidate that was re
 
 \lab{Needing a decision}
 \begin{itemize}
-\item \textbf{The objective.} Today's local criterion or a price per node. The logs cannot choose, and the two disagree on 22 of 35 additions.
+\item \textbf{The objective.} Today's local criterion or a price per node. The logs cannot choose, and the two disagree on 22 to 23 of 35 additions.
 \item \textbf{Category floors.} A stop-mass rule alone would starve the actor, activity and obligation branches.
 \item \textbf{Retirement.} The paper states that nothing is removed. Probation changes that for candidates.
 \item \textbf{Values in the metric.} Counting cells changes the definitions in Section 4.6.
-\item \textbf{Where descents start.} Starting in proportion to closure gives the three legal-side roots 7.9\% of the mass. A uniform start gives them 56\% of the bits, and ranks nodes differently.
+\item \textbf{Where descents start.} Starting in proportion to closure gives the three legal-side roots 7.9\% of the starting mass in iteration 5. A uniform start gives them 56\% of the bits, and ranks nodes differently.
 \end{itemize}
 
 \lab{Limits of this analysis}
 \begin{itemize}
 \item Every replay holds the tags fixed, while the tagger would respond to a changed catalogue.
-\item The three reviews are single-pass. Their numbers are marked where they are used, and their experiment designs are untested.
+\item The three reviews are single-pass. Their numbers are marked where they are used, except that the probe sizes, designs and costs of steps 1 to 3 come from them throughout; those designs are untested.
 \item It covers one domain, one corpus and one tagger model.
 \item The gold labels are model-adjudicated with v6 in view; there are no human labels.
 \item The legal branches carry little content. In iteration 5, 406, 454 and 112 of 8,646 items have an actor, activity or obligation tag.
@@ -1150,7 +1135,7 @@ the six replays has one folder for the original pass and one for the independent
 corrected findings are the source of the figures from those eleven pieces of work. Costs, corpus counts,
 paper line references and the literature rows come from single-pass readings, which a separate fact-check
 then re-derived for version 1. Figures taken from the three reviews are single-pass and marked as such.
-Costs are list prices applied to the token counts recorded in the logs, not invoices.
+Costs are list prices applied to the token counts recorded in the logs, not invoices; the assignment calls of steps 2 and 3 use assumed token counts.
 
 \section{Sentences in the draft that a reviewer could refute}
 \label{app:sentences}

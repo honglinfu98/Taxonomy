@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Term Type DAG Comparison</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  /* Layout: one sticky filter row, the two runs' metrics side by side, two comparison charts,
+     four small multiples over the display weight, the DAG with a sticky detail panel, every
+     term type's primary parent, then the sources. Series 1 is the current run, series 2 the baseline. */
+  --bg: #f6f7f4; --panel: #ffffff; --fg: #1d2420; --muted: #66706a; --line: #d9ded8; --accent: #0f6e68;
+  --accent-soft: #d6ebe8; --grid: #e9ece7; --axis: #bcc3bd;
+  --s1: #2a78d6; --s2: #eb6834;
+  --display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15191a; --panel: #1d2224; --fg: #e6eae6; --muted: #98a39c; --line: #313a3b; --accent: #5fc2b9;
+  --accent-soft: #1f3a38; --grid: #283032; --axis: #435052; --s1: #3987e5; --s2: #d95926; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15191a; --panel: #1d2224; --fg: #e6eae6; --muted: #98a39c; --line: #313a3b; --accent: #5fc2b9;
+  --accent-soft: #1f3a38; --grid: #283032; --axis: #435052; --s1: #3987e5; --s2: #d95926; color-scheme: dark; }
+
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--body); margin: 0; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+h1 { font: 600 24px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+h2 { font: 600 15px/1.3 var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.sub { color: var(--muted); max-width: 72ch; }
+.cap { color: var(--muted); font-size: 13px; max-width: 72ch; }
+.mono, td.num, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.card > h2 + .cap, figcaption .cap { margin-top: 2px; }
+
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.ctl { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ctl > label, .lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ctl .row { display: flex; align-items: center; gap: 10px; }
+select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+input[type=range] { width: 240px; max-width: 60vw; accent-color: var(--accent); }
+output { font: 500 17px var(--mono); min-width: 3.4ch; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-left: auto; font-size: 13px; }
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.key i.ln { height: 3px; width: 14px; border-radius: 2px; }
+.key small { color: var(--muted); font-size: 12px; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num, th.num { text-align: right; }
+.cmp { max-width: 760px; }
+.cmp td:first-child { color: var(--fg); }
+.cmp .diff { color: var(--muted); }
+.headline { margin: 10px 0 12px; max-width: 80ch; }
+.headline b { font-family: var(--mono); font-weight: 500; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; margin-top: 12px; }
+@media (max-width: 1100px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid2, .grid4 { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.chart-keys { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.plot { min-height: 120px; }
+.plot svg, .mini svg { display: block; width: 100%; overflow: visible; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.base { stroke: var(--axis); stroke-width: 1; }
+.tick { font: 11px var(--mono); fill: var(--muted); }
+.axt { font: 12px var(--body); fill: var(--muted); }
+.vlab { font: 500 11px var(--mono); fill: var(--fg); }
+.mini-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; align-items: baseline; }
+.mini-t { font-weight: 500; }
+.mini-v { display: flex; gap: 10px; font: 12px var(--mono); color: var(--fg); }
+.mini-v span { display: inline-flex; align-items: center; gap: 5px; }
+.mini-v i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.mini svg { cursor: crosshair; touch-action: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--accent); font-size: 13px; width: max-content; }
+details table { margin-top: 8px; font-size: 13px; }
+.tablewrap { overflow: auto; max-height: 560px; margin-top: 10px; border-top: 1px solid var(--line); }
+.tablewrap th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; color: var(--fg); background: var(--panel); border: 0; padding: 5px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); font-weight: 600; }
+.seg button i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.sechead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; margin-top: 12px; align-items: start; }
+@media (max-width: 960px) { .main { grid-template-columns: 1fr; } .detail { position: static; max-height: none; } }
+.graphs { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.cat { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
+.cat:first-child { border-top: 0; padding-top: 0; }
+.cat header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 6px; }
+.cat header .meta { color: var(--muted); font: 12px var(--mono); }
+.scroller { overflow-x: auto; }
+.node { cursor: pointer; }
+.node rect { fill: var(--panel); stroke: var(--axis); stroke-width: 1.2; }
+.node.root rect { stroke: var(--fg); stroke-width: 1.8; }
+.node.sel rect { stroke: var(--accent); stroke-width: 3; fill: var(--accent-soft); }
+.node text { font: 12px var(--body); fill: var(--fg); }
+.node .pn { font: 10.5px var(--mono); fill: var(--muted); }
+.node .ne { font: 600 11px var(--mono); fill: var(--fg); }
+.edge { fill: none; }
+.nodetext { pointer-events: none; }
+
+.detail { position: sticky; top: 76px; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; max-height: calc(100vh - 92px); overflow: auto; background: var(--panel); }
+.detail .id { color: var(--muted); font: 12px var(--mono); overflow-wrap: anywhere; }
+.detail .q { margin: 8px 0 4px; }
+.detail .vals { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+.pnone { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.pnone .key b { font: 500 12px var(--mono); color: var(--fg); }
+.par { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+.par + .par { margin-top: 8px; }
+.par .n { font-weight: 500; overflow-wrap: anywhere; }
+.par .n .mono { color: var(--muted); font-size: 11px; font-weight: 400; }
+.wrow { display: grid; grid-template-columns: 14px minmax(0, 1fr) 4.2ch; align-items: center; gap: 6px; }
+.wrow i.k { width: 12px; height: 3px; border-radius: 2px; }
+.track { position: relative; height: 6px; background: var(--grid); border-radius: 3px; }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.track .rng { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--fg); opacity: .45; }
+.wrow b { font: 500 12px var(--mono); text-align: right; }
+.st { font-size: 11px; color: var(--muted); padding-left: 20px; }
+.why { font-size: 12px; color: var(--muted); padding-left: 20px; }
+.why em { font-style: normal; color: var(--fg); }
+
+.chip { display: inline-block; font-size: 11px; letter-spacing: .03em; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); white-space: nowrap; }
+.chip.same { background: var(--accent-soft); border-color: transparent; }
+.chip.diff { background: var(--panel); border-color: var(--fg); }
+.pp tbody tr { cursor: pointer; }
+.pp tbody tr:hover { background: var(--accent-soft); }
+.pp tbody tr.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pp .id { color: var(--muted); font: 11px var(--mono); display: block; }
+.pp .w { color: var(--muted); font: 12px var(--mono); }
+.src { color: var(--muted); font-size: 13px; }
+.src h2 { color: var(--fg); margin-bottom: 6px; }
+.src ul { margin: 6px 0 0; padding-left: 18px; }
+.src li + li { margin-top: 4px; }
+
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 7px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 340px; }
+.tip .tt { color: var(--muted); margin-bottom: 4px; overflow-wrap: anywhere; }
+.tip .tr { display: flex; align-items: center; gap: 7px; }
+.tip .tr i { width: 12px; height: 3px; border-radius: 2px; flex: none; }
+.tip .tr b { font: 600 13px var(--mono); }
+.tip .tr span { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .node rect, .edge { transition: opacity .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Is-a DAG of term types: DeepSeek and Haiku compared</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters for every section below">
+    <div class="ctl"><label for="cat">Category</label><select id="cat"></select></div>
+    <div class="ctl"><label for="thr">Hide edges with weight below</label>
+      <div class="row"><input type="range" id="thr" min="0" max="1" step="0.01" value="0"><output id="thr-val" for="thr">0.00</output></div></div>
+    <div class="keys" id="keys" aria-label="Runs"></div>
+  </div>
+
+  <section class="card" aria-labelledby="h-sum">
+    <h2 id="h-sum">The two DAGs at this display weight</h2>
+    <p class="headline" id="headline"></p>
+    <div style="overflow-x:auto"><table class="cmp" id="cmp"></table></div>
+  </section>
+
+  <div class="grid2">
+    <figure class="card">
+      <figcaption><h2>How sure each run is of its best parent</h2>
+        <p class="cap">Weight of each term type's heaviest parent, before consolidation. Term types that put all their weight on <em>none</em> are counted in the table view.</p>
+        <div class="chart-keys" id="keys-top"></div></figcaption>
+      <div class="plot" id="plot-top"></div>
+      <details><summary>Table view</summary><div id="tbl-top"></div></details>
+    </figure>
+    <figure class="card">
+      <figcaption><h2>Edge weights, one run against the other</h2>
+        <p class="cap">Each dot is a child and parent pair that either run weighted. Dots on an axis are missing from the other run; dots on the diagonal got the same weight. Click a dot to open its term type below.</p></figcaption>
+      <div class="plot" id="plot-sc"></div>
+      <details><summary>Table view</summary><div id="tbl-sc"></div></details>
+    </figure>
+  </div>
+
+  <section class="card" aria-labelledby="h-spec">
+    <h2 id="h-spec">What hiding the light edges does</h2>
+    <p class="cap">Each panel recomputes the DAG with edges below a display weight hidden, from 0 to 1. The vertical line is the weight set above; click or drag on a panel to move it.</p>
+    <div class="chart-keys" id="keys-spec"></div>
+    <div class="grid4" id="spectra"></div>
+    <details><summary>Table view</summary><div id="tbl-spec"></div></details>
+  </section>
+
+  <section class="card" id="dagsec" aria-labelledby="h-dag">
+    <div class="sechead"><h2 id="h-dag">The DAG</h2><div class="seg" id="view" role="group" aria-label="Run to draw"></div></div>
+    <p class="cap" style="margin-top:6px">Each node sits right of its primary parent; extra parents add curves. Labels give the primary parent's weight, the number of extra parents and the information gain at the node in bits; hover a node for its full name. <b class="mono">≠</b> marks a term type whose primary parent differs in the other run. Click a node to compare its distributions.</p>
+    <div class="main"><div class="graphs" id="graphs"></div><aside class="detail" id="detail" aria-live="polite"></aside></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-pp">
+    <div class="sechead"><h2 id="h-pp">Primary parent of every term type</h2><div class="seg" id="agree" role="group" aria-label="Show rows"></div></div>
+    <div class="tablewrap"><table class="pp" id="pp"></table></div>
+  </section>
+
+  <footer class="card src" id="src"></footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const DATA = __DATA__;
+const CATS = ["asset", "technology", "actor", "activity", "obligation_or_risk"];
+const CAT_LABEL = { asset: "Asset", technology: "Technology", actor: "Actor", activity: "Activity", obligation_or_risk: "Obligation or risk" };
+const NODES = DATA.nodes, byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const RUNS = DATA.runs.map((R, i) => ({ ...R, i, color: i === 0 ? "var(--s1)" : "var(--s2)", short: R.label.split(" ")[0] === "Claude" ? R.label.split(" ")[1] : R.label.split(" ")[0] }));
+const key = (c, p) => c + "|" + p;
+
+// <pure> consolidation and metrics: the same algorithms as is_a.consolidate() and dag_metrics.py
+function consolidateFull(edges) {
+  const parents = Object.fromEntries(NODES.map(n => [n.id, []]));
+  const reaches = (src, dst) => { const st = [src], seen = new Set(); while (st.length) { const n = st.pop(); if (n === dst) return true; if (!seen.has(n)) { seen.add(n); (parents[n] || []).forEach(([q]) => st.push(q)); } } return false; };
+  const sorted = [...edges].sort((a, b) => b.w - a.w || (b.c > a.c ? 1 : b.c < a.c ? -1 : 0) || (b.p > a.p ? 1 : b.p < a.p ? -1 : 0));
+  const status = {};
+  for (const e of sorted) {
+    const k = key(e.c, e.p);
+    if (e.w <= 0) { status[k] = "zero weight"; continue; }
+    if (reaches(e.p, e.c)) { status[k] = "dropped, would close a cycle"; continue; }
+    parents[e.c].push([e.p, e.w]); status[k] = "kept";
+  }
+  return { parents, status };
+}
+function consolidate(R, thr) {
+  const parents = {}, status = { ...R.full.status };
+  for (const [c, ps] of Object.entries(R.full.parents)) {
+    parents[c] = ps.filter(([, w]) => w >= thr - 1e-12);
+    ps.forEach(([q, w]) => { if (w < thr - 1e-12) status[key(c, q)] = "hidden by the display weight"; });
+  }
+  return { parents, status };
+}
+function metrics(parents, ids) {
+  const set = new Set(ids || Object.keys(parents));
+  const kids = {}; set.forEach(i => kids[i] = []);
+  set.forEach(c => parents[c].forEach(([q, p]) => { if (set.has(q)) kids[q].push([c, p]); }));
+  const roots = [...set].filter(i => !parents[i].some(([q]) => set.has(q)));
+  const leaves = [...set].filter(i => !kids[i].length);
+  const H = ps => -ps.reduce((s, p) => p > 0 ? s + p * Math.log2(p) : s, 0);
+  const q = {}, ig = {};
+  set.forEach(y => { const tot = kids[y].reduce((s, [, p]) => s + p, 0); q[y] = tot > 0 ? kids[y].map(([c, p]) => [c, p / tot]) : []; ig[y] = H(q[y].map(([, w]) => w)); });
+  let mass = Object.fromEntries(roots.map(r => [r, 1 / roots.length])), reach = {}, stopped = [], bits = 0, depthSum = 0, d = 0;
+  while (Object.keys(mass).length) {
+    const nxt = {}; let st = 0;
+    for (const [y, m] of Object.entries(mass)) {
+      if (!q[y].length) { reach[y] = (reach[y] || 0) + m; st += m; depthSum += m * d; }
+      else { bits += m * ig[y]; q[y].forEach(([c, w]) => nxt[c] = (nxt[c] || 0) + m * w); }
+    }
+    stopped.push(st); mass = nxt; d++; if (d > set.size) break;
+  }
+  const D = stopped.length - 1, F = []; let acc = 0; stopped.forEach(x => { acc += x; F.push(acc); });
+  const auc = D === 0 ? 1 : F.slice(0, -1).reduce((s, f, i) => s + (f + F[i + 1]) / 2, 0) / D;
+  const r = Object.values(reach).sort((a, b) => b - a); const eff = Math.pow(2, H(r));
+  const edges = [...set].reduce((s, c) => s + parents[c].filter(([q]) => set.has(q)).length, 0);
+  return { nodes: set.size, edges, roots: roots.length, leaves: leaves.length, depth: D, bits, auc, expectedDepth: depthSum, eff, ig,
+           multi: [...set].filter(c => parents[c].filter(([q]) => set.has(q)).length > 1).length };
+}
+function depthOf(parents) {
+  const d = {};
+  const f = n => { if (d[n] !== undefined) return d[n]; d[n] = 0; d[n] = parents[n].length ? 1 + Math.max(...parents[n].map(([q]) => f(q))) : 0; return d[n]; };
+  Object.keys(parents).forEach(f);
+  return d;
+}
+const median = xs => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+// </pure>
+
+for (const R of RUNS) {
+  R.out = Object.fromEntries(NODES.map(n => [n.id, []]));
+  R.E = {};
+  for (const e of R.edges) { R.out[e.c].push(e); R.E[key(e.c, e.p)] = e; }
+  R.full = consolidateFull(R.edges);
+  R.top = Object.fromEntries(NODES.map(n => [n.id, R.out[n.id].length ? Math.max(...R.out[n.id].map(e => e.w)) : null]));
+}
+
+// ---------- state ----------
+const S = { cat: "all", thr: 0, view: 0, sel: null, agree: "all" };
+try { Object.assign(S, JSON.parse(localStorage.getItem("isa.compare.v1") || "{}")); } catch (e) {}
+S.view = S.view === 1 ? 1 : 0; S.thr = Math.min(1, Math.max(0, +S.thr || 0));
+if (!["all", ...CATS].includes(S.cat)) S.cat = "all";
+if (!["all", "diff", "same"].includes(S.agree)) S.agree = "all";
+if (!byId[S.sel]) S.sel = byId.issuer_presence ? "issuer_presence" : NODES[0].id;
+const ids = () => NODES.filter(n => S.cat === "all" || n.cat === S.cat).map(n => n.id);
+const prim = (res, c) => res.parents[c].length ? res.parents[c][0] : null;
+let SERIES = null, SERIES_CAT = null;
+function series() {
+  if (SERIES_CAT === S.cat) return SERIES;
+  const I = ids();
+  SERIES = RUNS.map(R => { const out = []; for (let i = 0; i <= 100; i++) { const t = i / 100; out.push({ t, ...metrics(consolidate(R, t).parents, I) }); } return out; });
+  SERIES_CAT = S.cat; return SERIES;
+}
+
+// ---------- helpers ----------
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const trunc = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+const signed = (v, d) => (v > 1e-12 ? "+" : v < -1e-12 ? "−" : "±") + Math.abs(v).toFixed(d);
+function niceStep(x, integer) { if (x <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; let s = (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; if (integer) s = Math.max(1, Math.round(s)); return s; }
+function axisY(max, integer) { const step = niceStep(max / 4, integer); const top = Math.max(step, Math.ceil(max / step - 1e-9) * step); const t = []; for (let v = 0; v <= top + 1e-9; v += step) t.push(+v.toFixed(6)); return { top, t, step }; }
+const tickFmt = (v, step) => step >= 1 ? String(Math.round(v)) : v.toFixed(step >= 0.1 ? 1 : 2);
+function colPath(x, yTop, w, h) { const r = Math.min(4, w / 2, h); const yb = yTop + h; return `M${x} ${yb}V${yTop + r}Q${x} ${yTop} ${x + r} ${yTop}H${x + w - r}Q${x + w} ${yTop} ${x + w} ${yTop + r}V${yb}Z`; }
+function keyEl(R, kind) { const s = document.createElement("span"); s.className = "key"; const i = document.createElement("i"); if (kind === "line") i.className = "ln"; i.style.background = R.color; const t = document.createElement("span"); t.textContent = R.label; s.append(i, t); return s; }
+const tip = document.getElementById("tip");
+function showTip(ev, title, rows) {
+  tip.replaceChildren();
+  if (title) { const h = document.createElement("div"); h.className = "tt"; h.textContent = title; tip.append(h); }
+  for (const r of rows) {
+    const d = document.createElement("div"); d.className = "tr";
+    if (r.color) { const k = document.createElement("i"); k.style.background = r.color; d.append(k); }
+    const b = document.createElement("b"); b.textContent = r.value; const s = document.createElement("span"); s.textContent = r.label;
+    d.append(b, s); tip.append(d);
+  }
+  tip.hidden = false;
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = ev.clientX + pad, top = ev.clientY + pad;
+  if (left + w > innerWidth - 8) left = ev.clientX - w - pad;
+  if (top + h > innerHeight - 8) top = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+function table(head, rows, numCols) {
+  const t = document.createElement("table"), th = document.createElement("thead"), tr = document.createElement("tr");
+  head.forEach((h, i) => { const c = document.createElement("th"); c.textContent = h; if (numCols.includes(i)) c.className = "num"; tr.append(c); });
+  th.append(tr); t.append(th);
+  const tb = document.createElement("tbody");
+  rows.forEach(r => { const row = document.createElement("tr"); r.forEach((v, i) => { const c = document.createElement("td"); c.textContent = v; if (numCols.includes(i)) c.className = "num"; row.append(c); }); tb.append(row); });
+  t.append(tb); return t;
+}
+
+// ---------- header, filters, keys ----------
+function initChrome() {
+  const [A, B] = RUNS;
+  document.getElementById("sub").textContent = `The same ${NODES.length} term types placed in an is-a hierarchy twice: by ${B.label}, which wrote its probabilities (${B.date}), and by ${A.label}, whose probabilities are read from its answer tokens and averaged over ${A.orders || 1} option orders (${A.date}). Both runs are consolidated the same way: every weighted edge is kept, heaviest first, unless it would close a cycle. The filters apply to every section.`;
+  const sel = document.getElementById("cat");
+  [["all", "All categories"], ...CATS.map(c => [c, CAT_LABEL[c]])].forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; sel.append(o); });
+  const top = document.getElementById("keys");
+  RUNS.forEach(R => { const k = keyEl(R, "box"); const m = document.createElement("small"); m.textContent = R.method; k.append(m); top.append(k); });
+  const kt = document.getElementById("keys-top"); RUNS.forEach(R => kt.append(keyEl(R, "box")));
+  const ks = document.getElementById("keys-spec"); RUNS.forEach(R => ks.append(keyEl(R, "line")));
+  const view = document.getElementById("view");
+  RUNS.forEach((R, i) => { const b = document.createElement("button"); b.type = "button"; b.dataset.v = i; const k = document.createElement("i"); k.style.background = R.color; const t = document.createElement("span"); t.textContent = R.label; b.append(k, t); view.append(b); });
+  const agree = document.getElementById("agree");
+  [["all", "All"], ["diff", "Different parent"], ["same", "Same parent"]].forEach(([v, l]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = l; agree.append(b); });
+  const src = document.getElementById("src");
+  const h = document.createElement("h2"); h.textContent = "Where the numbers come from"; src.append(h);
+  const p = document.createElement("p"); p.textContent = "Every figure on this page is computed in the browser from the two saved Task B outputs below, with the consolidation of taxonomy/establishment/is_a.py and the metrics of dag_metrics.py. Costs are at list price.";
+  const ul = document.createElement("ul");
+  RUNS.forEach(R => { const li = document.createElement("li"); li.textContent = `${R.label} (${R.model}), ${R.method}: ${R.date}, ${R.calls} calls, ${Math.round(R.seconds)} s, $${R.cost.toFixed(2)}, ${R.verified} of ${R.cites} citations verified; ${R.edges.length} weighted edges. File: ${R.file}.`; ul.append(li); });
+  src.append(p, ul);
+}
+
+// ---------- summary ----------
+function drawSummary(resAll) {
+  const I = ids(), inScope = new Set(I);
+  const rows = RUNS.map((R, ri) => {
+    const res = resAll[ri], m = metrics(res.parents, I);
+    const weighted = R.edges.filter(e => inScope.has(e.c)).length;
+    const dropped = R.edges.filter(e => inScope.has(e.c) && R.full.status[key(e.c, e.p)].startsWith("dropped")).length;
+    const tops = I.map(c => R.top[c]).filter(v => v !== null);
+    return { weighted, kept: m.edges, dropped, roots: m.roots, multi: m.multi, leaves: m.leaves, depth: m.depth, bits: m.bits, auc: m.auc, ed: m.expectedDepth, eff: m.eff, med: median(tops) };
+  });
+  const spec = [["Weighted edges", "weighted", 0], ["Edges in the DAG", "kept", 0], ["Edges dropped to avoid a cycle", "dropped", 0], ["Roots", "roots", 0],
+    ["Term types with extra parents", "multi", 0], ["Leaves", "leaves", 0], ["Maximum depth", "depth", 0], ["Bits per descent", "bits", 2],
+    ["Reach-a-leaf AUC", "auc", 3], ["Expected depth", "ed", 2], ["Effective leaves", "eff", 1], ["Median weight of the best parent", "med", 2]];
+  const t = document.getElementById("cmp"); t.replaceChildren();
+  const th = document.createElement("thead"), hr = document.createElement("tr");
+  ["Measure", RUNS[0].label, RUNS[1].label, "Difference"].forEach((x, i) => { const c = document.createElement("th"); if (i) c.className = "num"; if (i === 1 || i === 2) c.append(keyEl(RUNS[i - 1], "box")); else c.textContent = x; hr.append(c); });
+  th.append(hr); t.append(th);
+  const tb = document.createElement("tbody");
+  for (const [label, k, d] of spec) {
+    const tr = document.createElement("tr"), a = rows[0][k], b = rows[1][k];
+    const cells = [label, a === null ? "–" : a.toFixed(d), b === null ? "–" : b.toFixed(d), a === null || b === null ? "–" : signed(a - b, d)];
+    cells.forEach((v, i) => { const c = document.createElement("td"); c.textContent = v; if (i) c.className = "num" + (i === 3 ? " diff" : ""); tr.append(c); });
+    tb.append(tr);
+  }
+  t.append(tb);
+  const same = I.filter(c => { const a = prim(resAll[0], c), b = prim(resAll[1], c); return (a && b && a[0] === b[0]) || (!a && !b); }).length;
+  const hl = document.getElementById("headline"); hl.replaceChildren();
+  const parts = [["", `${same}`], [` of ${I.length} term types${S.cat === "all" ? "" : " in " + CAT_LABEL[S.cat].toLowerCase()} have the same primary parent in both runs at this weight. ${RUNS[0].label} keeps `, `${rows[0].kept}`], [` edges and ${RUNS[1].label} `, `${rows[1].kept}`], [`. The median best-parent weight is `, `${rows[0].med === null ? "–" : rows[0].med.toFixed(2)}`], [` against `, `${rows[1].med === null ? "–" : rows[1].med.toFixed(2)}`], [".", null]];
+  parts.forEach(([txt, num]) => { if (txt) hl.append(document.createTextNode(txt)); if (num !== null) { const b = document.createElement("b"); b.textContent = num; hl.append(b); } });
+}
+
+// ---------- chart: best-parent weight histogram ----------
+function drawTop() {
+  const el = document.getElementById("plot-top"), I = ids();
+  const W = Math.max(300, el.clientWidth), H = 250, L = 40, Rp = 8, T = 18, B = 44;
+  const data = RUNS.map(R => { const c = Array(10).fill(0); let none = 0; for (const id of I) { const v = R.top[id]; if (v === null) none++; else c[Math.min(9, Math.floor(v * 10 + 1e-9))]++; } return { c, none }; });
+  const ax = axisY(Math.max(1, ...data.flatMap(d => d.c)), true);
+  const pw = W - L - Rp, ph = H - T - B, gw = pw / 10, bw = Math.max(4, Math.min(24, (gw - 10) / 2));
+  const y = v => T + ph - v / ax.top * ph;
+  let s = "";
+  for (const v of ax.t) s += `<line class="grid" x1="${L}" x2="${W - Rp}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${tickFmt(v, ax.step)}</text>`;
+  for (let i = 0; i <= 10; i += 2) s += `<text class="tick" x="${L + i * gw}" y="${T + ph + 16}" text-anchor="middle">${(i / 10).toFixed(1)}</text>`;
+  s += `<text class="axt" x="${L + pw / 2}" y="${H - 6}" text-anchor="middle">Weight of the best parent</text>`;
+  const maxIdx = data.map(d => d.c.indexOf(Math.max(...d.c)));
+  for (let b = 0; b < 10; b++) {
+    const gx = L + b * gw;
+    data.forEach((d, ri) => {
+      const v = d.c[b], x = gx + gw / 2 - bw - 1 + ri * (bw + 2);
+      if (v > 0) s += `<path d="${colPath(x, y(v), bw, y(0) - y(v))}" fill="${RUNS[ri].color}"/>`;
+      if (v > 0 && b === maxIdx[ri]) s += `<text class="vlab" x="${x + bw / 2}" y="${y(v) - 5}" text-anchor="middle">${v}</text>`;
+      s += `<rect class="hit" data-r="${ri}" data-b="${b}" x="${x - 1}" y="${T}" width="${bw + 2}" height="${ph}" fill="transparent"/>`;
+    });
+  }
+  s += `<line class="base" x1="${L}" x2="${W - Rp}" y1="${y(0)}" y2="${y(0)}"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Histogram of the best-parent weight per term type, one bar per run in each tenth of the weight range">${s}</svg>`;
+  el.onpointermove = ev => { const h = ev.target.closest && ev.target.closest(".hit"); if (!h) return hideTip(); const ri = +h.dataset.r, b = +h.dataset.b, R = RUNS[ri];
+    showTip(ev, `Best-parent weight ${(b / 10).toFixed(1)} to ${((b + 1) / 10).toFixed(1)}`, [{ color: R.color, value: String(data[ri].c[b]), label: `term types, ${R.label}` }, { color: RUNS[1 - ri].color, value: String(data[1 - ri].c[b]), label: RUNS[1 - ri].label }]); };
+  el.onpointerleave = hideTip;
+  const tb = document.getElementById("tbl-top"); tb.replaceChildren(table(["Best-parent weight", ...RUNS.map(R => R.label)],
+    [...Array.from({ length: 10 }, (_, b) => [`${(b / 10).toFixed(1)} to ${((b + 1) / 10).toFixed(1)}`, ...data.map(d => String(d.c[b]))]), ["All weight on none", ...data.map(d => String(d.none))]], [1, 2]));
+}
+
+// ---------- chart: edge weight scatter ----------
+let PTS = [];
+function drawScatter(resAll) {
+  const el = document.getElementById("plot-sc"), inScope = new Set(ids());
+  const W = Math.max(300, el.clientWidth), L = 48, Rp = 12, T = 10, B = 44;
+  const side = Math.max(160, Math.min(W - L - Rp, 300)), H = side + T + B;
+  const ox = L + Math.max(0, (W - L - Rp - side) / 2);
+  const x = v => ox + v * side, y = v => T + side - v * side;
+  const keys = new Set(); RUNS.forEach(R => R.edges.forEach(e => { if (inScope.has(e.c)) keys.add(key(e.c, e.p)); }));
+  PTS = [...keys].map(k => { const [c, p] = k.split("|"); const a = RUNS[0].E[k], b = RUNS[1].E[k]; return { k, c, p, wa: a ? a.w : 0, wb: b ? b.w : 0, X: x(b ? b.w : 0), Y: y(a ? a.w : 0) }; });
+  let s = "";
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) s += `<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="${y(0)}" y2="${y(1)}"/><line class="grid" x1="${x(0)}" x2="${x(1)}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${x(v)}" y="${y(0) + 16}" text-anchor="middle">${v}</text><text class="tick" x="${x(0) - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  s += `<line class="base" x1="${x(0)}" x2="${x(1)}" y1="${y(0)}" y2="${y(1)}"/>`;
+  s += `<text class="axt" x="${x(0.5)}" y="${H - 6}" text-anchor="middle">${esc(RUNS[1].label)} weight</text>`;
+  s += `<text class="axt" transform="translate(${ox - 36} ${y(0.5)}) rotate(-90)" text-anchor="middle">${esc(RUNS[0].label)} weight</text>`;
+  for (const p of PTS) if (p.c !== S.sel) s += `<circle cx="${p.X.toFixed(1)}" cy="${p.Y.toFixed(1)}" r="4" fill="var(--fg)" fill-opacity=".5" stroke="var(--panel)" stroke-width="1.5"/>`;
+  for (const p of PTS) if (p.c === S.sel) s += `<circle cx="${p.X.toFixed(1)}" cy="${p.Y.toFixed(1)}" r="5.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`;
+  s += `<circle id="sc-hov" r="7" fill="none" stroke="var(--fg)" stroke-width="2" visibility="hidden"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Scatter of edge weights, ${esc(RUNS[1].label)} on the horizontal axis and ${esc(RUNS[0].label)} on the vertical axis">${s}</svg>`;
+  const svg = el.querySelector("svg"), hov = svg.querySelector("#sc-hov");
+  const nearest = ev => { const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width, sy = (ev.clientY - r.top) * H / r.height; let best = null, bd = 16 * 16;
+    for (const p of PTS) { const d = (p.X - sx) ** 2 + (p.Y - sy) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
+  svg.onpointermove = ev => { const p = nearest(ev); if (!p) { hov.setAttribute("visibility", "hidden"); return hideTip(); }
+    hov.setAttribute("cx", p.X); hov.setAttribute("cy", p.Y); hov.setAttribute("visibility", "visible");
+    showTip(ev, `${byId[p.c].name} is-a ${byId[p.p].name}`, RUNS.map((R, ri) => ({ color: R.color, value: (ri ? p.wb : p.wa).toFixed(2), label: `${R.label}: ${(ri ? p.wb : p.wa) ? resAll[ri].status[p.k] : "not weighted"}` }))); };
+  svg.onpointerleave = () => { hov.setAttribute("visibility", "hidden"); hideTip(); };
+  svg.onclick = ev => { const p = nearest(ev); if (p) { S.sel = p.c; update(); scrollToNode(p.c); } };
+  document.getElementById("tbl-sc").replaceChildren(table(["Child", "Parent", RUNS[0].label, RUNS[1].label],
+    [...PTS].sort((a, b) => (b.wa + b.wb) - (a.wa + a.wb)).map(p => [p.c, p.p, p.wa.toFixed(2), p.wb.toFixed(2)]), [2, 3]));
+}
+
+// ---------- small multiples over the display weight ----------
+const SPEC = [{ k: "edges", label: "Edges in the DAG", d: 0, int: true }, { k: "roots", label: "Roots", d: 0, int: true },
+              { k: "bits", label: "Bits per descent", d: 2, int: false }, { k: "eff", label: "Effective leaves", d: 1, int: false }];
+function initSpectra() {
+  const host = document.getElementById("spectra");
+  for (const sp of SPEC) {
+    const box = document.createElement("div"); box.className = "mini";
+    const h = document.createElement("div"); h.className = "mini-h";
+    const t = document.createElement("span"); t.className = "mini-t"; t.textContent = sp.label;
+    const v = document.createElement("span"); v.className = "mini-v"; v.id = "mv-" + sp.k;
+    h.append(t, v);
+    const plot = document.createElement("div"); plot.dataset.k = sp.k; plot.className = "mini-plot";
+    box.append(h, plot); host.append(box);
+    let down = false;
+    const tAt = ev => { const svg = plot.querySelector("svg"); const r = svg.getBoundingClientRect(); const W = +svg.dataset.w, L = 34, Rp = 8; const px = (ev.clientX - r.left) * W / r.width; return Math.min(1, Math.max(0, Math.round((px - L) / (W - L - Rp) * 100) / 100)); };
+    plot.addEventListener("pointerdown", ev => { down = true; plot.setPointerCapture(ev.pointerId); setThr(tAt(ev)); });
+    plot.addEventListener("pointermove", ev => { const t = tAt(ev); if (down) setThr(t); hover(plot, sp, t, ev); });
+    plot.addEventListener("pointerup", () => { down = false; });
+    plot.addEventListener("pointercancel", () => { down = false; });
+    plot.addEventListener("pointerleave", () => { const x = plot.querySelector(".xh"); if (x) x.setAttribute("visibility", "hidden"); hideTip(); });
+  }
+}
+function hover(plot, sp, t, ev) {
+  const SR = series(), i = Math.round(t * 100), svg = plot.querySelector("svg"), xh = svg.querySelector(".xh");
+  const W = +svg.dataset.w, L = 34, Rp = 8, X = L + t * (W - L - Rp);
+  xh.setAttribute("x1", X); xh.setAttribute("x2", X); xh.setAttribute("visibility", "visible");
+  showTip(ev, `${sp.label}, hiding edges below ${t.toFixed(2)}`, RUNS.map((R, ri) => ({ color: R.color, value: SR[ri][i][sp.k].toFixed(sp.d), label: R.label })));
+}
+function drawSpectra() {
+  const SR = series(), i0 = Math.round(S.thr * 100);
+  for (const sp of SPEC) {
+    const plot = document.querySelector(`.mini-plot[data-k="${sp.k}"]`);
+    const W = Math.max(220, plot.clientWidth), H = 150, L = 34, Rp = 8, T = 8, B = 22;
+    const ax = axisY(Math.max(1e-6, ...SR.flatMap(s => s.map(p => p[sp.k]))), sp.int);
+    const x = t => L + t * (W - L - Rp), y = v => T + (H - T - B) * (1 - v / ax.top);
+    let s = "";
+    for (const v of ax.t) s += `<line class="grid" x1="${L}" x2="${W - Rp}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 5}" y="${y(v) + 4}" text-anchor="end">${tickFmt(v, ax.step)}</text>`;
+    for (const t of [0, 0.5, 1]) s += `<text class="tick" x="${x(t)}" y="${H - 6}" text-anchor="${t === 0 ? "start" : t === 1 ? "end" : "middle"}">${t}</text>`;
+    s += `<line class="base" x1="${L}" x2="${W - Rp}" y1="${y(0)}" y2="${y(0)}"/>`;
+    SR.forEach((ser, ri) => { s += `<path d="${ser.map((p, j) => (j ? "L" : "M") + x(p.t).toFixed(1) + " " + y(p[sp.k]).toFixed(1)).join("")}" fill="none" stroke="${RUNS[ri].color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; });
+    s += `<line x1="${x(S.thr)}" x2="${x(S.thr)}" y1="${T}" y2="${y(0)}" stroke="var(--fg)" stroke-width="1"/>`;
+    SR.forEach((ser, ri) => { s += `<circle cx="${x(S.thr)}" cy="${y(ser[i0][sp.k])}" r="4" fill="${RUNS[ri].color}" stroke="var(--panel)" stroke-width="2"/>`; });
+    s += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${y(0)}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" data-w="${W}" role="img" aria-label="${esc(sp.label)} for both runs as the display weight goes from 0 to 1">${s}</svg>`;
+    const mv = document.getElementById("mv-" + sp.k); mv.replaceChildren();
+    RUNS.forEach((R, ri) => { const sp2 = document.createElement("span"); const k = document.createElement("i"); k.style.background = R.color; const t = document.createElement("span"); t.textContent = SR[ri][i0][sp.k].toFixed(sp.d); sp2.title = R.label; sp2.append(k, t); mv.append(sp2); });
+  }
+  const rows = []; for (let i = 0; i <= 100; i += 10) rows.push([(i / 100).toFixed(1), ...SPEC.flatMap(sp => SR.map(ser => ser[i][sp.k].toFixed(sp.d)))]);
+  document.getElementById("tbl-spec").replaceChildren(table(["Hide below", ...SPEC.flatMap(sp => RUNS.map(R => `${sp.label}, ${R.short}`))], rows, rows[0].map((_, i) => i).slice(1)));
+}
+
+// ---------- the DAG ----------
+const COLW = 290, ROWH = 32, NW = 258, NH = 24, GX = 8;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function drawGraphs(resAll) {
+  const R = RUNS[S.view], res = resAll[S.view], other = resAll[1 - S.view];
+  const cats = S.cat === "all" ? CATS : [S.cat];
+  document.getElementById("graphs").innerHTML = cats.map(cat => {
+    const I = NODES.filter(n => n.cat === cat).map(n => n.id), M = metrics(res.parents, I), parents = res.parents, depth = depthOf(parents);
+    const kids = Object.fromEntries(I.map(i => [i, []]));
+    I.forEach(c => { if (parents[c].length) kids[parents[c][0][0]].push(c); });
+    const order = [], walk = n => { order.push(n); kids[n].sort((a, b) => parents[b][0][1] - parents[a][0][1] || (a < b ? -1 : 1)).forEach(walk); };
+    I.filter(c => !parents[c].length).sort().forEach(walk);
+    const pos = {}; order.forEach((n, i) => pos[n] = { x: GX + depth[n] * COLW, y: 6 + i * ROWH });
+    const maxD = Math.max(0, ...I.map(i => depth[i])), width = GX * 2 + maxD * COLW + NW, height = 12 + order.length * ROWH;
+    const curve = (a, b) => { const x1 = pos[a].x + NW, y1 = pos[a].y + NH / 2, x2 = pos[b].x, y2 = pos[b].y + NH / 2, mx = x1 + Math.max(24, (x2 - x1) / 2); return `M${x1} ${y1}C${mx} ${y1} ${x2 - 24} ${y2} ${x2} ${y2}`; };
+    const parts = [];
+    for (const c of I) parents[c].forEach(([q, w], i) => parts.push(`<path class="edge" d="${curve(q, c)}" stroke="${R.color}" stroke-width="${(0.6 + w * 3.4).toFixed(2)}" opacity="${(0.25 + w * 0.75).toFixed(2)}"><title>${esc(byId[c].name)} is-a ${esc(byId[q].name)}: weight ${w.toFixed(2)}${i ? ", extra parent" : ""}</title></path>`));
+    for (const n of order) {
+      const { x, y } = pos[n], root = !parents[n].length, a = prim(res, n), b = prim(other, n);
+      const differs = (a ? a[0] : null) !== (b ? b[0] : null);
+      const lab = (root ? "root" : a[1].toFixed(2)) + (parents[n].length > 1 ? ` +${parents[n].length - 1}` : "") + (M.ig[n] > 0 ? ` · ${M.ig[n].toFixed(2)}b` : "");
+      const room = Math.max(8, Math.floor((NW - 26 - lab.length * 6.4 - (differs ? 14 : 0)) / 6.7));   // name chars that fit beside the label
+      parts.push(`<g class="node${root ? " root" : ""}${n === S.sel ? " sel" : ""}" data-id="${esc(n)}" tabindex="0" role="button" aria-label="${esc(byId[n].name)}${differs ? ", primary parent differs in the other run" : ""}">
+        <rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="4"/>
+        <text class="nodetext" x="${x + 8}" y="${y + 16}">${esc(trunc(byId[n].name, room))}</text>
+        ${differs ? `<text class="ne nodetext" x="${x + NW - 6}" y="${y + 16}" text-anchor="end">≠</text>` : ""}
+        <text class="pn nodetext" x="${x + NW - (differs ? 18 : 6)}" y="${y + 16}" text-anchor="end">${esc(lab)}</text>
+        <title>${esc(byId[n].name)}: ${esc(byId[n].q)}</title></g>`);
+    }
+    return `<section class="cat"><header><h2>${CAT_LABEL[cat]}</h2><span class="meta">${plural(I.length, "term type", "term types")} · ${plural(M.edges, "edge", "edges")} · ${plural(M.roots, "root", "roots")} · ${plural(M.leaves, "leaf", "leaves")} · depth ${M.depth} · ${M.bits.toFixed(2)} bits per descent · ${M.eff.toFixed(1)} effective leaves</span></header>
+      <div class="scroller"><svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(CAT_LABEL[cat])} DAG drawn from ${esc(R.label)}">${parts.join("")}</svg></div></section>`;
+  }).join("");
+}
+function scrollToNode(id) {
+  const g = document.querySelector(`.node[data-id="${CSS.escape(id)}"]`);
+  if (g) g.scrollIntoView({ block: "center", inline: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+// ---------- detail ----------
+function drawDetail(resAll) {
+  const el = document.getElementById("detail"), n = byId[S.sel];
+  el.replaceChildren();
+  const h = document.createElement("h2"); h.textContent = n.name;
+  const id = document.createElement("div"); id.className = "id"; id.textContent = `${n.id} · ${CAT_LABEL[n.cat]}`;
+  const q = document.createElement("p"); q.className = "q"; q.textContent = n.q;
+  const v = document.createElement("div"); v.className = "vals"; v.textContent = "Values: " + n.vals.join("; ");
+  const pn = document.createElement("div"); pn.className = "pnone";
+  RUNS.forEach(R => { const s = keyEl(R, "line"); s.querySelector("span").textContent = `${R.short} P(none) `; const b = document.createElement("b"); b.textContent = (R.pn[n.id] || 0).toFixed(2); s.append(b); pn.append(s); });
+  el.append(h, id, q, v, pn);
+  const parentsU = [...new Set(RUNS.flatMap(R => R.out[n.id].map(e => e.p)))];
+  parentsU.sort((a, b) => Math.max(...RUNS.map(R => R.E[key(n.id, b)]?.w || 0)) - Math.max(...RUNS.map(R => R.E[key(n.id, a)]?.w || 0)));
+  if (!parentsU.length) { const p = document.createElement("p"); p.className = "cap"; p.textContent = "Neither run gave this term type a weighted parent: it is a root in both."; el.append(p); }
+  for (const p of parentsU) {
+    const box = document.createElement("div"); box.className = "par";
+    const nm = document.createElement("div"); nm.className = "n"; nm.textContent = byId[p].name + " "; const pid = document.createElement("span"); pid.className = "mono"; pid.textContent = p; nm.append(pid); box.append(nm);
+    RUNS.forEach((R, ri) => {
+      const e = R.E[key(n.id, p)], w = e ? e.w : 0;
+      const row = document.createElement("div"); row.className = "wrow";
+      const k = document.createElement("i"); k.className = "k"; k.style.background = R.color;
+      const tr = document.createElement("div"); tr.className = "track"; tr.title = R.label;
+      const f = document.createElement("div"); f.className = "fill"; f.style.width = (w * 100).toFixed(1) + "%"; f.style.background = R.color; tr.append(f);
+      const b = document.createElement("b"); b.textContent = w.toFixed(2);
+      row.append(k, tr, b); box.append(row);
+      const st = document.createElement("div"); st.className = "st";
+      let txt = e ? resAll[ri].status[key(n.id, p)] : "not weighted";
+      if (e && e.tp !== undefined && e.tp !== null) txt += `; token probability ${e.tp.toFixed(2)}, ${e.lo.toFixed(2)} to ${e.hi.toFixed(2)} across ${R.orders} option orders`;
+      if (e && e.cn) txt += `; ${e.cv} of ${e.cn} citations verified`;
+      st.textContent = `${R.short}: ${txt}`; box.append(st);
+      if (e && e.r) { const why = document.createElement("div"); why.className = "why"; const em = document.createElement("em"); em.textContent = R.short + ": "; why.append(em, document.createTextNode(e.r)); box.append(why); }
+    });
+    el.append(box);
+  }
+  const note = document.createElement("p"); note.className = "cap"; note.style.marginTop = "10px";
+  note.textContent = "Bars show each run's weight for the parent, renormalised over the candidate parents after removing none. A dropped edge lost to a heavier chain that already makes the parent a descendant.";
+  el.append(note);
+}
+
+// ---------- primary parent table ----------
+function drawPP(resAll) {
+  const t = document.getElementById("pp"); t.replaceChildren();
+  const th = document.createElement("thead"), hr = document.createElement("tr");
+  const heads = ["Term type", "Category", RUNS[0].label, RUNS[1].label, "Match"];
+  heads.forEach((x, i) => { const c = document.createElement("th"); if (i === 2 || i === 3) { c.append(keyEl(RUNS[i - 2], "box")); } else c.textContent = x; hr.append(c); });
+  th.append(hr); t.append(th);
+  const tb = document.createElement("tbody");
+  let shown = 0;
+  for (const c of ids()) {
+    const a = prim(resAll[0], c), b = prim(resAll[1], c), same = (a ? a[0] : null) === (b ? b[0] : null);
+    if ((S.agree === "same" && !same) || (S.agree === "diff" && same)) continue;
+    shown++;
+    const tr = document.createElement("tr"); tr.dataset.id = c; tr.tabIndex = 0; if (c === S.sel) tr.className = "sel";
+    const td0 = document.createElement("td"); td0.textContent = byId[c].name; const sid = document.createElement("span"); sid.className = "id"; sid.textContent = c; td0.append(sid);
+    const td1 = document.createElement("td"); td1.textContent = CAT_LABEL[byId[c].cat];
+    const pc = x => { const td = document.createElement("td"); if (!x) { td.textContent = "root"; return td; } td.textContent = byId[x[0]].name + " "; const w = document.createElement("span"); w.className = "w"; w.textContent = x[1].toFixed(2); td.append(w); return td; };
+    const td4 = document.createElement("td"); const chip = document.createElement("span"); chip.className = "chip " + (same ? "same" : "diff"); chip.textContent = same ? "Same" : "Different"; td4.append(chip);
+    tr.append(td0, td1, pc(a), pc(b), td4); tb.append(tr);
+  }
+  t.append(tb);
+}
+
+// ---------- update ----------
+function setThr(t) { S.thr = t; document.getElementById("thr").value = t.toFixed(2); update(); }
+function update() {
+  document.getElementById("thr-val").textContent = S.thr.toFixed(2);
+  document.getElementById("cat").value = S.cat;
+  document.querySelectorAll("#view button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === S.view)));
+  document.querySelectorAll("#agree button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === S.agree)));
+  if (S.cat !== "all" && byId[S.sel].cat !== S.cat) S.sel = ids()[0];
+  const resAll = RUNS.map(R => consolidate(R, S.thr));
+  drawSummary(resAll); drawTop(); drawScatter(resAll); drawSpectra(); drawGraphs(resAll); drawDetail(resAll); drawPP(resAll);
+  try { localStorage.setItem("isa.compare.v1", JSON.stringify({ cat: S.cat, thr: S.thr, view: S.view, sel: S.sel, agree: S.agree })); } catch (e) {}
+}
+initChrome(); initSpectra();
+document.getElementById("thr").value = S.thr.toFixed(2);
+document.getElementById("thr").addEventListener("input", ev => { S.thr = +ev.target.value; update(); });
+document.getElementById("cat").addEventListener("change", ev => { S.cat = ev.target.value; update(); });
+document.getElementById("view").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { S.view = +b.dataset.v; update(); } });
+document.getElementById("agree").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { S.agree = b.dataset.v; update(); } });
+const pick = id => { S.sel = id; update(); };
+document.getElementById("graphs").addEventListener("click", ev => { const g = ev.target.closest(".node"); if (g) pick(g.dataset.id); });
+document.getElementById("graphs").addEventListener("keydown", ev => { const g = ev.target.closest(".node"); if (g && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); pick(g.dataset.id); } });
+document.getElementById("pp").addEventListener("click", ev => { const r = ev.target.closest("tbody tr"); if (r) { pick(r.dataset.id); scrollToNode(r.dataset.id); } });
+document.getElementById("pp").addEventListener("keydown", ev => { const r = ev.target.closest("tbody tr"); if (r && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); pick(r.dataset.id); scrollToNode(r.dataset.id); } });
+let raf = 0;
+new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const resAll = RUNS.map(R => consolidate(R, S.thr)); drawTop(); drawScatter(resAll); drawSpectra(); }); })
+  .observe(document.querySelector(".grid2"));
+update();
+</script>
+</body>
+</html>

@@ -6,7 +6,8 @@ Collects the usage recorded by every runner (Task A and its repeats, Task B, eve
 iteration with discovery and consolidation, the gold annotation, the evaluation runs) and writes
 output/evaluation/billing.{json,md} and paper/tables/billing.tex. Haiku 5.5 prompts over 100K
 tokens (Task A, Task B) are priced at the long-prompt card ($0.50 / $2.50 per MTok, cache read
-0.1x, 1-hour cache write 2x); everything else at the short card.
+0.1x, 1-hour cache write 2x); everything else at the short card. DeepSeek runs (Task B with
+token probabilities) are priced at DeepSeek's peak list rates, which do not depend on prompt length.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ HAIKU_LONG = {"input": 0.50e-6, "output": 2.50e-6, "cache_read": 0.05e-6, "cache
 
 def price(usage: dict, model: str, long_prompt: bool = False) -> float:
     p = HAIKU_LONG if (long_prompt and model.startswith("claude-haiku")) else PRICES.get(model, PRICES["claude-haiku-5-5"])
-    if long_prompt and not model.startswith("claude-haiku"):
+    if long_prompt and model.startswith("claude-") and not model.startswith("claude-haiku"):
         p = dict(p)
         p["cache_write"] = p["input"] * 2          # 1-hour cache write is 2x input on every model
     u = {"input": usage.get("input", usage.get("input_tokens", 0)), "output": usage.get("output", usage.get("output_tokens", 0)),
@@ -49,7 +50,7 @@ def rows() -> list[dict]:
         if r.get("usage"):
             add(f"Task A term types ({p.stem.split('.')[-1]})", r["model"], r["usage"], r.get("seconds"), True, "repeat")
     b = json.loads((EST / "is_a.json").read_text(encoding="utf-8"))["run"]
-    add("Task B is-a distributions", b["model"], b["usage"], b.get("seconds"), True, f"{b.get('children')} calls")
+    add("Task B is-a distributions", b["model"], b["usage"], b.get("seconds"), True, f"{b.get('calls', b.get('children'))} calls")
     for e in cat.read_log():
         c = e["cost"]
         out.append({"stage": f"Iteration {e['iteration']}: tag {e['items']} items + discovery + consolidation", "model": "claude-haiku-5-5",

@@ -142,7 +142,48 @@ for "none" or for low-probability entries, but the top entry (if not "none") mus
 one passage. Output valid JSON only.
 """
 
+# Task B, token-probability variant (DeepSeek, which returns log probabilities). The model does
+# not write probabilities: it writes one option label as the value of "choice", before any
+# rationale, and the runner reads the probability of every option from the token distribution
+# at that label (taxonomy.establishment.is_a.choice_probs). Labels are single characters (A-Z,
+# then a-z, then 0-9 for very large categories), so each option is one token.
+TASK_B_LOGPROB_PROMPT = """\
+Task B: place one term type in an is-a hierarchy of term types.
+
+"X is-a Y" between two term types means Y is a more general classification dimension of which \
+X is a specialisation: everything X classifies is also classified by Y, X refines Y's question, \
+and X's values could sit beneath one or more of Y's values. The relation is directional and \
+not reflexive. "none" means X is a top-level dimension in its category with no more general \
+term type among the options.
+
+CHILD (X):
+{child}
+
+OPTIONS: the candidate parents (Y), all from the same category as X, and "none". Each option \
+has a one-character label; labels are case-sensitive:
+{options}
+
+Using the corpus as the only evidence of how the sources relate these dimensions, choose the \
+option that is most probably the parent of X. Return a single JSON object:
+
+{{
+  "choice": "<label>",
+  "support": [
+    {{"option": "<label>",
+     "rationale": "at most 30 words on why X specialises (or does not specialise) this parent",
+     "citations": [{{"doc": 4, "section": "exact section label", "quote": "verbatim, at most 30 words"}}]}}
+  ]
+}}
+
+Rules: "choice" is the first key and holds exactly one label from OPTIONS; write it before any \
+rationale and do not state probabilities. "support" lists at most {k} options: the chosen one \
+first, then any other options that are plausible parents of X. In rationales, name options by \
+their id, never by their label. The chosen option, unless it is none, must cite at least one \
+passage; citations may be empty for none or for weak options. Output valid JSON only.
+"""
+
 TASKS = {
     "A": (TAXONOMIST_INSTRUCTIONS, TASK_A_PROMPT),
     "B": (TAXONOMIST_INSTRUCTIONS, TASK_B_PROMPT),
+    "B-logprob": (TAXONOMIST_INSTRUCTIONS, TASK_B_LOGPROB_PROMPT),
 }
