@@ -3,7 +3,7 @@
     python -m taxonomy.rq7.report
 
 Reads classify_<system>.json, supervised.json and the prediction files; writes
-output/rq7/rq7.{json,md}, output/rq7/failure_cases.md and paper/tables/rq7.tex.
+runs/{run}/rq7/rq7.{json,md}, runs/{run}/rq7/failure_cases.md and paper/tables/rq7.tex.
 """
 from __future__ import annotations
 

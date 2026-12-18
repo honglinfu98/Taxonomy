@@ -2,7 +2,7 @@
 usage accounting, and saving a baseline catalogue in the Task A schema so the same
 verification, agreement and tagging code applies to every catalogue.
 
-Catalogues live in output/baselines/<name>/term_types.json (+ verification.json, log.json).
+Catalogues live in runs/{run}/baselines/<name>/term_types.json (+ verification.json, log.json).
 """
 from __future__ import annotations
 
@@ -17,9 +17,10 @@ from pathlib import Path
 
 from taxonomy.establishment.term_types import DOC_RE, parse_corpus, verify
 from taxonomy.evaluation.common import NO_DISABLE, add_usage, cost
-from taxonomy.llm_context import ROOT, build_request, load_corpus
+from taxonomy.llm_context import build_request, load_corpus
+from taxonomy.paths import OUTPUT
 
-OUT = ROOT / "output" / "baselines"
+OUT = OUTPUT / "baselines"
 CATEGORIES = ["asset", "technology", "actor", "activity", "obligation_or_risk"]
 
 
@@ -257,12 +258,12 @@ def save_catalogue(name: str, term_types: list[dict], run: dict, extras: dict | 
 
 
 def load_catalogue(name: str) -> dict:
-    p = (OUT / name / "term_types.json") if name not in ("ours", "seed") else ROOT / "output" / "establishment" / "term_types.json"
+    p = (OUT / name / "term_types.json") if name not in ("ours", "seed") else OUTPUT / "establishment" / "term_types.json"
     return json.loads(p.read_text(encoding="utf-8"))
 
 
 def catalogue_path(name: str) -> Path:
-    return (OUT / name / "term_types.json") if name not in ("ours", "seed") else ROOT / "output" / "establishment" / "term_types.json"
+    return (OUT / name / "term_types.json") if name not in ("ours", "seed") else OUTPUT / "establishment" / "term_types.json"
 
 
 def compact(tts: list[dict], prefix: str = "") -> str:

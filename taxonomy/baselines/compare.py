@@ -5,8 +5,8 @@ and cost.
     python -m taxonomy.baselines.compare [--catalogues ours repeat zeroshot rag raptor tnt] [--judge-model claude-haiku-5-5]
 
 Reads what the other modules wrote (term_types.json, dag.json, downstream.json), runs the
-judge where its output is missing (output/baselines/judged/), and writes
-output/baselines/rq5.{json,md} and paper/tables/rq5.tex.
+judge where its output is missing (runs/{run}/baselines/judged/), and writes
+runs/{run}/baselines/rq5.{json,md} and paper/tables/rq5.tex.
 """
 from __future__ import annotations
 
@@ -18,11 +18,11 @@ from taxonomy.baselines.common import OUT, catalogue_path
 from taxonomy.baselines.judge import judge
 from taxonomy.establishment.agreement import compare as lexical
 from taxonomy.evaluation.common import PAPER_TABLES, mean_sd
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT
 
 NAMES = {"ours": "ours (whole corpus, one context)", "repeat": "ours, second run", "zeroshot": "zero-shot, no corpus",
          "rag": "chunked RAG (BM25, k=8)", "raptor": "RAPTOR (tree + BM25, k=8)", "tnt": "TnT-LLM (summarise, build, review)"}
-PATHS = {"repeat": ROOT / "output" / "establishment" / "repeats" / "term_types.haiku_run2.json"}
+PATHS = {"repeat": OUTPUT / "establishment" / "repeats" / "term_types.haiku_run2.json"}
 
 
 def run_cost(run: dict) -> float | None:
@@ -56,7 +56,7 @@ def judged(a: str, b: str, model: str) -> dict:
 
 def structure(name: str) -> dict | None:
     if name == "ours":
-        d = json.loads((ROOT / "output" / "establishment" / "taxonomy_dag.json").read_text(encoding="utf-8"))
+        d = json.loads((OUTPUT / "establishment" / "taxonomy_dag.json").read_text(encoding="utf-8"))
         from taxonomy.establishment.dag_metrics import summary
         return summary(d["metrics"]["overall"])
     p = OUT / name / "dag.json"

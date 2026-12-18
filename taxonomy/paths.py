@@ -1,0 +1,40 @@
+"""Where everything lives. Every module takes its paths from here.
+
+    sources/legal/      legal instruments (PDF)
+    sources/context/    taxonomy papers (PDF) and the derived taxonomy_corpus.txt
+    literature/         reading material, not read by any code
+    data/               downloaded DLT-Corpus shards and samples (gitignored, shared by all runs)
+    runs/{run}/         every result of one version of the research
+    paper/tables/       LaTeX tables written by the evaluation scripts
+
+The active run is the environment variable TAXONOMY_RUN, default "v2":
+
+    python -m taxonomy.establishment.is_a                    # reads and writes runs/v2/
+    TAXONOMY_RUN=v1 python -m taxonomy.retrieval.query ...   # works on the frozen v1 results
+
+runs/v1/ holds the results of the first version (git tag v1) and is not meant to be
+rewritten. Only the standard library is used, so the corpus builder can import this
+module without the API SDKs.
+"""
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+RUN = os.environ.get("TAXONOMY_RUN", "v2")
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", RUN):
+    raise SystemExit(f"TAXONOMY_RUN={RUN!r} is not a valid run name (letters, digits, '.', '_', '-')")
+
+RUNS = ROOT / "runs"
+OUTPUT = RUNS / RUN                      # results of the active run
+
+SOURCES = ROOT / "sources"
+LEGAL = SOURCES / "legal"
+CONTEXT = SOURCES / "context"
+CORPUS_FILE = CONTEXT / "taxonomy_corpus.txt"
+
+DATA = ROOT / "data"
+PAPER_TABLES = ROOT / "paper" / "tables"

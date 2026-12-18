@@ -30,23 +30,23 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import DATA
 
-RAW = ROOT / "data" / "dlt_corpus" / "raw"
+RAW = DATA / "dlt_corpus" / "raw"
 KEYWORDS = (r"blockchain|distributed ledger|\bDLT\b|crypto[- ]?(currenc|asset|token)|bitcoin|ethereum|smart contract|"
             r"\btokeni[sz]|stablecoin|\bDeFi\b|decentrali[sz]ed (finance|exchange|application|ledger)|"
             r"consensus (protocol|mechanism|algorithm)|proof[- ]of[- ](work|stake)|\bNFT\b|digital asset|virtual asset|\bledger\b")
-SAMPLE = ROOT / "data" / "dlt_corpus" / "sample.jsonl"
+SAMPLE = DATA / "dlt_corpus" / "sample.jsonl"
 DATASET_SIZE = {"paper": 37440, "patent": 49023}      # DLT-Corpus paper (Hernandez Cruz et al. 2026)
 
 
 def sample_path(k: int) -> Path:
-    return ROOT / "data" / "dlt_corpus" / f"sample_iter{k:02d}.jsonl"
+    return DATA / "dlt_corpus" / f"sample_iter{k:02d}.jsonl"
 
 
 def already_sampled() -> set[str]:
     ids = set()
-    for f in (ROOT / "data" / "dlt_corpus").glob("sample*.jsonl"):
+    for f in (DATA / "dlt_corpus").glob("sample*.jsonl"):
         ids |= {json.loads(l)["id"] for l in f.read_text(encoding="utf-8").split("\n") if l.strip()}
     return ids
 

@@ -19,7 +19,7 @@ Range = tuple[int | str, int | str, str]
 
 END = r"(?!x)x"  # regex that never matches -> run to end of file
 
-# Legal instruments in legal/: (pdf stem, display title, layout_mode, [ranges])
+# Legal instruments in sources/legal/: (pdf stem, display title, layout_mode, [ranges])
 # Display title is 'JURISDICTION | instrument name'.
 SOURCES: list[tuple[str, str, bool, list[Range]]] = [
     ("EU_2023_MiCA Regulation 2023-1114", "EU | Regulation (EU) 2023/1114 Markets in Crypto-Assets (MiCA)", False,
@@ -77,7 +77,7 @@ SOURCES: list[tuple[str, str, bool, list[Range]]] = [
      [(85, 119, "Article 1: Definitions")]),
 ]
 
-# Academic papers in context/: (pdf stem, metadata, [ranges])
+# Academic papers in sources/context/: (pdf stem, metadata, [ranges])
 PAPERS: list[tuple[str, dict[str, str], list[Range]]] = [
     ("Taxonomy of Blockchain Technologies Principles of Identification and Classification",
      {"type": "taxonomy_framework", "title": "Taxonomy of Blockchain Technologies. Principles of Identification and Classification",

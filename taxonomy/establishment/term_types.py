@@ -2,8 +2,8 @@
 
     python -m taxonomy.establishment.term_types [--model claude-haiku-5-5] [--effort high] [--max-tokens 120000] [--thinking]
 
-Writes output/term_types.raw.txt (model text), output/term_types.json (parsed result plus
-run metadata) and output/term_types.verification.json (per-citation check: the cited
+Writes runs/{run}/establishment/term_types.raw.txt (model text), term_types.json (parsed result plus
+run metadata) and term_types.verification.json (per-citation check: the cited
 document and section exist and the quote occurs in that section).
 """
 from __future__ import annotations
@@ -15,10 +15,11 @@ import sys
 import time
 from datetime import datetime, timezone
 
-from taxonomy.llm_context import ROOT, build_request, client, load_corpus
+from taxonomy.llm_context import build_request, client, load_corpus
+from taxonomy.paths import OUTPUT
 from taxonomy.establishment.prompts import TASKS, with_manifest
 
-OUT_DIR = ROOT / "output" / "establishment"
+OUT_DIR = OUTPUT / "establishment"
 RAW_OUT = OUT_DIR / "term_types.raw.txt"
 JSON_OUT = OUT_DIR / "term_types.json"
 VERIFY_OUT = OUT_DIR / "term_types.verification.json"
@@ -147,8 +148,8 @@ def main() -> None:
     ap.add_argument("--effort", default="high", choices=["low", "medium", "high"])
     ap.add_argument("--max-tokens", type=int, default=120000)  # model ceiling is 128K; a full pass is ~60-70K
     ap.add_argument("--thinking", action="store_true", help="enable adaptive thinking (counts toward max-tokens)")
-    ap.add_argument("--verify-only", action="store_true", help="re-verify output/term_types.raw.txt without calling the API")
-    ap.add_argument("--tag", default=None, help="write to output/establishment/repeats/term_types.<tag>.* instead of the main outputs")
+    ap.add_argument("--verify-only", action="store_true", help="re-verify runs/<run>/establishment/term_types.raw.txt without calling the API")
+    ap.add_argument("--tag", default=None, help="write to runs/<run>/establishment/repeats/term_types.<tag>.* instead of the main outputs")
     args = ap.parse_args()
     OUT_DIR.mkdir(exist_ok=True)
     global RAW_OUT, JSON_OUT, VERIFY_OUT

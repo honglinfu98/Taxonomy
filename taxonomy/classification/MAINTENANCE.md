@@ -2,7 +2,7 @@
 
 This document specifies how the taxonomy DAG maintains itself from classified content:
 what is measured, how candidates are discovered and accepted, how versions evolve, and
-what each run costs. Code: `taxonomy/classification/`. Data: `output/evolution/`.
+what each run costs. Code: `taxonomy/classification/`. Data: `runs/{run}/evolution/`.
 
 ## 1. Objects
 
@@ -11,12 +11,12 @@ classification dimension with an id, a question, a category (asset, technology, 
 activity, obligation_or_risk) and a closed list of *values*. The DAG's edges are *is-a*
 relations between term types (child refines parent) with a weight in (0, 1]. v0 is the
 seed: the Part 1 DAG built from the legal and academic corpus (93 term types, 317 values,
-279 edges). It is copied once to `output/evolution/v0/` and never modified. Later
+279 edges). It is copied once to `runs/{run}/evolution/v0/` and never modified. Later
 versions add nodes, edges and values marked `"status": "candidate"`, so seed and
 discovered structure remain distinguishable.
 
 **Iteration k.** One pass over a batch of content with the version in force:
-`sample -> tag -> maintain -> evolve`. Its files live in `output/evolution/iter_{k}/`.
+`sample -> tag -> maintain -> evolve`. Its files live in `runs/{run}/evolution/iter_{k}/`.
 Batches are disjoint (the sampler excludes every previously drawn item).
 
 **Label space.** The DAG itself. Tagging an item with (term type, value) places the item
@@ -104,7 +104,7 @@ unique, at least two values) and written as v{n+1} with candidate edges at weigh
 until Task B re-estimates them. The DAG's prior metrics are recomputed for the new
 version. If nothing was accepted the version is unchanged.
 
-Every iteration appends one entry to `output/evolution/evolution.json` (rendered in
+Every iteration appends one entry to `runs/{run}/evolution/evolution.json` (rendered in
 `evolution.md`): catalogue used, sample, items, tags, objectives from tags and from the
 prior, dormant / collapsed / target counts, candidates and accepted, what was added and
 the resulting node / edge / value counts, and the API cost and time of the iteration.

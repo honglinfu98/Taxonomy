@@ -4,7 +4,7 @@
 
 Collects the usage recorded by every runner (Task A and its repeats, Task B, every tagging
 iteration with discovery and consolidation, the gold annotation, the evaluation runs) and writes
-output/evaluation/billing.{json,md} and paper/tables/billing.tex. Haiku 5.5 prompts over 100K
+runs/{run}/evaluation/billing.{json,md} and paper/tables/billing.tex. Haiku 5.5 prompts over 100K
 tokens (Task A, Task B) are priced at the long-prompt card ($0.50 / $2.50 per MTok, cache read
 0.1x, 1-hour cache write 2x); everything else at the short card. DeepSeek runs (Task B with
 token probabilities) are priced at DeepSeek's peak list rates, which do not depend on prompt length.
@@ -16,9 +16,9 @@ from pathlib import Path
 
 from taxonomy.classification import catalogue as cat
 from taxonomy.evaluation.common import OUT, PAPER_TABLES, PRICES
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT
 
-EST = ROOT / "output" / "establishment"
+EST = OUTPUT / "establishment"
 RQ6_NAMES = ("no_manifest", "no_citations", "no_definitions", "effort_low", "sonnet", "sonnet_medium")
 HAIKU_LONG = {"input": 0.50e-6, "output": 2.50e-6, "cache_read": 0.05e-6, "cache_write": 1.0e-6}
 
@@ -70,7 +70,7 @@ def rows() -> list[dict]:
                 info = r["run_info"]
                 if info.get("usage"):
                     add(f"Evaluation: {sysname} run {r['run']} ({te['gold']['items']} items)", info["model"], info["usage"], info.get("wall_seconds"))
-    base = ROOT / "output" / "baselines"
+    base = OUTPUT / "baselines"
     for name in ("zeroshot", "rag", "raptor", "tnt", "expert_key"):
         f = base / name / "term_types.json"
         if f.exists():
@@ -91,10 +91,10 @@ def rows() -> list[dict]:
         j = json.loads(f.read_text(encoding="utf-8"))
         tag = "RQ6" if j["b"] in RQ6_NAMES or j["a"] in RQ6_NAMES else "RQ5"
         add(f"{tag} judge: {j['a']} vs {j['b']}", j["model"], j["usage"], j.get("wall_seconds"))
-    for f in sorted((ROOT / "output" / "ablations").glob("*/term_types.json")):
+    for f in sorted((OUTPUT / "ablations").glob("*/term_types.json")):
         r = json.loads(f.read_text(encoding="utf-8"))["run"]
         add(f"RQ6 ablation: {r['variant']}", r["model"], r["usage"], r.get("seconds"), True, r.get("description", ""))
-    for f in sorted((ROOT / "output" / "rq7").glob("classify_*.json")):
+    for f in sorted((OUTPUT / "rq7").glob("classify_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         for r in d["runs"]:
             i = r["run_info"]

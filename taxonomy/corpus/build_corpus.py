@@ -4,8 +4,8 @@ Run from the repo root with the venv active (pdftotext from poppler must be on P
 
     python -m taxonomy.corpus.build_corpus
 
-Writes context/taxonomy_corpus.txt: the definitions / glossary sections of every
-PDF in legal/ plus the three papers in context/, as XML-tagged <document> blocks.
+Writes sources/context/taxonomy_corpus.txt: the definitions / glossary sections of every
+PDF in sources/legal/ plus the three papers in sources/context/, as XML-tagged <document> blocks.
 What is taken from each PDF is specified in taxonomy/corpus/sources.py.
 """
 from __future__ import annotations
@@ -16,11 +16,9 @@ from pathlib import Path
 
 from taxonomy.corpus.pdf_text import clean, pdf_to_lines, select
 from taxonomy.corpus.sources import PAPERS, SOURCES
+from taxonomy.paths import CONTEXT, CORPUS_FILE, LEGAL
 
-ROOT = Path(__file__).resolve().parents[2]
-LEGAL = ROOT / "legal"
-CONTEXT = ROOT / "context"
-CORPUS_OUT = CONTEXT / "taxonomy_corpus.txt"
+CORPUS_OUT = CORPUS_FILE
 
 PREAMBLE = (
     '<context_corpus purpose="source material for extracting cryptocurrency / DLT term types for a taxonomy">\n'

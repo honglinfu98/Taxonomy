@@ -4,7 +4,7 @@
     python -m taxonomy.evaluation.gold annotate [--model claude-opus-5-5] [--passes 2] [--version N] [--workers 4] [--limit M]
 
 select: draws size/2 papers and size/2 patents from the sampled DLT-Corpus items (stratified,
-seeded), writes output/evaluation/gold_items.jsonl with the texts. These ids are excluded from
+seeded), writes runs/{run}/evaluation/gold_items.jsonl with the texts. These ids are excluded from
 the supervised baseline's training data.
 
 annotate: a stronger model (default Opus 5.5, effort high, adaptive thinking) tags every gold item

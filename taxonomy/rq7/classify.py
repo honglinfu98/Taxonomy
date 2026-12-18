@@ -11,8 +11,8 @@ Systems:
          a second call sees only those tags, rendered with their definitions, and the category
          list, never the description (the ontology as the only evidence)
 
-Writes output/rq7/pred_<system>_run<r>.jsonl (and tags_run<r>.jsonl for the tagger stage) and
-output/rq7/classify_<system>.json with per-run metrics and usage.
+Writes runs/{run}/rq7/pred_<system>_run<r>.jsonl (and tags_run<r>.jsonl for the tagger stage) and
+runs/{run}/rq7/classify_<system>.json with per-run metrics and usage.
 """
 from __future__ import annotations
 

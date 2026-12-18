@@ -1,6 +1,6 @@
 """Agreement between two Task A runs (same prompt, same or different model).
 
-    python -m taxonomy.establishment.agreement output/establishment/term_types.json output/establishment/repeats/term_types.haiku_run2.json
+    python -m taxonomy.establishment.agreement runs/{run}/establishment/term_types.json runs/{run}/establishment/repeats/term_types.haiku_run2.json
 
 Term types are matched greedily, within the same category first, by the similarity of their
 name + question (difflib ratio on normalised text; threshold 0.55) and alias overlap; values of

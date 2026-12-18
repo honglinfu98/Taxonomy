@@ -2,8 +2,8 @@
 
 From the legal and academic PDFs to a term-type ontology with weighted is-a edges.
 Code: `taxonomy/corpus/` (corpus construction) and `taxonomy/establishment/` (Tasks A
-and B, metrics, dashboard). Outputs: `context/taxonomy_corpus.txt` and
-`output/establishment/`.
+and B, metrics, dashboard). Outputs: `sources/context/taxonomy_corpus.txt` and
+`runs/{run}/establishment/`.
 
 ```bash
 . venv/bin/activate
@@ -20,15 +20,15 @@ which `llm_context` loads automatically.
 
 ## Inputs
 
-- `legal/*.pdf` – 21 statutes, regulations and standard-setter documents
+- `sources/legal/*.pdf` – 21 statutes, regulations and standard-setter documents
   (EU, UK, US, FATF, Basel, FSB, IOSCO, UN, Council of Europe).
-- `context/*.pdf` – three papers: Tasca & Tessone (2018) blockchain taxonomy,
+- `sources/context/*.pdf` – three papers: Tasca & Tessone (2018) blockchain taxonomy,
   Zhang, Ibañez & Xu (2026) crypto-asset taxonomy, Hernandez Cruz et al. (2026)
   DLT-Corpus.
 
 ## Output
 
-`context/taxonomy_corpus.txt` is the single derived artefact and the file to send
+`sources/context/taxonomy_corpus.txt` is the single derived artefact and the file to send
 to the API: the definitions articles, glossaries, classification criteria and
 business-model sections of every legal PDF, plus the three papers (reference
 lists removed), as XML-tagged `<document index=… type=… jurisdiction=… title=…
@@ -43,10 +43,10 @@ year=…>` blocks, each split into `<section label=…>` blocks. ~98K words, abo
 | `corpus/pdf_text.py` | `pdftotext` wrapper, range selection, footer / line-number noise removal. |
 | `corpus/build_corpus.py` | Entry point. Extracts everything and writes the corpus. |
 | `establishment/prompts.py` | System instructions (stable, before the cached corpus) and per-task user prompts. `TASKS["A"]` is term type generation. |
-| `establishment/dashboard.py` + `dashboard_template.html` | `python -m taxonomy.establishment.dashboard` embeds `output/establishment/is_a.json` into `output/establishment/is_a_dashboard.html`: an interactive DAG viewer with a threshold slider that reruns the consolidation in the browser. Rebuild after any Task B run. |
+| `establishment/dashboard.py` + `dashboard_template.html` | `python -m taxonomy.establishment.dashboard` embeds `runs/{run}/establishment/is_a.json` into `runs/{run}/establishment/is_a_dashboard.html`: an interactive DAG viewer with a threshold slider that reruns the consolidation in the browser. Rebuild after any Task B run. |
 | `establishment/dag_metrics.py` | Information gain, reach-a-leaf AUC and effective-leaf metrics on the DAG, overall / per category / across thresholds. |
-| `establishment/is_a.py` | Task B runner: `python -m taxonomy.establishment.is_a` asks, per term type, for a probability distribution over is-a parents in its category; verifies citations; writes `output/establishment/is_a*.{json,csv,md}`. |
-| `establishment/term_types.py` | Task A runner: `python -m taxonomy.establishment.term_types` streams the answer, parses the JSON, verifies every `[doc, section, quote]` citation against the corpus, writes `output/establishment/term_types*.json`. |
+| `establishment/is_a.py` | Task B runner: `python -m taxonomy.establishment.is_a` asks, per term type, for a probability distribution over is-a parents in its category; verifies citations; writes `runs/{run}/establishment/is_a*.{json,csv,md}`. |
+| `establishment/term_types.py` | Task A runner: `python -m taxonomy.establishment.term_types` streams the answer, parses the JSON, verifies every `[doc, section, quote]` citation against the corpus, writes `runs/{run}/establishment/term_types*.json`. |
 | `../llm_context.py` | `client()` returns an `anthropic.Anthropic` using the key from `.env`; `build_request(instructions, user_prompt)` returns kwargs for `messages.create`, placing the corpus in the system prompt behind a 1-hour prompt-cache breakpoint (default model `claude-haiku-5-5`). |
 
 ## Calling the API
@@ -105,7 +105,7 @@ later work (Part 3).
 
 ```bash
 python -m taxonomy.establishment.is_a --dry-run                 # print the first prompt; no API call
-python -m taxonomy.establishment.is_a --only asset --limit 3 --out-dir output/establishment/smoke   # smoke test
+python -m taxonomy.establishment.is_a --only asset --limit 3 --out-dir runs/{run}/establishment/smoke   # smoke test
 python -m taxonomy.establishment.is_a                           # all 93 children x 5 orders, DeepSeek token probabilities
 python -m taxonomy.establishment.is_a --provider anthropic      # the verbalised Haiku 5.5 run of 2026-10-26
 ```
@@ -115,7 +115,7 @@ Flags: `--provider` (`deepseek`, the default, or `anthropic`), `--model` (defaul
 default 6), `--orders` (DeepSeek: option orders averaged per child, default 5), `--min-p`
 (DeepSeek: drop options below this probability, default 0.01), `--temperature` (default 1.0),
 `--top-logprobs` (default 20, the API maximum), `--seed`, `--workers`, `--only <categories>`,
-`--limit N`, `--out-dir` (write somewhere other than `output/establishment`), `--dry-run`,
+`--limit N`, `--out-dir` (write somewhere other than `runs/{run}/establishment`), `--dry-run`,
 `--effort` (Anthropic only). The DeepSeek path needs `DEEPSEEK_API_KEY` in `.env`; it uses
 only the standard library (`taxonomy/llm_deepseek.py`).
 
@@ -181,7 +181,7 @@ below 0.4 leaves 64 edges and 30 roots. The model's weights are coarse (top valu
 
 ## Reviewing the DAG
 
-`python -m taxonomy.establishment.radial_dashboard` writes `output/establishment/is_a_radial.html`:
+`python -m taxonomy.establishment.radial_dashboard` writes `runs/{run}/establishment/is_a_radial.html`:
 the current DAG as a radial tree, with DLT at the centre linked to the five categories, each
 category's root term types on the next ring, term types with children on the ring of their depth
 under their primary parent, and every leaf on the outer ring. All DAG edges are drawn and weighted,
@@ -189,9 +189,9 @@ primary parents solid and extra parents dashed. Names are placed without overlap
 on hover; the page has a category highlight, a display weight, zoom, the DAG figures, a detail panel
 and a table of every edge. `--run` takes another `is_a.json`.
 
-`python -m taxonomy.establishment.compare_dashboard` writes `output/establishment/is_a_compare.html`
+`python -m taxonomy.establishment.compare_dashboard` writes `runs/{run}/establishment/is_a_compare.html`
 (published copy: https://claude.ai/artifact/VQ8T25tHoaZnc3y4ko8qa5): the current Task B run
-against the verbalised Haiku 5.5 run of 2026-10-26, kept in `output/establishment/repeats/is_a.haiku.json`.
+against the verbalised Haiku 5.5 run of 2026-10-26, kept in `runs/{run}/establishment/repeats/is_a.haiku.json`.
 It replays `consolidate()` and `dag_metrics` for both runs, with one category filter and one
 display weight for every section: the two runs' metrics side by side, the best-parent weight per
 term type, every edge's weight in one run against the other, four metrics across the display
@@ -199,7 +199,7 @@ weight, either DAG with a detail panel that shows a term type's distribution in 
 each term type's primary parent in both. `--current` and `--baseline` take other `is_a.json` files.
 
 
-`python -m taxonomy.establishment.dashboard` writes `output/establishment/is_a_dashboard.html` (published copy:
+`python -m taxonomy.establishment.dashboard` writes `runs/{run}/establishment/is_a_dashboard.html` (published copy:
 https://claude.ai/artifact/4fCD72T7CAUmyLzjmcpFne). It carries every distribution and
 replays `consolidate()` and `dag_metrics` in JavaScript. All edges are drawn (width and
 opacity follow the weight); a display-only slider hides edges below a weight, swept

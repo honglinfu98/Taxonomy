@@ -13,6 +13,7 @@ from html import escape
 
 from taxonomy.classification import catalogue as cat
 from taxonomy.establishment.is_a import CATEGORIES
+from taxonomy.paths import ROOT
 
 CAT_LABEL = {
     "asset": "Assets",
@@ -384,7 +385,7 @@ outline marks a term type discovered during maintenance.</p>
 <div class="tablewrap"><table id="tbl">
 <thead><tr><th>Term type</th><th>Category</th><th class="num">Depth</th><th>Strongest parent (weight)</th><th class="num">Parents</th><th class="num">Children</th><th class="num">Values</th><th>Origin</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<p class="hint">Depth counts rings from the category root along the strongest-parent path; the paper's maximum depth of {ov["max_depth"]} follows every edge. Source: output/evolution/v{version}/dag.json and term_types.json, created {escape(meta["created"][:10])}.</p>
+<p class="hint">Depth counts rings from the category root along the strongest-parent path; the paper's maximum depth of {ov["max_depth"]} follows every edge. Source: {cat.version_dir(version).relative_to(ROOT)}/dag.json and term_types.json, created {escape(meta["created"][:10])}.</p>
 </main>
 <div id="tip" role="tooltip"></div>
 <script>

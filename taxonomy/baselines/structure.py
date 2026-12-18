@@ -6,7 +6,7 @@ Runs Task B exactly as taxonomy.establishment.is_a does, through its run_task_b 
 the catalogue as a second cached block, per term type over the candidates of its category; by
 default DeepSeek token probabilities averaged over five option orders, or with --provider
 anthropic the verbalised Haiku prompt), consolidates the acyclic DAG and computes the same metrics (bits per descent, reach-a-leaf AUC, effective leaves). Writes
-output/baselines/<name>/dag.json in the evolution dag.json shape. Task B is corpus-grounded for
+runs/{run}/baselines/<name>/dag.json in the evolution dag.json shape. Task B is corpus-grounded for
 every catalogue, including the zero-shot and TnT-LLM ones that were built without it: the
 comparison is of the Task A stage, with the hierarchy stage held fixed.
 """

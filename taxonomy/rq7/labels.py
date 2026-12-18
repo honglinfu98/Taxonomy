@@ -6,8 +6,8 @@ CoinGecko attaches many categories that are not classification dimensions of the
 (ecosystem membership, index constituents, investor portfolios, launchpads, exchange listings).
 Those are excluded by name pattern (EXCLUDE); of the rest, categories carried by at least
 --min-count items are kept as the label space. Items with no retained category are kept with an
-empty gold set (a correct classifier predicts nothing for them). Writes output/rq7/items.jsonl
-(tagger item shape: id, source, title, text, year, gold) and output/rq7/labels.json.
+empty gold set (a correct classifier predicts nothing for them). Writes runs/{run}/rq7/items.jsonl
+(tagger item shape: id, source, title, text, year, gold) and runs/{run}/rq7/labels.json.
 """
 from __future__ import annotations
 

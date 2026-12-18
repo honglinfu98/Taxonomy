@@ -7,10 +7,10 @@ import statistics
 import time
 from pathlib import Path
 
-from taxonomy.llm_context import ROOT, build_request
+from taxonomy.llm_context import build_request
+from taxonomy.paths import OUTPUT, PAPER_TABLES  # noqa: F401  (PAPER_TABLES is re-exported)
 
-OUT = ROOT / "output" / "evaluation"
-PAPER_TABLES = ROOT / "paper" / "tables"
+OUT = OUTPUT / "evaluation"
 GOLD_ITEMS = OUT / "gold_items.jsonl"
 GOLD = OUT / "gold.jsonl"
 

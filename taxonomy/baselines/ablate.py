@@ -12,7 +12,7 @@ Variants:
                   instructions, so the model works from the words "term type" alone
   effort_low      the full prompt at effort low instead of high
 
-Writes output/ablations/<variant>/term_types.{json,verification.json} and term_types.raw.txt in
+Writes runs/{run}/ablations/<variant>/term_types.{json,verification.json} and term_types.raw.txt in
 the Task A shape, priced at the long-prompt card. `rq6.py` scores the rows.
 """
 from __future__ import annotations
@@ -28,9 +28,10 @@ from taxonomy.establishment.prompts import TASKS, with_manifest
 from taxonomy.establishment.term_types import extract_json, manifest, parse_corpus, verify
 from taxonomy.evaluation.billing import price
 from taxonomy.evaluation.common import NO_DISABLE
-from taxonomy.llm_context import ROOT, build_request, client, load_corpus
+from taxonomy.llm_context import build_request, client, load_corpus
+from taxonomy.paths import OUTPUT
 
-OUT = ROOT / "output" / "ablations"
+OUT = OUTPUT / "ablations"
 
 VARIANTS = {
     "no_manifest": "task prompt without the manifest of section labels",

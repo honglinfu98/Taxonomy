@@ -1,10 +1,10 @@
-"""Build the run-comparison dashboard: output/establishment/is_a_compare.html.
+"""Build the run-comparison dashboard: runs/{run}/establishment/is_a_compare.html.
 
     python -m taxonomy.establishment.compare_dashboard [--current PATH] [--baseline PATH]
 
 Puts two Task B runs over the same Task A catalogue on one self-contained page: by default the
-current run (output/establishment/is_a.json, DeepSeek token probabilities) and the Haiku 5.5 run
-of 2026-10-26 that wrote its probabilities (output/establishment/repeats/is_a.haiku.json, saved
+current run (runs/{run}/establishment/is_a.json, DeepSeek token probabilities) and the Haiku 5.5 run
+of 2026-10-26 that wrote its probabilities (runs/{run}/establishment/repeats/is_a.haiku.json, saved
 from git). The page re-runs is_a.consolidate() and dag_metrics in the browser for both runs,
 compares their metrics at any display weight and per category, charts their weights against each
 other, lists every term type's primary parent in both, and draws either DAG with a detail panel
@@ -19,10 +19,10 @@ from pathlib import Path
 from taxonomy.establishment.is_a import JSON_OUT as IS_A_JSON
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON
 from taxonomy.evaluation.billing import price
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT, ROOT
 
-HTML_OUT = ROOT / "output" / "establishment" / "is_a_compare.html"
-BASELINE_JSON = ROOT / "output" / "establishment" / "repeats" / "is_a.haiku.json"
+HTML_OUT = OUTPUT / "establishment" / "is_a_compare.html"
+BASELINE_JSON = OUTPUT / "establishment" / "repeats" / "is_a.haiku.json"
 TEMPLATE = Path(__file__).with_name("compare_template.html")
 
 

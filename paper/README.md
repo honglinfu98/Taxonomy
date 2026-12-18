@@ -18,7 +18,7 @@ paper/
 │   ├── 6_discussion.tex     limitations, ethics, reproducibility
 │   ├── 7_conclusion.tex     ends with \balance
 │   └── 8_appendix.tex       optional; after references
-├── references.bib      seeded from literature review/ and legal/ (TODO verify flags)
+├── references.bib      seeded from literature/review/ and sources/legal/ (TODO verify flags)
 ├── figures/            PDF/PNG figures (\graphicspath set)
 ├── tables/             optional standalone table .tex files to \input
 ├── scripts/check_pages.sh

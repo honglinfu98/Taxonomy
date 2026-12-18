@@ -3,8 +3,8 @@
     python -m taxonomy.retrieval.index [--version N] [--iters 1 2 ...]
 
 Reads the catalogue version (default: latest) and every iteration's tags.jsonl under
-output/evolution/, joins the item metadata from the sample files, and writes
-output/retrieval/index.pkl plus index_summary.{json,md}.
+runs/{run}/evolution/, joins the item metadata from the sample files, and writes
+runs/{run}/retrieval/index.pkl plus index_summary.{json,md}.
 
 Postings (items are numbered 0..N-1; a posting is an int bitset):
   direct[y]        items tagged directly at node y (any value)
@@ -25,10 +25,10 @@ from pathlib import Path
 
 from taxonomy.classification import catalogue as cat
 from taxonomy.classification.sample import sample_path
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT, ROOT
 from taxonomy.retrieval.graph import TaxonomyGraph, iter_bits, popcount
 
-OUT = ROOT / "output" / "retrieval"
+OUT = OUTPUT / "retrieval"
 INDEX = OUT / "index.pkl"
 SUMMARY = OUT / "index_summary.json"
 SUMMARY_MD = OUT / "index_summary.md"
@@ -95,7 +95,12 @@ class Index:
         ref = self.items[i].get("text_ref")
         if not ref:
             return ""
-        with open(ref[0], "rb") as f:
+        path = Path(ref[0])
+        if not path.is_absolute():
+            path = ROOT / path
+        elif not path.exists() and "data" in path.parts:      # index built before the repo was moved
+            path = ROOT.joinpath(*path.parts[path.parts.index("data"):])
+        with open(path, "rb") as f:
             f.seek(ref[1])
             return json.loads(f.readline().decode("utf-8")).get("text", "")
 
@@ -123,7 +128,7 @@ def scan_sample(k: int) -> dict[str, tuple[dict, tuple[str, int]]]:
         for line in f:
             r = json.loads(line.decode("utf-8"))
             out[r["id"]] = ({"id": r["id"], "source": r.get("source"), "title": r.get("title"), "year": r.get("year"),
-                             "meta": r.get("meta") or {}, "words": len((r.get("text") or "").split())}, (str(p), off))
+                             "meta": r.get("meta") or {}, "words": len((r.get("text") or "").split())}, (str(p.relative_to(ROOT)), off))
             off += len(line)
     return out
 

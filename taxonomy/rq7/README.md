@@ -4,7 +4,7 @@ The parked question assumed a dataset of token descriptions from the Web. This d
 collects one and runs the comparison. Everything here is Haiku 5.5 with catalogue v6
 (132 term types, 320 is-a edges, the version the gold set was adjudicated against).
 
-## Data (`collect.py`, `labels.py` -> `output/rq7/`)
+## Data (`collect.py`, `labels.py` -> `runs/{run}/rq7/`)
 
 - `coins.jsonl`: the top 500 coins by market cap on CoinGecko (public API, no key, 2026-10-28)
   with the English description the project or the site published, the site's category tags,
@@ -40,7 +40,7 @@ python -m taxonomy.rq7.collect --sleep 12 --pages 2     # ~100 min at the public
 python -m taxonomy.rq7.labels
 python -m taxonomy.rq7.classify text onto tags --runs 3
 python -m taxonomy.rq7.supervised
-python -m taxonomy.rq7.report                            # output/rq7/rq7.{json,md}, failure_cases.md, paper/tables/rq7.tex
+python -m taxonomy.rq7.report                            # runs/{run}/rq7/rq7.{json,md}, failure_cases.md, paper/tables/rq7.tex
 ```
 
 ## Results (2026-10-28)

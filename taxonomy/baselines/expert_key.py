@@ -6,7 +6,7 @@ corpus (doc 1, Tasca & Tessone; doc 2, Zhang, Ibanez & Xu), extracted with verif
 Each paper is shown alone, in full, and the model lists the dimensions THE PAPER ITSELF proposes
 as part of its taxonomy (not those it reviews from prior work), each with its question, its
 values and one verbatim quote; quotes are verified against the section with the Task A
-verifier and dimensions whose quote fails are dropped. Writes output/baselines/expert_key/.
+verifier and dimensions whose quote fails are dropped. Writes runs/{run}/baselines/expert_key/.
 
 Caveat, stated wherever the key is used: both papers are inside the corpus every corpus-based
 catalogue was generated from, so coverage of this key is contaminated for those catalogues (it

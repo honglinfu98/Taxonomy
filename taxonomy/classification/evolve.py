@@ -3,7 +3,7 @@ and append the iteration to the evolution log.
 
     python -m taxonomy.classification.evolve [--iter K] [--dry-run]
 
-Reads output/evolution/iter_K/maintenance.json (accepted candidates) and tags_summary.json
+Reads runs/{run}/evolution/iter_K/maintenance.json (accepted candidates) and tags_summary.json
 (items, cost, time), asks the model once to merge duplicate candidates across nodes and to
 place each new term type under the existing node(s) it refines, validates the answer
 (parents must exist, ids unique, values non-empty), and writes v{N+1} where N is the

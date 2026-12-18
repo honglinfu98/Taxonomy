@@ -1,4 +1,4 @@
-"""Build the radial DAG dashboard: output/establishment/is_a_radial.html.
+"""Build the radial DAG dashboard: runs/{run}/establishment/is_a_radial.html.
 
     python -m taxonomy.establishment.radial_dashboard [--run PATH] [--out PATH]
 
@@ -17,9 +17,9 @@ from pathlib import Path
 
 from taxonomy.establishment.is_a import JSON_OUT as IS_A_JSON
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT, ROOT
 
-HTML_OUT = ROOT / "output" / "establishment" / "is_a_radial.html"
+HTML_OUT = OUTPUT / "establishment" / "is_a_radial.html"
 TEMPLATE = Path(__file__).with_name("radial_template.html")
 
 

@@ -28,14 +28,14 @@ a DLT term; about 40% of papers and 49% of patents pass.
 
 ```bash
 python -m taxonomy.classification.sample --iter 2 --fraction 0.1   # disjoint batch -> data/dlt_corpus/sample_iter02.jsonl
-python -m taxonomy.classification.tag --iter 2                     # Task C with the latest catalogue -> output/evolution/iter_02/
+python -m taxonomy.classification.tag --iter 2                     # Task C with the latest catalogue -> runs/{run}/evolution/iter_02/
 python -m taxonomy.classification.maintain --iter 2                # label space, objectives, discovery (Task E)
 python -m taxonomy.classification.evolve --iter 2                  # consolidate accepted candidates -> next version, log
 ```
 
 The mechanism is specified in **`MAINTENANCE.md`** (objects, measurements, acceptance
 rule, evolution, cost accounting, parameters, limitations). Versions, iterations and the
-evolution log live in `output/evolution/` (`v0/` is the Part 1 seed, never modified).
+evolution log live in `runs/{run}/evolution/` (`v0/` is the Part 1 seed, never modified).
 
 | File | Role |
 |---|---|
@@ -125,7 +125,7 @@ device-identity value) under the identity layer, ledger partitioning topology un
 data structure, ledger purpose under recording, and two application-domain dimensions
 under the smart-contract nodes that the consolidation step should have merged (see
 `MAINTENANCE.md`, limitations). Rejected candidates mostly had 2-4 supporting items,
-below `--min-items` on a 300-item batch. Full log: `output/evolution/evolution.md`.
+below `--min-items` on a 300-item batch. Full log: `runs/{run}/evolution/evolution.md`.
 
 ### Iteration 2 (10% of the DLT-Corpus, 8,646 items on v1)
 
@@ -162,7 +162,7 @@ but discovery shows at most 40 residual items, so against residual pools of thou
 candidate could clear the threshold (10 accepted of 76 on the first pass). Support is
 now extrapolated from the shown sample to the whole residual; the rerun accepted 21 of 81.
 
-Full per-iteration log with costs: `output/evolution/evolution.md`.
+Full per-iteration log with costs: `runs/{run}/evolution/evolution.md`.
 
 ## Next
 
@@ -197,9 +197,9 @@ After the pilot and the 10% batch, iterations 3 to 6 processed the remaining on-
 0.77 and effective leaves per node drifted down from 0.21 to 0.18 as nodes were added faster
 than the content spread over them. Candidates proposed per iteration rose (87, 106, 127) while
 acceptances stayed between 17 and 24. Per-version structure, per-iteration objectives and the
-later usage of every discovered term type: `output/evolution/evolution_track.md`; dashboard
+later usage of every discovered term type: `runs/{run}/evolution/evolution_track.md`; dashboard
 `python -m taxonomy.classification.evolution_dashboard` (published at
 https://claude.ai/artifact/Q6EXEjugt2w64dsTo6a5yS).
 The final DAG itself, as a radial graph around a DLT hub joined to the five category roots, with
 per-category metrics and a node table: `python -m taxonomy.classification.dag_dashboard`
-(`output/evolution/dag_dashboard.html`).
+(`runs/{run}/evolution/dag_dashboard.html`).

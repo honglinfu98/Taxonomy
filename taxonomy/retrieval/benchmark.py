@@ -13,7 +13,7 @@ at each step is offered the facets (child subtrees or value splits) of every nod
 items carry tags on; the engine orders them by expected narrowing (bits), the user picks the
 option containing the target. Steps and bits
 resolved until the result set has at most k items are compared with picking facets at random.
-Writes output/retrieval/benchmark.{json,md}.
+Writes runs/{run}/retrieval/benchmark.{json,md}.
 """
 from __future__ import annotations
 

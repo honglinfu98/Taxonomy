@@ -1,4 +1,4 @@
-"""Helpers for sending context/taxonomy_corpus.txt to the Claude API.
+"""Helpers for sending sources/context/taxonomy_corpus.txt to the Claude API.
 
     from taxonomy.llm_context import build_request, client
 
@@ -17,12 +17,11 @@ ANTHROPIC_API_KEY is read from the repo-root .env (gitignored; see .env.example)
 from __future__ import annotations
 
 import os
-from pathlib import Path
 
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parents[1]
-CORPUS_FILE = ROOT / "context" / "taxonomy_corpus.txt"
+from taxonomy.paths import CORPUS_FILE, ROOT  # noqa: F401  (re-exported)
+
 DEFAULT_MODEL = "claude-haiku-5-5"
 
 load_dotenv(ROOT / ".env")

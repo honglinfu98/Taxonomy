@@ -2,7 +2,7 @@
 
 70 PDFs, one BibTeX entry each in `candidates.bib` (keys match the `file:` note).
 The 35 WWW exemplars live in `../WWW/`; the paper's current bibliography is in
-`../paper/references.bib` (22 academic entries plus the regulatory instruments).
+`../../paper/references.bib` (22 academic entries plus the regulatory instruments).
 Together with the entries already cited, this folder gives around 90 academic
 candidates; pick about 30 of them to reach the target of roughly 50 references
 in the main text.

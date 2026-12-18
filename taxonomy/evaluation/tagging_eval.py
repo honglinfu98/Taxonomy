@@ -13,7 +13,7 @@ Systems:
               10% of the training items (not on gold). Runs differ by seed (split and solver).
 
 LLM runs differ by sampling (temperature 1). Every run's predictions are saved to
-output/evaluation/pred_{system}_run{r}.jsonl so the retrieval evaluation can reuse them.
+runs/{run}/evaluation/pred_{system}_run{r}.jsonl so the retrieval evaluation can reuse them.
 Writes tagging_eval.{json,md} and paper/tables/eval_tagging.tex.
 """
 from __future__ import annotations

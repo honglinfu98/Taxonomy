@@ -2,7 +2,7 @@
 
     python -m taxonomy.classification.maintain [--iter K] [--min-items 5] [--min-residual 0.3] [--no-discover]
 
-Reads iteration K's tags (output/evolution/iter_K/tags.jsonl; default: latest iteration) and
+Reads iteration K's tags (runs/{run}/evolution/iter_K/tags.jsonl; default: latest iteration) and
 the catalogue version that iteration was tagged with
 and treats the DAG as the label space: every item sits on the term-type nodes it was tagged
 with, and on their is-a ancestors (closure). From the item sets it computes, per node,
@@ -30,7 +30,7 @@ them is extrapolated to the whole residual; a candidate is scored by the branchi
 increase that estimated support would bring at the node and accepted when it clears
 --min-gain bits with >= --min-items supporting items among those shown.
 
-Outputs (output/evolution/iter_K/): maintenance.json, maintenance.md. Accepted candidates
+Outputs (runs/{run}/evolution/iter_K/): maintenance.json, maintenance.md. Accepted candidates
 are consolidated into the next catalogue version by evolve.py; no version is modified here.
 """
 from __future__ import annotations

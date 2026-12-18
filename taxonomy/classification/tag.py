@@ -2,8 +2,8 @@
 
     python -m taxonomy.classification.tag [--version N] [--iter K] [--sample path] [--limit N] [--workers 6]
 
-Uses catalogue version N (default: latest in output/evolution/) and writes to
-output/evolution/iter_K/ (default: next iteration). The sample defaults to
+Uses catalogue version N (default: latest in runs/{run}/evolution/) and writes to
+runs/{run}/evolution/iter_K/ (default: next iteration). The sample defaults to
 data/dlt_corpus/sample_iter{K}.jsonl, falling back to sample.jsonl.
 
 Context per request = TAGGER_INSTRUCTIONS + one cached catalogue block (every term type with
@@ -16,7 +16,7 @@ for Part 3). The runner validates term-type ids and value codes against the cata
 (accepting exact labels and close fuzzy matches), checks that each evidence span occurs in
 the item, and adds the is-a ancestors implied by each tagged term type.
 
-Outputs (output/evolution/iter_K/):
+Outputs (runs/{run}/evolution/iter_K/):
   tags.jsonl            one line per item: validated tags, implied ancestors, novel proposals
   tags_summary.json     tag counts per (term type, value), coverage per term type, API cost
                         and time (per-request latency mean/p50/p95, wall time)

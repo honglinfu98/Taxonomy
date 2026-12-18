@@ -2,8 +2,8 @@
 
     python -m taxonomy.classification.track
 
-Reads every catalogue version in output/evolution/ and the evolution log and writes
-output/evolution/evolution_track.{json,md}: per version the structure (nodes, edges, values,
+Reads every catalogue version in runs/{run}/evolution/ and the evolution log and writes
+runs/{run}/evolution/evolution_track.{json,md}: per version the structure (nodes, edges, values,
 candidates, roots, leaves, depth, prior objectives), per iteration the content-driven
 objectives, discovery counts, cost and time, and the lineage of every discovered term type
 (iteration, parent, items tagged on it in later iterations).

@@ -1,6 +1,6 @@
 """Versioned catalogue (term types + DAG) and the evolution log.
 
-output/evolution/
+runs/{run}/evolution/
   v0/                 the seed: Part 1's term_types.json and taxonomy_dag.json, copied once
   v1/, v2/, ...       catalogue after each accepted evolution step (evolve.py)
   iter_01/, ...       one folder per classification iteration: sample used, tags, summary,
@@ -23,9 +23,9 @@ from pathlib import Path
 from taxonomy.establishment.dag_metrics import dag_metrics
 from taxonomy.establishment.is_a import CATEGORIES, DAG_OUT as SEED_DAG
 from taxonomy.establishment.term_types import JSON_OUT as SEED_TERM_TYPES
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT, ROOT
 
-EVOL = ROOT / "output" / "evolution"
+EVOL = OUTPUT / "evolution"
 LOG = EVOL / "evolution.json"
 LOG_MD = EVOL / "evolution.md"
 

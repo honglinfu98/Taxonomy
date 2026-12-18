@@ -3,7 +3,7 @@
 What WWW reviewers expect from a taxonomy paper: tagging accuracy as Micro-F1 and Macro-F1 on a
 held-out gold set against a zero-shot LLM baseline and a supervised baseline, over three or more
 runs with standard deviation; retrieval as P@k and NDCG@k on judged queries beside latency.
-Code: `taxonomy/evaluation/`. Outputs: `output/evaluation/` and `paper/tables/eval_*.tex`.
+Code: `taxonomy/evaluation/`. Outputs: `runs/{run}/evaluation/` and `paper/tables/eval_*.tex`.
 
 ```bash
 python -m taxonomy.evaluation.gold select --size 300 --seed 11          # held-out items (150 papers, 150 patents)
@@ -48,7 +48,7 @@ path strength ranking); boolean match on the `flat` tags without closure; the su
 through the DAG index; BM25 over title and text with the query rendered as the term type name,
 question and value labels. Metrics: P@5, P@10, R@10, NDCG@10 (graded), MAP, NDCG@10 per query
 kind, mean latency per query. Mean ± sd over the tag runs. Full-index latency (8,205 items) is
-in `output/retrieval/benchmark.md`.
+in `runs/{run}/retrieval/benchmark.md`.
 
 ## 4. Outputs
 
@@ -85,10 +85,10 @@ classifier matches the LLMs on micro-F1 but halves macro-F1: it learns the frequ
 
 The hierarchy is what retrieval gains from the DAG: with the same tags, is-a closure lifts node
 queries from 0.42 to 0.72 NDCG@10 and P@10 from 0.32 to 0.41 at a tenth of the latency; every
-tag-based index beats BM25 over the text. Full tables: `output/evaluation/tagging_eval.md`,
+tag-based index beats BM25 over the text. Full tables: `runs/{run}/evaluation/tagging_eval.md`,
 `retrieval_eval.md`; billing for every stage: `billing.md` ($60.7 for everything recorded).
 
-Task A repeats (`output/establishment/repeats/`, `taxonomy/establishment/agreement.py`): a second
+Task A repeats (`runs/{run}/establishment/repeats/`, `taxonomy/establishment/agreement.py`): a second
 Haiku run gives 76 term types and agreement F1 0.51 with run 1 (43 matched, value Jaccard 0.32);
 Sonnet 5.5 at effort high is truncated at the 127K output ceiling (72 types, F1 0.55), at medium
 complete with 54 types (F1 0.40). The matcher is lexical (name + question), so these are lower

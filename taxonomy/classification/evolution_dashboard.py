@@ -1,4 +1,4 @@
-"""Render the DAG evolution (output/evolution/evolution_track.json) as a self-contained HTML page
+"""Render the DAG evolution (runs/{run}/evolution/evolution_track.json) as a self-contained HTML page
 with inline SVG charts: structure per version, content-driven objectives per iteration, and the
 later usage of discovered term types.
 

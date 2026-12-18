@@ -3,7 +3,7 @@
 Part 1 established the taxonomy DAG, Part 2 tagged content onto its nodes and let the DAG
 grow from the content. Part 3 turns the tagged content into an index on the DAG and retrieves
 it with graph operations instead of flat text search. Code: `taxonomy/retrieval/`. Data:
-`output/retrieval/`.
+`runs/{run}/retrieval/`.
 
 ```bash
 python -m taxonomy.retrieval.index                       # build index.pkl from every tagged iteration (0.2 s)
@@ -16,7 +16,7 @@ python -m taxonomy.retrieval.benchmark                   # latency vs flat scans
 
 ## 1. The index (`index.py`)
 
-Items are the DLT-Corpus texts tagged in Part 2 (every `output/evolution/iter_*/tags.jsonl`,
+Items are the DLT-Corpus texts tagged in Part 2 (every `runs/{run}/evolution/iter_*/tags.jsonl`,
 off-topic and untagged items skipped), placed on the latest catalogue version. Items are
 numbered 0..N-1 and every posting list is a Python int bitset (bit i = item i), so set
 algebra on postings is one integer operation.
@@ -78,7 +78,7 @@ a, confidence(d) x s(d, a) x IC(a); cosine similarity over the items that share 
 request's tokens with node names, questions, aliases and value labels); `--llm` asks the
 model for the query string with the catalogue as a cached system block instead.
 
-## 4. Benchmark (`benchmark.py`, `output/retrieval/benchmark.md`)
+## 4. Benchmark (`benchmark.py`, `runs/{run}/retrieval/benchmark.md`)
 
 Latency per query on one core, index on v6 (33,581 items, 149,256 tags, 132 nodes), all
 results checked identical to the flat scans:

@@ -3,7 +3,7 @@
     python -m taxonomy.rq7.collect [--pages 3] [--per-page 250] [--sleep 3]
 
 Top coins by market cap (pages of /coins/markets), then /coins/{id} for the English description,
-the categories, and the homepage. Appends to output/rq7/coins.jsonl and skips ids already
+the categories, and the homepage. Appends to runs/{run}/rq7/coins.jsonl and skips ids already
 there, so it can be resumed. Backs off on HTTP 429. No API key is needed for these endpoints.
 """
 from __future__ import annotations
@@ -16,9 +16,9 @@ import time
 import urllib.parse
 from datetime import datetime, timezone
 
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT
 
-OUT = ROOT / "output" / "rq7"
+OUT = OUTPUT / "rq7"
 COINS = OUT / "coins.jsonl"
 API = "https://api.coingecko.com/api/v3"
 

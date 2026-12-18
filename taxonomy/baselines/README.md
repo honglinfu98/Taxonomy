@@ -7,7 +7,7 @@ alternative Task A over the **same 24-document corpus** and the **same model** (
 thinking disabled), producing a catalogue in the same schema so that the same verifier,
 matcher, Task B and tagger apply to all of them.
 
-## Baselines (`output/baselines/<name>/term_types.json`)
+## Baselines (`runs/{run}/baselines/<name>/term_types.json`)
 
 | name | what it replaces | recipe |
 |---|---|---|
@@ -17,10 +17,10 @@ matcher, Task B and tagger apply to all of them.
 | `tnt` | top-down generation from documents | TnT-LLM: summarise every passage (<= 120 words), then build the taxonomy bottom-up over batches of 30 summaries (initial, then update), then one review pass; no citations by design (`tnt.py`) |
 | `expert_key` | (reference) | the classification dimensions of the two published taxonomies in the corpus (Tasca & Tessone, doc 1; Zhang, Ibanez & Xu, doc 2), extracted per paper with a verified quote or a verbatim dimension name (`expert_key.py`) |
 
-Our catalogue is `output/establishment/term_types.json` (93 term types) and its second run
-`output/establishment/repeats/term_types.haiku_run2.json` is the run-to-run reference.
+Our catalogue is `runs/{run}/establishment/term_types.json` (93 term types) and its second run
+`runs/{run}/establishment/repeats/term_types.haiku_run2.json` is the run-to-run reference.
 
-## Measurements (`compare.py` -> `output/baselines/rq5.{json,md}`, `paper/tables/rq5.tex`)
+## Measurements (`compare.py` -> `runs/{run}/baselines/rq5.{json,md}`, `paper/tables/rq5.tex`)
 
 - **Size and faithfulness.** Term types, values, and the share of citations the Task A verifier
   finds verbatim in the cited section (`term_types.verification.json`). Zero-shot and TnT-LLM
@@ -57,8 +57,8 @@ All catalogue generators default to `claude-haiku-5-5`; `--model` switches the g
 
 ## Results (Haiku 5.5 everywhere, 2026-10-27)
 
-Full table: `output/baselines/rq5.md`; LaTeX: `paper/tables/rq5.tex`; per-catalogue files under
-`output/baselines/<name>/`. RQ5 cost $8.83 in total (billing.md rows prefixed RQ5), of which $5.8
+Full table: `runs/{run}/baselines/rq5.md`; LaTeX: `paper/tables/rq5.tex`; per-catalogue files under
+`runs/{run}/baselines/<name>/`. RQ5 cost $8.83 in total (billing.md rows prefixed RQ5), of which $5.8
 is Task B over the four baseline catalogues at the long-prompt card.
 
 | catalogue | types | values | citations verified | judged agreement with ours F1 (recall / precision) | expert coverage (precision) | bits/descent | AUC | downstream type micro-F1 | macro-F1 |
@@ -118,8 +118,8 @@ Caveats to carry into the paper:
 run: whole corpus in one cached context, Haiku 5.5, thinking disabled, effort high); `rq6.py`
 scores each run like an RQ5 baseline (size, citation verification, section-label accuracy,
 lexical and judged agreement with the main run, expert-key coverage, cost) and adds the model
-repeats from `output/establishment/repeats/`. Outputs: `output/ablations/<variant>/`,
-`output/ablations/rq6.{json,md}`, `paper/tables/rq6.tex`.
+repeats from `runs/{run}/establishment/repeats/`. Outputs: `runs/{run}/ablations/<variant>/`,
+`runs/{run}/ablations/rq6.{json,md}`, `paper/tables/rq6.tex`.
 
 ```
 python -m taxonomy.baselines.ablate no_manifest no_citations no_definitions effort_low

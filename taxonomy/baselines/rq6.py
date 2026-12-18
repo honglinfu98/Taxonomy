@@ -3,11 +3,11 @@
     python -m taxonomy.baselines.rq6 [--judge-model claude-haiku-5-5]
 
 Rows are Task A runs that differ from the main run in one ingredient: the model repeats in
-output/establishment/repeats/ (Haiku second run, Sonnet 5.5 at high and medium effort) and the
-prompt ablations in output/ablations/ (ablate.py). Each row is scored like an RQ5 baseline:
+runs/{run}/establishment/repeats/ (Haiku second run, Sonnet 5.5 at high and medium effort) and the
+prompt ablations in runs/{run}/ablations/ (ablate.py). Each row is scored like an RQ5 baseline:
 size, citation verification and label accuracy, agreement with the main run (lexical and
 LLM-judged), coverage of the expert key, cost and time. Judge outputs are cached in
-output/baselines/judged/. Writes output/ablations/rq6.{json,md} and paper/tables/rq6.tex.
+runs/{run}/baselines/judged/. Writes runs/{run}/ablations/rq6.{json,md} and paper/tables/rq6.tex.
 """
 from __future__ import annotations
 
@@ -21,9 +21,9 @@ from taxonomy.baselines.judge import judge
 from taxonomy.establishment.agreement import compare as lexical
 from taxonomy.evaluation.billing import price
 from taxonomy.evaluation.common import PAPER_TABLES
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT
 
-REP = ROOT / "output" / "establishment" / "repeats"
+REP = OUTPUT / "establishment" / "repeats"
 ROWS = [  # (name, judge cache key, group, label)
     ("ours", "ours", "reference", "full prompt, Haiku 5.5, effort high (main run)"),
     ("haiku_run2", "repeat", "model", "same prompt, Haiku 5.5, second run"),

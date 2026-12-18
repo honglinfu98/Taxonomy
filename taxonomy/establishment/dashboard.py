@@ -1,8 +1,8 @@
-"""Build the interactive is-a dashboard: output/is_a_dashboard.html.
+"""Build the interactive is-a dashboard: runs/{run}/establishment/is_a_dashboard.html.
 
     python -m taxonomy.establishment.dashboard
 
-Embeds every Task B distribution (output/is_a.json) and the Task A term types into one
+Embeds every Task B distribution (runs/{run}/establishment/is_a.json) and the Task A term types into one
 self-contained HTML page with a display-weight slider. The page re-runs the same consolidation
 as is_a.consolidate() in the browser (every weighted edge kept unless it closes a cycle) and
 lets you hide edges below a weight to see how the DAG and its metrics respond, and inspect
@@ -14,10 +14,10 @@ import json
 from pathlib import Path
 
 from taxonomy.establishment.is_a import JSON_OUT as IS_A_JSON
-from taxonomy.llm_context import ROOT
+from taxonomy.paths import OUTPUT
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON
 
-HTML_OUT = ROOT / "output" / "establishment" / "is_a_dashboard.html"
+HTML_OUT = OUTPUT / "establishment" / "is_a_dashboard.html"
 TEMPLATE = Path(__file__).with_name("dashboard_template.html")
 
 

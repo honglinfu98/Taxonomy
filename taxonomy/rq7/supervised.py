@@ -5,7 +5,7 @@
 Ontology-tag features are binary indicators of (term type, value), of the term type alone, and
 of the ancestors implied by the is-a DAG, from the production tagger's output for the same items.
 Cross-validated (k folds, repeated with several shuffles); micro and macro F1 over the folds'
-pooled predictions, mean ± sd over seeds. Writes output/rq7/supervised.json.
+pooled predictions, mean ± sd over seeds. Writes runs/{run}/rq7/supervised.json.
 """
 from __future__ import annotations
 

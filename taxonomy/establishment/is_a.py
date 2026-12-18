@@ -3,7 +3,7 @@
     python -m taxonomy.establishment.is_a [--provider deepseek|anthropic] [--orders 3] [--workers N]
         [--only asset,actor] [--limit N] [--out-dir DIR] [--dry-run] [--render-only]
 
-For every term type X in output/establishment/term_types.json, asks the model (cached corpus
+For every term type X in runs/{run}/establishment/term_types.json, asks the model (cached corpus
 plus the Task A catalogue as a second cached block) which term type in X's category X is-a, or
 "none", and records a probability distribution over those parents.
 
@@ -26,7 +26,7 @@ Where the probabilities come from (--provider):
   run of 2026-10-26.
 
 Writes is_a.json (all distributions, verified citations), is_a_edges.csv (child, parent,
-probability) and is_a.md (per category, the consolidated DAG) to output/establishment, or to
+probability) and is_a.md (per category, the consolidated DAG) to runs/{run}/establishment, or to
 --out-dir.
 
 Consolidation into a DAG. The "none" entry is removed and each child's weights are
@@ -63,11 +63,12 @@ from pathlib import Path
 
 from taxonomy import llm_deepseek as deepseek
 from taxonomy.establishment.dag_metrics import dag_metrics, summary
-from taxonomy.llm_context import ROOT, build_request, client, load_corpus
+from taxonomy.llm_context import build_request, client, load_corpus
+from taxonomy.paths import OUTPUT, ROOT
 from taxonomy.establishment.prompts import TASK_B_CATALOGUE_HEADER, TASKS
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON, parse_corpus, quote_found
 
-OUT_DIR = ROOT / "output" / "establishment"
+OUT_DIR = OUTPUT / "establishment"
 JSON_OUT = OUT_DIR / "is_a.json"
 EDGES_OUT = OUT_DIR / "is_a_edges.csv"
 MD_OUT = OUT_DIR / "is_a.md"
@@ -81,6 +82,14 @@ LABELS = string.ascii_uppercase + string.ascii_lowercase + string.digits        
 # the first generated token and always follows the same context. Left to itself the model varies
 # the whitespace here, and the label distribution moves with it (by up to 0.09 in a test).
 CHOICE_PREFIX = '{\n  "choice": "'
+
+
+def _rel(p: Path) -> str:
+    """Path relative to the repo root when it lies inside it (for text written into the outputs)."""
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return str(p)
 
 
 def set_out_dir(d: Path) -> None:
@@ -493,9 +502,9 @@ def render_md(results: list[dict], by_id: dict[str, dict], dag: dict, metrics: d
              "Each child's weights over its candidate parents sum to 1 (the model's `none` entry is removed and recorded as "
              "P(none)). Every weighted edge is kept unless it would close a cycle; edges are taken greedily by weight, so a "
              "mutual pair resolves to the stronger direction. The first kept parent is the tree position; further parents "
-             "appear as *also under*. Roots have no kept parent. Full distributions: `output/is_a.json`; DAG as "
-             "nodes/edges/metrics: `output/taxonomy_dag.json`, `output/is_a.dot`; metrics when hiding edges below a weight: "
-             "`output/dag_metrics.json`.", "",
+             f"appear as *also under*. Roots have no kept parent. Full distributions: `{_rel(JSON_OUT)}`; DAG as "
+             f"nodes/edges/metrics: `{_rel(DAG_OUT)}`, `{_rel(DOT_OUT)}`; metrics when hiding edges below a weight: "
+             f"`{_rel(METRICS_OUT)}`.", "",
              "**Overall.** " + _metric_line(metrics["overall"]),
              f"Edges dropped to keep the graph acyclic: {len(dag['dropped_for_cycle'])}.", ""]
     if dag["ties"]:
@@ -580,7 +589,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=0, help="parallel requests (default 4 for anthropic, 16 for deepseek)")
     ap.add_argument("--only", default="", help="comma-separated categories to run")
     ap.add_argument("--limit", type=int, default=0, help="run only the first N children (smoke test)")
-    ap.add_argument("--out-dir", default="", help="write here instead of output/establishment; --render-only reads from it")
+    ap.add_argument("--out-dir", default="", help="write here instead of runs/<run>/establishment; --render-only reads from it")
     ap.add_argument("--dry-run", action="store_true", help="print the first prompt and stop, without calling the API")
     ap.add_argument("--render-only", action="store_true", help="rebuild the DAG and is_a.md from saved is_a.json")
     args = ap.parse_args()
