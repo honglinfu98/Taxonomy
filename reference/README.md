@@ -2,7 +2,7 @@
 
 70 PDFs, one BibTeX entry each in `candidates.bib` (keys match the `file:` note).
 The 35 WWW exemplars live in `../WWW/`; the paper's current bibliography is in
-`../../paper/references.bib` (22 academic entries plus the regulatory instruments).
+`../paper/references.bib` (22 academic entries plus the regulatory instruments).
 Together with the entries already cited, this folder gives around 90 academic
 candidates; pick about 30 of them to reach the target of roughly 50 references
 in the main text.
@@ -114,3 +114,24 @@ by hand for the published venue; change the entry type to `@inproceedings` or
 `@article` when you import one into `paper/references.bib`, and drop the
 `eprint`, `primaryClass` and `note` fields. ACL Anthology entries are
 camera-ready as fetched.
+
+## PDFs from the former `literature review/` folder
+
+15 PDFs named by title, without a venue prefix. They have no entry in `candidates.bib`;
+check `../paper/references.bib` before citing one.
+
+- `ICXML - An In-Context Learning Framework for Zero-Shot Extreme Multi-Label Classification.pdf`
+- `LLM4Tag - Automatic Tagging System for Information Retrieval via Large Language Models.pdf`
+- `LLMs4OL Large Language Models for Ontology Learning.pdf`
+- `Large Language Models Are Zero-Shot Text Classifiers.pdf`
+- `Large Language Models for Text Classification - From Zero-Shot Learning to Instruction-Tuning.pdf`
+- `Linking Cryptoasset Attribution Tags to Knowledge Graph Entities- An LLM-based Approach.pdf`
+- `NeurIPS-2025-the-unreasonable-effectiveness-of-entropy-minimization-in-llm-reasoning-Paper-Conference.pdf`
+- `New_Topic_Discovery_Using_LLM_Analysis_and_Entropy_Based_Clustering_of_Short_Texts.pdf`
+- `RAG and Ontologies for Information Retrieval- A Literature Review.pdf`
+- `RAPTOR.pdf`
+- `Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.pdf`
+- `TagGPT - Large Language Models are Zero-shot Multimodal Taggers.pdf`
+- `Text Classification via Large Language Models.pdf`
+- `TnT-LLM Text Mining at Scale with Large Language Models.pdf`
+- `When Does LLM Orcgestration Pay.pdf`

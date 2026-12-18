@@ -29,7 +29,7 @@ from taxonomy.establishment.term_types import extract_json, manifest, parse_corp
 from taxonomy.evaluation.billing import price
 from taxonomy.evaluation.common import NO_DISABLE
 from taxonomy.llm_context import build_request, client, load_corpus
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 
 OUT = OUTPUT / "ablations"
 

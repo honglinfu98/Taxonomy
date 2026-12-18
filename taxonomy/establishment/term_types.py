@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timezone
 
 from taxonomy.llm_context import build_request, client, load_corpus
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 from taxonomy.establishment.prompts import TASKS, with_manifest
 
 OUT_DIR = OUTPUT / "establishment"

@@ -1,16 +1,19 @@
-"""Where everything lives. Every module takes its paths from here.
+"""Project-wide paths and the active run. Every module takes its paths from here.
+
+`PROJECT_ROOT` is the repository root (two levels up from this file:
+taxonomy/settings.py -> taxonomy -> <repo root>); `ROOT` is the same path under its short name.
 
     sources/legal/      legal instruments (PDF)
     sources/context/    taxonomy papers (PDF) and the derived taxonomy_corpus.txt
-    literature/         reading material, not read by any code
+    reference/, WWW/    reading material, not read by any code
     data/               downloaded DLT-Corpus shards and samples (gitignored, shared by all runs)
     runs/{run}/         every result of one version of the research
     paper/tables/       LaTeX tables written by the evaluation scripts
 
 The active run is the environment variable TAXONOMY_RUN, default "v2":
 
-    python -m taxonomy.establishment.is_a                    # reads and writes runs/v2/
-    TAXONOMY_RUN=v1 python -m taxonomy.retrieval.query ...   # works on the frozen v1 results
+    python scripts/establish.py is_a                         # reads and writes runs/v2/
+    TAXONOMY_RUN=v1 python scripts/retrieve.py query ...     # works on the frozen v1 results
 
 runs/v1/ holds the results of the first version (git tag v1) and is not meant to be
 rewritten. Only the standard library is used, so the corpus builder can import this
@@ -22,7 +25,8 @@ import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT_ROOT
 
 RUN = os.environ.get("TAXONOMY_RUN", "v2")
 if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", RUN):

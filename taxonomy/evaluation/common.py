@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from taxonomy.llm_context import build_request
-from taxonomy.paths import OUTPUT, PAPER_TABLES  # noqa: F401  (PAPER_TABLES is re-exported)
+from taxonomy.settings import OUTPUT, PAPER_TABLES  # noqa: F401  (PAPER_TABLES is re-exported)
 
 OUT = OUTPUT / "evaluation"
 GOLD_ITEMS = OUT / "gold_items.jsonl"

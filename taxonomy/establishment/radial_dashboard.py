@@ -17,7 +17,7 @@ from pathlib import Path
 
 from taxonomy.establishment.is_a import JSON_OUT as IS_A_JSON
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON
-from taxonomy.paths import OUTPUT, ROOT
+from taxonomy.settings import OUTPUT, ROOT
 
 HTML_OUT = OUTPUT / "establishment" / "is_a_radial.html"
 TEMPLATE = Path(__file__).with_name("radial_template.html")

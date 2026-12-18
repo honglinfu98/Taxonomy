@@ -1,7 +1,7 @@
 # Runs
 
 One folder per version of the research. Scripts read and write `runs/{run}/`, where `{run}`
-is the environment variable `TAXONOMY_RUN` (default `v2`, set in `taxonomy/paths.py`).
+is the environment variable `TAXONOMY_RUN` (default `v2`, set in `taxonomy/settings.py`).
 
 | Run | State | Contents |
 |---|---|---|

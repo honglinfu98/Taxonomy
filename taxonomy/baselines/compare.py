@@ -18,7 +18,7 @@ from taxonomy.baselines.common import OUT, catalogue_path
 from taxonomy.baselines.judge import judge
 from taxonomy.establishment.agreement import compare as lexical
 from taxonomy.evaluation.common import PAPER_TABLES, mean_sd
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 
 NAMES = {"ours": "ours (whole corpus, one context)", "repeat": "ours, second run", "zeroshot": "zero-shot, no corpus",
          "rag": "chunked RAG (BM25, k=8)", "raptor": "RAPTOR (tree + BM25, k=8)", "tnt": "TnT-LLM (summarise, build, review)"}

@@ -20,7 +20,7 @@ import os
 
 from dotenv import load_dotenv
 
-from taxonomy.paths import CORPUS_FILE, ROOT  # noqa: F401  (re-exported)
+from taxonomy.settings import CORPUS_FILE, ROOT  # noqa: F401  (re-exported)
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 

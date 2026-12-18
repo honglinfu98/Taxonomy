@@ -21,7 +21,7 @@ from taxonomy.baselines.judge import judge
 from taxonomy.establishment.agreement import compare as lexical
 from taxonomy.evaluation.billing import price
 from taxonomy.evaluation.common import PAPER_TABLES
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 
 REP = OUTPUT / "establishment" / "repeats"
 ROWS = [  # (name, judge cache key, group, label)

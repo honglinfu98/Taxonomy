@@ -13,7 +13,7 @@ from html import escape
 
 from taxonomy.classification import catalogue as cat
 from taxonomy.establishment.is_a import CATEGORIES
-from taxonomy.paths import ROOT
+from taxonomy.settings import ROOT
 
 CAT_LABEL = {
     "asset": "Assets",

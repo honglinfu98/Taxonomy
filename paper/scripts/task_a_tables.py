@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from taxonomy.paths import CORPUS_FILE, OUTPUT, PAPER_TABLES, RUN  # noqa: E402  (TAXONOMY_RUN selects the run)
+from taxonomy.settings import CORPUS_FILE, OUTPUT, PAPER_TABLES, RUN  # noqa: E402  (TAXONOMY_RUN selects the run)
 
 RESULT = json.loads((OUTPUT / "establishment" / "term_types.json").read_text())
 VERIFY = json.loads((OUTPUT / "establishment" / "term_types.verification.json").read_text())

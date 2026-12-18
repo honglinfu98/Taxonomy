@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 from taxonomy.establishment.is_a import JSON_OUT as IS_A_JSON
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON
 
 HTML_OUT = OUTPUT / "establishment" / "is_a_dashboard.html"

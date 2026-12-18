@@ -16,7 +16,7 @@ from pathlib import Path
 
 from taxonomy.classification import catalogue as cat
 from taxonomy.evaluation.common import OUT, PAPER_TABLES, PRICES
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 
 EST = OUTPUT / "establishment"
 RQ6_NAMES = ("no_manifest", "no_citations", "no_definitions", "effort_low", "sonnet", "sonnet_medium")

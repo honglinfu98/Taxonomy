@@ -30,7 +30,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from taxonomy.paths import DATA
+from taxonomy.settings import DATA
 
 RAW = DATA / "dlt_corpus" / "raw"
 KEYWORDS = (r"blockchain|distributed ledger|\bDLT\b|crypto[- ]?(currenc|asset|token)|bitcoin|ethereum|smart contract|"

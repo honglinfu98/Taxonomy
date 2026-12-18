@@ -30,7 +30,7 @@ from collections import Counter
 
 from taxonomy.classification import catalogue as cat
 from taxonomy.evaluation.common import GOLD, GOLD_ITEMS, OUT, PAPER_TABLES, mean_sd, ndcg_at_k, pm, pm_tex, read_jsonl
-from taxonomy.paths import ROOT
+from taxonomy.settings import ROOT
 from taxonomy.retrieval.graph import iter_bits
 from taxonomy.retrieval.index import Index
 from taxonomy.retrieval.query import Engine, parse, tokenize

@@ -18,7 +18,7 @@ from pathlib import Path
 from taxonomy.establishment.term_types import DOC_RE, parse_corpus, verify
 from taxonomy.evaluation.common import NO_DISABLE, add_usage, cost
 from taxonomy.llm_context import build_request, load_corpus
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 
 OUT = OUTPUT / "baselines"
 CATEGORIES = ["asset", "technology", "actor", "activity", "obligation_or_risk"]

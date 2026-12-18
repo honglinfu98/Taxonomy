@@ -64,7 +64,7 @@ from pathlib import Path
 from taxonomy import llm_deepseek as deepseek
 from taxonomy.establishment.dag_metrics import dag_metrics, summary
 from taxonomy.llm_context import build_request, client, load_corpus
-from taxonomy.paths import OUTPUT, ROOT
+from taxonomy.settings import OUTPUT, ROOT
 from taxonomy.establishment.prompts import TASK_B_CATALOGUE_HEADER, TASKS
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON, parse_corpus, quote_found
 

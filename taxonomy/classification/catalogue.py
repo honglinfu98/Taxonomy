@@ -23,7 +23,7 @@ from pathlib import Path
 from taxonomy.establishment.dag_metrics import dag_metrics
 from taxonomy.establishment.is_a import CATEGORIES, DAG_OUT as SEED_DAG
 from taxonomy.establishment.term_types import JSON_OUT as SEED_TERM_TYPES
-from taxonomy.paths import OUTPUT, ROOT
+from taxonomy.settings import OUTPUT, ROOT
 
 EVOL = OUTPUT / "evolution"
 LOG = EVOL / "evolution.json"

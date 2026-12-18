@@ -16,7 +16,7 @@ from pathlib import Path
 
 from taxonomy.corpus.pdf_text import clean, pdf_to_lines, select
 from taxonomy.corpus.sources import PAPERS, SOURCES
-from taxonomy.paths import CONTEXT, CORPUS_FILE, LEGAL
+from taxonomy.settings import CONTEXT, CORPUS_FILE, LEGAL
 
 CORPUS_OUT = CORPUS_FILE
 

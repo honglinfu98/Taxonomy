@@ -8,7 +8,7 @@ LaTeX source for the ACM Web Conference 2027 submission (ACM `acmart`, `sigconf`
 paper/
 ├── main.tex            driver: class options, metadata, \input of every section
 ├── preamble.tex        packages + macros (\sys, \corpus, \todo, \term, \ttype, \src)
-├── sections/
+├── section/
 │   ├── 0_abstract.tex
 │   ├── 1_introduction.tex   <- MUST contain the "Relevance to the Web" paragraph
 │   ├── 2_related_work.tex
@@ -18,11 +18,13 @@ paper/
 │   ├── 6_discussion.tex     limitations, ethics, reproducibility
 │   ├── 7_conclusion.tex     ends with \balance
 │   └── 8_appendix.tex       optional; after references
-├── references.bib      seeded from literature/review/ and sources/legal/ (TODO verify flags)
-├── figures/            PDF/PNG figures (\graphicspath set)
+├── references.bib      seeded from reference/ and sources/legal/ (TODO verify flags)
+├── figs/               PDF/PNG figures (\graphicspath set)
 ├── tables/             optional standalone table .tex files to \input
-├── scripts/check_pages.sh
-├── latexmkrc           pdflatex + bibtex, output in build/
+├── scripts/            check_pages.sh, task_a_tables.py (regenerates tables/ from runs/{run}/)
+├── reports/            standalone reports with committed PDFs
+├── notes/              parked material
+├── .latexmkrc          pdflatex + bibtex, output in build/
 └── Makefile
 ```
 

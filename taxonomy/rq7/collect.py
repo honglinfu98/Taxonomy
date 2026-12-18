@@ -16,7 +16,7 @@ import time
 import urllib.parse
 from datetime import datetime, timezone
 
-from taxonomy.paths import OUTPUT
+from taxonomy.settings import OUTPUT
 
 OUT = OUTPUT / "rq7"
 COINS = OUT / "coins.jsonl"

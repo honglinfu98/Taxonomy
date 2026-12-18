@@ -25,7 +25,7 @@ from pathlib import Path
 
 from taxonomy.classification import catalogue as cat
 from taxonomy.classification.sample import sample_path
-from taxonomy.paths import OUTPUT, ROOT
+from taxonomy.settings import OUTPUT, ROOT
 from taxonomy.retrieval.graph import TaxonomyGraph, iter_bits, popcount
 
 OUT = OUTPUT / "retrieval"
