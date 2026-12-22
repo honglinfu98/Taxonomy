@@ -1,0 +1,171 @@
+{
+  "citations": 181,
+  "verified": 163,
+  "exact": 157,
+  "relabelled": 6,
+  "rejection_rate": 0.0994,
+  "rejected": [
+    {
+      "term_type": "asset_function",
+      "where": "value:payment token / means of payment",
+      "status": "quote_not_found",
+      "doc": 13,
+      "section": "Sec. 2: Definitions",
+      "quote": "'payment stablecoin' means a digital asset that is, or is designed to be, used as a means of payment or settlement",
+      "verified": false
+    },
+    {
+      "term_type": "stablecoin_designation",
+      "where": "value:payment stablecoin",
+      "status": "quote_not_found",
+      "doc": 13,
+      "section": "Sec. 2: Definitions",
+      "quote": "'payment stablecoin' means a digital asset that is, or is designed to be, used as a means of payment or settlement; and the issuer of which is obligated to convert, redeem, or repurchase for a fixed amount of monetary value",
+      "verified": false
+    },
+    {
+      "term_type": "consensus_finality",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two possible layouts for Finality: Non-Deterministic and Deterministic.",
+      "verified": false
+    },
+    {
+      "term_type": "gossiping",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two possible layouts for Gossiping: Local and Global.",
+      "verified": false
+    },
+    {
+      "term_type": "script_language",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify four possible layouts for Script Language: Turing Complete, Generic Non-Turing Complete, Application-specific Non-Turing Complete, Non-Turing Complete + External Data",
+      "verified": false
+    },
+    {
+      "term_type": "script_language",
+      "where": "value:application-specific non-Turing complete",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "Application-specific Non-Turing Complete. There are some non-Turing complete languages ... purposely designed for certain cases. ... Digital Asset Modelling Language (DAML)",
+      "verified": false
+    },
+    {
+      "term_type": "data_encryption",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two major layouts for Data Encryption: SHA-2 and ZK-SNARKS.",
+      "verified": false
+    },
+    {
+      "term_type": "data_privacy",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two possible layouts: Built-in data privacy and Add-on data privacy.",
+      "verified": false
+    },
+    {
+      "term_type": "software_architecture",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two possible layouts for Software Architecture: Monolithic Design and Polylithic Design.",
+      "verified": false
+    },
+    {
+      "term_type": "code_license",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify thee possible layouts for Code License: Open Source and Closed Source.",
+      "verified": false
+    },
+    {
+      "term_type": "coding_language_count",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two possible layouts for Coding Language: Single Language and Multiple Languages.",
+      "verified": false
+    },
+    {
+      "term_type": "identity_layer",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two possible layouts: KYC/AML and Anonymous.",
+      "verified": false
+    },
+    {
+      "term_type": "fee_structure",
+      "where": "value:fixed fees",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "Fixed Fees. In this case, the fee is linked to the request, not to its 'size'. ... Another example of blockchain with a fixed transaction fee is Peercoin",
+      "verified": false
+    },
+    {
+      "term_type": "reward_system",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "We identify two possible layouts for Reward System: Lump-sum Reward and Block + Security Reward.",
+      "verified": false
+    },
+    {
+      "term_type": "actor_role",
+      "where": "value:custodian / wallet provider",
+      "status": "quote_not_found",
+      "doc": 13,
+      "section": "Sec. 2: Definitions",
+      "quote": "'digital asset custodian' means an entity in the business of holding, maintaining, or safeguarding digital commodities for others.",
+      "verified": false
+    },
+    {
+      "term_type": "obligation_type",
+      "where": "value:disclosure / transparency requirement",
+      "status": "quote_not_found",
+      "doc": 4,
+      "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)",
+      "quote": "The crypto-asset white paper shall contain all of the following information ... information on the crypto-asset project; information about the crypto-asset",
+      "verified": false
+    },
+    {
+      "term_type": "risk_category",
+      "where": "value:market risk",
+      "status": "quote_not_found",
+      "doc": 20,
+      "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+      "quote": "the risks associated to the assets referenced by the asset-referenced tokens are covered",
+      "verified": false
+    },
+    {
+      "term_type": "risk_category",
+      "where": "value:liquidity risk",
+      "status": "quote_not_found",
+      "doc": 20,
+      "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+      "quote": "the liquidity risks associated to the permanent rights of redemption of the holders are addressed",
+      "verified": false
+    }
+  ]
+}

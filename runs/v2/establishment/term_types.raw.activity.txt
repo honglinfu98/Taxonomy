@@ -1,0 +1,1405 @@
+```json
+{
+  "inventory": {
+    "asset": [],
+    "technology": [],
+    "actor": [],
+    "activity": [
+      "crypto-asset service type (docs 4, 5, 6, 7, 9, 13, 16, 17, 21, 22)",
+      "payment service type (docs 6, 16)",
+      "money transmission business model (docs 16)",
+      "crypto-asset business model (docs 17)",
+      "DeFi application function (docs 17)",
+      "market activity type (docs 15)",
+      "regulated activity (docs 8)",
+      "marketing and distribution activity (docs 22)",
+      "transaction type (docs 1, 20, 6)",
+      "transfer of crypto-assets (docs 6)",
+      "consensus activity (docs 15)",
+      "staking activity (docs 10, 15)",
+      "asset lifecycle activity (docs 2)",
+      "minting mechanism (docs 2)",
+      "yield activity (docs 2)",
+      "redemption mechanism (docs 2)",
+      "issuer activity (docs 13)",
+      "stablecoin activity (docs 13)",
+      "custodian activity (docs 8, 13)",
+      "trading platform activity (docs 4, 8, 20)",
+      "ILLICIT ACTIVITY (docs 18, 19)",
+      "VA-enabled fraud (docs 18, 19)",
+      "money laundering typology (docs 18, 19)",
+      "sanctions evasion (docs 18, 19)",
+      "cybercrime (docs 18, 19, 23)",
+      "money transmission (docs 16)",
+      "value transfer service (docs 16)",
+      "VASP activity (docs 17)",
+      "crypto-asset service (docs 4, 21)",
+      "custody service (docs 4, 8, 13, 22)",
+      "activity-based classification (docs 2, 22)",
+      "financial transaction type (docs 20, 21)",
+      "technology activity (docs 15)",
+      "infrastructure activity (docs 20)",
+      "network support activity (docs 15)",
+      "business model (docs 16)",
+      "functional activity (docs 2, 20)",
+      "economic function (docs 2, 22)",
+      "commercial activity (docs 15)",
+      "consumer activity (docs 4, 15)",
+      "investment activity (docs 4, 15)",
+      "lending activity (docs 15, 20)",
+      "borrowing activity (docs 15, 20)",
+      "staking service (docs 8, 15)",
+      "trading activity (docs 15, 22)",
+      "exchange activity (docs 4, 16, 17)",
+      "transfer activity (docs 4, 6)",
+      "safekeeping activity (docs 4, 8)",
+      "administration activity (docs 4, 8)",
+      "marketing communication activity (docs 4)",
+      "advertising activity (docs 4)",
+      "market abuse activity (docs 4, 8)",
+      "insider dealing activity (docs 4, 8)",
+      "market manipulation activity (docs 4, 8, 22)",
+      "fraudulent activity (docs 18, 19, 22)",
+      "financial crime activity (docs 5, 16, 18)",
+      "cybersecurity activity (docs 15, 18)",
+      "operation of trading platform (docs 4, 8)",
+      "operation of DApp (docs 16, 17)",
+      "development activity (docs 16, 17)",
+      "mining activity (docs 1, 15, 16)",
+      "validation activity (docs 1, 15, 20)",
+      "node operation (docs 1, 15, 20)",
+      "payment processing activity (docs 16)",
+      "exchange of crypto-assets for funds (docs 4)",
+      "exchange of crypto-assets for other crypto-assets (docs 4)",
+      "execution of orders for crypto-assets (docs 4)",
+      "placing of crypto-assets (docs 4)",
+      "reception and transmission of orders (docs 4)",
+      "providing advice on crypto-assets (docs 4)",
+      "providing portfolio management of crypto-assets (docs 4)",
+      "providing transfer services for crypto-assets (docs 4)",
+      "issuance of crypto-assets (docs 4, 17, 13, 2)",
+      "offer to the public (docs 4, 8)",
+      "admission to trading (docs 4, 8)",
+      "issuing qualifying stablecoin (docs 8)",
+      "safeguarding of qualifying cryptoassets (docs 8)",
+      "dealing in qualifying cryptoassets as principal (docs 8)",
+      "dealing in qualifying cryptoassets as agent (docs 8)",
+      "arranging deals in qualifying cryptoassets (docs 8)",
+      "qualifying cryptoasset staking (docs 8)",
+      "operating a qualifying cryptoasset trading platform (docs 8)",
+      "custodial activity (docs 8, 16, 17, 22)",
+      "non-custodial activity (docs 16, 17, 22)",
+      "redemption activity (docs 2, 4, 13, 20)",
+      "minting activity (docs 2)",
+      "burning activity (docs 2, 20)",
+      "staking activity (docs 2, 10, 15)",
+      "consensus activity (docs 15, 20)",
+      "validation activity (docs 15, 20)",
+      "transfer of value (docs 16)",
+      "exchange of value (docs 16, 17)",
+      "safekeeping of value (docs 17)",
+      "administration of value (docs 17)",
+      "participation in and provision of financial services (docs 17)",
+      "VA activity (docs 17, 18)",
+      "P2P transaction (docs 17, 19)",
+      "DeFi activity (docs 17, 18, 19)",
+      "stablecoin activity (docs 13, 18, 19)",
+      "crypto-asset trading (docs 4, 22)",
+      "crypto-asset lending (docs 4, 15)",
+      "crypto-asset borrowing (docs 4, 15)",
+      "digital asset activity (docs 13, 20)",
+      "financial activity (docs 17)",
+      "ancillary activity (docs 17)",
+      "business activity (docs 4, 17)",
+      "commercial transaction (docs 15)",
+      "consumer transaction (docs 4)",
+      "investment transaction (docs 4, 2)",
+      "payment transaction (docs 4, 13, 15, 16)",
+      "settlement activity (docs 15, 20)",
+      "clearing activity (docs 15, 20)",
+      "provision of services (docs 4, 17)",
+      "activity in the course of a profession (docs 8)",
+      "activity carried on for the sale of goods (docs 8)",
+      "activity incidental to profession or business (docs 8)",
+      "regulated activity (docs 8)",
+      "designated activity (docs 8)",
+      "controlled activity (docs 8)",
+      "market activity (docs 15)",
+      "commercial application (docs 15)",
+      "consumer application (docs 15)",
+      "illegal activity (docs 18)",
+      "crime type (docs 23)",
+      "cybercrime type (docs 23, 24)",
+      "offence type (docs 23)",
+      "measure type (docs 19)",
+      "risk mitigation activity (docs 18, 19)",
+      "follow-up: crypto-asset service type under crypto-asset service provider = ".join (docs 4)",
+      "follow-up: transfer of crypto-assets under crypto-asset service type = transfer services (docs 6)",
+      "follow-up: transaction type under market activity type = trading (docs 20)",
+      "follow-up: money transmission business model under money transmitter = (docs 16)",
+      "follow-up: market activity type under digital asset ecosystem = (docs 15)",
+      "follow-up: staking activity under consensus activity = proof of stake (docs 2, 10, 15)",
+      "follow-up: minting mechanism under issuing = (docs 2)",
+      "follow-up: yield activity under asset lifecycle activity = (docs 2)",
+      "follow-up: redemption mechanism under asset lifecycle activity = (docs 2)",
+      "follow-up: issuer activity under stablecoin activity = (docs 13)",
+      "follow-up: custodian activity under safeguarding = (docs 8)",
+      "follow-up: trading platform activity under operation of trading platform = (docs 4)",
+      "follow-up: transfer type under P2P transaction = (docs 19)",
+      "follow-up: risk mitigation activity under risk = (docs 19)",
+      "follow-up: service type under crypto-asset service = (docs 4)",
+      "follow-up: activity under CASP = (docs 22)",
+      "follow-up: activity under VASP = (docs 17)",
+      "follow-up: activity under crypto-asset issuer = (docs 4)",
+      "follow-up: activity under crypto-asset service provider = (docs 4)",
+      "follow-up: activity under digital asset service provider = (docs 13)",
+      "follow-up: activity under financial institution = (docs 16)",
+      "follow-up: activity under obliged entity = (docs 17)",
+      "follow-up: activity under DApp = (docs 17)",
+      "follow-up: activity under decentralized finance trading protocol = (docs 10, 11)",
+      "follow-up: activity under decentralized finance arrangement = (docs 17)",
+      "follow-up: activity under stablecoin arrangement = (docs 17)",
+      "follow-up: activity under crypto-asset market = (docs 22)",
+      "follow-up: activity under digital asset market = (docs 15)",
+      "follow-up: activity under blockchain network = (docs 15)",
+      "follow-up: activity under distributed ledger system = (docs 20)",
+      "follow-up: activity under consensus mechanism = (docs 20)",
+      "follow-up: activity under transaction = (docs 1)",
+      "follow-up: activity under offer to the public = (docs 4)",
+      "follow-up: activity under admission to trading = (docs 4)",
+      "follow-up: activity under exchange of crypto-assets = (docs 4)",
+      "follow-up: activity under custody = (docs 4)",
+      "follow-up: activity under transfer = (docs 4)",
+      "follow-up: activity under placement = (docs 4)",
+      "follow-up: activity under execution = (docs 4)",
+      "follow-up: activity under advice = (docs 4)",
+      "follow-up: activity under portfolio management = (docs 4)",
+      "follow-up: activity under market manipulation = (docs 4)",
+      "follow-up: activity under insider dealing = (docs 4)",
+      "follow-up: activity under unlawful disclosure = (docs 4)",
+      "follow-up: activity under VA-enabled fraud = (docs 19)",
+      "follow-up: activity under sanctions evasion = (docs 19)",
+      "follow-up: activity under cybercrime = (docs 23)",
+      "follow-up: activity under settlement = (docs 20)",
+      "follow-up: activity under clearing = (docs 20)",
+      "follow-up: activity under lending = (docs 20)",
+      "follow-up: activity under borrowing = (docs 20)",
+      "follow-up: activity under mining = (docs 15)",
+      "follow-up: activity under validation = (docs 15)"
+    ]
+  },
+  "term_types": [
+    {
+      "id": "crypto_asset_service_type",
+      "name": "crypto-asset service type",
+      "applies_to": "activity",
+      "question": "Which crypto-asset service is being provided?",
+      "asked_of": "any crypto-asset service",
+      "description": "The corpus defines a closed list of crypto-asset services and applies different regulatory requirements based on the specific service provided.",
+      "aliases": ["crypto-asset services", "virtual asset services", "covered VA activities"],
+      "values": [
+        {
+          "value": "custody and administration",
+          "definition": "Safekeeping or controlling crypto-assets or the means of access on behalf of clients.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "safekeeping or controlling, on behalf of clients, of crypto-assets or of the means of access"}]
+        },
+        {
+          "value": "operation of a trading platform",
+          "definition": "Management of a multilateral system bringing together multiple third-party buying and selling interests in crypto-assets.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "operation of a trading platform for crypto-assets"}]
+        },
+        {
+          "value": "exchange of crypto-assets for funds",
+          "definition": "Conclusion of purchase or sale contracts concerning crypto-assets with clients for funds using proprietary capital.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "exchange of crypto-assets for funds"}]
+        },
+        {
+          "value": "exchange of crypto-assets for other crypto-assets",
+          "definition": "Conclusion of purchase or sale contracts concerning crypto-assets with clients for other crypto-assets using proprietary capital.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "exchange of crypto-assets for other crypto-assets"}]
+        },
+        {
+          "value": "execution of orders on behalf of clients",
+          "definition": "Conclusion of agreements, on behalf of clients, to purchase or sell one or more crypto-assets.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "execution of orders for crypto-assets on behalf of clients"}]
+        },
+        {
+          "value": "placing of crypto-assets",
+          "definition": "Marketing, on behalf of or for the account of the offeror, of crypto-assets to purchasers.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "placing of crypto-assets"}]
+        },
+        {
+          "value": "reception and transmission of orders",
+          "definition": "Reception from a person of an order to purchase, sell or subscribe for crypto-assets and its transmission to a third party for execution.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "reception and transmission of orders for crypto-assets on behalf of clients"}]
+        },
+        {
+          "value": "providing advice on crypto-assets",
+          "definition": "Offering, giving or agreeing to give personalised recommendations to a client in respect of transactions relating to crypto-assets.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "providing advice on crypto-assets"}]
+        },
+        {
+          "value": "portfolio management of crypto-assets",
+          "definition": "Managing portfolios in accordance with mandates given by clients on a discretionary client-by-client basis where such portfolios include crypto-assets.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "providing portfolio management of crypto-assets"}]
+        },
+        {
+          "value": "transfer services for crypto-assets",
+          "definition": "Provision of services of transfer, on behalf of a natural or legal person, of crypto-assets from one distributed ledger address or account to another.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "providing transfer services for crypto-assets on behalf of clients"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'crypto-asset service' means any of the following services and activities relating to any crypto-asset"}],
+      "sources": {
+        "documents": [4, 17],
+        "jurisdictions": ["EU", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": "FATF defines a similar list of VASP activities. The EU list is adopted here as the primary reference."
+    },
+    {
+      "id": "transfer_of_crypto_assets_type",
+      "name": "transfer of crypto-assets type",
+      "applies_to": "activity",
+      "question": "What type of transfer of crypto-assets is being conducted?",
+      "asked_of": "transfers of crypto-assets conducted by a crypto-asset service provider",
+      "description": "The type of transfer determines the requirements for obtaining, holding and transmitting information on originator and beneficiary.",
+      "aliases": ["transfer of crypto-assets"],
+      "values": [
+        {
+          "value": "transfer involving two or more CASPs",
+          "definition": "Transfer between a VASP and another obliged entity, such as two VASPs or a VASP and a bank.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "a VA transfer between a VASP and another obliged entity (e.g., between two VASPs or between a VASP and another obliged entity"}]
+        },
+        {
+          "value": "transfer involving one CASP",
+          "definition": "Transfer between a VASP and a non-obliged entity, such as an unhosted wallet.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "a VA transfer between a VASP and a non-obliged entity"}]
+        },
+        {
+          "value": "person-to-person transfer",
+          "definition": "Transfer of crypto-assets without the involvement of any crypto-asset service provider.",
+          "citations": [{"doc": 6, "section": "Article 3: Definitions", "quote": "'person-to-person transfer of crypto-assets' means a transfer of crypto-assets without the involvement of any crypto-asset service provider"}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "The requirements of Recommendation 16 apply to VASPs whenever their transactions, whether in fiat currency or VA, involve"}],
+      "sources": {
+        "documents": [6, 17],
+        "jurisdictions": ["EU", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "regulated_activity",
+      "name": "regulated activity",
+      "applies_to": "activity",
+      "question": "Which regulated activity is being carried on in the United Kingdom?",
+      "asked_of": "activities relating to cryptoassets specified by the Regulated Activities Order",
+      "description": "The UK Regulated Activities Order specifies kinds of activities relating to cryptoassets that require authorisation.",
+      "aliases": ["specified activity", "designated activity"],
+      "values": [
+        {
+          "value": "issuing qualifying stablecoin",
+          "definition": "Offering a qualifying stablecoin for sale from a UK establishment, created by the issuer, with redemption and holding arrangements.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "Issuing a qualifying stablecoin is a specified kind of activity."}]
+        },
+        {
+          "value": "safeguarding of qualifying cryptoassets",
+          "definition": "Control of a qualifying or specified investment cryptoasset on behalf of another person through means enabling transfer of benefit.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "the safeguarding of a qualifying cryptoasset or a relevant specified investment cryptoasset"}]
+        },
+        {
+          "value": "operating a qualifying cryptoasset trading platform",
+          "definition": "Operation of a system where multiple third-party buying and selling interests in qualifying cryptoassets interact and result in contracts.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "The operation of a qualifying cryptoasset trading platform is a specified kind of activity."}]
+        },
+        {
+          "value": "dealing in qualifying cryptoassets as principal",
+          "definition": "Buying, selling, subscribing for or underwriting a qualifying cryptoasset as principal.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "Buying, selling, subscribing for or underwriting a qualifying cryptoasset as principal is a specified kind of activity."}]
+        },
+        {
+          "value": "dealing in qualifying cryptoassets as agent",
+          "definition": "Buying, selling, subscribing for or underwriting a qualifying cryptoasset as agent.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "Buying, selling, or subscribing for or underwriting a qualifying cryptoasset as agent is a specified kind of activity."}]
+        },
+        {
+          "value": "arranging deals in qualifying cryptoassets",
+          "definition": "Making arrangements for another person to buy, sell, subscribe for or underwrite a qualifying cryptoasset.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "Making arrangements for another person,whether as principal or agent, to buy, sell, subscribe for or underwrite a qualifying cryptoasset is a specified kind of activity."}]
+        },
+        {
+          "value": "qualifying cryptoasset staking",
+          "definition": "Making arrangements on behalf of another person for qualifying cryptoasset staking.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "Making arrangements on behalf of another person (whether as principal or agent) for qualifying cryptoasset staking is a specified kind of activity."}]
+        }
+      ],
+      "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "The Regulated Activities Order is amended as follows."}],
+      "sources": {
+        "documents": [8],
+        "jurisdictions": ["UK"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "money_transmission_business_model",
+      "name": "money transmission business model",
+      "applies_to": "activity",
+      "question": "Which business model is being used for money transmission involving convertible virtual currency?",
+      "asked_of": "activities involving convertible virtual currency",
+      "description": "FinCEN analyses different business models to determine whether a person is a money transmitter based on facts and circumstances.",
+      "aliases": ["money transmission services", "business model"],
+      "values": [
+        {
+          "value": "P2P exchanger",
+          "definition": "Natural person engaged as a business in buying and selling CVCs.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "Peer-to-Peer (P2P) exchangers are (typically) natural persons engaged in the business of buying and selling CVCs."}]
+        },
+        {
+          "value": "hosted wallet provider",
+          "definition": "Account-based money transmitter that receives, stores, and transmits CVCs on behalf of accountholders.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "Hosted wallet providers are account-based money transmitters that receive, store, and transmit CVCs on behalf of their accountholders"}]
+        },
+        {
+          "value": "multiple-signature wallet provider",
+          "definition": "Provider facilitating creation of wallets requiring more than one private key for transactions.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "Multiple-signature wallet providers are entities that facilitate the creation of wallets specifically for CVC"}]
+        },
+        {
+          "value": "CVC kiosk operator",
+          "definition": "Owner-operator of electronic terminal accepting currency and transmitting equivalent value in CVC.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "An owner-operator of a CVC kiosk who uses an electronic terminal to accept currency from a customer and transmit the equivalent value in CVC"}]
+        },
+        {
+          "value": "DApp operator",
+          "definition": "Owner/operator of a DApp that performs money transmission.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "when DApps perform money transmission, the definition of money transmitter will apply to the DApp, the owners/operators of the DApp, or both."}]
+        },
+        {
+          "value": "anonymizing services provider",
+          "definition": "Provider of anonymizing services, commonly referred to as 'mixers' or 'tumblers', that accept and retransmit CVCs.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "Providers of anonymizing services, commonly referred to as 'mixers' or 'tumblers'"}]
+        },
+        {
+          "value": "CVC payment processor",
+          "definition": "Financial intermediary enabling traditional merchants to accept CVC from customers in exchange for goods and services.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "CVC payment processors are financial intermediaries that enable traditional merchants to accept CVC from customers"}]
+        },
+        {
+          "value": "CVC trading platform",
+          "definition": "Platform that purchases CVC from the seller and sells it to the buyer is acting as a CVC exchanger.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "if, when transactions are matched, a trading platform purchases the CVC from the seller and sells it to the buyer"}]
+        },
+        {
+          "value": "ICO seller",
+          "definition": "Seller of CVC in an initial coin offering.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "the seller of the CVC is a money transmitter, acting in the role of administrator"}]
+        },
+        {
+          "value": "mining pool operator",
+          "definition": "Leader of a mining pool that transfers CVC to pool members as distribution of earnings.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "When the leader of the pool, the cloud miner, or the unincorporated organization or software agency acting on behalf of its owner/administrator transfer CVC to the pool members"}]
+        }
+      ],
+      "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "This guidance sets forth examples of how FinCEN's money transmission regulations apply to several common business models"}],
+      "sources": {
+        "documents": [16],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "asset_lifecycle_activity",
+      "name": "asset lifecycle activity",
+      "applies_to": "activity",
+      "question": "Which stage of the asset lifecycle is the activity concerned with?",
+      "asked_of": "activities relating to crypto-assets",
+      "description": "The corpus distinguishes between minting, yield and redemption as stages in the lifecycle of a crypto-asset, each with distinct mechanisms.",
+      "aliases": ["lifecycle", "mechanism design", "asset lifecycle"],
+      "values": [
+        {
+          "value": "minting",
+          "definition": "How units are created.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "(i) Minting, how units are created."}]
+        },
+        {
+          "value": "yield",
+          "definition": "What value added to holders.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "(ii) Yield, what value added to holders, it has two facets: yield source and distribution mechanism."}]
+        },
+        {
+          "value": "redemption",
+          "definition": "How assets are linked to other assets.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "(iii) Redemption, how assets are linked to other assets."}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "This dimension concerns the design for supply and cash flow along the lifecycle of crypto-assets."}],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "minting_mechanism",
+      "name": "minting mechanism",
+      "applies_to": "activity",
+      "question": "How are new units of the crypto-asset created and brought into circulation?",
+      "asked_of": "minting activities for crypto-assets",
+      "description": "The mechanism by which tokens are minted determines who can be considered the issuer and which regulatory regime applies.",
+      "aliases": ["minting", "issuance mechanism"],
+      "values": [
+        {
+          "value": "consensus-based minting",
+          "definition": "Assets minted through proof of work, proof of stake, proof of authority, proof of capacity or proof of burn.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Consensus-based minting: proof of work (PoW) (e.g., BTC), proof of stake (PoS)"}]
+        },
+        {
+          "value": "collateralised lock-and-mint",
+          "definition": "Assets minted by depositing collateral into a contract or custodian.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Collateralised lock-and-mint: Assets minted by depositing collateral into a contract or custodian"}]
+        },
+        {
+          "value": "staked tokens",
+          "definition": "Minted by staking proof-of-stake tokens to generate staking rewards.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Staked tokens: Minted by staking PoS tokens to generate staking rewards"}]
+        },
+        {
+          "value": "wrapped tokens",
+          "definition": "Locking the original asset on its own blockchain and minting a copy on another.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Wrapped tokens: Locking the original asset on its own blockchain and minting a copy on another"}]
+        },
+        {
+          "value": "algorithmic burn-and-mint",
+          "definition": "Tokens with elastic supply adjusted to maintain a peg.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Algorithmic burn-and-mint equilibria: Tokens with elastic supply adjusted to maintain a peg"}]
+        },
+        {
+          "value": "governance-based minting",
+          "definition": "Protocol-engineered emissions as incentives or to bootstrap participation.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Governance- or emission-based minting: Protocol-engineered emissions as incentives"}]
+        },
+        {
+          "value": "pre-mining",
+          "definition": "Assets minted at launch and distributed to founders or early token buyers.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Pre-mining / initial allocation: Assets minted at launch and distributed to founders or early token buyers"}]
+        },
+        {
+          "value": "NFT minting",
+          "definition": "Token contracts maintain a registry of unique ownership under non-fungible token standards.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "NFT minting: Token contracts maintain a registry of unique ownership under non-fungible token standards"}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "A key structural dimension concerns who brings units into existence and how they are created and released into circulation."}],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "yield_activity",
+      "name": "yield activity",
+      "applies_to": "activity",
+      "question": "What type of yield activity does the crypto-asset generate?",
+      "asked_of": "yield activities for crypto-assets",
+      "description": "The source of yield determines the core economic activity that generates profit, which is critical for regulatory classification.",
+      "aliases": ["yield", "yield source"],
+      "values": [
+        {
+          "value": "direct yield",
+          "definition": "Yield derived from actual economic activity such as lending, liquidity provision or staking.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Direct Yield: derived from actual economic activity."}]
+        },
+        {
+          "value": "incentive yield",
+          "definition": "Yield created by minting new tokens or elastic supply mechanisms.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Incentive Yield: created by minting new tokens or elastic supply mechanisms."}]
+        },
+        {
+          "value": "no yield",
+          "definition": "Assets that do not generate yield by themselves, functioning only as stores of value.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "No Yield: Assets that do not generate yield by themselves, functioning only as stores of value or means of payment."}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "A key distinction in any taxonomy of crypto-asset concerns the yield."}],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "yield_distribution_mechanism",
+      "name": "yield distribution mechanism",
+      "applies_to": "activity",
+      "question": "How is yield distributed to token holders?",
+      "asked_of": "yield-bearing crypto-assets",
+      "description": "The distribution mechanism determines the structure of the token holder's claim and the degree of control retained by the issuer or protocol.",
+      "aliases": ["distribution mechanism", "yield distribution"],
+      "values": [
+        {
+          "value": "quantity-accrual",
+          "definition": "Yield distributed by periodically adjusting the holder's balance upward.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Quantity-accrual (rebasing): Yield is distributed by periodically adjusting the holder's balance upward"}]
+        },
+        {
+          "value": "value-accrual",
+          "definition": "Token quantity remains constant, but its redemption ratio to the underlying asset increases.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Value-accrual: Token quantity remains constant, but its redemption or reference ratio to the underlying asset increases over time"}]
+        },
+        {
+          "value": "price-accrual",
+          "definition": "Neither token balance nor redemption rate changes; yield distributed through price adjustment.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Price-accrual: Neither token balance nor redemption rate changes; instead, yield is distributed through price adjustment"}]
+        },
+        {
+          "value": "external redistribution",
+          "definition": "Yield generated by a protocol distributed in another asset or via a distinct rewards pool.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "External redistribution: Yield generated by a protocol is distributed in another asset or via a distinct rewards pool"}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Yield-bearing tokens can be further distinguished by how yield is operationalised within the protocol."}],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "redemption_mechanism",
+      "name": "redemption mechanism",
+      "applies_to": "activity",
+      "question": "How does a holder convert the token into its reference asset?",
+      "asked_of": "redemption activities for crypto-assets",
+      "description": "The mechanism of redemption reveals where control resides and how market stress is managed.",
+      "aliases": ["redemption", "redemption operationalisation"],
+      "values": [
+        {
+          "value": "off-chain issuer redemption",
+          "definition": "Issuer or custodian redeems off chain, requiring unilateral authorization and execution of reserve release.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Off-chain issuer redemption: Issuer or custodian redeems off chain (e.g., USDC, USDT)."}]
+        },
+        {
+          "value": "burn-to-unlock",
+          "definition": "Holder repays or burns and withdraws collateral from protocol custody.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Burn-to-unlock: Holder repays or burns and withdraws collateral from protocol custody"}]
+        },
+        {
+          "value": "bridge burn-and-release",
+          "definition": "Burn or lock a wrapped asset to release the underlying on another chain.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Bridge burn-and-release: Burn or lock a wrapped asset to release the underlying on another chain"}]
+        },
+        {
+          "value": "secondary-market exit",
+          "definition": "Holder exits by swapping to others.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Secondary-market exit: holder exits by swapping to others"}]
+        },
+        {
+          "value": "queued withdrawal",
+          "definition": "Redemption subject to queues or withdrawal windows preestablished in the protocol.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Queued withdrawal: Redemption subject to queues or withdrawal windows preestablished in the protocol"}]
+        },
+        {
+          "value": "protocol par redemption",
+          "definition": "Built-in facility to swap at or near par using protocol reserves or troves.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Protocol par redemption: Built-in facility to swap at or near par using protocol reserves or troves"}]
+        },
+        {
+          "value": "claim-from-pool",
+          "definition": "Burn LP or position token to withdraw a pro-rata share of pool reserves.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Claim-from-pool: Burn LP or position token to withdraw a pro-rata share of pool reserves"}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Assets can be further distinguished by how redemption is operationalised within the protocol."}],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "money_transmission_activity",
+      "name": "money transmission activity",
+      "applies_to": "activity",
+      "question": "Does the activity constitute money transmission?",
+      "asked_of": "activities involving convertible virtual currency",
+      "description": "Whether an activity constitutes money transmission determines whether the person is subject to BSA obligations.",
+      "aliases": ["money transmission", "acceptance and transmission of value"],
+      "values": [
+        {
+          "value": "money transmission",
+          "definition": "Acceptance of currency, funds, or value that substitutes for currency from one person and transmission to another location or person.",
+          "citations": [{"doc": 16, "section": "Secs. 2-3: General application of BSA regulations to money transmission; money transmission involving CVC", "quote": "a person still qualifies as a money transmitter if that person's activities include receiving one form of value"}]
+        },
+        {
+          "value": "not money transmission",
+          "definition": "Activity exempt from the definition of money transmitter, such as providing delivery, communication, or network access services.",
+          "citations": [{"doc": 16, "section": "Secs. 2-3: General application of BSA regulations to money transmission; money transmission involving CVC", "quote": "a person is not a money transmitter if that person only: a) provides the delivery, communication, or network access services"}]
+        }
+      ],
+      "citations": [{"doc": 16, "section": "Secs. 2-3: General application of BSA regulations to money transmission; money transmission involving CVC", "quote": "In general, whether a person qualifies as an MSB subject to BSA regulation depends on the person's activities"}],
+      "sources": {
+        "documents": [16],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "illicit_activity",
+      "name": "illicit activity",
+      "applies_to": "activity",
+      "question": "What type of illicit activity is being conducted with virtual assets?",
+      "asked_of": "illicit activities involving virtual assets",
+      "description": "The FATF monitors evolving typologies of illicit activity involving virtual assets to identify and mitigate ML/TF/PF risks.",
+      "aliases": ["ML/TF/PF risk", "criminal activity"],
+      "values": [
+        {
+          "value": "money laundering",
+          "definition": "Conduct set out in Article 3, paragraphs 1 and 5, of Directive (EU) 2018/1673.",
+          "citations": [{"doc": 5, "section": "Article 2: Definitions", "quote": "'money laundering' means the conduct set out in Article 3, paragraphs 1 and 5, of Directive (EU) 2018/1673"}]
+        },
+        {
+          "value": "terrorist financing",
+          "definition": "Conduct set out in Article 11 of Directive (EU) 2017/541.",
+          "citations": [{"doc": 5, "section": "Article 2: Definitions", "quote": "'terrorist financing' means the conduct set out in Article 11 of Directive (EU) 2017/541"}]
+        },
+        {
+          "value": "proliferation financing",
+          "definition": "Financing of proliferation of weapons of mass destruction.",
+          "citations": [{"doc": 19, "section": "Executive Summary and next steps", "quote": "Proliferation financing"}]
+        },
+        {
+          "value": "sanctions evasion",
+          "definition": "Violation, attempted violation, or facilitation of economic sanctions.",
+          "citations": [{"doc": 18, "section": "Section Two: ML/TF/PF Risks (stablecoins, unhosted wallets, offshore VASPs, DeFi)", "quote": "sanctions evasion"}]
+        },
+        {
+          "value": "fraud",
+          "definition": "Fraudulent activity such as investment scams, romance scams, and 'pig butchering'.",
+          "citations": [{"doc": 18, "section": "Section Two: ML/TF/PF Risks (stablecoins, unhosted wallets, offshore VASPs, DeFi)", "quote": "the significant increase in the use of VAs in fraud and scams"}]
+        },
+        {
+          "value": "ransomware",
+          "definition": "Use of virtual assets to collect ransomware payments.",
+          "citations": [{"doc": 18, "section": "Section Two: ML/TF/PF Risks (stablecoins, unhosted wallets, offshore VASPs, DeFi)", "quote": "large increase in the use of VAs to collect ransomware payments"}]
+        },
+        {
+          "value": "cyber theft",
+          "definition": "State-sponsored cyberattacks and theft of virtual assets, such as by DPRK.",
+          "citations": [{"doc": 18, "section": "Section Two: ML/TF/PF Risks (stablecoins, unhosted wallets, offshore VASPs, DeFi)", "quote": "DPRK-affiliated actors, a major PF threat, to launder virtual asset stolen through state-sponsored cyberattacks"}]
+        }
+      ],
+      "citations": [{"doc": 19, "section": "Executive Summary and next steps", "quote": "emerging and increasing risks involving VAs, including the growing industrialisation of VA-enabled fraud by organised crime groups"}],
+      "sources": {
+        "documents": [5, 18, 19],
+        "jurisdictions": ["EU", "INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "market_activity_type",
+      "name": "market activity type",
+      "applies_to": "activity",
+      "question": "Which market activity is being undertaken with digital assets?",
+      "asked_of": "activities in the digital asset ecosystem",
+      "description": "The PWG identifies major market activities that require further regulatory clarity.",
+      "aliases": ["market activities", "digital asset use case"],
+      "values": [
+        {
+          "value": "issuance",
+          "definition": "Initial stage in the lifecycle of a digital asset, including ICOs, airdrops and forks.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "The initial stage in the lifecycle of a digital asset is its issuance."}]
+        },
+        {
+          "value": "trading",
+          "definition": "Spot market trading, derivatives trading, futures, perpetual contracts and options.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Trading is the most common activity in the digital asset ecosystem."}]
+        },
+        {
+          "value": "custody",
+          "definition": "Self-custody or use of a digital asset custodian to hold assets.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Participants in the digital asset ecosystem either engage in self-custody, where they hold assets in their own wallets, or through a digital asset custodian"}]
+        },
+        {
+          "value": "lending and borrowing",
+          "definition": "Prime brokerage, lending against digital asset holdings, and DeFi lending and borrowing.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Prime brokers operate in the digital asset space as a way for institutional traders"}]
+        },
+        {
+          "value": "payments",
+          "definition": "Stablecoins used as a new form of payment.",
+          "citations": [{"doc": 15, "section": "Chapter V: Stablecoins and Payments", "quote": "Stablecoins are one of the most promising DLT solutions."}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "A few major market activities that require further regulatory clarity are considered below."}],
+      "sources": {
+        "documents": [15],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "custody_activity",
+      "name": "custody activity",
+      "applies_to": "activity",
+      "question": "What kind of custody activity is being performed with crypto-assets?",
+      "asked_of": "activities relating to holding or safeguarding crypto-assets",
+      "description": "The distinction between custodial and non-custodial wallets depends on the control over crypto-assets.",
+      "aliases": ["custodian activity", "safeguarding activity"],
+      "values": [
+        {
+          "value": "custodial",
+          "definition": "Service where a user's crypto-assets and/or means of access are kept under custody by a service provider.",
+          "citations": [{"doc": 22, "section": "Annex A: Glossary of Relevant Terms and Definitions", "quote": "A crypto-asset service where a user's crypto-assets and/or means of access (e.g., private keys or a shard of a private key) are kept under custody by a service provider on behalf of the user."}]
+        },
+        {
+          "value": "non-custodial",
+          "definition": "Software or hardware that stores cryptographic keys, making the user's crypto-assets accessible only to the user.",
+          "citations": [{"doc": 22, "section": "Annex A: Glossary of Relevant Terms and Definitions", "quote": "Software or hardware that stores cryptographic keys for a user, making the user's crypto-assets accessible only to the user"}]
+        },
+        {
+          "value": "self-custody",
+          "definition": "Individual holds assets in their own wallets.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Participants in the digital asset ecosystem either engage in self-custody, where they hold assets in their own wallets"}]
+        }
+      ],
+      "citations": [{"doc": 22, "section": "Annex A: Glossary of Relevant Terms and Definitions", "quote": "Custodial wallet: A crypto-asset service where a user's crypto-assets and/or means of access"}],
+      "sources": {
+        "documents": [15, 22],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "stablecoin_activity",
+      "name": "stablecoin activity",
+      "applies_to": "activity",
+      "question": "Which activity relating to stablecoins is being performed?",
+      "asked_of": "activities relating to stablecoins",
+      "description": "The GENIUS Act restricts the activities that a permitted payment stablecoin issuer may undertake.",
+      "aliases": ["permitted activity"],
+      "values": [
+        {
+          "value": "issuing payment stablecoins",
+          "definition": "Activity of creating and putting payment stablecoins into circulation.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "issue payment stablecoins"}]
+        },
+        {
+          "value": "redeeming payment stablecoins",
+          "definition": "Activity of converting payment stablecoins back to fiat currency or other assets.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "redeem payment stablecoins"}]
+        },
+        {
+          "value": "managing related reserves",
+          "definition": "Purchasing, selling, and holding reserve assets or providing custodial services for reserve assets.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "manage related reserves, including purchasing, selling, and holding reserve assets or providing custodial services for reserve assets"}]
+        },
+        {
+          "value": "providing custodial services",
+          "definition": "Providing custodial or safekeeping services for payment stablecoins, required reserves, or private keys.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "provide custodial or safekeeping services for payment stablecoins, required reserves, or private keys of payment stablecoins"}]
+        },
+        {
+          "value": "other supporting activities",
+          "definition": "Other activities that directly support issuing, redeeming, managing reserves or providing custody.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "undertake other activities that directly support any of the activities described in clauses (i) through (iv)."}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "A permitted payment stablecoin issuer may only"}],
+      "sources": {
+        "documents": [13],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "consensus_activity",
+      "name": "consensus activity",
+      "applies_to": "activity",
+      "question": "Which consensus mechanism activity is being performed?",
+      "asked_of": "activities relating to blockchain consensus",
+      "description": "The process of validating transactions and producing blocks varies with the consensus mechanism.",
+      "aliases": ["consensus mechanism"],
+      "values": [
+        {
+          "value": "mining",
+          "definition": "Solving complex cryptographic equations to propose blocks of transactions, which are appended to the blockchain.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Mining is the process of solving complex cryptographic equations to propose 'blocks' of transactions"}]
+        },
+        {
+          "value": "staking",
+          "definition": "Locking up digital asset tokens native to a blockchain in a node to assist in validation of transactions.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "staking is the process of locking up digital asset tokens that are native to a particular blockchain in a node to assist in the validation of transactions."}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "The different protocols utilized by blockchains, referred to as consensus mechanisms, can be predominantly characterized as either Proof-of-Work (PoW) or Proof-of-Stake (PoS)."}],
+      "sources": {
+        "documents": [15],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "casp_activity",
+      "name": "CASP activity",
+      "applies_to": "activity",
+      "question": "Which crypto-asset market activity does the CASP engage in?",
+      "asked_of": "activities performed by crypto-asset service providers",
+      "description": "IOSCO's recommendations address activities performed by CASPs, from offering and trading to custody and distribution.",
+      "aliases": ["crypto-asset market activity", "functional activity"],
+      "values": [
+        {
+          "value": "trading",
+          "definition": "Admission to trading, trading as agent or principal, and operating a market.",
+          "citations": [{"doc": 22, "section": "Annex A: Glossary of Relevant Terms and Definitions", "quote": "admission to trading, trading (as agent or principal), operating a market"}]
+        },
+        {
+          "value": "custody",
+          "definition": "Services relating to lending/staking of crypto-assets and the promotion and distribution of crypto-assets on behalf of others.",
+          "citations": [{"doc": 22, "section": "Annex A: Glossary of Relevant Terms and Definitions", "quote": "custody, and other activities such as services relating to lending/staking of crypto-assets and the promotion and distribution of crypto-assets on behalf of others"}]
+        },
+        {
+          "value": "market operation",
+          "definition": "Operating a trading venue, market-making, and proprietary trading.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "include exchange services operating a trading venue, brokerage, market-making and other proprietary trading, offering margin trading, custody, clearing, settlement, and services relating to lending and/or staking"}]
+        },
+        {
+          "value": "order handling",
+          "definition": "Handling all client orders fairly and equitably when acting as an agent.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "Regulators should require a CASP, when acting as an agent, to handle all client orders fairly and equitably."}]
+        },
+        {
+          "value": "admission to trading",
+          "definition": "Establishing standards for listing/admitting crypto assets to trading and removing them.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "Regulators should require a CASP to establish, maintain and appropriately disclose to the public their standards— including systems, policies and procedures— for listing / admitting crypto assets to trading"}]
+        },
+        {
+          "value": "market surveillance",
+          "definition": "Monitoring transactions and orders to detect and report suspicious transactions.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "Regulators should have market surveillance requirements applying to each CASP, so that market abuse risks are effectively mitigated."}]
+        },
+        {
+          "value": "cross-border operation",
+          "definition": "Conducting operations across multiple jurisdictions, including information sharing and cooperation with regulators.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "Regulators, in recognition of the cross-border nature of crypto-asset issuance, trading, and other activities, should have the ability to share information and cooperate"}]
+        },
+        {
+          "value": "retail distribution",
+          "definition": "Promotions and marketing of crypto-assets to retail clients, including suitability and appropriateness assessments.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "Regulators should require a CASP to operate in a manner consistent with IOSCO's Standards regarding interactions and dealings with retail clients."}]
+        }
+      ],
+      "citations": [{"doc": 22, "section": "Annex A: Glossary of Relevant Terms and Definitions", "quote": "A service provider that conducts a wide range of activities relating to crypto-assets"}],
+      "sources": {
+        "documents": [22],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "vasp_activity",
+      "name": "VASP activity",
+      "applies_to": "activity",
+      "question": "Which virtual asset service provider activity is being conducted?",
+      "asked_of": "activities performed by virtual asset service providers",
+      "description": "FATF defines five categories of VASP activities that determine AML/CFT obligations.",
+      "aliases": ["covered VA activity"],
+      "values": [
+        {
+          "value": "exchange between VAs and fiat",
+          "definition": "Service in which VAs can be given in exchange for fiat currency or vice versa.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Exchange between virtual assets and fiat currencies"}]
+        },
+        {
+          "value": "exchange between VAs",
+          "definition": "Service allowing the exchange of one or more forms of virtual assets.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Exchange between one or more forms of virtual assets"}]
+        },
+        {
+          "value": "transfer of VAs",
+          "definition": "Service allowing users to transfer ownership or control of a VA to another user or between addresses.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Transfer of virtual assets"}]
+        },
+        {
+          "value": "safekeeping and administration",
+          "definition": "Service of holding or managing a VA or the private keys to the VA on behalf of another person.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Safekeeping and/or administration of virtual assets or instruments enabling control over virtual assets"}]
+        },
+        {
+          "value": "participation in issuance",
+          "definition": "Participation in and provision of financial services related to an issuer's offer and/or sale of a virtual asset.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Participation in and provision of financial services related to an issuer's offer and/or sale of a virtual asset."}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Annex A: Recommendation 15, Interpretive Note and FATF Definitions; Glossary", "quote": "Virtual asset service provider means any natural or legal person who is not covered elsewhere under the Recommendations, and as a business conducts one or more of the following activities"}],
+      "sources": {
+        "documents": [17],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "dapp_activity",
+      "name": "DApp activity",
+      "applies_to": "activity",
+      "question": "Which activity does the decentralized application perform?",
+      "asked_of": "activities performed by decentralized applications",
+      "description": "The FATF considers whether a DApp facilitates or conducts exchange or transfer of VAs to determine if owners/operators are VASPs.",
+      "aliases": ["DeFi application function"],
+      "values": [
+        {
+          "value": "facilitates exchange or transfer",
+          "definition": "DApps that facilitate or conduct the exchange or transfer of VAs.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "DApps can facilitate or conduct the exchange or transfer of VAs."}]
+        },
+        {
+          "value": "software only",
+          "definition": "Underlying software or technology not subject to FATF Standards.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "A DeFi application (i.e. the software program) is not a VASP under the FATF standards"}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "A 'decentralized or distributed application (DApp)', for example, is a term that refers to a software program that operates on a blockchain or similar technology."}],
+      "sources": {
+        "documents": [17],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "network_support_activity",
+      "name": "network support activity",
+      "applies_to": "activity",
+      "question": "Which blockchain network support activity is being performed?",
+      "asked_of": "activities supporting the operation, maintenance, and security of a blockchain network",
+      "description": "The PWG identifies various actors involved in the operation, maintenance, and security of a blockchain network.",
+      "aliases": ["blockchain network support"],
+      "values": [
+        {
+          "value": "mining",
+          "definition": "Process of solving complex cryptographic equations to propose blocks of transactions.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Miners who successfully propose valid blocks earn native tokens from transaction fees"}]
+        },
+        {
+          "value": "staking",
+          "definition": "Process of locking up digital asset tokens to assist in the validation of transactions.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Staking is the process of locking up digital asset tokens that are native to a particular blockchain in a node to assist in the validation of transactions."}]
+        },
+        {
+          "value": "validating",
+          "definition": "Verifying transactions and producing blocks in a proof-of-stake blockchain.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "selected validators are responsible for verifying transactions and producing the next block"}]
+        },
+        {
+          "value": "node operation",
+          "definition": "Operating a node to facilitate the transfer of cryptoassets and keep records of transactions.",
+          "citations": [{"doc": 20, "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)", "quote": "the underlying technology and node operators facilitate the transfer of cryptoassets and keep records of transactions"}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Blockchain Network Support: Various actors (such as miners, stakers, validators, and node providers) involved in the operation, maintenance, and security of a blockchain network."}],
+      "sources": {
+        "documents": [15, 20],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "financial_activity",
+      "name": "financial activity",
+      "applies_to": "activity",
+      "question": "Which financial activity is being undertaken with crypto-assets?",
+      "asked_of": "financial activities involving crypto-assets",
+      "description": "The Basel framework identifies various risks banks need to consider in their cryptoasset activities.",
+      "aliases": ["banking activity"],
+      "values": [
+        {
+          "value": "custodial services",
+          "definition": "Custodial services involving the safekeeping or administration of client cryptoassets on a segregated basis.",
+          "citations": [{"doc": 20, "section": "SCO60 Introduction", "quote": "such as custodial services involving the safekeeping or administration of client cryptoassets on a segregated basis"}]
+        },
+        {
+          "value": "lending cryptoassets",
+          "definition": "Bank lends Group 1b, Group 2a or Group 2b cryptoassets as part of an SFT.",
+          "citations": [{"doc": 20, "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)", "quote": "banks that lend Group 1b, Group 2a or Group 2b cryptoassets as part of an SFT must apply the same haircut"}]
+        },
+        {
+          "value": "issuing stablecoins",
+          "definition": "Issuing stablecoins that represent a legally binding claim on the bank.",
+          "citations": [{"doc": 20, "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)", "quote": "When a bank is an issuer of such a stablecoin and the stablecoin issuance represents a legally binding claim on the bank"}]
+        }
+      ],
+      "citations": [{"doc": 20, "section": "SCO60 Introduction", "quote": "Banks with direct or indirect exposures or that provide related services to any form of cryptoasset must establish policies and procedures to identify, assess and mitigate the risks"}],
+      "sources": {
+        "documents": [20],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "crypto_asset_activity",
+      "name": "crypto-asset activity",
+      "applies_to": "activity",
+      "question": "Which crypto-asset activity is being engaged in?",
+      "asked_of": "activities relating to crypto-assets",
+      "description": "The FSB defines crypto-asset activities as those serviced by a crypto-asset issuer or crypto-asset service provider.",
+      "aliases": ["crypto-asset function"],
+      "values": [
+        {
+          "value": "issuance",
+          "definition": "Activity of creating new crypto-assets.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "Crypto-asset issuer: An entity, person, or other structure that creates new crypto-assets."}]
+        },
+        {
+          "value": "trading",
+          "definition": "Any place or system that provides buyers and sellers the means to trade crypto-assets and associated instruments.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "Crypto-asset market: Any place or system that provides buyers and sellers the means to trade crypto-assets and the associated instruments"}]
+        },
+        {
+          "value": "lending and borrowing",
+          "definition": "Activities including lending and borrowing of crypto-assets.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "Services relating to crypto-assets that may include, but are not limited to, distribution, placement, facilitating exchange between crypto-assets or against fiat currencies, custody, provisioning of non-custodial wallets, facilitating crypto-asset trading, borrowing or lending"}]
+        },
+        {
+          "value": "custody",
+          "definition": "Provision of custody services for crypto-assets.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "custody"}]
+        },
+        {
+          "value": "distribution",
+          "definition": "Distribution and placement of crypto-assets.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "distribution, placement"}]
+        }
+      ],
+      "citations": [{"doc": 21, "section": "Glossary", "quote": "Crypto-asset activities: Activities serviced by a crypto-asset issuer or crypto-asset service provider."}],
+      "sources": {
+        "documents": [21],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "stablecoin_issuance_activity",
+      "name": "stablecoin issuance activity",
+      "applies_to": "activity",
+      "question": "What type of stablecoin issuance activity is being conducted?",
+      "asked_of": "stablecoin issuance activities",
+      "description": "The FATF highlights the deliberate issuance of proprietary stablecoins designed to circumvent law enforcement intervention.",
+      "aliases": ["stablecoin issuance model"],
+      "values": [
+        {
+          "value": "legitimate issuance",
+          "definition": "Standard practices among legitimate stablecoin issuers, including ability to block or freeze tokens.",
+          "citations": [{"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "standard practices among some legitimate stablecoin issuers, which typically retain the technical ability to block transactions or to freeze and seize/burn tokens"}]
+        },
+        {
+          "value": "freeze-resistant issuance",
+          "definition": "Stablecoin marketed as immune to asset freezing and outside the oversight of traditional regulatory authorities.",
+          "citations": [{"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "launched a USD-pegged stablecoin marketed as immune to asset freezing and outside the oversight of traditional regulatory authorities"}]
+        }
+      ],
+      "citations": [{"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "the deliberate issuance of proprietary stablecoins specifically designed to circumvent law enforcement intervention"}],
+      "sources": {
+        "documents": [19],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "cybercrime_activity",
+      "name": "cybercrime activity",
+      "applies_to": "activity",
+      "question": "Which cybercrime activity is being committed?",
+      "asked_of": "cybercrime activities",
+      "description": "The UN Convention and its terms define specific types of cybercrime and related measures.",
+      "aliases": ["offence type"],
+      "values": [
+        {
+          "value": "illegal access",
+          "definition": "Accessing a computer system without right.",
+          "citations": [{"doc": 24, "section": "Article 1: Definitions", "quote": "computer system means any device or a group of interconnected or related devices"}]
+        },
+        {
+          "value": "data interference",
+          "definition": "Damaging, deletion, deterioration, alteration or suppression of computer data.",
+          "citations": [{"doc": 24, "section": "Article 1: Definitions", "quote": "computer data means any representation of facts, information or concepts in a form suitable for processing in a computer system"}]
+        },
+        {
+          "value": "system interference",
+          "definition": "Serious hindering of the functioning of a computer system.",
+          "citations": [{"doc": 24, "section": "Article 1: Definitions", "quote": "computer system means any device or a group of interconnected or related devices"}]
+        }
+      ],
+      "citations": [{"doc": 24, "section": "Article 1: Definitions", "quote": "For the purposes of this Convention"}],
+      "sources": {
+        "documents": [23, 24],
+        "jurisdictions": ["INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "asset_referencing_activity",
+      "name": "asset referencing activity",
+      "applies_to": "activity",
+      "question": "What asset does the stablecoin reference to maintain a stable value?",
+      "asked_of": "stablecoin arrangements",
+      "description": "The reference asset determines the type of stablecoin and applicable regulatory treatment.",
+      "aliases": ["stablecoin backing", "collateral type"],
+      "values": [
+        {
+          "value": "single fiat currency",
+          "definition": "Stablecoin referencing one official currency.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "referencing the value of one official currency"}]
+        },
+        {
+          "value": "basket of fiat currencies",
+          "definition": "Stablecoin referencing multiple official currencies.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "by referencing another value or right or a combination thereof, including one or more official currencies"}]
+        },
+        {
+          "value": "other real-world assets",
+          "definition": "Stablecoin referencing securities, commodities, derivatives, real-estate, and/or other financial instruments.",
+          "citations": [{"doc": 22, "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets", "quote": "stablecoins can reference other real-world assets, for example, securities, commodities, derivatives, real-estate, and/or other financial instruments and assets."}]
+        },
+        {
+          "value": "other crypto-assets",
+          "definition": "Stablecoin pegged to and backed by other crypto-assets.",
+          "citations": [{"doc": 22, "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets", "quote": "some stablecoins can also be pegged to and backed by other crypto-assets"}]
+        },
+        {
+          "value": "algorithmic",
+          "definition": "Stablecoin that uses an algorithm to maintain price stability relative to the identified reference asset.",
+          "citations": [{"doc": 22, "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets", "quote": "An algorithmically controlled stablecoin is one that typically uses an algorithm to maintain price stability relative to the identified reference asset"}]
+        }
+      ],
+      "citations": [{"doc": 22, "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets", "quote": "Stablecoin arrangements can take many forms and can reference one or more of the following asset types"}],
+      "sources": {
+        "documents": [4, 22],
+        "jurisdictions": ["EU", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "digital_asset_service_activity",
+      "name": "digital asset service activity",
+      "applies_to": "activity",
+      "question": "Which digital asset service activity is being performed?",
+      "asked_of": "activities performed by digital asset service providers",
+      "description": "The GENIUS Act defines digital asset service provider activities.",
+      "aliases": ["digital asset service provider activity"],
+      "values": [
+        {
+          "value": "exchanging for monetary value",
+          "definition": "Exchanging digital assets for monetary value.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "exchanging digital assets for monetary value"}]
+        },
+        {
+          "value": "exchanging for other digital assets",
+          "definition": "Exchanging digital assets for other digital assets.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "exchanging digital assets for other digital assets"}]
+        },
+        {
+          "value": "transferring digital assets",
+          "definition": "Transferring digital assets to a third party.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "transferring digital assets to a third party"}]
+        },
+        {
+          "value": "acting as custodian",
+          "definition": "Acting as a digital asset custodian.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "acting as a digital asset custodian"}]
+        },
+        {
+          "value": "participating in financial services",
+          "definition": "Participating in financial services relating to digital asset issuance.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "participating in financial services relating to digital asset issuance"}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "'digital asset service provider' means a person that, for compensation or profit, engages in the business in the United States of"}],
+      "sources": {
+        "documents": [13],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "de_fi_activity",
+      "name": "DeFi activity",
+      "applies_to": "activity",
+      "question": "Which DeFi activity is being assessed for VASP status?",
+      "asked_of": "DeFi arrangements and activities",
+      "description": "Identifying individuals or entities exercising control or influence over DeFi arrangements is challenging but determines VASP status.",
+      "aliases": ["decentralized finance activity"],
+      "values": [
+        {
+          "value": "centralised DeFi",
+          "definition": "DeFi arrangements with identifiable controllers ('centralised').",
+          "citations": [{"doc": 19, "section": "Introduction", "quote": "The FATF distinguishes three broad categories of DeFi arrangements: (i) those with identifiable controllers ('centralised'); (ii) those that are centralised in practice but where controllers cannot be readily identified; and (iii) those that are truly decentralised."}]
+        },
+        {
+          "value": "centralised in practice",
+          "definition": "DeFi arrangements that are centralised in practice but where controllers cannot be readily identified.",
+          "citations": [{"doc": 19, "section": "Introduction", "quote": "those that are centralised in practice but where controllers cannot be readily identified"}]
+        },
+        {
+          "value": "truly decentralised",
+          "definition": "DeFi arrangements without identifiable controllers.",
+          "citations": [{"doc": 19, "section": "Introduction", "quote": "those that are truly decentralised"}]
+        }
+      ],
+      "citations": [{"doc": 19, "section": "Introduction", "quote": "The FATF Standards apply to the first two categories."}],
+      "sources": {
+        "documents": [19],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "transaction_type",
+      "name": "transaction type",
+      "applies_to": "activity",
+      "question": "What type of transaction is being conducted on the blockchain?",
+      "asked_of": "transactions on distributed ledger technology",
+      "description": "The Basel framework and asset taxonomies distinguish transaction types for risk management and capital calculation.",
+      "aliases": ["DLT transaction"],
+      "values": [
+        {
+          "value": "on-chain transaction",
+          "definition": "Transactions settled on the distributed ledger.",
+          "citations": [{"doc": 4, "section": "Recitals", "quote": "whether they are settled on the distributed ledger ('on-chain') or outside the distributed ledger ('off-chain')"}]
+        },
+        {
+          "value": "off-chain transaction",
+          "definition": "Transactions settled outside the distributed ledger.",
+          "citations": [{"doc": 4, "section": "Recitals", "quote": "outside the distributed ledger ('off-chain')"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Recitals", "quote": "the monitoring of such tokens therefore includes the monitoring of all transactions that are settled, whether they are settled on the distributed ledger ('on-chain') or outside the distributed ledger ('off-chain')"}],
+      "sources": {
+        "documents": [4, 15],
+        "jurisdictions": ["EU", "US"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "value_transfer_activity",
+      "name": "value transfer activity",
+      "applies_to": "activity",
+      "question": "Which value transfer activity is being performed?",
+      "asked_of": "activities involving the transfer of value",
+      "description": "The FATF travel rule applies to VA transfers, which can be categorized by the parties involved.",
+      "aliases": ["transfer type"],
+      "values": [
+        {
+          "value": "transfer to another VASP",
+          "definition": "Transfer where the beneficiary is a customer of a beneficiary institution.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "VASPs and other obliged entities in VA transfers, whether as an ordering or beneficiary institution"}]
+        },
+        {
+          "value": "transfer to unhosted wallet",
+          "definition": "Transfer where the beneficiary is an individual VA user who receives the VA transfer to an unhosted wallet.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "a beneficiary that is not a customer of a beneficiary institution but rather an individual VA user who receives the VA transfer to an unhosted wallet"}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "The full requirements of Recommendation 16 apply to (a) and (b) but not (c), as set out below."}],
+      "sources": {
+        "documents": [17],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },     
+    {
+      "id": "crypto_asset_trading_activity",
+      "name": "crypto-asset trading activity",
+      "applies_to": "activity",
+      "question": "What kind of crypto-asset trading activity is occurring?",
+      "asked_of": "activities involving the trading of crypto-assets",
+      "description": "The PWG distinguishes between centralized exchange trading, decentralized exchange trading, and derivatives trading.",
+      "aliases": ["digital asset trading"],
+      "values": [
+        {
+          "value": "spot trading",
+          "definition": "Trading of digital assets in the spot market.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Most exchanges allow traders to place a variety of orders, including market orders, limit orders, and stop orders"}]
+        },
+        {
+          "value": "derivatives trading",
+          "definition": "Trading of futures, perpetual contracts, and options on digital assets.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "as well as in derivative trading activities, such as in futures, perpetual contracts, and options"}]
+        },
+        {
+          "value": "decentralized exchange trading",
+          "definition": "Trading on DEXs which rely on liquidity pools and automated market-making.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "DEXs typically rely on liquidity pools and automated market-making to provide trading services."}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Trading is the most common activity in the digital asset ecosystem."}],
+      "sources": {
+        "documents": [15],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },  
+    {
+      "id": "reporting_activity",
+      "name": "reporting activity",
+      "applies_to": "activity",
+      "question": "Which reporting activity is being carried out?",
+      "asked_of": "activities undertaken by reporting cryptoasset service providers",
+      "description": "The CARF regulations divide obligations into due diligence, record-keeping and reporting activities.",
+      "aliases": ["CARF activity"],
+      "values": [
+        {
+          "value": "due diligence",
+          "definition": "Applying due diligence procedures set out in Section III of the rules.",
+          "citations": [{"doc": 9, "section": "Part 2: Due diligence, record-keeping and reporting obligations", "quote": "A UK reporting cryptoasset service provider must apply, and establish and maintain arrangements designed to apply, the due diligence procedures set out in Section III of the rules."}]
+        },
+        {
+          "value": "record-keeping",
+          "definition": "Keeping records of steps taken and information collected in the course of applying due diligence procedures.",
+          "citations": [{"doc": 9, "section": "Part 2: Due diligence, record-keeping and reporting obligations", "quote": "A UK reporting cryptoasset service provider must keep a record of the steps taken to comply with this regulation, and the information collected"}]
+        },
+        {
+          "value": "reporting information",
+          "definition": "Making a report to HMRC setting out information in accordance with Section II of the rules.",
+          "citations": [{"doc": 9, "section": "Part 2: Due diligence, record-keeping and reporting obligations", "quote": "A UK reporting cryptoasset service provider must, for each calendar year, make a report to HMRC"}]
+        }
+      ],
+      "citations": [{"doc": 9, "section": "Part 2: Due diligence, record-keeping and reporting obligations", "quote": "Part 2 imposes due diligence, record-keeping and reporting obligations on UK reporting cryptoasset service providers."}],
+      "sources": {
+        "documents": [9],
+        "jurisdictions": ["UK"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    }
+  ],
+  "coverage_notes": "Dimensions such as 'marketing communication activity', 'advertising activity', 'consumer activity' were considered but are adequately covered under other types (e.g., 'crypto-asset service type' or 'market activity type') or lack independent grounding as distinct classification dimensions. Sections on supervisory cooperation and information sharing were reviewed and found to contain no additional activity-specific classification criteria beyond those captured above."
+}
+```

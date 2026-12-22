@@ -1,0 +1,968 @@
+```json
+{
+  "inventory": {
+    "asset": [
+      "Asset type / crypto-asset class (docs 2, 4, 8, 10, 11, 12, 13, 15, 17, 20, 21, 22)",
+      "Fungibility / uniqueness (docs 4, 11, 12, 17, 10)",
+      "Technical standard (docs 2, 2, 15, 17)",
+      "Centralisation of control (docs 2, 10, 11, 12)",
+      "Asset function (docs 2, 4, 10, 15, 17)",
+      "Reference asset type (docs 2, 4, 8, 13, 20, 22)",
+      "Minting mechanism (docs 2, 10, 11, 12, 15)",
+      "Yield source (docs 2, 13)",
+      "Yield distribution mechanism (docs 2, 2)",
+      "Redemption mechanism (docs 2, 4, 13, 20)",
+      "Legal classification (docs 2, 4, 10, 11, 12, 15, 17)",
+      "Form of claim (docs 2, 4, 13, 22)",
+      "TradFi analogue (docs 2, 2)",
+      "Stabilisation mechanism type / backing (docs 4, 13, 22)",
+      "Stablecoin reserve asset composition (docs 13, 20, 22)",
+      "Stablecoin issuer regulatory status (docs 13, 13)",
+      "Stablecoin size / significance (docs 4, 13)",
+      "Stablecoin denomination / reference currency (docs 4, 13)",
+      "Asset backing / collateralisation (docs 10, 11, 12, 20)",
+      "Network token maturity / decentralisation status (docs 10, 11, 12)",
+      "Asset eligibility for Group 1/2 under Basel (docs 20)",
+      "Asset transferability (docs 4, 8, 16)",
+      "Asset purpose / utility (docs 4, 10, 15, 17)",
+      "Asset recognition under Howey/security law (docs 2, 10, 11, 12, 15)",
+      "Stablecoin peg mechanism (docs 2, 4, 13, 20, 22)",
+      "Stablecoin reserve custodian type (docs 13, 13)"
+    ],
+    "technology": [],
+    "actor": [],
+    "activity": [],
+    "obligation_or_risk": []
+  },
+  "term_types": [
+    {
+      "id": "asset_class",
+      "name": "Asset class",
+      "applies_to": "asset",
+      "question": "What kind of crypto-asset, digital asset or token is it?",
+      "asked_of": "any crypto-asset, digital asset or token",
+      "description": "The umbrella dimension that partitions assets into their broad regulatory and economic classes across instruments and frameworks.",
+      "aliases": ["crypto-asset class", "token type"],
+      "values": [
+        {
+          "value": "asset-referenced token",
+          "definition": "A crypto-asset that is not an e-money token and purports to maintain a stable value by referencing another value or right or combination thereof, including one or more official currencies.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'asset-referenced token' means a type of crypto-asset that is not an electronic money token and that purports to maintain a stable value by referencing another value or right or a combination thereof, including one or more official currencies;"}]
+        },
+        {
+          "value": "e-money token",
+          "definition": "A crypto-asset that purports to maintain a stable value by referencing the value of one official currency.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'electronic money token' or 'e-money token' means a type of crypto-asset that purports to maintain a stable value by referencing the value of one official currency;"}]
+        },
+        {
+          "value": "utility token",
+          "definition": "A crypto-asset that is only intended to provide access to a good or service supplied by its issuer.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'utility token' means a type of crypto-asset that is only intended to provide access to a good or a service supplied by its issuer;"}]
+        },
+        {
+          "value": "other crypto-asset",
+          "definition": "A crypto-asset that is neither an asset-referenced token nor an e-money token, covering a wide variety of crypto-assets including native currencies and tokens.",
+          "citations": [{"doc": 4, "section": "Recitals", "quote": "the third type consists of crypto-assets other than asset-referenced tokens and e-money tokens, and covers a wide variety of crypto-assets, including utility tokens."}]
+        },
+        {
+          "value": "payment stablecoin",
+          "definition": "A digital asset used as a means of payment or settlement, redeemable for a fixed amount of monetary value, represented to maintain stable value relative to that value, and not a national currency, deposit or security.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "'payment stablecoin' means a digital asset that is, or is designed to be, used as a means of payment or settlement; and the issuer of which is obligated to convert, redeem, or repurchase for a fixed amount of monetary value"}]
+        },
+        {
+          "value": "network token",
+          "definition": "A digital commodity intrinsically linked to a distributed ledger system that derives its value from that system and is treated as a non-security for securities law purposes.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "'network token' means a digital commodity that is intrinsically linked to a distributed ledger system and that derives, or is reasonably expected to derive, its value from the use of such distributed ledger system"}]
+        },
+        {
+          "value": "ancillary asset",
+          "definition": "A network token whose value is dependent upon the entrepreneurial or managerial efforts of an ancillary asset originator or related person.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "'ancillary asset' means a network token, the value of which is dependent upon the entrepreneurial or managerial efforts of an ancillary asset originator or a related person"}]
+        },
+        {
+          "value": "digital commodity",
+          "definition": "A digital asset intrinsically linked to a blockchain system whose value derives from use of that system, excluding securities, derivatives, permitted payment stablecoins and banking deposits.",
+          "citations": [{"doc": 11, "section": "Title I, Secs. 101-104: Definitions", "quote": "'digital commodity' means a digital asset that is intrinsically linked to a blockchain system, and the value of which is derived from or is reasonably expected to be derived from the use of the blockchain system."}]
+        },
+        {
+          "value": "restricted digital asset",
+          "definition": "A digital asset held before the related blockchain system is functional and certified decentralised, or held by issuers, related persons or affiliated persons during non-certified periods.",
+          "citations": [{"doc": 12, "section": "Title I, Secs. 101-104: Definitions", "quote": "prior to the first date on which each blockchain system to which a digital asset relates is a functional system and certified to be a decentralized system, any unit of the digital asset held by a person"}]
+        },
+        {
+          "value": "tokenised traditional asset",
+          "definition": "A digital representation of a traditional asset using cryptography, DLT or similar technology that poses the same level of credit and market risk as the traditional form.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "They are digital representations of traditional assets using cryptography, DLT or similar technology to record ownership."}]
+        },
+        {
+          "value": "virtual asset",
+          "definition": "A digital representation of value that can be digitally traded or transferred and can be used for payment or investment purposes, excluding digital representations of fiat currencies, securities and other covered financial assets.",
+          "citations": [{"doc": 17, "section": "Annex A: Recommendation 15, Interpretive Note and FATF Definitions; Glossary", "quote": "A virtual asset is a digital representation of value that can be digitally traded, or transferred, and can be used for payment or investment purposes."}]
+        },
+        {
+          "value": "unbacked crypto-asset",
+          "definition": "A crypto-asset that is not backed by or linked to an underlying asset or pool of assets.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 2 cryptoassets are those cryptoassets that fail to meet the classification conditions. Group 2 cryptoassets consist of: (a) Group 2a: Cryptoassets (including tokenised traditional assets, stablecoins and unbacked cryptoassets) that fail to meet the classification conditions"}]
+        },
+        {
+          "value": "non-payment stablecoin",
+          "definition": "A stablecoin that is not a payment stablecoin, including endogenously collateralized stablecoins relying solely on another digital asset created or maintained by the same originator.",
+          "citations": [{"doc": 13, "section": "Secs. 14-20: Study on non-payment stablecoins; reports; banking institutions; not securities or commodities; foreign issuers; disclosure; effective date", "quote": "the term 'endogenously collateralized payment stablecoin' means any digital asset the originator of which has represented will be converted, redeemed, or repurchased for a fixed amount of monetary value; and that relies solely on the value of another digital asset created or maintained by the same originator"}]
+        }
+      ],
+      "citations": [
+        {"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'crypto-asset' means a digital representation of a value or of a right that is able to be transferred and stored electronically using distributed ledger technology or similar technology;"},
+        {"doc": 13, "section": "Sec. 2: Definitions", "quote": "'digital asset' means any digital representation of value that is recorded on a cryptographically secured distributed ledger."},
+        {"doc": 20, "section": "SCO60.131: Definitions", "quote": "Cryptoassets: private digital assets that depend primarily on cryptography and distributed ledger or similar technology."}
+      ],
+      "sources": {
+        "documents": [4, 13, 20, 11, 12, 17],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "Jurisdictions partition the field differently: MiCAR uses asset-referenced, e-money, utility and other tokens; the US GENIUS Act and CLARITY Acts use payment stablecoin, network token, ancillary asset and digital commodity; Basel uses tokenised traditional assets, stablecoins and unbacked crypto-assets with Group 1/2 overlay; FATF uses the broad virtual asset."
+    },
+    {
+      "id": "fungibility",
+      "name": "Fungibility",
+      "applies_to": "asset",
+      "question": "Is the asset unique and non-fungible, or interchangeable with other assets of the same kind?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "Unique and non-fungible assets are excluded from several regulatory regimes or placed in separate categories, while fungibility is the default for covered assets.",
+      "aliases": ["uniqueness", "non-fungibility"],
+      "values": [
+        {
+          "value": "fungible",
+          "definition": "The asset is readily interchangeable with other assets of the same kind and its relative value can be ascertained by comparison to an existing market or equivalent asset.",
+          "citations": [{"doc": 4, "section": "Recitals", "quote": "they are not readily interchangeable and the relative value of one such crypto-asset in relation to another, each being unique, cannot be ascertained by means of comparison to an existing market or equivalent asset."}]
+        },
+        {
+          "value": "unique and non-fungible",
+          "definition": "The asset is not interchangeable with other crypto-assets and its value is attributable to each asset's unique characteristics and utility.",
+          "citations": [{"doc": 4, "section": "Recitals", "quote": "The value of such unique and non-fungible crypto-assets is attributable to each crypto-asset's unique characteristics and the utility it gives to the holder of the token."}]
+        }
+      ],
+      "citations": [
+        {"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "This Regulation does not apply to crypto-assets that are unique and not fungible with other crypto-assets."},
+        {"doc": 10, "section": "Senate Banking Committee substitute, Title VI: Protecting Software Developers and Software Innovation (Secs. 601-605)", "quote": "'nonfungible token' means a digital asset recorded on a distributed ledger that is individually identifiable and distinguishable from any other digital asset; is not interchangeable on a 1-to-1 basis with any other token or digital asset"}
+      ],
+      "sources": {
+        "documents": [4, 10, 11, 12, 17],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "MiCAR excludes unique and non-fungible assets but applies a substance-over-form approach; CLARITY creates a safe harbour for NFTs; FATF treats NFTs case-by-case based on function in practice."
+    },
+    {
+      "id": "fungibility_subcategory",
+      "name": "Fungibility sub-category",
+      "applies_to": "asset",
+      "question": "What sub-category of unique asset or collection does the asset fall into?",
+      "asked_of": "assets that are unique and non-fungible",
+      "description": "Within the non-fungible safe harbour, US law distinguishes single collectibles from mass-minted series and fractionalised interests.",
+      "aliases": [],
+      "values": [
+        {
+          "value": "single non-fungible token",
+          "definition": "A non-fungible token that serves as a collectible, membership right, event ticket or access credential and is not a mass-minted series or fractionalised interest.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title VI: Protecting Software Developers and Software Innovation (Secs. 601-605)", "quote": "A nonfungible token that serves as a collectible, membership right, event ticket, access credential, or other non-investment-based use case solely because the nonfungible token may appreciate in value"}]
+        },
+        {
+          "value": "mass-minted series",
+          "definition": "A mass-minted series of items with substantially similar or nearly identical traits that are marketed or sold interchangeably.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title VI: Protecting Software Developers and Software Innovation (Secs. 601-605)", "quote": "a mass-minted series of items with substantially similar or nearly identical traits that are marketed or sold interchangeably;"}]
+        },
+        {
+          "value": "fractionalised interest",
+          "definition": "A fractionalized interest in a non-fungible token or a beneficial or economic claim on a non-fungible token or its represented asset.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title VI: Protecting Software Developers and Software Innovation (Secs. 601-605)", "quote": "a fractionalized interest in a nonfungible token; or an interest representing a beneficial or economic claim on a nonfungible token or an asset that a nonfungible token represents."}]
+        }
+      ],
+      "citations": [
+        {"doc": 10, "section": "Senate Banking Committee substitute, Title VI: Protecting Software Developers and Software Innovation (Secs. 601-605)", "quote": "The safe harbor under paragraph (1) shall not apply to (A) a mass-minted series of items with substantially similar or nearly identical traits that are marketed or sold interchangeably; (B) a fractionalized interest in a nonfungible token"}
+      ],
+      "sources": {
+        "documents": [10],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "technical_standard",
+      "name": "Technical standard",
+      "applies_to": "asset",
+      "question": "On which technical standard or token template is the asset issued and transferred?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "The smart-contract standard or protocol template on which a token runs shapes its transferability and fungibility, with ERC-20 being the dominant fungible standard recognised in the corpus.",
+      "aliases": ["token standard", "token template"],
+      "values": [
+        {
+          "value": "native",
+          "definition": "The asset is built on its own chain and governed by its own protocol rules rather than a smart-contract token standard.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Native: Assets built on their own chain and governed by its own protocol rules rather than a smart-contract token standard."}]
+        },
+        {
+          "value": "ERC-20",
+          "definition": "A fungible token implemented on the widely used ERC-20 standard, enabling broad DeFi integration.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "ERC-20: Fungible, widely used standard (e.g., WETH, MKR). Its fungibility enables broad DeFi integration and indicates wider contagion surface during stress and protocol dependencies."}]
+        },
+        {
+          "value": "other token template",
+          "definition": "A token issued on another blockchain template such as ERC-721 or ERC-1400/ERC-3643.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Other token templates across blockchains (e.g. AVAX on ERC-721 standard, BNP Paribas on ERC-1400 / ERC-3643 standards)."}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Crypto-assets follow different technical templates that define how they are issued and transferred across blockchains."}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "Also mentioned in PWG report as ERC3643 permissioned token standard."
+    },
+    {
+      "id": "centralisation",
+      "name": "Centralisation",
+      "applies_to": "asset",
+      "question": "How centralised are the asset's governance, minting, yield and redemption?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "Asset-level centralisation is measured across functional sub-dimensions using a Minimum Decentralisation Test, determining whether a single entity can unilaterally compromise core resources.",
+      "aliases": ["decentralisation degree", "control distribution"],
+      "values": [
+        {
+          "value": "centralised",
+          "definition": "The asset's governance, minting, yield or redemption are controlled by a single entity or tightly-linked group with limited token-holder influence and issuer liability.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Centralised: The asset's governance, minting or redemption are controlled by a single entity or tightly-layered group; token-holder influence is limited; issuer liability exists."}]
+        },
+        {
+          "value": "decentralised",
+          "definition": "Governance, issuance, redemption and yield mechanisms are broadly distributed so that no single entity exercises unilateral control and token-holders hold meaningful influence.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Decentralised: Governance, issuance, redemption and yield mechanisms are broadly distributed; no single entity exercises unilateral control; token-holders or protocol participants hold meaningful influence."}]
+        },
+        {
+          "value": "hybrid",
+          "definition": "Mixed or transitional models where some domains are decentralised while others remain centrally controlled.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Hybrid: Mixed or transitional models: some domains are decentralised, others remain centrally controlled; governance or redemption may gradually shift over time."}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "we treat decentralisation as a non-compensatory property: centralised control over any core critical resource (governance, minting, yield, redemption) is sufficient to classify an asset as centralised at the core."}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "CLARITY Act uses a similar coordinated-control concept for network tokens with a 20% threshold for governance power and token supply."
+    },
+    {
+      "id": "asset_function",
+      "name": "Asset function",
+      "applies_to": "asset",
+      "question": "What economic function does the asset serve?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "Assets are distinguished by whether their defining purpose is protocol voting, access to a good or service, or exposure to underlying assets or cash flows.",
+      "aliases": ["token function", "economic function"],
+      "values": [
+        {
+          "value": "governance_token",
+          "definition": "An asset whose defining feature is to convey on-chain governance or control rights over a protocol or pool, such as voting on parameter changes, upgrades or treasury allocation.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Governance tokens: Assets whose defining feature is to convey on-chain governance or control rights over a protocol or pool, such as voting on parameter changes, upgrades, or treasury allocation"}]
+        },
+        {
+          "value": "utility_token",
+          "definition": "An asset whose primary purpose is to provide digital access to a specific application, good or service on a DLT system, accepted solely by its issuer.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Utility tokens: Following the definition of MiCAR, assets whose primary purpose is to provide digital access to a specific application, good or service on a DLT system"}]
+        },
+        {
+          "value": "security_token",
+          "definition": "An asset whose core economic function is to provide exposure to underlying assets or cash flows, behaving similarly to traditional securities, fund units or deposit-like instruments.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Security tokens: Assets whose core economic function is to provide exposure to underlying assets or cash flows, and that therefore behave similarly to traditional securities, fund units, or deposit-like instruments."}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Assets can be distinguished by their economic function."}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "Corresponds to MiCAR utility token and to PWG typology of security tokens, commodity tokens and commercial/consumer use tokens."
+    },
+    {
+      "id": "reference_asset_type",
+      "name": "Reference asset type",
+      "applies_to": "asset",
+      "question": "What does the asset reference or aim to maintain value against?",
+      "asked_of": "crypto-assets with a stabilisation mechanism or redemption feature",
+      "description": "The reference asset is the principal determinant of whether an asset is an e-money token, asset-referenced token, payment stablecoin or non-stablecoin with redemption features.",
+      "aliases": ["peg", "underlying reference"],
+      "values": [
+        {
+          "value": "single official currency",
+          "definition": "The asset references the value of one official currency issued by a central bank or monetary authority.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'electronic money token' or 'e-money token' means a type of crypto-asset that purports to maintain a stable value by referencing the value of one official currency;"}]
+        },
+        {
+          "value": "other value or right or combination",
+          "definition": "The asset references another value or right or a combination thereof, including one or more official currencies but not exclusively a single official currency.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'asset-referenced token' means a type of crypto-asset that is not an electronic money token and that purports to maintain a stable value by referencing another value or right or a combination thereof, including one or more official currencies;"}]
+        },
+        {
+          "value": "pool or basket of assets",
+          "definition": "The asset aims to maintain a stable value relative to a pool or basket of assets.",
+          "citations": [{"doc": 20, "section": "SCO60.131: Definitions", "quote": "Stablecoins: cryptoasset that aims to maintain a stable value relative to a specified asset, or a pool or basket of assets."}]
+        },
+        {
+          "value": "crypto-asset or digital asset",
+          "definition": "The asset is collateralised by or referenced to other crypto-assets, including endogenously collateralised arrangements relying solely on another digital asset from the same originator.",
+          "citations": [{"doc": 13, "section": "Secs. 14-20: Study on non-payment stablecoins; reports; banking institutions; not securities or commodities; foreign issuers; disclosure; effective date", "quote": "'endogenously collateralized payment stablecoin' means any digital asset ... that relies solely on the value of another digital asset created or maintained by the same originator to maintain the fixed price."}]
+        }
+      ],
+      "citations": [
+        {"doc": 4, "section": "Recitals", "quote": "The classification is based on whether the crypto-assets seek to stabilise their value by reference to other assets."},
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Within this framework, redemption reference asset can be organised as follows: Fiat-pegged stablecoins: MiCAR EMT in the EU and payment stablecoins under the GENIUS Act (U.S.)."}
+      ],
+      "sources": {
+        "documents": [4, 20, 13, 2],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument", "taxonomy_framework"]
+      },
+      "notes": "Basel explicitly excludes mechanisms referencing other cryptoassets or protocols that increase or decrease supply from classification condition 1."
+    },
+    {
+      "id": "stablecoin_stabilisation_backing",
+      "name": "Stabilisation mechanism",
+      "applies_to": "asset",
+      "question": "How does the asset maintain its stable value?",
+      "asked_of": "crypto-assets that purport to maintain a stable value",
+      "description": "Whether the peg is maintained by redemption against reserve assets, by protocols adjusting supply, or by another mechanism determines the asset's regulatory treatment and risk profile.",
+      "aliases": ["stabilisation mechanism type", "backing mechanism"],
+      "values": [
+        {
+          "value": "reserve-backed redemption",
+          "definition": "The asset is designed to be redeemable for a predefined amount of reference assets or cash, with a mechanism that minimises fluctuations in market value relative to the peg value.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "The cryptoasset is designed to be redeemable for a predefined amount of a reference asset or assets (eg 1 USD, 1 oz gold) or cash equal to the current market value of the reference asset(s)."}]
+        },
+        {
+          "value": "algorithmic or protocol-based",
+          "definition": "The asset uses protocols to increase or decrease its supply in response to changes in demand to maintain its value.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Stabilisation mechanisms that: (i) reference other cryptoassets as underlying assets (including those that reference other cryptoassets that have traditional assets as underlying); or (ii) use protocols to increase or decrease the supply of the cryptoasset do not meet classification condition 1."}]
+        }
+      ],
+      "citations": [
+        {"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Classification condition 1: The cryptoasset is either: (i) a tokenised traditional asset; or (ii) has a stabilisation mechanism that is effective at all times in linking its value to a traditional asset or a pool of traditional assets (ie reference asset(s))."},
+        {"doc": 4, "section": "Recitals", "quote": "The same applies to so-called algorithmic 'stablecoins' that aim to maintain a stable value in relation to an official currency, or in relation to one or several assets, via protocols, that provide for the increase or decrease in the supply of such crypto-assets in response to changes in demand."}
+      ],
+      "sources": {
+        "documents": [20, 4, 13, 22],
+        "jurisdictions": ["INTL", "EU", "US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "stablecoin_reserve_asset_composition",
+      "name": "Reserve asset composition",
+      "applies_to": "asset",
+      "question": "What assets comprise the reserve backing the stablecoin?",
+      "asked_of": "stablecoins or asset-referenced tokens backed by reserves",
+      "description": "The composition and quality of reserve assets determine whether a stablecoin can qualify for preferential prudential treatment and whether it passes redemption risk tests.",
+      "aliases": ["reserve assets", "backing assets"],
+      "values": [
+        {
+          "value": "minimal risk liquid assets",
+          "definition": "The reserve is comprised of assets with minimal market and credit risk capable of being liquidated rapidly with minimal adverse price effect, denominated in the same currency as the peg.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "For cryptoassets that are pegged to one or more currencies, the reserve assets must be comprised of assets with minimal market and credit risk. The assets shall be capable of being liquidated rapidly with minimal adverse price effect."}]
+        },
+        {
+          "value": "permitted high-quality liquid assets",
+          "definition": "The reserve comprises assets such as US coins and currency, demand deposits, short-dated Treasury bills, qualifying repos, reverse repos and registered government money market fund shares, with overcollateralisation for certain assets.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "maintain identifiable reserves backing the outstanding payment stablecoins of the permitted payment stablecoin issuer on an at least 1 to 1 basis, with reserves comprising United States coins and currency ... funds held as demand deposits ... Treasury bills, notes, or bonds with a remaining maturity of 93 days or less"}]
+        },
+        {
+          "value": "cryptoasset reserves",
+          "definition": "The reserve is backed by other cryptoassets, giving rise to higher risk and precluding Group 1 classification.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Stabilisation mechanisms that reference other cryptoassets as underlying assets ... do not meet classification condition 1."}]
+        }
+      ],
+      "citations": [
+        {"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Value and composition of reserve assets. The value of the reserve assets (net all non-cryptoasset claims on these assets) must at all times, including during periods of extreme stress, equal or exceed the aggregate peg value of all outstanding cryptoassets."},
+        {"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "Reserves required under paragraph (1)(A) may not be pledged, rehypothecated, or reused by the permitted payment stablecoin issuer"}
+      ],
+      "sources": {
+        "documents": [20, 13],
+        "jurisdictions": ["INTL", "US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "GENIUS Act specifies eligible reserve assets in detail and prohibits rehypothecation, while Basel requires reserves to be minimal-risk and overcollateralised where additional risks exist."
+    },
+    {
+      "id": "stablecoin_issuer_regulatory_status",
+      "name": "Stablecoin issuer regulatory status",
+      "applies_to": "asset",
+      "question": "What is the regulatory status of the stablecoin's issuer?",
+      "asked_of": "stablecoins",
+      "description": "The issuer's authorisation or oversight status determines whether the stablecoin is a permitted payment stablecoin, a foreign payment stablecoin or an unauthorised stablecoin, and therefore its lawful availability in a jurisdiction.",
+      "aliases": ["payment stablecoin issuer type"],
+      "values": [
+        {
+          "value": "permitted payment stablecoin issuer",
+          "definition": "The issuer is a subsidiary of an insured depository institution, a Federal qualified payment stablecoin issuer or a State qualified payment stablecoin issuer approved to issue payment stablecoins.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "'permitted payment stablecoin issuer' means a person formed in the United States that is (A) a subsidiary of an insured depository institution that has been approved to issue payment stablecoins under section 5; (B) a Federal qualified payment stablecoin issuer; or (C) a State qualified payment stablecoin issuer."}]
+        },
+        {
+          "value": "foreign payment stablecoin issuer",
+          "definition": "The issuer is organised or domiciled outside the United States and is not a permitted payment stablecoin issuer.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "'foreign payment stablecoin issuer' means an issuer of a payment stablecoin that is organized under the laws of or domiciled in a foreign country, a territory of the United States, Puerto Rico, Guam, American Samoa, or the Virgin Islands; and not a permitted payment stablecoin issuer."}]
+        },
+        {
+          "value": "United States-dependent offshore stablecoin",
+          "definition": "A payment stablecoin not issued by a permitted payment stablecoin issuer nor registered foreign issuer, issued by a person operating outside the United States whose reserve has a substantial US nexus.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title III: Responsible Innovation in Decentralized Finance (Secs. 301-313)", "quote": "'United States-dependent offshore stablecoin' means a payment stablecoin that is not issued by a permitted payment stablecoin issuer or any foreign payment stablecoin issuer registered with the Comptroller ... that is issued by a person operating outside of the United States; and the value of which is supported or backed by a reserve of assets that has a substantial nexus to the United States"}]
+        }
+      ],
+      "citations": [
+        {"doc": 13, "section": "Sec. 3: Issuance and treatment of payment stablecoins", "quote": "It shall be unlawful for any person other than a permitted payment stablecoin issuer to issue a payment stablecoin in the United States."}
+      ],
+      "sources": {
+        "documents": [13, 10],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "stablecoin_size_significance",
+      "name": "Stablecoin significance",
+      "applies_to": "asset",
+      "question": "Does the stablecoin meet the size or significance thresholds for enhanced supervision?",
+      "asked_of": "asset-referenced tokens, e-money tokens and payment stablecoins",
+      "description": "Large-scale adoption or issuance triggers different prudential and supervisory regimes, such as significant token status under MiCAR or Federal oversight under GENIUS.",
+      "aliases": ["significant token", "systemic importance"],
+      "values": [
+        {
+          "value": "significant asset-referenced or e-money token",
+          "definition": "The token meets at least three criteria among large holders, high market capitalisation or reserve size, large transaction numbers, gatekeeper issuer status, international scale, interconnectedness or multiple issuances.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "The criteria for classifying asset-referenced tokens as significant asset-referenced tokens shall be the following ... the number of holders of the asset-referenced token is larger than 10 million; the value of the asset-referenced token issued, its market capitalisation or the size of the reserve of assets ... is higher than EUR 5 000 000 000"}]
+        },
+        {
+          "value": "non-significant token",
+          "definition": "The token does not meet the significance thresholds and remains subject to the standard regime.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "EBA shall classify asset-referenced tokens as significant asset-referenced tokens where at least three of the criteria set out in paragraph 1 of this Article are met"}]
+        },
+        {
+          "value": "large State qualified payment stablecoin",
+          "definition": "A State qualified payment stablecoin with consolidated total outstanding issuance of more than USD 10 billion, triggering transition to Federal oversight.",
+          "citations": [{"doc": 13, "section": "Secs. 5-7: Approval of subsidiaries of insured depository institutions; supervision and enforcement; State qualified payment stablecoin issuers", "quote": "A State chartered depository institution that is a State qualified payment stablecoin issuer with a payment stablecoin with a consolidated total outstanding issuance of more than $10,000,000,000 shall ... transition to the Federal regulatory framework"}]
+        }
+      ],
+      "citations": [
+        {"doc": 4, "section": "Recitals", "quote": "Asset-referenced tokens and e-money tokens should be deemed significant when they meet, or are likely to meet, certain criteria, including a large customer base, a high market capitalisation, or a large number of transactions."}
+      ],
+      "sources": {
+        "documents": [4, 13],
+        "jurisdictions": ["EU", "US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "minting_mechanism",
+      "name": "Minting mechanism",
+      "applies_to": "asset",
+      "question": "How are units of the asset created and brought into circulation?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "The minting mechanism determines who, if anyone, is the issuer and which regulatory regime may apply, with categories spanning consensus-based minting, collateralised minting and pre-mining.",
+      "aliases": ["issuance mechanism", "token creation mechanism"],
+      "values": [
+        {
+          "value": "consensus-based minting",
+          "definition": "Units are created through proof of work, proof of stake, proof of authority, proof of capacity/storage or proof of burn as part of the consensus mechanism.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Consensus-based minting: proof of work (PoW) (e.g., BTC), proof of stake (PoS) (e.g., ETH), Proof-of-Authority (e.g., VET), Proof-of-Capacity/Storage (e.g., XCH), and Proof-of-Burn (e.g., XCP)."}]
+        },
+        {
+          "value": "collateralised lock-and-mint",
+          "definition": "Units are minted by depositing collateral into a contract or custodian.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Collateralised lock-and-mint: Assets minted by depositing collateral into a contract or custodian (e.g., DAI, sUSD)."}]
+        },
+        {
+          "value": "staked tokens",
+          "definition": "Units are minted by staking proof-of-stake tokens to generate staking rewards.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Staked tokens: Minted by staking PoS tokens to generate staking rewards (e.g., stETH, JotoSOL, stATOM)."}]
+        },
+        {
+          "value": "wrapped tokens",
+          "definition": "Units are minted by locking the original asset on its own blockchain and minting a copy on another to enable cross-chain use.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Wrapped tokens: Locking the original asset on its own blockchain and minting a copy on another to enable cross-chain use"}]
+        },
+        {
+          "value": "algorithmic burn-and-mint equilibria",
+          "definition": "Tokens have elastic supply adjusted to maintain a peg.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Algorithmic burn-and-mint equilibria: Tokens with elastic supply adjusted to maintain a peg (e.g., UST/LUNA pair, AMPL)."}]
+        },
+        {
+          "value": "governance or emission-based minting",
+          "definition": "Units are created through protocol-engineered emissions as incentives or to bootstrap participation.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Governance- or emission-based minting: Protocol-engineered emissions as incentives or to bootstrap participation (e.g., UNI, COMP)."}]
+        },
+        {
+          "value": "pre-mining or initial allocation",
+          "definition": "Units are minted at launch and distributed to founders or early token buyers.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Pre-mining / initial allocation: Assets minted at launch and distributed to founders or early token buyers (e.g., XRP, EOS)."}]
+        },
+        {
+          "value": "NFT minting",
+          "definition": "Token contracts maintain a registry of unique ownership under non-fungible token standards.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "NFT minting: Token contracts maintain a registry of unique ownership under non-fungible token standards (e.g., Decentraland LAND, BAYC)."}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "A key structural dimension concerns who brings units into existence and how they are created and released into circulation. Minting arrangements combine an institutional component (the presence or absence of an identifiable issuer) with a mechanical component."}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "FATF describes issuance as ICOs or token creation; CLARITY and FIT21 separately define end user distribution and gratuitous distribution."
+    },
+    {
+      "id": "yield_source",
+      "name": "Yield source",
+      "applies_to": "asset",
+      "question": "What economic activity or mechanism generates the asset's yield?",
+      "asked_of": "yield-bearing crypto-assets",
+      "description": "The source distinguishes yield derived from actual economic activity from protocol-engineered incentive yield, with direct implications for the Howey test and legal classification.",
+      "aliases": ["yield type"],
+      "values": [
+        {
+          "value": "lending or borrowing interest",
+          "definition": "Yield generated from interest paid by borrowers in protocols for loanable funds, accruing to depositors via interest-bearing tokens.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Lending/Borrowing: Interest generated from borrowers in protocols for loanable funds, which accrues to depositors via interest-bearing tokens (e.g., aUSDC, cDAI)."}]
+        },
+        {
+          "value": "liquidity provision fees",
+          "definition": "Yield from trading fees rewarded to liquidity providers from automated market maker protocols such as Uniswap and Curve.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Liquidity Provision Fees: Trading fees rewarded to liquidity providers from automated market maker protocols such as Uniswap and Curve"}]
+        },
+        {
+          "value": "staking rewards",
+          "definition": "Yield from validator rewards distributed on proof-of-stake chains and on liquid staking tokens.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Staking rewards: Validator rewards distributed on PoS chains, such as Ethereum, Polkadot, and Cosmos (e.g., ETH, DOT, ATOM), and on liquid staking tokens (e.g., mSOL, stETH, BETH)."}]
+        },
+        {
+          "value": "revenue sharing",
+          "definition": "Yield from collected revenues redistributed to token stakers.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Revenue Sharing: Collected revenues redistributed to token stakers (e.g., xSUSHI from SushiSwap, GMX, DYDX)."}]
+        },
+        {
+          "value": "liquidity mining incentives",
+          "definition": "Yield from newly minted and distributed governance tokens to motivate participants.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Liquidity Mining Incentives: Minted and distributed governance tokens (e.g., COMP, CRV, SUSHI) to motivate participants from protocols such as Compound, Curve, and SushiSwap."}]
+        },
+        {
+          "value": "burn-and-mint equilibria",
+          "definition": "Yield from value redistributed after supply adjustment in algorithmic stablecoins.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Burn-and-Mint Equilibria: Value redistributed after supply adjustment in algorithmic stablecoins (e.g., Terra's UST/LUNA, AMPL)."}]
+        },
+        {
+          "value": "no yield",
+          "definition": "The asset does not generate yield by itself, functioning only as a store of value or means of payment.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "No Yield: Assets that do not generate yield by themselves, functioning only as stores of value or means of payment. (e.g., BTC, LTC)"}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "We distinguish yield by underlying economic activity (direct yield) or by protocol-engineered emissions (incentive yield)."}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "GENIUS Act prohibits interest on payment stablecoins, reinforcing the no-yield category for that class."
+    },
+    {
+      "id": "yield_distribution_mechanism",
+      "name": "Yield distribution mechanism",
+      "applies_to": "asset",
+      "question": "How is the yield operationalised and reflected in the token holder's value?",
+      "asked_of": "yield-bearing crypto-assets",
+      "description": "The distribution mechanism defines the structure of the token holder's claim and the degree of issuer control, dictating the TradFi analogue and the prudential treatment.",
+      "aliases": ["accrual mechanism"],
+      "values": [
+        {
+          "value": "quantity-accrual (rebasing)",
+          "definition": "Yield is distributed by periodically adjusting the holder's balance upward, analogous to a pass-through certificate.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Quantity-accrual (rebasing): Yield is distributed by periodically adjusting the holder's balance upward (e.g., stETH, AMPL)."}]
+        },
+        {
+          "value": "value-accrual",
+          "definition": "Token quantity remains constant but its redemption or reference ratio to the underlying asset increases over time, resembling a capitalising share class.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Value-accrual: Token quantity remains constant, but its redemption or reference ratio to the underlying asset increases over time (e.g., rETH, cbETH, BETH)."}]
+        },
+        {
+          "value": "price-accrual",
+          "definition": "Neither token balance nor redemption rate changes; yield is distributed through price adjustment.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Price-accrual: Neither token balance nor redemption rate changes; instead, yield is distributed through price adjustment (e.g., mSOL)."}]
+        },
+        {
+          "value": "external redistribution",
+          "definition": "Yield generated by a protocol is distributed in another asset or via a distinct rewards pool.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "External redistribution: Yield generated by a protocol is distributed in another asset or via a distinct rewards pool (e.g., AnkrETH)."}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "The Distribution Mechanism defines the type of financial instrument it is, dictating the specific legal obligations (e.g., custody, capitalisation, liability) imposed on the issuer."}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "redemption_mechanism",
+      "name": "Redemption mechanism",
+      "applies_to": "asset",
+      "question": "How does the holder convert or redeem the asset into its reference value?",
+      "asked_of": "crypto-assets with redemption features",
+      "description": "Redemption mechanics reveal where control resides, shape liquidity and run dynamics, and determine whether a token creates a legal claim or regulatory obligation.",
+      "aliases": ["redemption type"],
+      "values": [
+        {
+          "value": "off-chain issuer redemption",
+          "definition": "The issuer or custodian redeems off chain, with unilateral authorisation and execution of release of the reserve asset.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Off-chain issuer redemption: Issuer or custodian redeems off chain (e.g., USDC, USDT)."}]
+        },
+        {
+          "value": "burn-to-unlock",
+          "definition": "The holder repays or burns the token and withdraws collateral from protocol custody, enforced by a smart contract.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Burn-to-unlock: Holder repays or burns and withdraws collateral from protocol custody (e.g., DAI (maker vaults))."}]
+        },
+        {
+          "value": "bridge burn-and-release",
+          "definition": "The holder burns or locks a wrapped asset to release the underlying on another chain, relying on a centralised custodian.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Bridge burn-and-release: Burn or lock a wrapped asset to release the underlying on another chain (e.g., WBTC)."}]
+        },
+        {
+          "value": "secondary-market exit",
+          "definition": "The holder exits by swapping to others, reinforcing centralised classification due to issuer discretion over capitalised returns.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Secondary-market exit: holder exits by swapping to others (e.g., cbETH, BETH)."}]
+        },
+        {
+          "value": "queued withdrawal",
+          "definition": "Redemption is subject to queues or withdrawal windows pre-established in the protocol.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Queued withdrawal: Redemption subject to queues or withdrawal windows preestablished in the protocol (e.g., stETH, rETH)."}]
+        },
+        {
+          "value": "protocol par redemption",
+          "definition": "A built-in facility to swap at or near par using protocol reserves or troves.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Protocol par redemption: Built-in facility to swap at or near par using protocol reserves or troves (e.g., DAI (maker Peg Stability Module (PSM)))."}]
+        },
+        {
+          "value": "claim-from-pool",
+          "definition": "The holder burns an LP or position token to withdraw a pro-rata share of pool reserves.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Claim-from-pool: Burn LP or position token to withdraw a pro-rata share of pool reserves (e.g., cDAI)."}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "The mechanism determines how a holder converts the token into its reference asset, shaping liquidity, run dynamics, and settlement risk."}
+      ],
+      "sources": {
+        "documents": [2, 4, 13, 20],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["taxonomy_framework", "legal_instrument"]
+      },
+      "notes": "MiCAR establishes a permanent right of redemption for asset-referenced tokens; GENIUS Act requires payment stablecoins to be redeemable at par and on demand; Basel requires full redemption within 5 calendar days for Group 1b."
+    },
+    {
+      "id": "legal_classification",
+      "name": "Legal classification",
+      "applies_to": "asset",
+      "question": "How is the asset classified under securities, commodities and stablecoin law?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "This dimension situates an asset within existing regulatory and private-law concepts, using decision procedures like the Howey test, MiFID instrument test and MiCAR stablecoin test.",
+      "aliases": ["regulatory classification", "legal category"],
+      "values": [
+        {
+          "value": "security or financial instrument",
+          "definition": "The asset meets at least one of the US Howey test or EU MiFID test, granting profits, repayment of capital or a legal claim against an identifiable issuer.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Security or financial instrument: Assets that at least meet one of the US Howey test and EU MiFID test (e.g., EXIT, INX)."}]
+        },
+        {
+          "value": "stable-value token (ART/EMT)",
+          "definition": "The asset fails the Howey and MiFID tests but passes the MiCAR stablecoin test, maintaining a stable value relative to one or more reference assets.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Stable-value token (ART/EMT): Assets fail US Howey test and EU MiFID test, but pass MiCAR stablecoin test, whose primary purpose is to maintain a stable value relative to one or more reference assets."}]
+        },
+        {
+          "value": "fund / AIF-type",
+          "definition": "The asset satisfies the Howey test and triggers EU AIF classification, representing units or shares in a collective investment undertaking or alternative investment fund.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Fund / AIF-type: Assets satisfy Howey test, and trigger EU AIF classification, assets that represent units or shares in a collective investment undertaking or alternative investment fund in the EU sense."}]
+        },
+        {
+          "value": "other crypto-asset or commodity",
+          "definition": "The asset does not qualify for any of the above classifications and fails the three tests, with legal claims weak or absent.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Other crypto-assets or commodities: Assets do not qualify any classification mention above and fail all three test."}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "This dimension captures how a crypto-asset is positioned within the current US and EU legal frameworks."},
+        {"doc": 15, "section": "Chapter III: Digital Asset Market Structure", "quote": "Below we discuss segmenting the asset class into three categories—security tokens, commodity tokens, and tokens for commercial and consumer use."}
+      ],
+      "sources": {
+        "documents": [2, 15, 11, 13, 17],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["taxonomy_framework", "legal_instrument"]
+      },
+      "notes": "US approaches differ: PWG uses security token, commodity token and commercial/consumer use token; CLARITY divides investment contracts vs network tokens; GENIUS Act excludes payment stablecoins from securities and commodities Acts."
+    },
+    {
+      "id": "form_of_claim",
+      "name": "Form of claim",
+      "applies_to": "asset",
+      "question": "What is the legal form and target of the holder's claim?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "The form of rights distinguishes in personam from in rem positions and claims against issuers from claims against reserves, essential for insolvency and investor protection.",
+      "aliases": ["claim type", "rights attached"],
+      "values": [
+        {
+          "value": "in personam against issuer, proceeds to issuer",
+          "definition": "The holder has a contractual or statutory claim against the issuer or platform but no direct right to specific backing assets, with the issuer keeping the interest margin.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "In personam, against issuer, proceeds to issuer: The holder has a contractual or statutory claim against the issuer or platform, but no direct right to specific backing assets, and the issuer keeps the interest margin"}]
+        },
+        {
+          "value": "in personam against issuer, proceeds to holders",
+          "definition": "Holders have equity or profit-sharing claims on the issuing entity, such as tokenised equity.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "In personam, against issuer, proceeds to holders: Holders have equity or profit-sharing claims on the issuing entity, such as tokenised euity"}]
+        },
+        {
+          "value": "in personam against reserve, proceeds to issuer",
+          "definition": "The holder's right is a claim for performance explicitly linked to a segregated pool of backing assets, but holders are not entitled to interest and the issuer captures the interest margin.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "In personam, against reserve, proceeds to issuer: The holder's right is still formulated as a claim for performance, but explicitly linked to a segregated pool of backing asset reserve; holders are not entitled to interest on the reserve, the issuer captures the interest margin as revenue"}]
+        },
+        {
+          "value": "in personam against reserve, proceeds to holders",
+          "definition": "Contractual claims on the pool's cash flows are allocated to tranche holders.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "In personam, against reserve, proceeds to holders: contractual claims on that pool's cash flows are allocated to tranche holders."}]
+        },
+        {
+          "value": "in rem against reserve",
+          "definition": "The asset represents co-ownership or a beneficial interest in a defined asset pool, with net income accruing to investors.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "In rem, against reserve, proceeds to issuer: The asset represents co-ownership or a beneficial interest in a defined asset pool, net income accrues to investors."}]
+        },
+        {
+          "value": "no claim",
+          "definition": "The asset confers no economic claim on an issuer, reserve or cash flows.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "No claim: Assets confer no economic claim. (e.g., DOGE, BTC)"}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "In this dimension, we distinguish the form of rights along three orthogonal axes: (i) whether the holder has an in personam (contractual) or in rem (property-type) position, (ii) whether the claim is directed primarily against the issuer's balance sheet or against a specified reserve or asset pool"}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "MiCAR gives e-money token holders a claim against the issuer and asset-referenced token holders a right of redemption; IOSCO notes stablecoin holders may lack enforceable direct claims."
+    },
+    {
+      "id": "tradfi_analogue",
+      "name": "TradFi analogue",
+      "applies_to": "asset",
+      "question": "With which traditional financial instrument does the asset share economic characteristics?",
+      "asked_of": "any crypto-asset or digital asset with a determinable feature combination",
+      "description": "Mapping feature combinations to familiar financial instruments links crypto-asset risk profiles to existing regulation and provides reference for supervisory treatment.",
+      "aliases": ["traditional finance mapping"],
+      "values": [
+        {
+          "value": "commodity",
+          "definition": "The asset is minted on consensus or at genesis and has no yield, reference asset or governance function, analogous to a commodity.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "minted on consensus or at genesis -> commodity (e.g., BTC, XRP)"}]
+        },
+        {
+          "value": "voting equity share",
+          "definition": "A governance token with no yield, analogous to a voting equity share.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "governance tokens -> voting equity share (e.g., UNI)"}]
+        },
+        {
+          "value": "payment-in-kind (PIK)",
+          "definition": "A yield-bearing asset distributed by increasing the holder's balance, without a reference asset, analogous to payment in kind.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "yield distributed by increasing holder's balance (quantity_accrual) -> payment-in-kind (PIK) (e.g., HBAR)"}]
+        },
+        {
+          "value": "repo",
+          "definition": "The asset is minted by locking collateral and redeemed at par by protocol, analogous to a repo.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "minted by locking collateral, redeem collateral at par by protocal -> repo (e.g., DAI)"}]
+        },
+        {
+          "value": "depositary receipt",
+          "definition": "The asset has a reference asset and no yield, analogous to a depositary receipt.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "has reference asset, no yield -> depositary receipts (e.g., WBTC)"}]
+        },
+        {
+          "value": "capitalising share class",
+          "definition": "A yield-bearing asset where yield is retained to increase redemption ratio, analogous to a capitalising share class.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "yield retained to increase redemption ratio (value_accrual) -> capitalising share class (e.g., cbETH)"}]
+        },
+        {
+          "value": "pass-through certificate",
+          "definition": "The asset has yield distributed by increasing the holder's balance and is redeemable subject to queued withdrawal, analogous to a pass-through certificate.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "distributed by increasing holder's balance (quantity_accrual), redeem subject to queued withdrawal -> pass-through certificates (e.g., stETH)"}]
+        }
+      ],
+      "citations": [
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "We derive TradFi analogies (to commodities, voting equity shares, payment in kind, repo, depositary receipts, capitalising share class, and pass-through certificate (PTC)s) for matching combinations of features."}
+      ],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "network_token_coordinated_control",
+      "name": "Coordinated control",
+      "applies_to": "asset",
+      "question": "Is the network token and its related distributed ledger system under coordinated control?",
+      "asked_of": "network tokens",
+      "description": "Whether a person or group has unilateral authority to control or materially alter the system or a related ancillary asset determines disclosure obligations, resale restrictions and eligibility for network token status.",
+      "aliases": ["mature blockchain system", "decentralisation status"],
+      "values": [
+        {
+          "value": "under coordinated control",
+          "definition": "The distributed ledger system, together with the related ancillary asset, is subject to unilateral authority to control or materially alter its functionality, operation or consensus rules.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "the criteria described in paragraph (2), to define the circumstances under which a distributed ledger system, together with a related ancillary asset, is considered to be under coordinated control."}]
+        },
+        {
+          "value": "not under coordinated control",
+          "definition": "The system meets certification or safe harbour conditions indicating no single person or group can unilaterally control it.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "a certification covered party may furnish to the Commission a written certification, in such form and manner as the Commission may specify by rule consistent with subsection (b), stating that the distributed ledger system is not under coordinated control."}]
+        }
+      ],
+      "citations": [
+        {"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "the Commission shall adopt rules, based on the criteria described in paragraph (2), to define the circumstances under which a distributed ledger system, together with a related ancillary asset, is considered to be under coordinated control."}
+      ],
+      "sources": {
+        "documents": [10, 11, 12],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "CLARITY uses coordinated control and certification of non-control; House version uses mature blockchain system; FIT21 uses functional system and certified decentralised system."
+    },
+    {
+      "id": "asset_backing",
+      "name": "Asset backing",
+      "applies_to": "asset",
+      "question": "Is the asset backed by identifiable assets, and is it fully backed?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "Whether an asset has no backing, is backed by traditional assets, by other cryptoassets, or is overcollateralised determines its risk and classification.",
+      "aliases": ["collateralisation", "backing type"],
+      "values": [
+        {
+          "value": "unbacked",
+          "definition": "The asset has no claim on any underlying asset or reserve.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 2 cryptoassets are those cryptoassets that fail to meet the classification conditions. Group 2 cryptoassets consist of: (a) Group 2a: Cryptoassets (including tokenised traditional assets, stablecoins and unbacked cryptoassets) that fail to meet the classification conditions"}]
+        },
+        {
+          "value": "backed by traditional assets",
+          "definition": "The asset is backed by a pool of traditional assets such as fiat currency or high-quality liquid assets.",
+          "citations": [{"doc": 15, "section": "Chapter V: Stablecoins and Payments", "quote": "the vast majority of issued stablecoins backed by a pool of reserve assets"}]
+        },
+        {
+          "value": "backed by other cryptoassets",
+          "definition": "The asset is collateralised by other cryptoassets, including over-collateralised stablecoins.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Stabilisation mechanisms that reference other cryptoassets as underlying assets ... do not meet classification condition 1."}]
+        }
+      ],
+      "citations": [
+        {"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 1 cryptoassets are those cryptoassets that meet the classification conditions set out in [SCO60.8] to [SCO60.19]."}
+      ],
+      "sources": {
+        "documents": [20, 15, 2],
+        "jurisdictions": ["INTL", "US", "EU"],
+        "document_classes": ["legal_instrument", "taxonomy_framework"]
+      },
+      "notes": "PWG report lists fiat-backed, asset-collateralised, crypto-collateralised/over-collateralised and algorithmic stablecoins."
+    },
+    {
+      "id": "basel_group",
+      "name": "Basel prudential group",
+      "applies_to": "asset",
+      "question": "Does the asset meet the Basel classification conditions for Group 1 or Group 2 treatment?",
+      "asked_of": "cryptoasset exposures of banks",
+      "description": "Basel divides cryptoassets into Group 1 (tokenised traditional assets and effective stabilisation mechanisms) and Group 2 (all others), with Group 2 split into hedging-recognised and conservative treatments.",
+      "aliases": ["prudential classification", "Group 1/2 classification"],
+      "values": [
+        {
+          "value": "Group 1a",
+          "definition": "A tokenised traditional asset that meets all classification conditions and poses the same level of credit and market risk as the traditional form.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 1a: Tokenised traditional assets that meet the classification conditions."}]
+        },
+        {
+          "value": "Group 1b",
+          "definition": "A cryptoasset with an effective stabilisation mechanism that meets the classification conditions, including the redemption risk test and supervised issuer requirement.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 1b: Cryptoassets with effective stabilisation mechanisms that meet the classification conditions."}]
+        },
+        {
+          "value": "Group 2a",
+          "definition": "A cryptoasset that fails the classification conditions but passes the Group 2a hedging recognition criteria, subject to a modified market risk approach with limited hedging.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 2a: Cryptoassets (including tokenised traditional assets, stablecoins and unbacked cryptoassets) that fail to meet the classification conditions, but pass the Group 2a hedging recognition criteria."}]
+        },
+        {
+          "value": "Group 2b",
+          "definition": "All other cryptoassets that fail the classification conditions and fail the Group 2a hedging recognition criteria, subject to a conservative 1250% risk weight treatment.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 2b: All other cryptoassets (ie tokenised traditional assets, stablecoins and unbacked cryptoasset that fail to meet the classification conditions and fail the Group 2a hedging recognition criteria)."}]
+        }
+      ],
+      "citations": [
+        {"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "the prudential treatment of a bank's cryptoasset exposures varies according to the prudential classification of the cryptoassets. To determine the prudential classification, cryptoassets must be screened on an ongoing basis and classified into two broad groups."}
+      ],
+      "sources": {
+        "documents": [20],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "asset_transferability",
+      "name": "Transferability",
+      "applies_to": "asset",
+      "question": "Can the asset be transferred or sold to another person, and under what conditions?",
+      "asked_of": "any crypto-asset or digital asset",
+      "description": "Transferability distinguishes covered assets from closed-loop items that cannot be sold or transferred except by redemption with the issuer, affecting the scope of several regimes.",
+      "aliases": ["transferable character"],
+      "values": [
+        {
+          "value": "transferable",
+          "definition": "The asset can be transferred or sold in exchange for money or other assets, or confers transferable rights.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "'crypto-asset' means a digital representation of a value or of a right that is able to be transferred and stored electronically using distributed ledger technology or similar technology;"}]
+        },
+        {
+          "value": "non-transferable",
+          "definition": "The asset cannot be transferred or sold except by way of redemption with the issuer, and can only be used to acquire goods or services from the issuer or within a limited network.",
+          "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "a cryptoasset that (i) cannot be transferred or sold in exchange for money or other cryptoassets, except by way of redemption with the issuer, and (ii) can only be used by the holder (aa) to acquire goods or services from the issuer, or (bb) to acquire goods or services within a limited network of service providers which have direct commercial agreements with the issuer."}]
+        }
+      ],
+      "citations": [
+        {"doc": 4, "section": "Recitals", "quote": "Digital assets that cannot be transferred to other holders do not fall within the definition of crypto-assets."}
+      ],
+      "sources": {
+        "documents": [4, 8],
+        "jurisdictions": ["EU", "UK"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "FATF excludes closed-loop items that are non-transferable, non-exchangeable and cannot be used for payment or investment purposes."
+    }
+  ],
+  "coverage_notes": "Candidates considered but omitted as ungrounded or belonging to other categories: asset-specific smart contract capabilities (no passage grounds a pure asset dimension); security token safe harbour conditions (grounded but duplicative of network token maturity/coordinated control); stablecoin peg value or basis risk test (mentioned in Basel but explicitly not implemented); MiCAR unique identifier criterion (discussed only to say mere unique identifier is not sufficient, no separate dimension). Sections found to contain no asset classification criteria: doc 1 Appendix A; doc 3 Body; doc 6 Chapter III; doc 7 Article 3; doc 9 Regulations 2-3; doc 14 Sec. 2; doc 16 Secs. 1 and 1.1; doc 18 Introduction; doc 19 Executive Summary; doc 21 Glossary; doc 23 Article 2; doc 24 Article 1."
+}
+```

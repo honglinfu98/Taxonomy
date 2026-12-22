@@ -1,22 +1,121 @@
 {
-  "citations": 480,
-  "verified": 470,
-  "exact": 463,
-  "relabelled": 7,
-  "rejection_rate": 0.0208,
+  "citations": 630,
+  "verified": 596,
+  "exact": 566,
+  "relabelled": 30,
+  "rejection_rate": 0.054,
   "rejected": [
     {
-      "term_type": "smart_contract_definition_scope",
-      "where": "value:distributed ledger protocol",
+      "term_type": "asset_class",
+      "where": "value:payment stablecoin",
       "status": "quote_not_found",
-      "doc": 11,
-      "section": "Title I, Secs. 101-104: Definitions",
-      "quote": "'distributed ledger protocol' means publicly available source code of a distributed ledger that is executed by the network participants",
+      "doc": 13,
+      "section": "Sec. 2: Definitions",
+      "quote": "'payment stablecoin' means a digital asset that is, or is designed to be, used as a means of payment or settlement; and the issuer of which is obligated to convert, redeem, or repurchase for a fixed amount of monetary value",
+      "verified": false
+    },
+    {
+      "term_type": "stablecoin_reserve_asset_composition",
+      "where": "value:permitted high-quality liquid assets",
+      "status": "quote_not_found",
+      "doc": 13,
+      "section": "Sec. 4: Requirements for issuing payment stablecoins",
+      "quote": "maintain identifiable reserves backing the outstanding payment stablecoins of the permitted payment stablecoin issuer on an at least 1 to 1 basis, with reserves comprising United States coins and currency ... funds held as demand deposits ... Treasury bills, notes, or bonds with a remaining maturity of 93 days or less",
+      "verified": false
+    },
+    {
+      "term_type": "stablecoin_reserve_asset_composition",
+      "where": "value:cryptoasset reserves",
+      "status": "quote_not_found",
+      "doc": 20,
+      "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+      "quote": "Stabilisation mechanisms that reference other cryptoassets as underlying assets ... do not meet classification condition 1.",
+      "verified": false
+    },
+    {
+      "term_type": "legal_classification",
+      "where": "value:fund / AIF-type",
+      "status": "quote_not_found",
+      "doc": 2,
+      "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+      "quote": "Fund / AIF-type: Assets satisfy Howey test, and trigger EU AIF classification, assets that represent units or shares in a collective investment undertaking or alternative investment fund in the EU sense.",
+      "verified": false
+    },
+    {
+      "term_type": "tradfi_analogue",
+      "where": "value:commodity",
+      "status": "quote_not_found",
+      "doc": 2,
+      "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+      "quote": "minted on consensus or at genesis -> commodity (e.g., BTC, XRP)",
+      "verified": false
+    },
+    {
+      "term_type": "tradfi_analogue",
+      "where": "value:voting equity share",
+      "status": "quote_not_found",
+      "doc": 2,
+      "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+      "quote": "governance tokens -> voting equity share (e.g., UNI)",
+      "verified": false
+    },
+    {
+      "term_type": "tradfi_analogue",
+      "where": "value:depositary receipt",
+      "status": "quote_not_found",
+      "doc": 2,
+      "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+      "quote": "has reference asset, no yield -> depositary receipts (e.g., WBTC)",
+      "verified": false
+    },
+    {
+      "term_type": "asset_backing",
+      "where": "value:backed by other cryptoassets",
+      "status": "quote_not_found",
+      "doc": 20,
+      "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+      "quote": "Stabilisation mechanisms that reference other cryptoassets as underlying assets ... do not meet classification condition 1.",
+      "verified": false
+    },
+    {
+      "term_type": "interoperability",
+      "where": "value:Implicit interoperability",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "Implicit interoperability occurs when the smart contracts can be written in a Turing-complete blockchain script language",
+      "verified": false
+    },
+    {
+      "term_type": "intraoperability",
+      "where": "value:Implicit intraoperability",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "Implicit intraoperability occurs when the smart contracts can be written in a Turing-complete blockchain script language",
+      "verified": false
+    },
+    {
+      "term_type": "governance_model",
+      "where": "value:Open-source community",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "open communities of developers and validators coordinate upgrades and technical adjustments of the blockchain",
+      "verified": false
+    },
+    {
+      "term_type": "data_privacy_mechanism",
+      "where": "value:Built-in data privacy",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "built-in data privacy includes all those blockchains that by default provide obfuscation of information",
       "verified": false
     },
     {
       "term_type": "software_architecture",
-      "where": "value:monolithic",
+      "where": "value:Monolithic design",
       "status": "quote_not_found",
       "doc": 1,
       "section": "Body: Sections I-XII (introduction through conclusion)",
@@ -24,75 +123,192 @@
       "verified": false
     },
     {
-      "term_type": "code_license_openness",
-      "where": "type",
-      "status": "quote_not_found",
-      "doc": 11,
-      "section": "Title I, Secs. 101-104: Definitions",
-      "quote": "'blockchain' means any technology— (i) where data is— shared across a network",
-      "verified": false
-    },
-    {
-      "term_type": "custodian_or_custody_model",
-      "where": "type",
-      "status": "quote_not_found",
-      "doc": 8,
-      "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)",
-      "quote": "'safeguarding' of qualifying cryptoassets on behalf of another",
-      "verified": false
-    },
-    {
-      "term_type": "decentralised_control_status_actor",
-      "where": "value:control via governance token (token holders)",
-      "status": "quote_not_found",
-      "doc": 17,
-      "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)",
-      "quote": "An individual token holder in such a scenario does not have such responsibility if the holder does not exercise control or sufficient influence",
-      "verified": false
-    },
-    {
-      "term_type": "aml_obligations_applicability",
-      "where": "value:money services business (US)",
-      "status": "quote_not_found",
-      "doc": 16,
-      "section": "Sec. 1.2.1: Definitions",
-      "quote": "In 2011, FinCEN issued a final rule defining a money services business",
-      "verified": false
-    },
-    {
-      "term_type": "related_person_affiliation",
-      "where": "type",
-      "status": "quote_not_found",
-      "doc": 12,
-      "section": "Title I, Secs. 101-104: Definitions",
-      "quote": "'related person' means, with respect to a digital asset issuer",
-      "verified": false
-    },
-    {
-      "term_type": "related_person_affiliation",
-      "where": "value:related person (founder or officer)",
-      "status": "quote_not_found",
-      "doc": 12,
-      "section": "Title I, Secs. 101-104: Definitions",
-      "quote": "'related person' means, with respect to a digital asset issuer— (A) a founder, promoter, employee, consultant, advisor",
-      "verified": false
-    },
-    {
-      "term_type": "risk_type_illicit_finance",
-      "where": "type",
-      "status": "quote_not_found",
-      "doc": 19,
-      "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)",
-      "quote": "Participants at the April 2025 VACG noted the evolution of the stablecoin ecosystem",
-      "verified": false
-    },
-    {
-      "term_type": "consensus_participant_validator_capacity",
+      "term_type": "base_layer_vs_layer_2",
       "where": "type",
       "status": "quote_not_found",
       "doc": 15,
       "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
-      "quote": "Decentralized, permissionless staking protocols compete with staking services",
+      "quote": "This layer consists of tokens that are issued on a given blockchain",
+      "verified": false
+    },
+    {
+      "term_type": "network_control_status",
+      "where": "value:Under coordinated control",
+      "status": "quote_not_found",
+      "doc": 10,
+      "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)",
+      "quote": "a distributed ledger control person means any person with the unilateral authority to control or materially alter the functionality, operation, or rules of consensus",
+      "verified": false
+    },
+    {
+      "term_type": "maturity_status",
+      "where": "value:Mature blockchain system",
+      "status": "quote_not_found",
+      "doc": 12,
+      "section": "Title I, Secs. 101-104: Definitions",
+      "quote": "the term mature blockchain system means a blockchain system, together with its related digital commodity, that is not controlled by any person or group of persons under common control",
+      "verified": false
+    },
+    {
+      "term_type": "dlot_ledger_storage_layout",
+      "where": "value:Non-blockchain DLT",
+      "status": "quote_not_found",
+      "doc": 3,
+      "section": "Body: all sections (introduction through limitations)",
+      "quote": "the term DLT encompasses diverse architectures, including Parachains, Sidechain, Holochain, and Directed Acyclic Graphs",
+      "verified": false
+    },
+    {
+      "term_type": "network_node_role",
+      "where": "value:Oracle",
+      "status": "quote_not_found",
+      "doc": 15,
+      "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+      "quote": "Oracles provide data external to the blockchain to onchain smart contracts",
+      "verified": false
+    },
+    {
+      "term_type": "data_privacy_default_addon",
+      "where": "value:Built-in data privacy",
+      "status": "quote_not_found",
+      "doc": 1,
+      "section": "Body: Sections I-XII (introduction through conclusion)",
+      "quote": "built-in data privacy includes all those blockchains that by default provide obfuscation of information",
+      "verified": false
+    },
+    {
+      "term_type": "digital_asset_intermediary_type",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 11,
+      "section": "Title I, Secs. 101-104: Definitions",
+      "quote": "digital commodity intermediary means a person that is engaged in digital asset activities and required by law to register",
+      "verified": false
+    },
+    {
+      "term_type": "digital_asset_intermediary_type",
+      "where": "value:Digital commodity broker",
+      "status": "quote_not_found",
+      "doc": 11,
+      "section": "Title I, Secs. 101-104: Definitions",
+      "quote": "digital commodity broker means any person who, as a regular business, is engaged in soliciting or accepting an order",
+      "verified": false
+    },
+    {
+      "term_type": "defi_controller_type",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 17,
+      "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)",
+      "quote": "Most arrangements are decentralised in name only",
+      "verified": false
+    },
+    {
+      "term_type": "network_support_actor_type",
+      "where": "value:Node operator",
+      "status": "quote_not_found",
+      "doc": 16,
+      "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)",
+      "quote": "validates a digital commodity transaction, operates a node, or engages in similar activity",
+      "verified": false
+    },
+    {
+      "term_type": "network_support_actor_type",
+      "where": "value:Infrastructure provider",
+      "status": "quote_not_found",
+      "doc": 15,
+      "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+      "quote": "Oracles provide data external to the blockchain to onchain smart contracts",
+      "verified": false
+    },
+    {
+      "term_type": "illicit_activity",
+      "where": "value:sanctions evasion",
+      "status": "quote_not_found",
+      "doc": 18,
+      "section": "Section Two: ML/TF/PF Risks (stablecoins, unhosted wallets, offshore VASPs, DeFi)",
+      "quote": "sanctions evasion",
+      "verified": false
+    },
+    {
+      "term_type": "illicit_activity",
+      "where": "value:ransomware",
+      "status": "quote_not_found",
+      "doc": 18,
+      "section": "Section Two: ML/TF/PF Risks (stablecoins, unhosted wallets, offshore VASPs, DeFi)",
+      "quote": "large increase in the use of VAs to collect ransomware payments",
+      "verified": false
+    },
+    {
+      "term_type": "illicit_activity",
+      "where": "value:cyber theft",
+      "status": "quote_not_found",
+      "doc": 18,
+      "section": "Section Two: ML/TF/PF Risks (stablecoins, unhosted wallets, offshore VASPs, DeFi)",
+      "quote": "DPRK-affiliated actors, a major PF threat, to launder virtual asset stolen through state-sponsored cyberattacks",
+      "verified": false
+    },
+    {
+      "term_type": "vasp_activity",
+      "where": "value:transfer of VAs",
+      "status": "quote_not_found",
+      "doc": 17,
+      "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)",
+      "quote": "Transfer of virtual assets",
+      "verified": false
+    },
+    {
+      "term_type": "crypto_asset_trading_activity",
+      "where": "value:decentralized exchange trading",
+      "status": "quote_not_found",
+      "doc": 15,
+      "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+      "quote": "DEXs typically rely on liquidity pools and automated market-making to provide trading services.",
+      "verified": false
+    },
+    {
+      "term_type": "reporting_activity",
+      "where": "value:record-keeping",
+      "status": "quote_not_found",
+      "doc": 9,
+      "section": "Part 2: Due diligence, record-keeping and reporting obligations",
+      "quote": "A UK reporting cryptoasset service provider must keep a record of the steps taken to comply with this regulation, and the information collected",
+      "verified": false
+    },
+    {
+      "term_type": "authorisation_requirement",
+      "where": "value:Exempt",
+      "status": "quote_not_found",
+      "doc": 16,
+      "section": "Sec. 1.2 (remainder): Value that substitutes for currency",
+      "quote": "a natural person who engages in certain identified MSB activity … but does so on an infrequent basis and not for gain or profit",
+      "verified": false
+    },
+    {
+      "term_type": "capital_requirement_class",
+      "where": "value:CASPs per class",
+      "status": "quote_not_found",
+      "doc": 4,
+      "section": "Annex IV: Minimum capital requirements for crypto-asset service providers",
+      "quote": "Class 1 … EUR 50 000. Class 2 … EUR 125 000. Class 3 … EUR 150 000",
+      "verified": false
+    },
+    {
+      "term_type": "reserve_asset_investment_rule",
+      "where": "value:Specified assets for payment stablecoins",
+      "status": "quote_not_found",
+      "doc": 13,
+      "section": "Sec. 4: Requirements for issuing payment stablecoins",
+      "quote": "reserves comprising— (i) United States coins and currency … (iii) Treasury bills, notes, or bonds— (I) with a remaining maturity of 93 days or less",
+      "verified": false
+    },
+    {
+      "term_type": "tax_reporting_classification",
+      "where": "type",
+      "status": "quote_not_found",
+      "doc": 9,
+      "section": "Schedule: Defined terms",
+      "quote": "relevant transaction: as defined in the rules, Section IV(C)(1)",
       "verified": false
     }
   ]

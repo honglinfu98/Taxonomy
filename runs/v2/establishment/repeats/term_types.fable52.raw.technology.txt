@@ -1,0 +1,1648 @@
+{
+  "inventory": {
+    "asset": [],
+    "technology": [
+      "ledger access / permissioning (docs 1, 13, 14, 15, 17, 20)",
+      "read access of permissioned ledgers, under ledger access = permissioned (docs 1)",
+      "level at which permissioning is enforced, under ledger access = permissioned (docs 1, 15)",
+      "consensus mechanism (docs 1, 2, 4, 8, 15, 20)",
+      "PoS validator selection, under consensus mechanism = proof of stake (docs 1, 15)",
+      "hybrid consensus combination, under consensus mechanism = hybrid (docs 1)",
+      "mining pool coordination, under consensus mechanism = proof of work (docs 15, 16)",
+      "control status of the system: coordinated control / mature / decentralized system (docs 10, 11, 12, 16, 17, 19)",
+      "channel of control, under control status = under control (docs 2, 10, 11, 12)",
+      "controller identifiability in DeFi arrangements, under control status = under control (docs 17, 18, 19)",
+      "data privacy built-in vs add-on / anonymity-enhancing technology (docs 1, 4, 5, 10, 15, 16, 17)",
+      "built-in privacy technique, under data privacy = built-in (docs 1, 15)",
+      "add-on privacy technique, under data privacy = add-on (docs 1, 10, 16, 17)",
+      "wallet custody model hosted / unhosted (docs 6, 10, 15, 16, 17, 21, 22)",
+      "wallet connectivity hot / warm / cold (docs 15, 21, 22)",
+      "wallet form software / hardware (docs 11, 15, 16, 21)",
+      "wallet signing scheme single-sig / multi-sig / MPC (docs 15, 16, 17)",
+      "ledger data architecture blockchain / DAG (docs 1, 3, 15, 21, 22)",
+      "record-keeping distribution: distributed ledger vs centrally administered register (docs 4, 15, 16, 20)",
+      "stack layer / system component kind (docs 2, 10, 11, 12, 13, 15)",
+      "base layer tier Layer 1 / Layer 2, under stack layer = base layer (docs 1, 15, 17)",
+      "smart contract mutability, under stack layer = smart contract protocol layer (docs 2, 13, 15)",
+      "source code availability / code license (docs 1, 10, 11, 15)",
+      "technical governance model (docs 1, 10, 11, 15)",
+      "node data replication full / thin nodes (docs 1, 4, 15)",
+      "node role validating / tracking / RPC (docs 1, 15, 20)",
+      "consensus network topology (docs 1, 20)",
+      "native asset support (docs 1, 15)",
+      "asset supply management, under native asset = own cryptocurrency or convertible multiple assets (docs 1, 15)",
+      "intraoperability with other blockchains / bridges (docs 1, 15)",
+      "interoperability with external systems / oracles (docs 1, 15)",
+      "exchange matching mechanism AMM / order book (docs 3, 15, 17)",
+      "script language (docs 1)",
+      "gossiping (docs 1)",
+      "message latency synchronous / asynchronous (docs 1)",
+      "consensus finality (docs 1)",
+      "data structure in the blockheader (docs 1)",
+      "transaction model UTXO / traditional ledger (docs 1)",
+      "block storage content (docs 1)",
+      "limits to scalability: limiting factor (docs 1)",
+      "scaling dependency severity, under each scalability limiting factor (docs 1)",
+      "block addition timing / confirmation time (docs 1)",
+      "tokenisation capability (docs 1)",
+      "cryptographic primitive / data encryption (docs 1)",
+      "coding language (docs 1)",
+      "software architecture monolithic / polylithic (docs 1)",
+      "identity layer KYC-AML / anonymous (docs 1)",
+      "reward system (docs 1)",
+      "lump-sum reward variability, under reward system = lump-sum reward (docs 1)",
+      "fee requirement optional / mandatory / none (docs 1)",
+      "fee structure variable / fixed, under fee requirement = optional or mandatory (docs 1)",
+      "quantum resistance of cryptography (docs 15)",
+      "post-quantum algorithm standard, under quantum resistance = post-quantum (docs 15)",
+      "node operator distribution single / multiple operators (docs 20)",
+      "DeFi protocol family (docs 2, 15)"
+    ],
+    "actor": [],
+    "activity": [],
+    "obligation_or_risk": []
+  },
+  "term_types": [
+    {
+      "id": "ledger_access_model",
+      "name": "Ledger access model",
+      "applies_to": "technology",
+      "question": "Who may validate transactions on the ledger?",
+      "asked_of": "any DLT system",
+      "description": "Separates ledgers open to any validator from ledgers whose validators are restricted and pre-defined. Basel treats it as a risk factor, and US texts use it to describe open networks and tokenisation platforms.",
+      "aliases": ["access and control layer", "degree of access", "permissionless or permissioned", "public or private ledger", "validating design of the DLT"],
+      "values": [
+        {
+          "value": "permissionless",
+          "definition": "Any participant can read, write and take part in validating transactions without needing approval from anyone.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "In this case, there is no preference in access or in managing consensus."}]
+        },
+        {
+          "value": "permissioned",
+          "definition": "Validation or writing is restricted to a pre-defined set of known entities or needs permission from an administrator.",
+          "citations": [{"doc": 20, "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)", "quote": "restricts and pre-defines the scope of validators, with the validating entities known to the users"}]
+        }
+      ],
+      "citations": [
+        {"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "degree of access (ie whether the network is restricted or un-restricted)"},
+        {"doc": 15, "section": "Chapter I: Introduction", "quote": "permissioned blockchains, which allow an administrator to control or reverse parts of onchain transactions"},
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the authority to perform transactions on a blockchain generally belongs to one of the following main models of the Access and control Layer"}
+      ],
+      "sources": {"documents": [1, 13, 14, 15, 17, 20], "jurisdictions": ["US", "INTL"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 1 names three models (public, permissioned public, permissioned private); Basel and the PWG use a binary. Basel is still considering whether permissionless-chain cryptoassets can enter Group 1."
+    },
+    {
+      "id": "permissioned_read_access",
+      "name": "Permissioned ledger read access",
+      "applies_to": "technology",
+      "question": "Who can read the data on the permissioned ledger?",
+      "asked_of": "DLT systems whose ledger access model is permissioned",
+      "description": "Doc 1 divides permissioned blockchains by whether reading is open to all users while writing is restricted, or all rights are granted by one organisation.",
+      "aliases": ["permissioned public blockchain", "permissioned private blockchain"],
+      "values": [
+        {
+          "value": "public read",
+          "definition": "All users can read the ledger; only writing or consensus management requires permission from a pre-selected set of nodes.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "require permission by a pre-selected set of nodes. Ripple belongs to this group"}]
+        },
+        {
+          "value": "private read",
+          "definition": "Read, write and consensus-management rights are all granted only by a centralised organisation.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "rights can only be granted by a centralised organisation. An example is Monax"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Blockchains may have different permissions according to which access and control to data is allowed."}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "permission_enforcement_level",
+      "name": "Permission enforcement level",
+      "applies_to": "technology",
+      "question": "At which level of the system are access permissions enforced?",
+      "asked_of": "DLT systems whose ledger access model is permissioned",
+      "description": "The PWG report splits tokenisation platforms into those on private permissioned chains and permissioned systems built on public chains. Doc 1 notes that permission structures can sit in an application.",
+      "aliases": ["permissioned systems on public blockchains"],
+      "values": [
+        {
+          "value": "ledger-level permissioning",
+          "definition": "The underlying blockchain itself is private and permissioned.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "firms operating tokenized platforms solely through private, permissioned blockchains"}]
+        },
+        {
+          "value": "application-level permissioning",
+          "definition": "Permission rules are enforced by a system or application deployed on top of a public, permissionless blockchain.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "those deploying permissioned systems on top of public, permissionless blockchains"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "this does not mean that certain permission structures can not be implemented as part of a specific application"},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Currently, the tokenization landscape is comprised by firms operating tokenized platforms"}
+      ],
+      "sources": {"documents": [1, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Application-level systems run on a permissionless base ledger, so the permissioned character belongs to the deployment rather than the chain."
+    },
+    {
+      "id": "consensus_mechanism",
+      "name": "Consensus mechanism",
+      "applies_to": "technology",
+      "question": "By which mechanism does the network agree on valid records?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 lists six layouts for consensus immutability; the PWG report contrasts PoW and PoS. MiCA defines the term and ties climate-impact disclosure to it, and UK staking rules mention proof of stake.",
+      "aliases": ["consensus immutability and failure tolerance", "validation and consensus mechanism", "protocol consensus mechanism"],
+      "values": [
+        {
+          "value": "proof of work",
+          "definition": "Block producers (miners) must solve a computational puzzle; the chance of producing a block rises with computing power devoted.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "PoW blockchains require miners to solve a particular math problem to mine a new block"}]
+        },
+        {
+          "value": "proof of stake",
+          "definition": "Block production is tied to proven ownership or staking of the system's digital assets.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "PoS links the block generation to the proof of ownership of a certain amount of digital assets"}]
+        },
+        {
+          "value": "proof of authority",
+          "definition": "Only a hard-configured set of preselected authority nodes may sign and create new blocks.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "some nodes are exclusively allowed to create new blocks and secure the blockchain"}]
+        },
+        {
+          "value": "proof of capacity or storage",
+          "definition": "Block producers prove allocated disk space (proof of capacity, space or storage) instead of computation.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Nodes are asked to allocate significant volume of their hard drive space to mining"}]
+        },
+        {
+          "value": "proof of burn",
+          "definition": "Block producers prove they destroyed digital assets by sending them to a verifiably unspendable address.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "In Proof-of-Burn (PoB) miners must prove that they burned some digital assets."}]
+        },
+        {
+          "value": "hybrid",
+          "definition": "Two proof mechanisms are combined, one of them supplying checkpoint blocks for the other chain.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "PoW blocks act as checkpoints containing no transactions, but anchor both to each other and to the PoS chain"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "we identify six main layouts for Consensus Immutability and Failure Tolerance"},
+        {"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "the rules and procedures by which an agreement is reached, among DLT network nodes, that a transaction is validated"},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "can be predominantly characterized as either Proof-of-Work (PoW) or Proof-of-Stake (PoS)"}
+      ],
+      "sources": {"documents": [1, 2, 4, 8, 15, 20], "jurisdictions": ["EU", "UK", "US", "INTL"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 1 lists six layouts; the PWG report says mechanisms are predominantly PoW or PoS. Byzantine-fault-tolerant consensus appears in doc 1 under finality, not as a separate layout."
+    },
+    {
+      "id": "pos_validator_selection",
+      "name": "PoS validator selection method",
+      "applies_to": "technology",
+      "question": "How is the next block producer selected among stakers?",
+      "asked_of": "DLT systems whose consensus mechanism is proof of stake",
+      "description": "Doc 1 distinguishes randomised, coin-age-based and delegated selection. The PWG report notes that each PoS chain selects validators differently and that holders may delegate stake.",
+      "aliases": ["PoS methods", "delegated proof of stake"],
+      "values": [
+        {
+          "value": "randomised block selection",
+          "definition": "The producer is chosen by a lowest-hash calculation combined with stake size.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "it uses a calculation searching for the lowest hash together with the stake size"}]
+        },
+        {
+          "value": "coin-age-based selection",
+          "definition": "Selection combines randomisation with coin age, the amount held multiplied by the holding time.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "An alternative scheme is the coin-age-based selection"}]
+        },
+        {
+          "value": "delegated selection",
+          "definition": "Blocks are forged by predetermined delegates acting for the users who hold the actual stake.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "blocks are forged by a predetermined users delegated by the user who has the actual stake"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Two alternative PoS methods have been devised."},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Each PoS blockchain has a different mechanism for how it selects the validators employed to verify transactions."}
+      ],
+      "sources": {"documents": [1, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 1 presents delegated PoS as an evolution of basic PoS, not as a third alternative method."
+    },
+    {
+      "id": "hybrid_consensus_combination",
+      "name": "Hybrid consensus combination",
+      "applies_to": "technology",
+      "question": "Which proof mechanisms does the hybrid consensus combine?",
+      "asked_of": "DLT systems whose consensus mechanism is hybrid",
+      "description": "Doc 1 names two hybrid methods, each using blocks of one proof type as checkpoints for a proof-of-stake chain.",
+      "aliases": ["PoB and PoS", "PoW and PoS"],
+      "values": [
+        {
+          "value": "proof of burn with stake",
+          "definition": "Proof-of-burn blocks serve as checkpoints for a proof-of-stake chain.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "where Proof-of-Burn blocks act as checkpoints"}]
+        },
+        {
+          "value": "proof of work with stake",
+          "definition": "Proof-of-work blocks carrying no transactions serve as checkpoints anchored to a proof-of-stake chain.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "where PoW blocks act as checkpoints containing no transactions"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "The more advances hybrid consensus immutability and failure tolerance methods are"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "mining_pool_coordination",
+      "name": "Mining pool coordination",
+      "applies_to": "technology",
+      "question": "How is the mining pool coordinated?",
+      "asked_of": "mining pools in DLT systems whose consensus mechanism is proof of work",
+      "description": "FinCEN distinguishes pools managed by a controlling person, including cloud mining, from pools operating peer-to-peer.",
+      "aliases": ["centralized mining pools", "decentralized mining pools"],
+      "values": [
+        {
+          "value": "centralised pool",
+          "definition": "A leader or cloud miner manages the pool, claims the mined rewards and distributes them to members or contract purchasers.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "Mining pools may be managed by a controlling person (centralized mining pools)"}]
+        },
+        {
+          "value": "decentralised pool",
+          "definition": "Pool members combine processing resources on a peer-to-peer basis without a controlling manager.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "they may operate on a P2P basis (decentralized mining pools)"}]
+        }
+      ],
+      "citations": [
+        {"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "persons (pool members) combine their computer processing resources to form a mining pool"},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "the mining industry now consists of large mining firms and mining pools"}
+      ],
+      "sources": {"documents": [15, 16], "jurisdictions": ["US"], "document_classes": ["legal_instrument"]},
+      "notes": "This borders on the actor category; it is kept here because it sorts the pooling arrangement, not the persons."
+    },
+    {
+      "id": "system_control_status",
+      "name": "System control status",
+      "applies_to": "technology",
+      "question": "Is the DLT system controlled by a person or group under common control?",
+      "asked_of": "any DLT system, including DeFi protocols and applications",
+      "description": "US bills separate systems under coordinated control from mature or decentralized systems; FinCEN contrasts administrator-controlled and protocol-driven systems. FATF asks whether someone retains control or sufficient influence over a DeFi arrangement.",
+      "aliases": ["coordinated control", "mature blockchain system", "decentralized system", "centralized or decentralized payment system", "non-decentralized finance trading protocol", "truly decentralised arrangement"],
+      "values": [
+        {
+          "value": "under control",
+          "definition": "A person or group under common control can unilaterally control or materially alter the system's functionality, operation or consensus rules.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "has the unilateral authority, directly or indirectly, through any contract, arrangement, understanding, relationship, or otherwise, to control or materially alter"}]
+        },
+        {
+          "value": "not controlled",
+          "definition": "No person or commonly controlled group controls the system; it runs on pre-established rules or a decentralized governance system.",
+          "citations": [{"doc": 11, "section": "Title I, Secs. 101-104: Definitions", "quote": "that is not controlled by any person or group of persons under common control"}]
+        }
+      ],
+      "citations": [
+        {"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "a distributed ledger system, together with a related ancillary asset, is considered to be under coordinated control"},
+        {"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "changing from a centralized, administrator-controlled system at origin to a decentralized, protocol-driven system after the initial sale"},
+        {"doc": 12, "section": "Title I, Secs. 101-104: Definitions", "quote": "to control or materially alter the functionality or operation of the blockchain system"}
+      ],
+      "sources": {"documents": [10, 11, 12, 16, 17, 19], "jurisdictions": ["US", "INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "Thresholds differ: the Senate CLARITY text uses over 49 percent ownership or voting power, while the House text and FIT21 use 20 percent. FATF says most DeFi arrangements are decentralised in name only."
+    },
+    {
+      "id": "control_channel",
+      "name": "Channel of control",
+      "applies_to": "technology",
+      "question": "Through which channel is control over the system exercised?",
+      "asked_of": "DLT systems whose system control status is under control",
+      "description": "US bills list indicia of coordinated control and maturity criteria, each naming a distinct lever. Doc 2 catalogues comparable critical resources such as admin keys and upgrade authorities.",
+      "aliases": ["indicia of coordinated control", "maturity criteria", "critical resources"],
+      "values": [
+        {
+          "value": "rule alteration authority",
+          "definition": "A controller can unilaterally alter the functionality, operation or consensus rules, for example through upgrade authority.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "has the unilateral authority, directly or indirectly, to alter or change the functionality, operation, or rules of consensus"}]
+        },
+        {
+          "value": "use restriction authority",
+          "definition": "A controller can unilaterally restrict, censor or prohibit use of the system by others.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "to restrict, censor, or prohibit use of the distributed ledger system"}]
+        },
+        {
+          "value": "privileged code permissions",
+          "definition": "The source code grants a party private permissions or hard-coded privileges that give it preferential treatment.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "private permissions, hard-coded privileges, or similar capabilities granted by the source code"}]
+        },
+        {
+          "value": "concentrated ownership or voting",
+          "definition": "A party beneficially owns or directs a threshold share of outstanding units or governance voting power.",
+          "citations": [{"doc": 11, "section": "Title II: Offers and Sales of Digital Commodities (Secs. 201-206)", "quote": "beneficially owns, in the aggregate, 20 percent or more of the total amount of units of the digital commodity"}]
+        }
+      ],
+      "citations": [
+        {"doc": 10, "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)", "quote": "the Commission shall consider the following criteria as indicia that a distributed ledger system"},
+        {"doc": 11, "section": "Title II: Offers and Sales of Digital Commodities (Secs. 201-206)", "quote": "group of persons under common control possesses a unique permission or privilege with respect to functionality"},
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "For each sub-dimension, we identify the critical resources."}
+      ],
+      "sources": {"documents": [2, 10, 11, 12], "jurisdictions": ["US"], "document_classes": ["legal_instrument", "taxonomy_framework"]},
+      "notes": "Channels can co-occur in one system. The ownership threshold is over 49 percent in doc 10 and 20 percent in docs 11 and 12. Closed source code is a separate type."
+    },
+    {
+      "id": "controller_identifiability",
+      "name": "Controller identifiability",
+      "applies_to": "technology",
+      "question": "Can the persons controlling the arrangement be readily identified?",
+      "asked_of": "DeFi arrangements whose system control status is under control",
+      "description": "FATF separates DeFi arrangements with identifiable controllers from those centralised in practice whose controllers cannot be readily identified. Its Standards apply to both.",
+      "aliases": ["categories of DeFi arrangements", "identifiable controllers"],
+      "values": [
+        {
+          "value": "identifiable controllers",
+          "definition": "A natural or legal person with control or sufficient influence over the arrangement can be identified.",
+          "citations": [{"doc": 19, "section": "Executive Summary and next steps", "quote": "The FATF distinguishes three broad categories of DeFi arrangements: (i) those with identifiable controllers"}]
+        },
+        {
+          "value": "controllers not readily identifiable",
+          "definition": "The arrangement is centralised in practice, but the controlling persons cannot be readily identified.",
+          "citations": [{"doc": 19, "section": "Executive Summary and next steps", "quote": "those that are centralised in practice but where controllers cannot be readily identified"}]
+        }
+      ],
+      "citations": [
+        {"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Where it has not been possible to identify a legal or natural person with control or sufficient influence over a DeFi arrangement"},
+        {"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "identifying individuals or entities that exercise control or sufficient influence over DeFi arrangements"}
+      ],
+      "sources": {"documents": [17, 18, 19], "jurisdictions": ["INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "FATF's third category, truly decentralised arrangements, corresponds to the 'not controlled' value of system control status."
+    },
+    {
+      "id": "transaction_privacy_provision",
+      "name": "Transaction privacy provision",
+      "applies_to": "technology",
+      "question": "How does the system obscure transaction information on the ledger?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 separates blockchains that obfuscate by default from those relying on external tools. FinCEN and EU AML law draw the same line between privacy coins and anonymised regular transactions.",
+      "aliases": ["data privacy", "anonymity-enhanced CVC", "anonymity-enhancing coins", "inbuilt anonymisation function", "privacy coins"],
+      "values": [
+        {
+          "value": "built-in privacy",
+          "definition": "The protocol itself obfuscates sender, recipient or amount, by default or as an optional native feature.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "all those blockchains that by default provide obfuscation of information"}]
+        },
+        {
+          "value": "add-on privacy",
+          "definition": "The ledger is pseudonymous or public, and obfuscation requires an external tool or service applied to its transactions.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "pseudonymous or public blockchains must resort on external solutions in order to obfuscate the information"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "enhance Data Privacy, we identify two possible layouts"},
+        {"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "denominated in types of CVC specifically engineered to prevent their tracing through distributed public ledgers"},
+        {"doc": 5, "section": "Article 2: Definitions", "quote": "crypto-assets that have built-in features designed to make crypto-asset transfer information anonymous, either systematically or optionally"}
+      ],
+      "sources": {"documents": [1, 4, 5, 10, 15, 16, 17], "jurisdictions": ["EU", "US", "INTL"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 1 lists ring signatures and stealth addresses as add-on tools yet cites Monero as using them natively. MiCA bars admitting inbuilt-anonymisation assets to trading unless holders are identifiable."
+    },
+    {
+      "id": "built_in_privacy_technique",
+      "name": "Built-in privacy technique",
+      "applies_to": "technology",
+      "question": "Which native technique does the system use to keep transaction data private?",
+      "asked_of": "DLT systems whose transaction privacy provision is built-in privacy",
+      "description": "Doc 1 illustrates built-in privacy with three techniques: zero-knowledge cryptography, secure multi-party computation and party-only encrypted transactions.",
+      "aliases": ["built-in data privacy"],
+      "values": [
+        {
+          "value": "zero-knowledge cryptography",
+          "definition": "Transactions are validated through zero-knowledge proofs, so payment details stay encrypted on a public chain.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "ZeroCash uses built-in zero-knowledge cryptography to encrypts the payment information in the transactions"}]
+        },
+        {
+          "value": "secure multi-party computation",
+          "definition": "Data is split among parties through verifiable secret sharing, so a threshold must cooperate to compute or reveal it.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "uses built-in secure multi-party computation guaranteed by a verifiable secret-sharing scheme"}]
+        },
+        {
+          "value": "party-only encrypted transactions",
+          "definition": "Transactions are encrypted node to node, so only the involved parties, and invited authorities, can access the data.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "characterised by encrypted transactions where only the parties involved in the transaction have access to the data"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Although ZeroCash payments are published on a public blockchain, sender, recipient, and amount of a transaction remain private."}],
+      "sources": {"documents": [1, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "The PWG report separately describes zero-knowledge proofs as a tool for digital-identity verification."
+    },
+    {
+      "id": "add_on_privacy_technique",
+      "name": "Add-on privacy technique",
+      "applies_to": "technology",
+      "question": "Which external technique is used to obscure transactions?",
+      "asked_of": "DLT systems whose transaction privacy provision is add-on privacy",
+      "description": "Doc 1 lists mixing, secret sharing, ring signatures and stealth addresses. FATF, FinCEN and the CLARITY Act single out mixers, tumblers and privacy wallets as obfuscation tools.",
+      "aliases": ["mixers and tumblers", "anonymizing services", "privacy wallets", "anonymity-enhancing technologies"],
+      "values": [
+        {
+          "value": "mixing",
+          "definition": "Several users' transactions or assets are pooled and redistributed so inputs cannot be linked to outputs, including mixers, tumblers and mixing-enabled wallets.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "One method is the mixing service like Coinjoin."}]
+        },
+        {
+          "value": "secret sharing",
+          "definition": "Data is stored across several parties so that only a threshold number together can reconstruct it.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the secret sharing allows data to be stored in a decentralised way across N parties"}]
+        },
+        {
+          "value": "ring signatures",
+          "definition": "A transaction is signed for a group of possible senders, so the verifier cannot tell which one signed.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Thus, the verifier may only identify that one of them was a signer, but not who exactly that was."}]
+        },
+        {
+          "value": "stealth addresses",
+          "definition": "The receiver generates a dedicated one-time address for each payment, hiding the recipient.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "In the case of stealth addresses, a receiver generates a new dedicated address"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Alternative add-on data privacy tools are ring signatures"},
+        {"doc": 10, "section": "Senate Banking Committee substitute, Title III: Responsible Innovation in Decentralized Finance (Secs. 301-313)", "quote": "pooling assets from different holders and redistributing those assets among holders"},
+        {"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "AECs, mixers, tumblers, privacy wallets and other technologies that obfuscate the identity of the sender"}
+      ],
+      "sources": {"documents": [1, 10, 16, 17], "jurisdictions": ["US", "INTL"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "FinCEN's split of anonymizing service providers and software providers sorts actors, not techniques. The CLARITY Act defines mixers as smart contracts."
+    },
+    {
+      "id": "wallet_custody_model",
+      "name": "Wallet custody model",
+      "applies_to": "technology",
+      "question": "Who controls the keys or assets accessed through the wallet?",
+      "asked_of": "any crypto-asset wallet",
+      "description": "FSB, IOSCO, FinCEN, FATF and US bills divide wallets by whether a third party or the user controls the assets. This decides money-transmitter, VASP and travel-rule treatment.",
+      "aliases": ["hosted or unhosted wallet", "custodial or non-custodial wallet", "self-hosted wallet", "self-hosted address", "self-custodial"],
+      "values": [
+        {
+          "value": "custodial wallet",
+          "definition": "A service provider holds the assets or keys and can move them; the user deals with the provider, not the ledger.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "A service in which crypto-assets are held by a service provider."}]
+        },
+        {
+          "value": "non-custodial wallet",
+          "definition": "The software or hardware stores keys for the user, who keeps independent control and interacts directly with the ledger.",
+          "citations": [{"doc": 10, "section": "Senate Banking Committee substitute, Title III: Responsible Innovation in Decentralized Finance (Secs. 301-313)", "quote": "the owner of digital assets secured and transferred under subparagraph (A) retains independent control over those digital assets"}]
+        }
+      ],
+      "citations": [
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "with the distinction typically depending on whether the wallet provider can unilaterally move client assets"},
+        {"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "Wallets where user funds are controlled by third parties are called"},
+        {"doc": 6, "section": "Article 3: Definitions", "quote": "a distributed ledger address not linked to either of the following"}
+      ],
+      "sources": {"documents": [6, 10, 15, 16, 17, 21, 22], "jurisdictions": ["EU", "US", "INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "The EU defines a self-hosted address by absence of a link to a CASP; FinCEN tests 'total independent control'. FATF holds that multi-signature set-ups can still amount to control."
+    },
+    {
+      "id": "wallet_connectivity",
+      "name": "Wallet connectivity",
+      "applies_to": "technology",
+      "question": "Is the wallet holding the keys connected to the internet?",
+      "asked_of": "any crypto-asset wallet",
+      "description": "The PWG report, FSB and IOSCO distinguish hot, warm and cold wallets as a trade-off between security and transaction efficiency in custody.",
+      "aliases": ["hot, warm and cold wallets", "wallet types"],
+      "values": [
+        {
+          "value": "hot wallet",
+          "definition": "The wallet operates on a live device connected to the internet.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Hot wallets are connected to the internet, and can trade more swiftly"}]
+        },
+        {
+          "value": "warm wallet",
+          "definition": "The wallet maintains partial or selective internet connectivity.",
+          "citations": [{"doc": 15, "section": "Chapter I: Introduction", "quote": "warm, meaning they maintain partial or selective internet connectivity"}]
+        },
+        {
+          "value": "cold wallet",
+          "definition": "The wallet stores keys offline with no internet connection, often on a hardware device.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "a cold wallet is a hardware that is not connected to the internet and stores the cryptographic keys"}]
+        }
+      ],
+      "citations": [
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "trade-off in terms of security versus transaction efficiency in choosing whether to custody in hot or cold wallets"},
+        {"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "recognize the risks associated with different wallet types (e.g., hot, warm and cold)"}
+      ],
+      "sources": {"documents": [15, 21, 22], "jurisdictions": ["US", "INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "IOSCO expressly declines to prescribe thresholds for hot, warm or cold storage. The FSB and IOSCO glossaries equate cold wallets with hardware."
+    },
+    {
+      "id": "wallet_form",
+      "name": "Wallet form",
+      "applies_to": "technology",
+      "question": "In what technical form are the wallet's keys stored?",
+      "asked_of": "any crypto-asset wallet",
+      "description": "FinCEN and the PWG report distinguish wallets by the technology employed. US bills protect both hardware and software wallets for self-custody.",
+      "aliases": ["software wallet", "hardware wallet", "wallet types by technology employed"],
+      "values": [
+        {
+          "value": "software wallet",
+          "definition": "Keys are held in an encrypted file or application on a general-purpose computer or phone.",
+          "citations": [{"doc": 15, "section": "Chapter I: Introduction", "quote": "Software wallets hold private keys in a password-protected encrypted file"}]
+        },
+        {
+          "value": "hardware wallet",
+          "definition": "Keys are held on a dedicated hardware device used only for storing keys and sending transactions.",
+          "citations": [{"doc": 15, "section": "Chapter I: Introduction", "quote": "Hardware wallets include a software package on a dedicated hardware device used only for storing keys"}]
+        }
+      ],
+      "citations": [
+        {"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "wallets that vary by technology employed are mobile wallets, software wallets, and hardware wallets"},
+        {"doc": 11, "section": "Title I, Secs. 105-112: Rulemakings and expedited registration", "quote": "maintain a hardware wallet or software wallet for the purpose of facilitating the"}
+      ],
+      "sources": {"documents": [11, 15, 16, 21], "jurisdictions": ["US", "INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "FinCEN also lists mobile wallets as an example, without defining it separately from software wallets."
+    },
+    {
+      "id": "wallet_signing_scheme",
+      "name": "Wallet signing scheme",
+      "applies_to": "technology",
+      "question": "How many keys or key shares must cooperate to authorise a transaction?",
+      "asked_of": "any crypto-asset wallet",
+      "description": "FinCEN treats single-signature and multiple-signature wallets differently when deciding who controls value. The PWG report describes multi-signature and multi-party computation as security controls.",
+      "aliases": ["multiple-signature wallet", "multi-signature process", "MPC wallet"],
+      "values": [
+        {
+          "value": "single-signature",
+          "definition": "One private key held by the owner suffices to authorise transactions.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "unhosted, single-signature wallets, (a) the value (by definition) is the property of the owner"}]
+        },
+        {
+          "value": "multi-signature",
+          "definition": "A quorum of several distinct private keys must each sign before a transaction is valid.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "a multi-signature wallet requires a quorum of users to approve a transaction using their private keys"}]
+        },
+        {
+          "value": "multi-party computation",
+          "definition": "A single private key is split into shards held by several parties who jointly compute signatures.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "multi-party computation splits, or shards, a private key into multiple portions"}]
+        }
+      ],
+      "citations": [
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "security measure that wallet owners often use is either multi-signature or multi-party computation"},
+        {"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "In a multi-signature process or model, a person needs several digital signatures"}
+      ],
+      "sources": {"documents": [15, 16, 17], "jurisdictions": ["US", "INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "FinCEN: a multi-signature provider holding one key without total independent control is not a money transmitter. FATF: multi-signature models are not inherently exempt from 'control'."
+    },
+    {
+      "id": "ledger_data_architecture",
+      "name": "Ledger data architecture",
+      "applies_to": "technology",
+      "question": "In which data structure does the distributed ledger record transactions?",
+      "asked_of": "any DLT system",
+      "description": "The DLT-Corpus paper, doc 1 and the PWG report distinguish blockchains from distributed ledgers not built as chains of blocks, such as directed acyclic graphs.",
+      "aliases": ["DLT architecture", "blockchain versus DLT"],
+      "values": [
+        {
+          "value": "blockchain",
+          "definition": "Transactions are grouped into blocks, each appended to a chain of pre-existing blocks.",
+          "citations": [{"doc": 21, "section": "Glossary", "quote": "A form of distributed ledger in which details of transactions are held in the ledger in the form of blocks of information."}]
+        },
+        {
+          "value": "directed acyclic graph",
+          "definition": "Transactions are stored in a directed acyclic graph instead of a single chain of blocks, for example Hashgraph or IOTA.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "which relies on the storage of an directed-acyclic-graph to store every single transaction"}]
+        }
+      ],
+      "citations": [
+        {"doc": 3, "section": "Body: all sections (introduction through limitations)", "quote": "While blockchain represents the most recognized DLT architecture, the term DLT encompasses diverse architectures"},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "a blockchain is a type of distributed ledger technology, while a distributed ledger may or may not be a blockchain"},
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "consensus-based distributed ledgers where the storage of data is not based on chains of blocks"}
+      ],
+      "sources": {"documents": [1, 3, 15, 21, 22], "jurisdictions": ["US", "INTL"], "document_classes": ["taxonomy_framework", "domain_corpus_paper", "legal_instrument"]},
+      "notes": "Doc 3 also names parachains, sidechains and Holochain as architectures without defining them. The PWG report otherwise uses 'blockchain' and 'DLT' interchangeably."
+    },
+    {
+      "id": "record_keeping_distribution",
+      "name": "Record-keeping distribution",
+      "applies_to": "technology",
+      "question": "Is the ledger of transactions distributed across nodes or centrally administered?",
+      "asked_of": "any system that records ownership or transfers of digital assets",
+      "description": "Basel scopes its cryptoasset chapter to DLT-issued instruments and excludes centrally administered electronic registers. FinCEN states its rules apply whether the ledger is centralized or distributed.",
+      "aliases": ["type of ledger", "DLT or similar technology"],
+      "values": [
+        {
+          "value": "distributed ledger",
+          "definition": "Records are shared across and synchronised between a set of network nodes using a consensus mechanism.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "an information repository that keeps records of transactions and that is shared across, and synchronised between, a set of DLT network nodes"}]
+        },
+        {
+          "value": "centrally administered register",
+          "definition": "Records are kept in an electronic register or database controlled by a single administrator or intermediary.",
+          "citations": [{"doc": 20, "section": "SCO60 Introduction", "quote": "electronic versions of traditional registers and databases which are centrally administered"}]
+        }
+      ],
+      "citations": [
+        {"doc": 16, "section": "Sec. 1.3: Convertible Virtual Currency (CVC)", "quote": "whether the type of ledger used to record the transactions is centralized or distributed"},
+        {"doc": 15, "section": "Chapter I: Introduction", "quote": "a centralized, trusted intermediary (e.g., a bank) who controlled the ledger of both accounts"}
+      ],
+      "sources": {"documents": [4, 15, 16, 20], "jurisdictions": ["EU", "US", "INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "Basel makes the distinction decisive for scope, whereas FinCEN declares it irrelevant to money-transmission status. MiCA also covers 'similar technology' without defining it."
+    },
+    {
+      "id": "stack_layer",
+      "name": "Stack layer",
+      "applies_to": "technology",
+      "question": "At which layer of the DLT technology stack does the component operate?",
+      "asked_of": "any component of a DLT system or DeFi stack",
+      "description": "The PWG report decomposes the DeFi stack into five layers. US bills define ledger, protocol, application and messaging system separately in order to attach or exclude obligations.",
+      "aliases": ["DeFi technology stack", "distributed ledger system", "distributed ledger application", "distributed ledger protocol", "blockchain application", "distributed ledger messaging system", "settlement, application, interface layers"],
+      "values": [
+        {
+          "value": "application or interface layer",
+          "definition": "A front-end user interface, API or dApp through which users create and submit instructions to protocols.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "comprised by dApps that consumers use to interface with DeFi"}]
+        },
+        {
+          "value": "broadcast layer",
+          "definition": "Infrastructure such as RPC nodes that relays transactions from interfaces to the blockchain network.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "This layer broadcasts transactions to the blockchain network."}]
+        },
+        {
+          "value": "smart contract protocol layer",
+          "definition": "Executable software or smart contracts deployed to and maintained on a distributed ledger.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "This layer consists of smart contracts deployed on a given blockchain"}]
+        },
+        {
+          "value": "asset layer",
+          "definition": "Tokens issued on a blockchain and the wallets that contain them.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "The asset layer consists of tokens (and the wallets that contain them)"}]
+        },
+        {
+          "value": "base layer",
+          "definition": "The ledger and its protocol, where consensus is obtained and transactions are recorded; also called the settlement layer.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "layers are where the blockchain obtains consensus and transactions are recorded."}]
+        }
+      ],
+      "citations": [
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "The base layer, also referred to as the settlement layer, serves as the foundation of the stack."},
+        {"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "a layered framework (settlement, application, interface) that distinguishes assets, protocol types, and compositions"},
+        {"doc": 10, "section": "Senate Banking Committee substitute, Sec. 2: Definitions (ancillary asset, digital asset, distributed ledger, etc.)", "quote": "(together with its distributed ledger protocol), a distributed ledger application, or a network of distributed ledger applications"}
+      ],
+      "sources": {"documents": [2, 10, 11, 12, 13, 15], "jurisdictions": ["US"], "document_classes": ["legal_instrument", "taxonomy_framework"]},
+      "notes": "CLARITY treats the protocol as the ledger's own source code and applications as deployed software. GENIUS and FIT21 instead define the protocol as deployed executable software including smart contracts."
+    },
+    {
+      "id": "base_layer_tier",
+      "name": "Base layer tier",
+      "applies_to": "technology",
+      "question": "Is the chain a foundational network or one built on top of another chain?",
+      "asked_of": "components whose stack layer is base layer",
+      "description": "The PWG report distinguishes Layer 1 chains from Layer 2 chains deployed on them. Doc 1 describes second-layer systems, and FATF mentions mainnet versus embedded layering.",
+      "aliases": ["Layer 1 and Layer 2", "second-layer systems", "scaling solutions"],
+      "values": [
+        {
+          "value": "Layer 1",
+          "definition": "A foundational network that reaches its own consensus and may support further layers.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "a Layer 1 blockchain is a foundational network layer that may support an additional Layer 2 blockchain"}]
+        },
+        {
+          "value": "Layer 2",
+          "definition": "A chain or system deployed on top of a Layer 1 network, typically to improve transaction efficiency.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "deployed on top of the Layer 1 blockchain to improve the efficiency of transactions"}]
+        }
+      ],
+      "citations": [
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Multiple blockchain layers may comprise a base layer."},
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "second-layer systems that exploit the portability of the underlying coin used only as fuel"},
+        {"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "whether it uses mainnet or the use of embedded layering or other scaling solutions"}
+      ],
+      "sources": {"documents": [1, 15, 17], "jurisdictions": ["US", "INTL"], "document_classes": ["legal_instrument", "taxonomy_framework"]},
+      "notes": "FATF states AML/CFT rules apply regardless of this distinction."
+    },
+    {
+      "id": "smart_contract_mutability",
+      "name": "Smart contract mutability",
+      "applies_to": "technology",
+      "question": "Can the deployed smart contract be modified after deployment?",
+      "asked_of": "components whose stack layer is smart contract protocol layer",
+      "description": "The PWG report makes technological capability of being modified a factor for DeFi regulatory treatment and a cybersecurity risk. GENIUS excludes immutable self-custodial interfaces from service-provider status.",
+      "aliases": ["technologically capable of being modified", "immutable software interface", "upgrade authority"],
+      "values": [
+        {
+          "value": "immutable",
+          "definition": "The deployed code cannot be modified or withdrawn; any change requires deploying entirely new contracts.",
+          "citations": [{"doc": 15, "section": "Chapter III: Digital Asset Market Structure", "quote": "In many cases, smart contracts cannot be modified or withdrawn once deployed."}]
+        },
+        {
+          "value": "modifiable",
+          "definition": "Some actor or group can upgrade the contracts, change their parameters or pause them after deployment.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "critical powers such as upgrading contracts, changing parameters, pausing markets are controlled by single entity"}]
+        }
+      ],
+      "citations": [
+        {"doc": 15, "section": "Chapter III: Digital Asset Market Structure", "quote": "The extent to which a given software application, once built or deployed, is technologically capable of being modified."},
+        {"doc": 13, "section": "Sec. 2: Definitions", "quote": "an immutable and self-custodial software interface"}
+      ],
+      "sources": {"documents": [2, 13, 15], "jurisdictions": ["US"], "document_classes": ["legal_instrument", "taxonomy_framework"]},
+      "notes": "The PWG report notes that immutability raises risk when a critical vulnerability is found, and recommends emergency stops and circuit breakers."
+    },
+    {
+      "id": "source_code_availability",
+      "name": "Source code availability",
+      "applies_to": "technology",
+      "question": "Is the system's source code publicly available?",
+      "asked_of": "any DLT system or DLT software component",
+      "description": "Doc 1 uses openness of source code as the code-licence dimension. US bills make publicly available or open-source code part of the definitions of blockchain, application and mature system.",
+      "aliases": ["code license", "open source", "open digital system", "publicly available source code"],
+      "values": [
+        {
+          "value": "open source",
+          "definition": "The source code is openly and publicly available, whatever the exact licence.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "we refer only to the openness in the source code as the only differentiating factor"}]
+        },
+        {
+          "value": "closed source",
+          "definition": "The source code is proprietary and not openly distributed to users.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the source code is not necessarily openly distributed"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "The Code License illustrates the possibility of changes to the source code of the underlying technology."},
+        {"doc": 11, "section": "Title II: Offers and Sales of Digital Commodities (Secs. 201-206)", "quote": "is composed of source code that is open source"},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Non-custodial wallets can be open-source or closed-source"}
+      ],
+      "sources": {"documents": [1, 10, 11, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "In CLARITY, lack of freely available code is an indicium of coordinated control; in doc 1 it is a neutral codebase property."
+    },
+    {
+      "id": "technical_governance_model",
+      "name": "Technical governance model",
+      "applies_to": "technology",
+      "question": "Who sets and changes the technical rules of the system?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 identifies three models for setting technical rules. US texts add rules-based decentralized governance systems and DAOs, which are treated as distinct from persons under common control.",
+      "aliases": ["governance", "decentralized governance system", "DAO", "on-chain governance"],
+      "values": [
+        {
+          "value": "open-source community",
+          "definition": "Open communities of developers and validators, often with a foundation, coordinate upgrades and parameter changes.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "open communities of developers (following open-source principles) and validators"}]
+        },
+        {
+          "value": "company-led",
+          "definition": "A technology company providing the proprietary platform dictates the technical rules according to its business goals.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the technical rules of blockchain governance are dictated by the companies according to their business goals"}]
+        },
+        {
+          "value": "alliance",
+          "definition": "An industry consortium of member companies meeting admission criteria jointly sets the technical rules.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the blockchain governance model proposed by industry consortia (e.g., B3i, R3)"}]
+        },
+        {
+          "value": "token-holder governance",
+          "definition": "Holders of a governance token decide through transparent encoded voting rules, with outcomes executed by smart contracts (DAO).",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "DAOs are community-governed administrative systems that operate according to a set of encoded and transparent rules."}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "chain, consortium chain) are different, their management patterns are also quite different."},
+        {"doc": 10, "section": "Senate Banking Committee substitute, Sec. 2: Definitions (ancillary asset, digital asset, distributed ledger, etc.)", "quote": "permitting persons to form consensus or reach agreement in the development, provision, publication, maintenance, or administration of the distributed ledger system"},
+        {"doc": 11, "section": "Title I, Secs. 101-104: Definitions", "quote": "used to participate in the decentralized governance system of the blockchain system"}
+      ],
+      "sources": {"documents": [1, 10, 11, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 1 excludes external regulatory rules from this dimension. CLARITY's decentralized governance system requires that participation is not controlled by one group; a DAO failing that test is not one."
+    },
+    {
+      "id": "node_data_replication",
+      "name": "Node data replication",
+      "applies_to": "technology",
+      "question": "Do all network nodes hold the complete ledger?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 contrasts networks of equivalent full nodes with networks that admit thin clients. MiCA's node definition likewise covers complete or partial replicas.",
+      "aliases": ["server storage", "full nodes", "thin clients", "light nodes"],
+      "values": [
+        {
+          "value": "full nodes only",
+          "definition": "Every node taking part in validation stores the same complete information.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "All nodes connected to the network, and which are part of the validation process, are of the same kind."}]
+        },
+        {
+          "value": "thin nodes supported",
+          "definition": "Some connected nodes hold only a selected subset of the ledger information.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "some nodes connected to the network contain only a selected subset of all the information contained in the blockchain"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Server Storage"},
+        {"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "holds a complete or partial replica of records of all transactions on a distributed ledger"}
+      ],
+      "sources": {"documents": [1, 4, 15], "jurisdictions": ["EU", "US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": ""
+    },
+    {
+      "id": "node_role",
+      "name": "Node role",
+      "applies_to": "technology",
+      "question": "What function does the node perform in the network?",
+      "asked_of": "nodes of a DLT network",
+      "description": "Doc 1 separates tracking from validating nodes. Basel asks whether nodes have differential roles and defines validators; the PWG report describes RPC nodes that relay requests.",
+      "aliases": ["technical roles of the nodes", "validators", "tracking nodes", "RPC nodes"],
+      "values": [
+        {
+          "value": "validating node",
+          "definition": "The node validates transactions and commits new blocks or ledger sequences, as a miner or validator.",
+          "citations": [{"doc": 20, "section": "SCO60.131: Definitions", "quote": "an entity that commits transactions blocks to the distributed ledger network"}]
+        },
+        {
+          "value": "tracking node",
+          "definition": "The node submits transactions and answers ledger queries without contributing to validation.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "The tracking nodes are the gateway for submitting a transaction or executing queries for the ledger"}]
+        },
+        {
+          "value": "RPC node",
+          "definition": "The node acts as a server relaying requests from applications to the network and returning responses.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Remote procedure call (RPC) nodes in this layer act as servers"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the network topology is divided into tracking and validating nodes"},
+        {"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "nodes (including whether there is a differential role and responsibility among nodes)"}
+      ],
+      "sources": {"documents": [1, 15, 20], "jurisdictions": ["US", "INTL"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "The persons operating nodes (miners, stakers, node providers) are sorted under the actor category."
+    },
+    {
+      "id": "consensus_network_topology",
+      "name": "Consensus network topology",
+      "applies_to": "technology",
+      "question": "How are validating nodes interconnected and ranked in the network?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 identifies three layouts for how nodes interconnect and exchange information for validation, and links them to public, consortium and private blockchains.",
+      "aliases": ["network topology", "consortium blockchains"],
+      "values": [
+        {
+          "value": "decentralised",
+          "definition": "All nodes are equivalent peers in a P2P network, each able to transact with and validate for any other.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "established a distributed P2P network, which enables direct transactions to every node within the network"}]
+        },
+        {
+          "value": "hierarchical",
+          "definition": "Nodes have unequal roles, with a subset able to validate while others only track; also called consortium.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "there exists an irregularity of the role the nodes have"}]
+        },
+        {
+          "value": "centralised",
+          "definition": "A single central authority controls what is added to the ledger.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "a central authority may need (or wish) to control what is added to the ledger"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify three possible layouts for Consensus Network Topology"},
+        {"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "nodes (including whether there is a differential role and responsibility among nodes)"}
+      ],
+      "sources": {"documents": [1, 20], "jurisdictions": ["INTL"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 1 stresses that topology is not the only determinant of validation decentralisation, because mining power can concentrate in a decentralised topology."
+    },
+    {
+      "id": "native_asset_support",
+      "name": "Native asset support",
+      "applies_to": "technology",
+      "question": "Which native assets does the system incorporate?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes systems with no native asset, a single own cryptocurrency, or native support for multiple convertible assets. The PWG report ties the native token to fees and consensus rewards.",
+      "aliases": ["native asset", "native token", "native currency"],
+      "values": [
+        {
+          "value": "no native asset",
+          "definition": "The system has no native asset, typically a private implementation needing no participation incentive.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "there is no native asset incorporated into the system"}]
+        },
+        {
+          "value": "own cryptocurrency",
+          "definition": "The system natively handles transfers of only its own single token.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Most implementations of cryptocurrencies only deal with transfer of property of its own tokens within the system"}]
+        },
+        {
+          "value": "convertible multiple assets",
+          "definition": "Besides its own token, the system natively supports exchange of other assets not native to the platform.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "these technologies also enable the possibility of exchange of assets expressed in others outside those native to the platform"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify three possible layouts for Native asset"},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "the token the network uses to pay transaction fees and issue rewards for participating in its consensus mechanisms"}
+      ],
+      "sources": {"documents": [1, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": ""
+    },
+    {
+      "id": "asset_supply_management",
+      "name": "Asset supply management",
+      "applies_to": "technology",
+      "question": "By what supply rule does the system create its native asset?",
+      "asked_of": "DLT systems whose native asset support is own cryptocurrency or convertible multiple assets",
+      "description": "Doc 1 classifies the protocol's monetary policy as capped, uncapped or fully pre-distributed. The PWG report cites Bitcoin's fixed supply.",
+      "aliases": ["monetary policy", "supply schedule", "pre-mining"],
+      "values": [
+        {
+          "value": "limited deterministic",
+          "definition": "New units are issued on a deterministic schedule up to a well-defined maximum supply.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "it is designed to have a well defined limit"}]
+        },
+        {
+          "value": "unlimited deterministic",
+          "definition": "New units are issued on a deterministic schedule with no maximum supply.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "attempted to create unlimited supply, like Dogecoin or Freicoin"}]
+        },
+        {
+          "value": "pre-mined",
+          "definition": "All units are created and distributed before the system starts operating.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "have distributed all the assets before the starting of the system"}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify three possible layouts for Asset Supply Management"},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "there is a fixed supply of bitcoin (21 million)"}
+      ],
+      "sources": {"documents": [1, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Minting mechanisms of individual tokens (doc 2) sort assets and are left to the asset category."
+    },
+    {
+      "id": "cross_chain_interoperability",
+      "name": "Cross-chain interoperability",
+      "applies_to": "technology",
+      "question": "How can the blockchain exchange information with other blockchains?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 calls this intraoperability and derives it from the script language or dedicated design. The PWG report describes bridges that provide it between networks.",
+      "aliases": ["intraoperability", "cross-chain bridges"],
+      "values": [
+        {
+          "value": "implicit",
+          "definition": "A Turing-complete script language lets contracts specify any condition, including ones about the state of other blockchains.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "implicitly any kind of condition can be specified, even those involving specific status in other blockchains"}]
+        },
+        {
+          "value": "explicit",
+          "definition": "The script language is not Turing complete, but the system is purposely designed to interact with other blockchains.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the script language is not Turing complete but is specifically designed to allow for intraoperability"}]
+        },
+        {
+          "value": "none",
+          "definition": "The blockchain as implemented cannot interact with other blockchains without external solutions.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "A blockchain without any kind of possibility to interact with other blockchains."}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Intraoperability illustrates the overall capability of blockchains to exchange information with other blockchains."},
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Enable the transfer of assets or data between two or more blockchain networks"}
+      ],
+      "sources": {"documents": [1, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "For non-intraoperable chains doc 1 lists workarounds: trusted proxies, pegged blockchain systems and distinguishing tokens. The PWG report calls this cross-chain capability interoperability."
+    },
+    {
+      "id": "external_system_interoperability",
+      "name": "External system interoperability",
+      "applies_to": "technology",
+      "question": "How can the blockchain exchange information with non-blockchain systems?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 classifies the capacity to exchange data with outside systems, such as financial data providers, as implicit, explicit or absent.",
+      "aliases": ["interoperability", "oracle connectivity"],
+      "values": [
+        {
+          "value": "implicit",
+          "definition": "A Turing-complete script language lets contracts specify conditions involving the state of external systems.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "implicitly any kind of condition can be specified, even those involving specific status in other systems"}]
+        },
+        {
+          "value": "explicit",
+          "definition": "The system has specific tools implemented by design that connect it to the outside world.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "tools implemented that enable interoperability with the real world"}]
+        },
+        {
+          "value": "none",
+          "definition": "The blockchain as implemented cannot interact with any other system without off-chain layers.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "A blockchain without any kind of possibility to interact with other systems."}]
+        }
+      ],
+      "citations": [
+        {"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Interoperability illustrates the overall capability of blockchains to exchange information with other systems, outside of blockchains."},
+        {"doc": 15, "section": "Chapter I: Introduction", "quote": "Oracles connect external data sources to blockchain networks."}
+      ],
+      "sources": {"documents": [1, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 1 uses 'interoperability' for external systems and 'intraoperability' for other chains, whereas the PWG report uses 'interoperability' for cross-chain links."
+    },
+    {
+      "id": "exchange_matching_mechanism",
+      "name": "Exchange matching mechanism",
+      "applies_to": "technology",
+      "question": "By which mechanism does the trading system match trades?",
+      "asked_of": "crypto-asset trading venues and exchange protocols",
+      "description": "The PWG report contrasts liquidity-pool automated market making, typical of decentralised exchanges, with central limit order books. FATF describes order-book exchange services with matching engines.",
+      "aliases": ["automated market maker", "AMM", "central limit order book", "liquidity pool"],
+      "values": [
+        {
+          "value": "automated market maker",
+          "definition": "Smart contracts hold a liquidity pool of assets and price trades algorithmically against it.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Automated market makers are a type of decentralized exchange that rely on smart contracts to construct a liquidity pool."}]
+        },
+        {
+          "value": "order book",
+          "definition": "Buy and sell orders are collected in an order book and matched, typically by a matching engine.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "centralized exchanges, which typically utilize central limit order books"}]
+        }
+      ],
+      "citations": [
+        {"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Liquidity pools operate differently than central limit order book exchanges"},
+        {"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "order-book exchange services, which bring together orders for buyers and sellers"},
+        {"doc": 3, "section": "Body: all sections (introduction through limitations)", "quote": "AMMs, the mechanism enabling decentralized token swapping"}
+      ],
+      "sources": {"documents": [3, 15, 17], "jurisdictions": ["US", "INTL"], "document_classes": ["legal_instrument", "domain_corpus_paper"]},
+      "notes": "Whether the venue is centralised or decentralised as a business is left to the actor and activity categories."
+    },
+    {
+      "id": "script_language",
+      "name": "Script language expressiveness",
+      "applies_to": "technology",
+      "question": "How expressive is the scripting language used to program conditions on the system?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 identifies four layouts according to Turing completeness, application specificity and oracle support. The layout determines smart-contract flexibility and interoperability.",
+      "aliases": ["script language", "smart contract language", "Turing completeness"],
+      "values": [
+        {
+          "value": "Turing complete",
+          "definition": "The language and virtual machine can execute code of arbitrary algorithmic complexity.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Virtual Machine (EVM) can execute code of arbitrary algorithmic complexity"}]
+        },
+        {
+          "value": "generic non-Turing complete",
+          "definition": "A general scripting language deliberately limited in scope, with no connection to oracles.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "a decision was made to keep the scripting language limited in scope"}]
+        },
+        {
+          "value": "application-specific non-Turing complete",
+          "definition": "A restricted language designed for one domain, such as financial rights and obligations, yielding predictable outputs.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "more expressive than the generic ones and purposely designed for certain cases"}]
+        },
+        {
+          "value": "non-Turing complete with external data",
+          "definition": "A non-Turing-complete language that can nevertheless consume data from trusted oracles.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "of oracles. These oracles are considered trustful sources"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify four possible layouts for Script Language"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "gossiping",
+      "name": "Gossiping scope",
+      "applies_to": "technology",
+      "question": "How does new information propagate among the network's peers?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes networks where information first settles locally among known nodes (federated consensus) from those that broadcast to randomly selected peers.",
+      "aliases": ["gossiping", "federated consensus"],
+      "values": [
+        {
+          "value": "local",
+          "definition": "Information first travels among a local set of nodes until consensus is reached, then spreads to the rest.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Gossiping occurs first in a local manner (through a local validation process) until consensus is reached."}]
+        },
+        {
+          "value": "global",
+          "definition": "Nodes pass blocks to a randomly assigned peer list in an unstructured network with no notion of vicinity.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Gossiping occurs to a list of peers that have been selected by what in the Bitcoin network are called fallback nodes"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Gossiping"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "message_latency",
+      "name": "Message latency model",
+      "applies_to": "technology",
+      "question": "Does the protocol bound the time messages take to arrive?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 classifies consensus agreement by the rule of message propagation: bounded delays or no bound at all.",
+      "aliases": ["latency", "synchronous or asynchronous communication"],
+      "values": [
+        {
+          "value": "synchronous",
+          "definition": "The protocol sets upper bounds on communication delay and discards messages arriving later.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the delay is bounded and any message that takes longer than"}]
+        },
+        {
+          "value": "asynchronous",
+          "definition": "The protocol sets no bound on process speed or communication delay.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "every message/packet can take an indefinite time to arrive are called asynchronous"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Latency is a sub-subcomponent which describes the rule of message propagation in the networks."}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "Appendix A describes Tendermint as partially synchronous, an in-between case not listed as a layout."
+    },
+    {
+      "id": "consensus_finality",
+      "name": "Consensus finality",
+      "applies_to": "technology",
+      "question": "Does recorded information become final with certainty or only probabilistically?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes probabilistic consensus that eventually settles from deterministic consensus with immediate confirmation. Basel names consensus type as relevant to accepting a transaction as final.",
+      "aliases": ["finality", "stabilising consensus", "settlement finality"],
+      "values": [
+        {
+          "value": "non-deterministic",
+          "definition": "Consensus is probabilistic: the chance that a confirmed block is later reversed falls over time but never reaches zero.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "randomised or inherently probabilistic consensus (also called stabilising consensus) in which the probability to disagree decreases over time"}]
+        },
+        {
+          "value": "deterministic",
+          "definition": "Consensus converges with certainty, so transactions are immediately and irreversibly confirmed or rejected.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Consensus Agreement converges with certainty and transactions are immediately confirmed/rejected in/from the blockchain"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Finality"}],
+      "sources": {"documents": [1, 20], "jurisdictions": ["INTL"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Basel's classification condition 2 requires legal settlement finality, a legal property distinct from this technical one."
+    },
+    {
+      "id": "blockheader_data_structure",
+      "name": "Blockheader data structure",
+      "applies_to": "technology",
+      "question": "Which hash-tree structure does the block header use?",
+      "asked_of": "any blockchain-based DLT system",
+      "description": "Doc 1 distinguishes the binary Merkle tree, which stores transactions only, from the Patricia Merkle tree, which also holds receipts and state.",
+      "aliases": ["data structure in the blockheader", "Merkle tree"],
+      "values": [
+        {
+          "value": "binary Merkle tree",
+          "definition": "The header carries the root of a binary Merkle tree over the block's transactions.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Bitcoin uses the Binary Merkle tree (Merkle, 1988) within the block header to store the transactions"}]
+        },
+        {
+          "value": "Patricia Merkle tree",
+          "definition": "The header uses Patricia Merkle trees covering transactions, receipts and account state, allowing verification of specific branches.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "header to store more information than what is possible in the Binary Merkle Tree"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Data Structure in the blockheader"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "transaction_model",
+      "name": "Transaction model",
+      "applies_to": "technology",
+      "question": "How does the ledger account for transfers between users?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 contrasts the unspent-transaction-output model with a traditional ledger model that registers balance increments and decrements.",
+      "aliases": ["UTXO", "traditional ledger", "account model"],
+      "values": [
+        {
+          "value": "UTXO",
+          "definition": "The ledger tracks unspent transaction outputs that are consumed as inputs of new transactions.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "UTXO model includes a refractory number of blocks during which network participants are prevented of using the transaction output"}]
+        },
+        {
+          "value": "traditional ledger",
+          "definition": "The ledger registers increments and decrements of account balances or lists each transaction against accounts.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Ripple uses the traditional ledger transaction model to register increments/decrements of balance"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "it is possible to identify two possible layouts for Transaction Model"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "block_storage_content",
+      "name": "Block storage content",
+      "applies_to": "technology",
+      "question": "What information does the ledger store on-chain?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes ledgers storing only transactions from those that also store user balances or account state. The choice affects scalability and accountability.",
+      "aliases": ["block storage"],
+      "values": [
+        {
+          "value": "transactions only",
+          "definition": "Only transactions, with their inputs and outputs, are stored on the ledger.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "In systems like Bitcoin, only the transactions are stored."}]
+        },
+        {
+          "value": "user balances",
+          "definition": "The ledger also stores the state of user accounts, such as balances in specific assets.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the decentralised storage also contains information about the user balance in the specific assets"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Block Storage"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "scalability_limiting_factor",
+      "name": "Scalability limiting factor",
+      "applies_to": "technology",
+      "question": "Which quantity most limits the system's ability to scale?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 classifies each system by its most limiting element: transactions per block, number of state-holding users, or number of verifying nodes.",
+      "aliases": ["limits to scalability"],
+      "values": [
+        {
+          "value": "number of transactions",
+          "definition": "A design limit, such as block size and interval, caps the operations that can be included per time window.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "be included in the blockchain is severely limited by design"}]
+        },
+        {
+          "value": "number of users",
+          "definition": "The count of accounts or objects whose state is stored on the ledger constrains performance.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "it is the number of users of the system that limits its scalability"}]
+        },
+        {
+          "value": "number of nodes",
+          "definition": "The count of verifying nodes constrains performance, because information diffusion slows consensus.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "for the information that is stored on the blockchain, presupposes a limiting factor"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify four possible layouts as Limits to Scalability"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "Doc 1 counts four layouts; the fourth is confirmation time, captured here as block addition timing."
+    },
+    {
+      "id": "scaling_dependency_severity",
+      "name": "Scaling dependency severity",
+      "applies_to": "technology",
+      "question": "How strongly does performance degrade as the limiting quantity grows?",
+      "asked_of": "DLT systems, for each scalability limiting factor (transactions, users, nodes)",
+      "description": "Doc 1 assigns each scalability layout one of four categorical values describing how performance depends on the number of elements.",
+      "aliases": ["possible values of scalability limits"],
+      "values": [
+        {
+          "value": "indifferent",
+          "definition": "Global system characteristics do not depend on the number of elements in the class.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "global characteristics of a system is independent of the number of specific class"}]
+        },
+        {
+          "value": "at most linear",
+          "definition": "The performance penalty grows at most linearly with the number of elements.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "then the total network traffic will scale linearly on the number of nodes"}]
+        },
+        {
+          "value": "at most quadratic",
+          "definition": "The performance penalty grows at most quadratically with the number of elements.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "it will grow quadratically on the number of nodes"}]
+        },
+        {
+          "value": "worse than quadratic",
+          "definition": "The performance penalty grows faster than quadratically with the number of elements.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "At most quadratic, (iv) Worse than quadratic"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "The possible values that each layout can have are divided into four"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "The question is answered once per limiting factor, so one system can carry up to three answers."
+    },
+    {
+      "id": "block_addition_timing",
+      "name": "Block addition timing",
+      "applies_to": "technology",
+      "question": "Are new blocks added at regular intervals or at random times?",
+      "asked_of": "any blockchain-based DLT system",
+      "description": "Under confirmation time, doc 1 distinguishes deterministic block addition at regular intervals from stochastic addition arising from mining.",
+      "aliases": ["confirmation time"],
+      "values": [
+        {
+          "value": "deterministic intervals",
+          "definition": "New blocks are added at regular, predetermined intervals.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "deterministic addition of new blocks at regular intervals (taken by Peercoin)"}]
+        },
+        {
+          "value": "stochastic intervals",
+          "definition": "Block discovery times are random, for example exponentially distributed under proof-of-work mining.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "stochastic addition like in Bitcoin, where the process of mining induces an Exponential distribution of inter-block discovery time"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "The time it takes a specific action to be confirmed ultimately depends on the time it takes for it to be added to the blockchain"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "tokenisation_capability",
+      "name": "Tokenisation capability",
+      "applies_to": "technology",
+      "question": "How does the system support creating tokens other than its native asset?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes systems with no tokenisation, tokenisation through third-party add-ons, and native tokenisation through smart contracts.",
+      "aliases": ["tokenisation", "coloured coins"],
+      "values": [
+        {
+          "value": "none",
+          "definition": "The system by itself has no technology for issuing additional tokens.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Bitcoin does not have implemented technologies that enable tokenisation"}]
+        },
+        {
+          "value": "third-party add-on",
+          "definition": "Tokens are created through an external add-on protocol layered on the chain, such as coloured coins.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the existence of tokenised transactions in the Bitcoin blockchain"}]
+        },
+        {
+          "value": "native tokenisation",
+          "definition": "The platform natively supports creating new tokens, typically by deploying a smart contract.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "where the creation of a new Token is produced by means of the creation of a smart contract"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify three possible layouts for Tokenisation"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "Tokenisation of real-world assets as an activity (doc 15) and token technical standards (doc 2) are left to other categories."
+    },
+    {
+      "id": "cryptographic_primitive",
+      "name": "Cryptographic primitive",
+      "applies_to": "technology",
+      "question": "Which cryptographic primitive does the system use to validate hashed transaction data?",
+      "asked_of": "any DLT system",
+      "description": "Under data encryption, doc 1 distinguishes SHA-2 hashing, which requires disclosing the public key, from zero-knowledge proofs, which require no data disclosure.",
+      "aliases": ["data encryption", "cryptographic algorithms"],
+      "values": [
+        {
+          "value": "SHA-2",
+          "definition": "The system relies on SHA-256 or SHA-512 hashing, and validation needs the issuer's public key.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "SHA (originally developed by the National Security Agency, USA) is the most widely variants for hashing functions"}]
+        },
+        {
+          "value": "zk-SNARKs",
+          "definition": "Validation uses succinct non-interactive zero-knowledge proofs, with no underlying data provided to the validator.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "technology where no data whatsoever has to be provided to validate a specific hash"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two major layouts for Data Encryption"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "Doc 1 also mentions the ECDSA signature scheme without making it a layout."
+    },
+    {
+      "id": "coding_language",
+      "name": "Coding language support",
+      "applies_to": "technology",
+      "question": "Is the system implemented in one programming language or several?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 classifies codebases by whether the reference implementation uses a single language or several.",
+      "aliases": ["coding language"],
+      "values": [
+        {
+          "value": "single language",
+          "definition": "The reference implementation is written in one programming language.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Bitcoin has released The Bitcoin Core version 0.13.1 with the underlying coding language C++"}]
+        },
+        {
+          "value": "multiple languages",
+          "definition": "The system is implemented in, or maintains SDKs for, several programming languages.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Ethereum uses C++, Ethereum Virtual Machine Language and Go"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Coding Language"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "software_architecture",
+      "name": "Software architecture",
+      "applies_to": "technology",
+      "question": "Is the system built as a single-tier application or as decoupled modules?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 contrasts monolithic blockchains, which handle all aspects in one tier, with polylithic designs that separate the consensus engine from application state.",
+      "aliases": ["monolithic design", "polylithic design", "modular architecture"],
+      "values": [
+        {
+          "value": "monolithic",
+          "definition": "Networking, consensus, state and contracts are all handled by one single-tier application without modularity.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "as a single-tier software application without modularity"}]
+        },
+        {
+          "value": "polylithic",
+          "definition": "The consensus engine and P2P layers are decoupled from application state through interchangeable modules or an API.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "decouples the consensus engine and P2P layers from the details of the application state"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Software Architecture"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "identity_layer",
+      "name": "Identity layer",
+      "applies_to": "technology",
+      "question": "Does the system have a layer that verifies participants' identities?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes compliant blockchains with KYC/AML identity verification from protocols with no identity layer.",
+      "aliases": ["KYC/AML", "anonymous", "pseudo-anonymity"],
+      "values": [
+        {
+          "value": "KYC/AML identity layer",
+          "definition": "The network requires integrators or partners to verify participant identities against authoritative sources.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Compliant blockchains have the ability to validate organisations and their attribute data from authoritative sources"}]
+        },
+        {
+          "value": "no identity layer",
+          "definition": "The protocol does not identify users, who transact under pseudonymous addresses.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the Bitcoin protocol has no identity layer to identify the users"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Layer. We identify two possible layouts"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "Doc 1 labels the second layout 'Anonymous' but stresses that such systems are pseudonymous. The PWG report's digital-identity credential tools are not presented as a ledger property."
+    },
+    {
+      "id": "reward_system",
+      "name": "Reward system",
+      "applies_to": "technology",
+      "question": "What does the protocol automatically reward validating participants for?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes a lump-sum block reward from schemes that additionally reward including valid forked blocks.",
+      "aliases": ["block reward", "coinbase reward", "security reward"],
+      "values": [
+        {
+          "value": "lump-sum reward",
+          "definition": "The block creator receives a single reward per block for storage, validation or verification.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "the first transaction in each block is called coinbase, and the recipient is the user (or users) who created the block"}]
+        },
+        {
+          "value": "block plus security reward",
+          "definition": "Besides the block reward, the protocol rewards including still-valid forked blocks in validation.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "besides the block reward, a reward for including in the validation forked blocks that are still valid"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify two possible layouts for Reward System"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "lump_sum_reward_variability",
+      "name": "Lump-sum reward variability",
+      "applies_to": "technology",
+      "question": "Is the lump-sum block reward fixed or does it vary over time?",
+      "asked_of": "DLT systems whose reward system is lump-sum reward",
+      "description": "Doc 1 notes that lump-sum rewards can be fixed, as in Enigma, or variable, as in Bitcoin with its halving.",
+      "aliases": ["halving"],
+      "values": [
+        {
+          "value": "fixed",
+          "definition": "The reward per block or request stays constant.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "The lump-sum reward can be fixed like in Enigma"}]
+        },
+        {
+          "value": "variable",
+          "definition": "The reward amount changes over time under protocol rules, such as periodic halving.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "given that the coinbase reward halves approximately every four years"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "The lump-sum reward can be fixed like in Enigma or variable like in Bitcoin."}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": ""
+    },
+    {
+      "id": "fee_requirement",
+      "name": "Transaction fee requirement",
+      "applies_to": "technology",
+      "question": "Must users pay a fee to have requests processed by the network?",
+      "asked_of": "any DLT system",
+      "description": "Under fee reward, doc 1 distinguishes systems with optional, mandatory or no user-paid fees.",
+      "aliases": ["fee reward", "fees reward"],
+      "values": [
+        {
+          "value": "optional fees",
+          "definition": "Users may attach a voluntary fee; higher fees speed inclusion in a block.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "users can optionally pay a voluntary fee for the validation process"}]
+        },
+        {
+          "value": "mandatory fees",
+          "definition": "Every transaction added to the system must include a fee.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "Some systems like Stellar force all users to include fees in any transaction added into the system."}]
+        },
+        {
+          "value": "no fees",
+          "definition": "The network charges no transaction fees, as in permissioned business networks.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "combines a permissioned network and an identity layer without any transaction fees"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "We identify three possible layouts for Fees Reward"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "Doc 1 notes that Bitcoin's fee is formally optional, yet the reference client refuses to relay zero-fee transactions."
+    },
+    {
+      "id": "fee_structure",
+      "name": "Fee structure",
+      "applies_to": "technology",
+      "question": "Is the fee tied to the size of the request or fixed per request?",
+      "asked_of": "DLT systems whose transaction fee requirement is optional fees or mandatory fees",
+      "description": "Doc 1 distinguishes variable fees linked to request size from fixed fees linked to the request itself.",
+      "aliases": ["fees structure", "variable or fixed fees"],
+      "values": [
+        {
+          "value": "variable fees",
+          "definition": "The fee scales with the size of the request, for example per byte of transaction data.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "larger the transaction size, the higher will be the fee the user shall pay"}]
+        },
+        {
+          "value": "fixed fees",
+          "definition": "Each type of request carries a set price that does not depend on its size.",
+          "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "every request in the network for storage, data retrieval, or computation has a fixed price"}]
+        }
+      ],
+      "citations": [{"doc": 1, "section": "Body: Sections I-XII (introduction through conclusion)", "quote": "alternative layouts for Fees Structure"}],
+      "sources": {"documents": [1], "jurisdictions": [], "document_classes": ["taxonomy_framework"]},
+      "notes": "Doc 1 lists Peercoin's fixed 0.01 PPC per kilobyte under fixed fees although it scales with size."
+    },
+    {
+      "id": "cryptography_quantum_resistance",
+      "name": "Cryptography quantum resistance",
+      "applies_to": "technology",
+      "question": "Is the system's signature cryptography classical or post-quantum?",
+      "asked_of": "any DLT system",
+      "description": "The PWG report contrasts today's public-key cryptography, breakable by a sufficiently strong quantum computer, with post-quantum algorithms that it urges the ecosystem to adopt.",
+      "aliases": ["post-quantum cryptography", "PQC", "classical algorithms"],
+      "values": [
+        {
+          "value": "classical public-key cryptography",
+          "definition": "Signatures rely on conventional public-key schemes whose private keys a strong quantum computer could derive.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Blockchains implement these digital signatures through public-key cryptography."}]
+        },
+        {
+          "value": "post-quantum cryptography",
+          "definition": "The system uses algorithms based on mathematical problems that quantum computers cannot solve efficiently.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "mathematical problems that even quantum computers cannot solve efficiently"}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Integrate and deploy PQC algorithms alongside or in place of classical algorithms."}],
+      "sources": {"documents": [15], "jurisdictions": ["US"], "document_classes": ["legal_instrument"]},
+      "notes": "The report also names cryptographic agility, the capacity to swap algorithms without disruption, as a related platform property."
+    },
+    {
+      "id": "post_quantum_algorithm_standard",
+      "name": "Post-quantum algorithm standard",
+      "applies_to": "technology",
+      "question": "Which standardised post-quantum algorithm family does the system use?",
+      "asked_of": "DLT systems whose cryptography quantum resistance is post-quantum cryptography",
+      "description": "The PWG report lists the three NIST post-quantum standards finalised in August 2024.",
+      "aliases": ["FIPS 203", "FIPS 204", "FIPS 205"],
+      "values": [
+        {
+          "value": "module-lattice key encapsulation",
+          "definition": "The system uses the module-lattice-based key-encapsulation mechanism standardised as FIPS 203.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Federal Information Processing Standards (FIPS) 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard."}]
+        },
+        {
+          "value": "module-lattice digital signature",
+          "definition": "The system uses the module-lattice-based digital signature scheme standardised as FIPS 204.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "FIPS 204: Module-Lattice-Based Digital Signature Standard."}]
+        },
+        {
+          "value": "stateless hash-based signature",
+          "definition": "The system uses the stateless hash-based digital signature scheme standardised as FIPS 205.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "FIPS 205: Stateless Hash-Based Digital Signature Standard."}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "NIST finalized its principal set of post-quantum encryption algorithms"}],
+      "sources": {"documents": [15], "jurisdictions": ["US"], "document_classes": ["legal_instrument"]},
+      "notes": ""
+    },
+    {
+      "id": "node_operator_distribution",
+      "name": "Node operator distribution",
+      "applies_to": "technology",
+      "question": "Are the network's core functions and nodes run by one entity or by many?",
+      "asked_of": "any DLT system",
+      "description": "Basel requires the operational structure of a network to be well defined, and lists whether nodes are run by a single operator or many as a third-party risk consideration.",
+      "aliases": ["operational structure", "operator diversity"],
+      "values": [
+        {
+          "value": "single operator",
+          "definition": "One entity runs the nodes or performs the core functions of the network.",
+          "citations": [{"doc": 20, "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)", "quote": "Whether nodes are run by a single operator or are distributed among many operators"}]
+        },
+        {
+          "value": "multiple operators",
+          "definition": "Nodes and core functions are distributed among many separate operating entities.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "one or multiple entities that perform core function(s) of the network"}]
+        }
+      ],
+      "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "All key elements of the network must be well-defined such that all transactions and participants are traceable."}],
+      "sources": {"documents": [20], "jurisdictions": ["INTL"], "document_classes": ["legal_instrument"]},
+      "notes": "Basel also asks whether node operators are public or private institutions or individuals, without defining classes."
+    },
+    {
+      "id": "defi_protocol_family",
+      "name": "DeFi protocol family",
+      "applies_to": "technology",
+      "question": "Which family of DeFi protocol is it?",
+      "asked_of": "decentralised finance protocols",
+      "description": "Doc 2 reports a data-driven classification of DeFi protocols into three families. The PWG report describes liquidity pools and aggregators in comparable terms.",
+      "aliases": ["DeFi protocol types", "taxonomy of DeFi protocols"],
+      "values": [
+        {
+          "value": "liquidity pool protocol",
+          "definition": "The protocol holds users' assets in smart-contract pools that are algorithmically bound and traded or lent.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "A liquidity pool is a portfolio of digital assets that is algorithmically bound and traded based on smart contracts."}]
+        },
+        {
+          "value": "synthetic token protocol",
+          "definition": "The protocol belongs to the family the source names synthetic token protocols; the corpus gives no further definition.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "liquidity pool protocols, synthetic token protocols, and aggregators"}]
+        },
+        {
+          "value": "aggregator",
+          "definition": "The protocol routes or pools liquidity across several other protocols or market makers.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Pool liquidity from multiple DEXs and market makers to provide efficient trading for participants"}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "classifying them into liquidity pool protocols, synthetic token protocols, and aggregators"}],
+      "sources": {"documents": [2, 15], "jurisdictions": ["US"], "document_classes": ["taxonomy_framework", "legal_instrument"]},
+      "notes": "Doc 2 reports this classification from related work and does not define the families itself. The aggregator definition is drawn from the PWG report's DEX aggregators."
+    }
+  ],
+  "coverage_notes": "Only the technology category is written in this call. Considered and left out of this category: (1) 'functional system' (doc 12) and 'programmatic system' (doc 11) are single-category statuses used as maturity criteria, with no contrasting class to form values. (2) Certification status of mature or decentralized systems (docs 10-12) is a regulatory treatment, left to obligation_or_risk. (3) Workarounds for non-intraoperable chains (trusted proxies, pegged systems, distinguishing tokens; doc 1) and on-chain versus off-chain data storage (doc 1) are mentioned only in passing and are not written as types. (4) Proof-of-work variants (useful PoW, alternative hash functions, ASIC or GPU hardware; docs 1, 15) and slashing (doc 15) are described without a classification. (5) Byzantine-fault-tolerant consensus is discussed in doc 1 but is not among its six layouts; it is noted under consensus mechanism. (6) Parachains, sidechains and Holochain (doc 3) are named as architectures without definitions; they are noted under ledger data architecture. (7) Issuer-proprietary versus public chains (MiCA Art. 34; doc 19) and the kind of node operator (institutions or individuals; doc 20) are too thinly described to form values. (8) Infrastructure providers (oracles, bridges, node providers, auditors, front-end operators; doc 15), miners, stakers and validators as persons, and anonymizing service versus software providers (doc 16) sort actors. (9) Token technical standard, minting, yield and redemption mechanisms, per-asset centralisation (doc 2), stablecoin freeze capability (docs 13, 18, 19) and NFT fungibility sort assets. (10) On-chain versus off-chain settlement, staking arrangements, kiosks or crypto-ATMs and P2P transfers sort activities. (11) Environmental impact of consensus mechanisms (MiCA) and the Basel infrastructure-risk add-on sort obligations or risks. No DLT classification criteria were found in doc 7 (DORA definitions: generic ICT terms only), doc 9 (CARF reporting), docs 23-24 (cybercrime conventions: generic ICT system and service provider definitions), MiCA Annex IV and Title VI, or UK SI 2026/102 beyond its mention of proof-of-stake consensus in the staking definition."
+}

@@ -1,0 +1,34 @@
+{
+  "citations": 2006,
+  "verified": 2003,
+  "exact": 1998,
+  "relabelled": 5,
+  "rejection_rate": 0.0015,
+  "types_without_verified_citation": [],
+  "rejected": [
+    {
+      "type": "fund_interest_token",
+      "status": "quote_not_found",
+      "doc": 2,
+      "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+      "quote": "assets that represent units or shares in a collective investment undertaking or alternative investment fund in the EU sense",
+      "verified": false
+    },
+    {
+      "type": "algorithmic_stablecoin",
+      "status": "quote_not_found",
+      "doc": 22,
+      "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets",
+      "quote": "typically uses an algorithm to maintain price stability relative to the identified reference asset by adjusting the supply of tokens as needed",
+      "verified": false
+    },
+    {
+      "type": "crypto_secondary_market",
+      "status": "quote_not_found",
+      "doc": 15,
+      "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+      "quote": "are the primary federal regulators of secondary digital asset markets",
+      "verified": false
+    }
+  ]
+}

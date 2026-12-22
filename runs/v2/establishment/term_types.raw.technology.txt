@@ -1,0 +1,2091 @@
+{
+  "inventory": {
+    "asset": [],
+    "technology": [
+      "blockchain vs DLT architecture (docs 1, 3, 10, 15, 20, 21)",
+      "consensus mechanism (docs 1, 4, 10, 11, 12, 13, 15, 20, 21)",
+      "consensus network topology (doc 1)",
+      "consensus immutability and failure tolerance (doc 1)",
+      "gossiping (doc 1)",
+      "consensus agreement latency (doc 1)",
+      "consensus agreement finality (doc 1)",
+      "data structure in blockheader (doc 1)",
+      "transaction model (doc 1)",
+      "server storage (doc 1)",
+      "block storage (doc 1)",
+      "limits to scalability (doc 1)",
+      "native asset (doc 1)",
+      "tokenisation capability (doc 1)",
+      "asset supply management (doc 1)",
+      "interoperability (doc 1)",
+      "intraoperability (doc 1)",
+      "governance model (doc 1, 10, 11, 12, 15)",
+      "script language (doc 1)",
+      "data encryption (doc 1)",
+      "data privacy mechanism (doc 1, 5, 15)",
+      "coding language (doc 1)",
+      "code license (doc 1)",
+      "software architecture (doc 1)",
+      "access and control layer / permission model (doc 1, 10, 11, 12, 13, 15, 20, 21)",
+      "identity layer (doc 1, 15)",
+      "reward system (doc 1)",
+      "fee reward (doc 1)",
+      "fee structure (doc 1)",
+      "base layer vs layer 2 (doc 15)",
+      "decentralized finance trading protocol vs non-decentralized (doc 10, 11, 15, 19)",
+      "network control / coordinated control (docs 10, 11, 12, 13)",
+      "mature vs immature blockchain system (docs 11, 12)",
+      "stablecoin stabilisation mechanism (docs 2, 13, 14, 15, 20, 22)",
+      "permissionless vs permissioned ledger (docs 15, 20, 21)",
+      "distributed ledger type / architecture of DLT (docs 10, 11, 14, 15, 20)",
+      "DLT network node role (doc 1, 4, 15)",
+      "ledger storage layout / block vs non-block (doc 1)",
+      "consensus participation / validator selection (doc 15)",
+      "network messaging / DLT messaging system (docs 10, 11, 19)",
+      "oracle dependence for script language (doc 1)",
+      "data privacy default vs add-on (doc 1)"
+    ],
+    "actor": [],
+    "activity": [],
+    "obligation_or_risk": []
+  },
+  "term_types": [
+    {
+      "id": "consensus_mechanism",
+      "name": "Consensus mechanism",
+      "applies_to": "technology",
+      "question": "How do the nodes validate transactions and agree on the ledger state?",
+      "asked_of": "any DLT system or blockchain network",
+      "description": "The corpus uses consensus mechanisms as the primary technical discriminator between DLT networks, affecting security, energy use, capital treatment and regulatory disclosure obligations.",
+      "aliases": ["consensus protocol", "validation mechanism", "consensus process"],
+      "values": [
+        {
+          "value": "Proof-of-work",
+          "definition": "Nodes solve a cryptographic puzzle requiring computational work to propose a block; the first valid solution is rewarded.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "In PoW, the probability that a miner mines a new block depends on the ratio between the computational power he devotes to this task and the total instantaneous computational power by all miners"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-stake",
+          "definition": "Validators are selected based on their staked amount of the network's native asset, not on computational work.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "PoS links the block generation to the proof of ownership of a certain amount of digital assets"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-authority",
+          "definition": "Pre-selected authorities sign and validate blocks, typically in private or consortium networks.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "participants are not asked to solve arbitrarily difficult mathematical problems like in PoW, but instead they are asked to use a hard-configured set of authorities"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-capacity/storage",
+          "definition": "Miners allocate hard drive space as a resource rather than CPU power to compute the proof and mine blocks.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the focus is not on the CPU cycles but on the amount of actual memory (non-volatile) space the prover must employ to compute the proof"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-burn",
+          "definition": "Miners prove they burned digital assets by sending them to an unspendable address to gain block creation rights.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "miners must prove that they burned some digital assets. They do so by sending them to a verifiable unspendable address"
+            }
+          ]
+        },
+        {
+          "value": "Hybrid",
+          "definition": "A combination of multiple consensus mechanisms, such as proof-of-work and proof-of-stake, with one acting as a checkpoint.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "more advances hybrid consensus immutability and failure tolerance methods are PoB and PoS and PoW and PoS"
+            }
+          ]
+        },
+        {
+          "value": "Byzantine fault tolerant",
+          "definition": "A consensus protocol where nodes tolerate up to a threshold of corrupted nodes while reaching agreement.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "entities performing activities associated with these functions must follow robust risk governance and risk control policies"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Consensus varies across different blockchain technologies, every consensus mechanism brings advantages and disadvantages"
+        }
+      ],
+      "sources": {
+        "documents": [1, 4, 10, 11, 12, 13, 15, 20],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["taxonomy_framework", "legal_instrument", "domain_corpus_paper"]
+      },
+      "notes": "MiCA and DORA use consensus mechanism mainly for sustainability disclosures; Basel excludes permissionless ledgers from Group 1."
+    },
+    {
+      "id": "consensus_network_topology",
+      "name": "Consensus network topology",
+      "applies_to": "technology",
+      "question": "How are the nodes interconnected for transaction and validation purposes?",
+      "asked_of": "any DLT system or blockchain network",
+      "description": "The taxonomy describes node interconnection types and information flow, contrasting decentralised, hierarchical and centralised arrangements of validation nodes.",
+      "aliases": ["network topology", "node interconnection"],
+      "values": [
+        {
+          "value": "Decentralised",
+          "definition": "All nodes are equivalent in validation and transaction processing, connected in a distributed peer-to-peer manner.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "decentralised validation process, which is still be accompanied by ever increasing concentration of computational power"
+            }
+          ]
+        },
+        {
+          "value": "Hierarchical",
+          "definition": "Nodes have distinct roles, such as tracking and validating nodes in Ripple, creating an irregularity of roles.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "there exists an irregularity of the role the nodes have. For example, in Ripple the network topology is divided into tracking and validating nodes"
+            }
+          ]
+        },
+        {
+          "value": "Centralised",
+          "definition": "A central authority controls what is added to the ledger, as in central bank digital currencies.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "a central authority may need to control what is added to the ledger. An example for this are digital versions of fiat currencies"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Consensus Network Topology describes the type of interconnection between the nodes and the type of information flow between them"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "consensus_immutability_and_failure_tolerance",
+      "name": "Consensus immutability and failure tolerance",
+      "applies_to": "technology",
+      "question": "How is the immutability of the consensus achieved and how fault tolerant is it?",
+      "asked_of": "any DLT system or blockchain network",
+      "description": "The taxonomy sets out different mechanisms used to keep the information in the ledger reliable, valid and secure, determining failure tolerance.",
+      "aliases": ["immutability mechanism"],
+      "values": [
+        {
+          "value": "Proof-of-work",
+          "definition": "Uses computational puzzle solving to ensure the immutability of transaction records and the blockchain's security.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Bitcoin, uses Proof-of-Work to ensure the immutability of the transaction records"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-stake",
+          "definition": "Links block generation to the proof of ownership of a certain amount of digital assets held in the system.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "PoS links the block generation to the proof of ownership of a certain amount of digital assets"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-authority",
+          "definition": "Uses a configured set of authorities empowered to collaborate trustlessly, signing new blocks.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Proof-of-Authority (PoA) mechanism fits well for consortium private networks where some preselected real entities are allowed to control the content"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-capacity/storage",
+          "definition": "Uses allocated memory space as a resource for mining and proof computation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Nodes are asked to allocate significant volume of their hard drive space to mining instead of using CPU-bound space"
+            }
+          ]
+        },
+        {
+          "value": "Proof-of-burn",
+          "definition": "Miners must prove that they burned digital assets to gain the right to generate blocks.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "in Proof-of-Burn (PoB) miners must prove that they burned some digital assets"
+            }
+          ]
+        },
+        {
+          "value": "Hybrid",
+          "definition": "Combines different immutability and failure tolerance methods such as proof-of-burn with proof-of-stake.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "more advances hybrid consensus immutability and failure tolerance methods are PoB and PoS"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "the mechanisms for Consensus Immutability together with the subcomponents of Consensus Agreement determine the failure tolerance of the blockchains"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "This type near-duplicates consensus mechanism; both use the same values but from the taxonomy's immutability perspective."
+    },
+    {
+      "id": "gossiping",
+      "name": "Gossiping",
+      "applies_to": "technology",
+      "question": "How does information travel through the network of nodes?",
+      "asked_of": "any DLT system or blockchain network",
+      "description": "The taxonomy distinguishes between local versus global propagation of information through the network, as a further subcomponent of the consensus validation process.",
+      "aliases": ["gossiping protocol", "information propagation"],
+      "values": [
+        {
+          "value": "Local",
+          "definition": "Information propagates to nearby nodes first, then to a wider set only after a local consensus is reached.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Gossiping occurs first in a local manner through a local validation process until consensus is reached"
+            }
+          ]
+        },
+        {
+          "value": "Global",
+          "definition": "Information travels to a list of peers selected through fallback nodes, with no strong local neighbourhood concept.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Gossiping occurs to a list of peers that have been selected by what in the Bitcoin network are called fallback nodes"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "How this information travels through the network of computers is a characteristic that varies from one blockchain system to another"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "consensus_agreement_latency",
+      "name": "Consensus agreement latency",
+      "applies_to": "technology",
+      "question": "What is the rule of message propagation in the network?",
+      "asked_of": "any DLT system or blockchain network",
+      "description": "Latency describes the rule of message propagation in the network, distinguishing synchronous from asynchronous communication in consensus agreement.",
+      "aliases": ["latency"],
+      "values": [
+        {
+          "value": "Synchronous communication",
+          "definition": "Sets an upper bound on message delay, with messages arriving within a known predefined time interval.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Systems which set upper bounds on process speed interval and communication delay are called synchronous"
+            }
+          ]
+        },
+        {
+          "value": "Asynchronous communication",
+          "definition": "Does not set any bound on message delay, so messages can take an indefinite time to arrive.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Systems which do not set any bound on process speed interval and communication delay are called asynchronous"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Latency is a sub-subcomponent which describes the rule of message propagation in the networks"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "consensus_agreement_finality",
+      "name": "Consensus agreement finality",
+      "applies_to": "technology",
+      "question": "Can information be considered permanently stored once recorded?",
+      "asked_of": "any DLT system or blockchain network",
+      "description": "Finality describes whether consensus eventually settles probabilistically or converges with certainty, affecting whether recorded information is perpetually stored.",
+      "aliases": ["finality"],
+      "values": [
+        {
+          "value": "Non-deterministic",
+          "definition": "Consensus agreement eventually settles with a decreasing probability of disagreement over time.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Non-deterministic are randomised or inherently probabilistic consensus also called stabilising consensus in which the probability to disagree decreases over time"
+            }
+          ]
+        },
+        {
+          "value": "Deterministic",
+          "definition": "Consensus agreement converges with certainty, with transactions immediately confirmed or rejected.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Consensus Agreement converges with certainty and transactions are immediately confirmed/rejected in/from the blockchain"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Finality describes whether information intended to be stored in a blockchain can be safely considered perpetually stored once the recording is performed"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "data_structure_in_blockheader",
+      "name": "Data structure in blockheader",
+      "applies_to": "technology",
+      "question": "Which data structure is used in the block header to store transaction information?",
+      "asked_of": "any blockchain network",
+      "description": "The block header data structure describes the capability of the system to store transaction information and affects validation, scalability and inclusion of non-longest-chain blocks.",
+      "aliases": ["blockheader data structure"],
+      "values": [
+        {
+          "value": "Binary Merkle tree",
+          "definition": "Uses a binary Merkle tree to store transactions in the block header and scale up transaction verification.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Bitcoin uses the Binary Merkle tree within the block header to store the transactions"
+            }
+          ]
+        },
+        {
+          "value": "Patricia Merkle tree",
+          "definition": "Uses a Patricia Merkle tree to store transactions, receipts and state, allowing faster and more flexible validation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Ethereum uses the Patricia Merkle Tree within the block header to store more information than what is possible in the Binary Merkle Tree"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "The data stored in the block header has different functions"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "transaction_model",
+      "name": "Transaction model",
+      "applies_to": "technology",
+      "question": "How do nodes store and update user information in the distributed ledger?",
+      "asked_of": "any blockchain network",
+      "description": "The transaction model describes how nodes store and update user information in the ledger, distinguishing unspent transaction output and traditional ledger models.",
+      "aliases": ["ledger accounting model", "transaction accounting model"],
+      "values": [
+        {
+          "value": "Unspent transaction output (UTXO)",
+          "definition": "Tracks inputs and outputs of each transaction and prevents spending before a refractory number of blocks.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "UTXO model includes a refractory number of blocks during which network participants are prevented of using the transaction output"
+            }
+          ]
+        },
+        {
+          "value": "Traditional ledger",
+          "definition": "Records transactions as increments and decrements of balances in a conventional ledger model.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Stellar and Ripple use a more traditional ledger model to record the transactions"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "The transaction model describes how the nodes connected to the P2P network store and update the user information"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "server_storage",
+      "name": "Server storage",
+      "applies_to": "technology",
+      "question": "Do all nodes store the full ledger or only a subset?",
+      "asked_of": "any DLT system or blockchain network",
+      "description": "The server storage layout distinguishes full nodes from thin nodes, affecting redundancy, scalability and resilience of the network.",
+      "aliases": ["node storage"],
+      "values": [
+        {
+          "value": "Full nodes",
+          "definition": "All nodes connected to the network store the full ledger and are equivalent in terms of information contained.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "All nodes connected to the network, and which are part of the validation process, are of the same kind"
+            }
+          ]
+        },
+        {
+          "value": "Thin nodes capabilities",
+          "definition": "Some nodes store only a selected subset of the information contained in the blockchain, creating more scalable systems.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "some nodes connected to the network contain only a selected subset of all the information contained in the blockchain"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "the storage needs, computing power or bandwidth constraints of the network nodes do not permit this feature to be fully realised"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "block_storage",
+      "name": "Block storage",
+      "applies_to": "technology",
+      "question": "What information is stored in the blockchain?",
+      "asked_of": "any blockchain network",
+      "description": "Block storage determines the scalability of the system and how user information is abstracted within the system.",
+      "aliases": ["on-chain storage content"],
+      "values": [
+        {
+          "value": "Transactions",
+          "definition": "Only transactions are stored, containing a set of inputs and outputs identifying emitters and receivers.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "In systems like Bitcoin, only the transactions are stored"
+            }
+          ]
+        },
+        {
+          "value": "User balance",
+          "definition": "Decentralised storage also contains information about the user balance in the specific assets.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "In systems like Ripple, the decentralised storage also contains information about the user balance in the specific assets"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Which information is stored in the blockchain determines the scalability of the system across some dimensions"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "limits_to_scalability",
+      "name": "Limits to scalability",
+      "applies_to": "technology",
+      "question": "What is the most limiting element for system scalability as the system size grows?",
+      "asked_of": "any blockchain network",
+      "description": "The taxonomy's limits to scalability classify the predominant factor constraining performance as the system size grows.",
+      "aliases": ["scalability bottleneck"],
+      "values": [
+        {
+          "value": "Limit by number of transactions",
+          "definition": "The number of transactions included per block is severely limited by design, constraining throughput.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the number of operations that can be included in the blockchain is severely limited by design"
+            }
+          ]
+        },
+        {
+          "value": "Limit by number of users",
+          "definition": "Stored state and accounts of users limit the scalability of the system.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the number of users of the system that limits its scalability"
+            }
+          ]
+        },
+        {
+          "value": "Limit by number of nodes",
+          "definition": "The number of nodes connected to the network acting as verifiers presupposes a limiting factor for scalability.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "The number of nodes connected to the network, acting as verifiers for the information that is stored on the blockchain, presupposes a limiting factor"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "we will focus here on the most limiting element for each system"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "native_asset",
+      "name": "Native asset",
+      "applies_to": "technology",
+      "question": "Does the blockchain system have a native cryptocurrency or token?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy distinguishes whether blockchain technologies have a native asset used to incentivise participation.",
+      "aliases": ["native token", "native cryptocurrency"],
+      "values": [
+        {
+          "value": "None",
+          "definition": "Private blockchain implementations do not require a native asset to incentivise participation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Private blockchain implementations do not require a native asset within to incentivise participation"
+            }
+          ]
+        },
+        {
+          "value": "Own cryptocurrency",
+          "definition": "Technologies deal only with transfer of property of their own tokens within the system.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Most implementations of cryptocurrencies only deal with transfer of property of its own tokens within the system"
+            }
+          ]
+        },
+        {
+          "value": "Convertible multiple assets",
+          "definition": "Technologies also enable exchange of assets expressed in others outside those native to the platform.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "these technologies also enable the possibility of exchange of assets expressed in others outside those native to the platform"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "the native currency possibilities present for example in Ripple and tokenisation enable different use cases of the blockchain technology"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "tokenisation_capability",
+      "name": "Tokenisation capability",
+      "applies_to": "technology",
+      "question": "Can new tokens, other than the native asset, be created on the system?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy describes tokenisation capability as the possibility to create new tokens, such as through a smart contract platform.",
+      "aliases": ["tokenisation"],
+      "values": [
+        {
+          "value": "No tokenisation present",
+          "definition": "Without third-party technologies, the system does not have implemented technologies that enable tokenisation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Without third-party technologies, Bitcoin does not have implemented technologies that enable tokenisation"
+            }
+          ]
+        },
+        {
+          "value": "Tokenisation through third-party addons",
+          "definition": "Tokenised transactions are enabled through third-party addons built on the blockchain.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Bitcoin plus Colour-Coin enables the existence of tokenised transactions in the Bitcoin blockchain"
+            }
+          ]
+        },
+        {
+          "value": "Tokenisation",
+          "definition": "Token creation is available natively, for example through the creation of a smart contract.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the creation of a new Token is produced by means of the creation of a smart contract"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "The possibility of tokenisation enables a range of possible use cases for the blockchain technologies"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "native_asset_supply_management",
+      "name": "Asset supply management",
+      "applies_to": "technology",
+      "question": "How is the supply of the native digital asset created and managed?",
+      "asked_of": "any blockchain network or DLT system with a native asset",
+      "description": "The taxonomy classifies the economic framework or monetary policy controlling the supply of the native digital asset.",
+      "aliases": ["asset supply", "native asset supply"],
+      "values": [
+        {
+          "value": "Limited - deterministic",
+          "definition": "Supply grows sub-linearly over long periods of time and is designed to have a well-defined limit.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Not only the supply grows sub-linearly over long periods of time, but it is designed to have a well defined limit"
+            }
+          ]
+        },
+        {
+          "value": "Unlimited - deterministic",
+          "definition": "The digital currency has no fixed maximum supply and is designed to grow exponentially or linearly forever.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Very few digital currencies based on blockchain attempted to create unlimited supply, like Dogecoin or Freicoin"
+            }
+          ]
+        },
+        {
+          "value": "Pre-mined",
+          "definition": "All assets are distributed before the starting of the system, with a reward system inducing redistribution.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Some altcoins have distributed all the assets before the starting of the system"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "the process of the digital asset creation varies across different blockchain technologies"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "interoperability",
+      "name": "Interoperability",
+      "applies_to": "technology",
+      "question": "Can the blockchain exchange information with other systems outside of blockchains?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy describes the capacity of a blockchain to exchange information with external systems, including financial data providers.",
+      "aliases": ["external interoperability"],
+      "values": [
+        {
+          "value": "Implicit interoperability",
+          "definition": "The blockchain script language is Turing-complete and can specify arbitrary conditions involving other system statuses.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Implicit interoperability occurs when the smart contracts can be written in a Turing-complete blockchain script language"
+            }
+          ]
+        },
+        {
+          "value": "Explicit interoperability",
+          "definition": "The system has specific tools implemented that enable interaction with external systems by design.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Explicit interoperability is brought purportedly into the system and one of its design principles"
+            }
+          ]
+        },
+        {
+          "value": "No interoperability",
+          "definition": "The blockchain lacks any built-in possibility to interact with other systems.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "A blockchain without any kind of possibility to interact with other systems"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Interoperability illustrates the overall capability of blockchains to exchange information with other systems, outside of blockchains"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "intraoperability",
+      "name": "Intraoperability",
+      "applies_to": "technology",
+      "question": "Can the blockchain exchange information with other blockchains?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy describes the capacity to exchange information with other blockchains, including cross-chain data flows.",
+      "aliases": ["blockchain interoperability"],
+      "values": [
+        {
+          "value": "Implicit intraoperability",
+          "definition": "The blockchain script language is Turing-complete and can specify conditions involving status in other blockchains.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Implicit intraoperability occurs when the smart contracts can be written in a Turing-complete blockchain script language"
+            }
+          ]
+        },
+        {
+          "value": "Explicit intraoperability",
+          "definition": "The script language is not Turing complete but is specifically designed to allow for intraoperability.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Explicit intraoperability is brought purportedly into the blockchain and it is one of its design principles"
+            }
+          ]
+        },
+        {
+          "value": "No intraoperability",
+          "definition": "The blockchain has no possibility to interact with other blockchains without external solutions.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "A blockchain without any kind of possibility to interact with other blockchains"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Intraoperability illustrates the overall capability of blockchains to exchange information with other blockchains"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "governance_model",
+      "name": "Governance model",
+      "applies_to": "technology",
+      "question": "Who coordinates upgrades and technical adjustments of the blockchain?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy and legal instruments distinguish open-source community, technical enterprise and alliance governance models for blockchain networks.",
+      "aliases": ["technical governance", "blockchain governance"],
+      "values": [
+        {
+          "value": "Open-source community",
+          "definition": "Open communities of developers and validators coordinate upgrades and technical adjustments.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "open communities of developers and validators coordinate upgrades and technical adjustments of the blockchain"
+            }
+          ]
+        },
+        {
+          "value": "Technical",
+          "definition": "Enterprises with strong technical strength propose themselves as technical solution providers and dictate governance rules.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "enterprises with a strong technical strength have proposed themselves as technical solution providers for blockchain architectures"
+            }
+          ]
+        },
+        {
+          "value": "Alliance",
+          "definition": "Industry consortia composed of companies collaborate to set technical rules and build common business models.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "This is the blockchain governance model proposed by industry consortia composed of companies with common business or technological progress demands"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "technical rules of self-governance defined by the participants"
+        }
+      ],
+      "sources": {
+        "documents": [1, 10, 11, 12, 15],
+        "jurisdictions": ["US"],
+        "document_classes": ["taxonomy_framework", "legal_instrument"]
+      },
+      "notes": "US instruments treat decentralised governance systems as non-persons and exclude them from coordinated control in some contexts."
+    },
+    {
+      "id": "script_language",
+      "name": "Script language",
+      "applies_to": "technology",
+      "question": "What is the expressive capability of the blockchain's script language?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy uses the scripting language's computational expressiveness and access to external data to classify the degree of freedom to create conditions for actions.",
+      "aliases": ["smart contract language", "scripting language"],
+      "values": [
+        {
+          "value": "Turing complete",
+          "definition": "The script language can execute code of arbitrary algorithmic complexity, enabling general-purpose applications.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the Ethereum Virtual Machine can execute code of arbitrary algorithmic complexity"
+            }
+          ]
+        },
+        {
+          "value": "Generic non-Turing complete",
+          "definition": "The script language is limited in scope and cannot access oracles or external data sources.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "When designing Bitcoin, a decision was made to keep the scripting language limited in scope"
+            }
+          ]
+        },
+        {
+          "value": "Application-specific non-Turing complete",
+          "definition": "The non-Turing complete language is designed for a specific financial or application domain, such as DAML for financial rights and obligations.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Digital Asset Modelling Language (DAML) is designed to codify only financial rights and obligations"
+            }
+          ]
+        },
+        {
+          "value": "Non-Turing complete + external data",
+          "definition": "The language is non-Turing complete but allows existence of oracles considered trustful sources.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "while keeping the nature of the scripting language non-Turing complete allows for existence of oracles"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "the intended flexibility given to the users affects tremendously the degree of freedom to create conditions for some actions to occur"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "data_encryption",
+      "name": "Data encryption",
+      "applies_to": "technology",
+      "question": "Which cryptographic primitive is used for authenticity, integrity and order of events?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy's data encryption subclassifies the cryptographic primitives used by different blockchains for authenticity and integrity.",
+      "aliases": ["cryptographic primitive"],
+      "values": [
+        {
+          "value": "SHA-2",
+          "definition": "Uses the SHA-256 or SHA-512 secure hash algorithms for hashing functions and digital signatures.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Bitcoin blockchain uses ECDSA digital signature scheme for authenticity and integrity, and SHA-2 hash function"
+            }
+          ]
+        },
+        {
+          "value": "ZK-SNARKs",
+          "definition": "Uses zero-knowledge succinct non-interactive arguments of knowledge, providing validation without revealing data.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "ZK-SNARKS is a newer technology where no data whatsoever has to be provided to validate a specific hash"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "By Data Encryption we refer to cryptographic primitives"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "data_privacy_mechanism",
+      "name": "Data privacy mechanism",
+      "applies_to": "technology",
+      "question": "How does the blockchain provide obfuscation of information by default?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy distinguishes built-in data privacy from add-on privacy solutions, with legal instruments also identifying anonymity-enhancing features requiring special treatment.",
+      "aliases": ["privacy model", "anonymity mechanism"],
+      "values": [
+        {
+          "value": "Built-in data privacy",
+          "definition": "The blockchain by default provides obfuscation of information, such as zero-knowledge cryptography or secure multi-party computation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "built-in data privacy includes all those blockchains that by default provide obfuscation of information"
+            }
+          ]
+        },
+        {
+          "value": "Add-on data privacy",
+          "definition": "Pseudonymous or public blockchains must resort to external solutions to obfuscate information, such as mixing services.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "pseudonymous or public blockchains must resort on external solutions in order to obfuscate the information"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "According to the solutions proposed so far to enhance Data Privacy, we identify two possible layouts"
+        }
+      ],
+      "sources": {
+        "documents": [1, 5],
+        "jurisdictions": ["EU"],
+        "document_classes": ["taxonomy_framework", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "coding_language",
+      "name": "Coding language",
+      "applies_to": "technology",
+      "question": "In how many programming languages is the blockchain implementation maintained?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy's coding language layout distinguishes single-language versus multiple-language blockchain implementations.",
+      "aliases": ["implementation language"],
+      "values": [
+        {
+          "value": "Single language",
+          "definition": "The blockchain implementation uses a single underlying coding language, such as C++ in Bitcoin Core.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Bitcoin has released The Bitcoin Core version 0.13.1 with the underlying coding language C++"
+            }
+          ]
+        },
+        {
+          "value": "Multiple languages",
+          "definition": "The blockchain implementation or SDKs are maintained in multiple languages, enabling more interaction.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Ethereum uses C++, Ethereum Virtual Machine Language and Go, which enables more interaction with other languages"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Coding language illustrates the interconnectivity of programming languages of the blockchain technologies"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "code_license",
+      "name": "Code license",
+      "applies_to": "technology",
+      "question": "Is the source code of the blockchain openly licensed or closed source?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The code license layout distinguishes open-source from closed-source blockchain implementations, affecting developer access and forkability.",
+      "aliases": ["source code license"],
+      "values": [
+        {
+          "value": "Open source",
+          "definition": "The source code is openly distributed under a permissive licence such as MIT or ISC.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Bitcoin core developers have continuously licenced the source code under the MIT licence"
+            }
+          ]
+        },
+        {
+          "value": "Closed source",
+          "definition": "For private implementations, the source code is not necessarily openly distributed.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "For private implementations of blockchain-based systems, the source code is not necessarily openly distributed"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "The Code License illustrates the possibility of changes to the source code of the underlying technology"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "software_architecture",
+      "name": "Software architecture",
+      "applies_to": "technology",
+      "question": "Is the blockchain software built as a monolithic or polylithic design?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy's software architecture layout differentiates monolithic single-tier designs from polylithic designs that decouple consensus from application state.",
+      "aliases": ["blockchain software architecture"],
+      "values": [
+        {
+          "value": "Monolithic design",
+          "definition": "A single-tier software application handles P2P connectivity, consensus, balances and smart contracts without modularity.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "all the aspects of a decentralised ledger are handled by a blockchain built as a single-tier software application without modularity"
+            }
+          ]
+        },
+        {
+          "value": "Polylithic design",
+          "definition": "The consensus engine and P2P layers are decoupled from the application state of the blockchain application.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "The Polylithic approach decouples the consensus engine and P2P layers from the details of the application state"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "The Software Architecture refers to the high level structures of the blockchain system"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "access_and_control_layer",
+      "name": "Access and control layer",
+      "applies_to": "technology",
+      "question": "Who has read access, write access and consensus management rights?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy and multiple legal instruments distinguish public, permissioned public and permissioned private blockchains by access and control rights.",
+      "aliases": ["permission model", "permissioned vs permissionless", "access model"],
+      "values": [
+        {
+          "value": "Public blockchain",
+          "definition": "All participants have read/write access and can contribute to updating and managing the ledger without control.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "there is no preference in access or in managing consensus. All participants have read/write access"
+            }
+          ]
+        },
+        {
+          "value": "Permissioned public blockchain",
+          "definition": "Read access is enabled for all users, but write access and consensus management require permission from a pre-selected set of nodes.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "read access is enabled for all users, however write access and/or consensus management require permission by a pre-selected set of nodes"
+            }
+          ]
+        },
+        {
+          "value": "Permissioned private blockchain",
+          "definition": "Read/write and consensus management rights can only be granted by a centralised organisation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "read/write and consensus management rights can only be granted by a centralised organisation"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Blockchains may have different permissions according to which access and control to data is allowed"
+        }
+      ],
+      "sources": {
+        "documents": [1, 10, 11, 12, 13, 15, 20, 21],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["taxonomy_framework", "legal_instrument"]
+      },
+      "notes": "Basel links permissionless blockchains to higher risk and possible Group 1 exclusion; the US PWG uses permissioned versus permissionless to describe tokenisation platforms."
+    },
+    {
+      "id": "identity_layer",
+      "name": "Identity layer",
+      "applies_to": "technology",
+      "question": "Does the blockchain provide an identity layer or remain anonymous?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy's identity layer classifies blockchains by presence of KYC/AML identity management versus anonymity or pseudonymity.",
+      "aliases": ["identity management"],
+      "values": [
+        {
+          "value": "KYC/AML",
+          "definition": "The blockchain validates organisations and their attribute data from authoritative sources to ensure the quality of data.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Compliant blockchains have the ability to validate organisations and their attribute data from authoritative sources"
+            }
+          ]
+        },
+        {
+          "value": "Anonymous",
+          "definition": "The protocol has no identity layer to identify the users, providing pseudonymity or anonymity.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the Bitcoin protocol has no identity layer to identify the users"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "The onboarding and offboarding of nodes / entities to the blockchain networks is handled differently by the various software solutions"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "reward_system",
+      "name": "Reward system",
+      "applies_to": "technology",
+      "question": "How are active members compensated for contributing to data storage or transaction validation?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy distinguishes lump-sum rewards from block plus security rewards in the charging and rewarding system.",
+      "aliases": ["reward mechanism"],
+      "values": [
+        {
+          "value": "Lump-sum reward",
+          "definition": "Participants taking part in storage, validation or verification may be rewarded through a lump-sum, such as a coinbase transaction.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "The lump-sum reward can be fixed like in Enigma or variable like in Bitcoin"
+            }
+          ]
+        },
+        {
+          "value": "Block + security reward",
+          "definition": "The reward system includes a block reward plus a reward for including valid forked blocks.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the blockchain rewarding system includes, besides the block reward, a reward for including in the validation forked blocks that are still valid"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "This subcomponent illustrates the rewarding mechanisms automatically put in place and triggered by the systems"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "fee_reward",
+      "name": "Fee reward",
+      "applies_to": "technology",
+      "question": "Are users required to contribute fees when using the blockchain?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy's fee reward layout distinguishes optional, mandatory and no-fee blockchain systems.",
+      "aliases": ["fee type", "transaction fee model"],
+      "values": [
+        {
+          "value": "Optional fees",
+          "definition": "Users can optionally pay a voluntary fee, with larger fees incentivising faster inclusion in a block.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "users can optionally pay a voluntary fee for the validation process"
+            }
+          ]
+        },
+        {
+          "value": "Mandatory fees",
+          "definition": "Users must include fees in any transaction added into the system.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Some systems like Stellar force all users to include fees in any transaction"
+            }
+          ]
+        },
+        {
+          "value": "No fees",
+          "definition": "The blockchain solution imposes no transaction fees.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the Hyperledger Fabric is a blockchain solution for businesses, which combines a permissioned network and an identity layer without any transaction fees"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Fees Reward describes the nature of the fees that the users are required to contribute when using a blockchain"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "fee_structure",
+      "name": "Fee structure",
+      "applies_to": "technology",
+      "question": "Are transaction fees fixed or variable with request size?",
+      "asked_of": "any blockchain network with transaction fees",
+      "description": "The taxonomy's fee structure classifies whether fees are linked to request size or are fixed.",
+      "aliases": ["fee calculation"],
+      "values": [
+        {
+          "value": "Variable fees",
+          "definition": "The fee is linked to the size of the request, such as the size of the transaction in bytes.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the fee is somehow linked to the size of the request"
+            }
+          ]
+        },
+        {
+          "value": "Fixed fees",
+          "definition": "The fee is linked to the request type rather than its size, such as a fixed price per request.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "the fee is linked to the request, not to its size"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "When provided by the system, fees can follow either a fixed or a variable structure"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "base_layer_vs_layer_2",
+      "name": "Base layer vs layer 2",
+      "applies_to": "technology",
+      "question": "Is the system a foundational layer-1 blockchain or a layer-2 deployed on top?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The PWG report describes the base layer as the settlement layer where consensus occurs, with layer-2 systems deployed on top to improve efficiency.",
+      "aliases": ["layer 1 vs layer 2", "settlement layer"],
+      "values": [
+        {
+          "value": "Layer 1",
+          "definition": "A foundational network layer that obtains consensus and where transactions are recorded.",
+          "citations": [
+            {
+              "doc": 15,
+              "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+              "quote": "a Layer 1 blockchain is a foundational network layer that may support an additional Layer 2 blockchain"
+            }
+          ]
+        },
+        {
+          "value": "Layer 2",
+          "definition": "A blockchain deployed on top of a Layer 1 blockchain to improve the efficiency of transactions.",
+          "citations": [
+            {
+              "doc": 15,
+              "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+              "quote": "an additional Layer 2 blockchain, deployed on top of the Layer 1 blockchain to improve the efficiency of transactions"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 15,
+          "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+          "quote": "This layer consists of tokens that are issued on a given blockchain"
+        }
+      ],
+      "sources": {
+        "documents": [15],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },    
+    {
+      "id": "decentralized_finance_trading_protocol_status",
+      "name": "Decentralised finance trading protocol status",
+      "applies_to": "technology",
+      "question": "Is the DeFi protocol fully decentralised or does a person or group exercise control?",
+      "asked_of": "any distributed ledger system that operates as a decentralised finance trading protocol",
+      "description": "US legislative instruments and FATF distinguish centralised, non-decentralised or minimally decentralised DeFi protocols from genuinely decentralised ones, which determines how AML/CFT and securities regulation applies.",
+      "aliases": ["DeFi protocol decentralisation", "non-decentralized finance trading protocol"],
+      "values": [
+        {
+          "value": "Non-decentralised finance trading protocol",
+          "definition": "A person or group under common control has authority to control, alter, restrict or censor the protocol.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Title III: Responsible Innovation in Decentralized Finance (Secs. 301-313)",
+              "quote": "the term non-decentralized finance trading protocol means a decentralized finance trading protocol that meets 1 or more of the following: a person or group has the authority to control or materially alter the functionality"
+            }
+          ]
+        },
+        {
+          "value": "Decentralised finance trading protocol",
+          "definition": "Multiple participants can execute transactions in accordance with automated non-discretionary rules without relying on another person for custody.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Title III: Responsible Innovation in Decentralized Finance (Secs. 301-313)",
+              "quote": "a decentralized finance trading protocol means a distributed ledger system through which multiple participants can execute a financial transaction in accordance with an automated rule"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 10,
+          "section": "Senate Banking Committee substitute, Title III: Responsible Innovation in Decentralized Finance (Secs. 301-313)",
+          "quote": "the term decentralized finance trading protocol means a distributed ledger system through which multiple participants can execute a financial transaction"
+        }
+      ],
+      "sources": {
+        "documents": [10, 11, 15, 19],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "FATF also frames this as identifying whether an entity exercises control or sufficient influence over a DeFi arrangement."
+    },
+    {
+      "id": "network_control_status",
+      "name": "Network control status",
+      "applies_to": "technology",
+      "question": "Is the distributed ledger system under coordinated control or autonomous?",
+      "asked_of": "any distributed ledger system with a related digital commodity or network token",
+      "description": "US market structure instruments classify whether a distributed ledger system together with its related asset is under coordinated control, determining whether an asset remains an ancillary asset and disposition restrictions apply.",
+      "aliases": ["coordinated control", "autonomy of DLT system"],
+      "values": [
+        {
+          "value": "Under coordinated control",
+          "definition": "A person or group has unilateral authority to control or materially alter the functionality, operation or consensus rules.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)",
+              "quote": "a distributed ledger control person means any person with the unilateral authority to control or materially alter the functionality, operation, or rules of consensus"
+            }
+          ]
+        },
+        {
+          "value": "Autonomous",
+          "definition": "No person or group under common control has unilateral authority over the functionality, operation or consensus rules.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)",
+              "quote": "the distributed ledger system has not yet reached an autonomous state"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 10,
+          "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)",
+          "quote": "the Commission shall adopt rules to define the circumstances under which a distributed ledger system is considered to be under coordinated control"
+        }
+      ],
+      "sources": {
+        "documents": [10, 11, 12],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "maturity_status",
+      "name": "Maturity status",
+      "applies_to": "technology",
+      "question": "Has the blockchain system become mature and not controlled by any person or group?",
+      "asked_of": "any blockchain system with a related digital commodity",
+      "description": "House-passed CLARITY and FIT21 define a mature blockchain system as one not controlled by any person or group under common control, used to determine when securities disclosures end and commodities treatment begins.",
+      "aliases": ["mature blockchain system"],
+      "values": [
+        {
+          "value": "Mature blockchain system",
+          "definition": "The blockchain system, together with its related digital commodity, is not controlled by any person or group under common control.",
+          "citations": [
+            {
+              "doc": 12,
+              "section": "Title I, Secs. 101-104: Definitions",
+              "quote": "the term mature blockchain system means a blockchain system, together with its related digital commodity, that is not controlled by any person or group of persons under common control"
+            }
+          ]
+        },
+        {
+          "value": "Not mature",
+          "definition": "The blockchain system is still controlled by a person or group under common control and has not yet reached maturity.",
+          "citations": [
+            {
+              "doc": 11,
+              "section": "Title I, Secs. 101-104: Definitions",
+              "quote": "the term mature blockchain system means a blockchain system, together with its related digital commodity, that is not controlled by any person or group of persons under common control"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 11,
+          "section": "Title I, Secs. 101-104: Definitions",
+          "quote": "the term mature blockchain system means a blockchain system, together with its related digital commodity, that is not controlled by any person or group"
+        }
+      ],
+      "sources": {
+        "documents": [11, 12],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "dlot_ledger_storage_layout",
+      "name": "DLT ledger storage layout",
+      "applies_to": "technology",
+      "question": "Does the DLT store data in a chain of blocks or in another structure?",
+      "asked_of": "any distributed ledger technology system",
+      "description": "The corpus distinguishes blockchain from non-blockchain architectures such as DAGs, Hashgraph, Parachains, Sidechains and Holochain, and Basel defines cryptoassets around DLT or similar technology.",
+      "aliases": ["blockchain vs DAG", "ledger structure", "DLT architecture"],
+      "values": [
+        {
+          "value": "Blockchain",
+          "definition": "Data is held in blocks appended in a chain, with each block linked to the previous block.",
+          "citations": [
+            {
+              "doc": 15,
+              "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+              "quote": "the ledger would become a chain of blocks recording the full sequential transaction history"
+            }
+          ]
+        },
+        {
+          "value": "Non-blockchain DLT",
+          "definition": "Data is stored using a distributed ledger not based on chains of blocks, such as a directed acyclic graph or Hashgraph.",
+          "citations": [
+            {
+              "doc": 3,
+              "section": "Body: all sections (introduction through limitations)",
+              "quote": "the term DLT encompasses diverse architectures, including Parachains, Sidechain, Holochain, and Directed Acyclic Graphs"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 3,
+          "section": "Body: all sections (introduction through limitations)",
+          "quote": "we distinguish in this study between blockchain and DLT"
+        }
+      ],
+      "sources": {
+        "documents": [3, 10, 14, 15, 20],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["domain_corpus_paper", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "network_node_role",
+      "name": "DLT network node role",
+      "applies_to": "technology",
+      "question": "What role does a node perform in the DLT network?",
+      "asked_of": "any DLT network node",
+      "description": "MiCA and the PWG report define nodes as DLT network nodes holding a complete or partial replica of transactions, and distinguish miners, validators, oracles and RPC nodes by their distinct functions.",
+      "aliases": ["node function", "participant role"],
+      "values": [
+        {
+          "value": "DLT network node",
+          "definition": "A device or process that holds a complete or partial replica of all transactions on a distributed ledger.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "DLT network node means a device or process that is part of a network and that holds a complete or partial replica of records of all transactions"
+            }
+          ]
+        },
+        {
+          "value": "Validator",
+          "definition": "An entity that commits transaction blocks to the distributed ledger network.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.131: Definitions",
+              "quote": "Validators: an entity that commits transactions blocks to the distributed ledger network"
+            }
+          ]
+        },
+        {
+          "value": "Oracle",
+          "definition": "An infrastructure provider that provides data external to the blockchain to on-chain smart contracts.",
+          "citations": [
+            {
+              "doc": 15,
+              "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+              "quote": "Oracles provide data external to the blockchain to onchain smart contracts"
+            }
+          ]
+        },
+        {
+          "value": "Miner",
+          "definition": "A computing device that performs proof-of-work to validate and add transactions to the blockchain.",
+          "citations": [
+            {
+              "doc": 15,
+              "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+              "quote": "PoW blockchains require miners to solve a particular math problem to mine a new block"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Articles 2-3: Scope and Definitions",
+          "quote": "DLT network node means a device or process that is part of a network and that holds a complete or partial replica"
+        }
+      ],
+      "sources": {
+        "documents": [1, 4, 15, 20],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument", "taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "distributed_ledger_definition",
+      "name": "Distributed ledger definition",
+      "applies_to": "technology",
+      "question": "Does the technology constitute a distributed ledger or similar DLT?",
+      "asked_of": "any technology used to record and synchronise data across multiple nodes",
+      "description": "EU, UK and US definitions treat DLT as a distinct category of technology, with definitions focusing on shared synchronised data, consensus mechanisms and cryptographic linking.",
+      "aliases": ["distributed ledger technology", "DLT"],
+      "values": [
+        {
+          "value": "Distributed ledger technology",
+          "definition": "Technology that enables the operation and use of distributed ledgers, capturing all types of crypto-assets and DLT systems.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "distributed ledger technology means a technology that enables the operation and use of distributed ledgers"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Articles 2-3: Scope and Definitions",
+          "quote": "the terms crypto-assets and distributed ledger technology should be defined as widely as possible"
+        }
+      ],
+      "sources": {
+        "documents": [4, 6, 10, 13, 14, 15, 20],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "stablecoin_stabilisation_mechanism",
+      "name": "Stablecoin stabilisation mechanism",
+      "applies_to": "technology",
+      "question": "How does the stablecoin technology attempt to maintain a stable value?",
+      "asked_of": "any DLT-based stablecoin or cryptoasset with a stabilisation mechanism",
+      "description": "Basel, the PWG and IOSCO distinguish fiat-backed reserve mechanisms, asset-backed stabilisation and algorithmic supply-adjustment protocols, with Basel excluding algorithmic and crypto-backed mechanisms from Group 1.",
+      "aliases": ["stabilisation mechanism", "stablecoin design"],
+      "values": [
+        {
+          "value": "Reserve-asset-backed",
+          "definition": "The stablecoin is redeemable for a predefined amount of a reference asset, with reserve assets maintained to support the peg.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "the cryptoasset is designed to be redeemable for a predefined amount of a reference asset"
+            }
+          ]
+        },
+        {
+          "value": "Algorithmic",
+          "definition": "Protocols increase or decrease the supply of the cryptoasset in response to demand to maintain a stable value.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "use protocols to increase or decrease the supply of the cryptoasset do not meet classification condition 1"
+            }
+          ]
+        },
+        {
+          "value": "Endogenously collateralised",
+          "definition": "The value relies solely on another digital asset created or maintained by the same originator to maintain a fixed price.",
+          "citations": [
+            {
+              "doc": 13,
+              "section": "Secs. 14-20: Study on non-payment stablecoins; reports; banking institutions; not securities or commodities; foreign issuers; disclosure; effective date",
+              "quote": "endogenously collateralized payment stablecoin means any digital asset that relies solely on the value of another digital asset created or maintained by the same originator"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 20,
+          "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+          "quote": "Cryptoassets that have a stabilisation mechanism will only meet classification condition 1 if they satisfy all of the following requirements"
+        }
+      ],
+      "sources": {
+        "documents": [2, 13, 14, 15, 20, 22],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument", "taxonomy_framework"]
+      },
+      "notes": "The EU and UK do not define algorithm-based stablecoins separately; Basel and the US GENIUS Act do."
+    },
+    {
+      "id": "data_availability_architecture",
+      "name": "Data availability architecture",
+      "applies_to": "technology",
+      "question": "Does the network use an open/public or permissioned data availability and validation layer?",
+      "asked_of": "any distributed ledger network",
+      "description": "The corpus repeatedly distinguishes public, permissionless data validation from permissioned validation restricted to known validators, relevant for Basel classification and US network token status.",
+      "aliases": ["permissioned vs permissionless network"],
+      "values": [
+        {
+          "value": "Permissionless",
+          "definition": "Any participating agent can validate transactions on the public ledger.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "Cryptoassets may rely on a public permissionless ledger, whereby the validation of transactions can be done by any participating agent"
+            }
+          ]
+        },
+        {
+          "value": "Permissioned",
+          "definition": "A private ledger restricts and pre-defines the scope of validators, with validating entities known to users.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "a private permissioned ledger restricts and pre-defines the scope of validators, with the validating entities known to the users"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 20,
+          "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+          "quote": "Validating design of the DLT, permissionless or permissioned"
+        }
+      ],
+      "sources": {
+        "documents": [10, 11, 12, 13, 15, 20, 21],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "distributed_ledger_messaging_system",
+      "name": "Distributed ledger messaging system",
+      "applies_to": "technology",
+      "question": "Does the software provide user connectivity without control over user funds?",
+      "asked_of": "any software application that provides an interface to a decentralised finance trading protocol",
+      "description": "US instruments define distributed ledger messaging systems to delineate software that lets a user create or submit instructions to a DLT application or DeFi protocol without taking control of user funds.",
+      "aliases": ["DeFi messaging system", "DLT messaging system"],
+      "values": [
+        {
+          "value": "Decentralised finance messaging system",
+          "definition": "A software application that provides a user with the ability to create or submit an instruction to a DeFi trading protocol.",
+          "citations": [
+            {
+              "doc": 11,
+              "section": "Title I, Secs. 101-104: Definitions",
+              "quote": "the term decentralized finance messaging system means a software application that provides a user with the ability to create or submit an instruction"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 10,
+          "section": "Senate Banking Committee substitute, Sec. 2: Definitions (ancillary asset, digital asset, distributed ledger, etc.)",
+          "quote": "the term distributed ledger application means executable software that is deployed to and maintained on a distributed ledger"
+        }
+      ],
+      "sources": {
+        "documents": [10, 11],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "data_privacy_default_addon",
+      "name": "Data privacy default vs add-on",
+      "applies_to": "technology",
+      "question": "Is data privacy built into the blockchain or provided through external solutions?",
+      "asked_of": "any blockchain network or DLT system",
+      "description": "The taxonomy separates built-in privacy and add-on data privacy tools, while AML instruments identify anonymity-enhancing features as a technology risk category.",
+      "aliases": ["privacy mechanism"],
+      "values": [
+        {
+          "value": "Built-in data privacy",
+          "definition": "The blockchain by default provides obfuscation of information, such as through zero-knowledge cryptography.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "built-in data privacy includes all those blockchains that by default provide obfuscation of information"
+            }
+          ]
+        },
+        {
+          "value": "Add-on data privacy",
+          "definition": "The blockchain relies on external solutions such as mixers or ring signatures to obfuscate information.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "pseudonymous or public blockchains must resort on external solutions in order to obfuscate the information"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "According to the solutions proposals so far to enhance Data Privacy, we identify two possible layouts"
+        }
+      ],
+      "sources": {
+        "documents": [1],
+        "jurisdictions": [],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": "May be merged with data privacy mechanism; kept separately here to highlight built-in versus add-on layout."
+    }
+  ],
+  "coverage_notes": "Considered and omitted as ungrounded within the technology category: document 5 AML anonymous accounts articles (they classify accounts and activities, not technology), DORA definitions (classify ICT systems generally, not DLT-specific), the FATF definition of DeFi applications as software (detailed in actor category), and sections lacking technology-specific classification criteria in docs 23 and 24. Some candidate dimensions such as 'oracle dependence for script language' were merged into the script_language values. The line between consensus mechanism and consensus immutability is close, but both are grounded with different wording as explicit taxonomy subcomponents."
+}

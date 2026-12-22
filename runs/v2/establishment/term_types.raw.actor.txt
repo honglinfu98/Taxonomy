@@ -1,0 +1,537 @@
+{
+  "inventory": {
+    "asset": [],
+    "technology": [],
+    "actor": [
+      "issuer type / asset issuance model (docs 2, 4, 12, 13, 16, 21)",
+      "stablecoin issuer status / permitted payment stablecoin issuer type (docs 13)",
+      "crypto-asset service provider (CASP) / VASP service type (docs 4, 17)",
+      "VASP service type (docs 17, 18, 19)",
+      "actor category (docs 15)",
+      "market participant category (docs 15)",
+      "digital asset intermediary / digital commodity intermediary type (docs 10, 11, 15)",
+      "CASP authorization class (docs 4, Annex IV)",
+      "financial institution type (docs 5, 16, 17)",
+      "VASP licensing/registration status (docs 17, 18, 19)",
+      "offshore VASP vs domestic VASP (docs 18, 19)",
+      "cryptoasset custodian type / custodian arrangement (docs 4, 13, 22)",
+      "wallet provider type (docs 16, 22, 15)",
+      "DApp owner/operator / DeFi controller status (docs 16, 17, 18, 19)",
+      "currency exchanger/administrator/user (docs 16)",
+      "money transmitter status (docs 16, 17)",
+      "blockchain network support actor type (docs 1, 15)",
+      "mining pool / cloud miner type (docs 16)",
+      "validating / non-validating node role (docs 1, 15)",
+      "investor category (docs 4, 8, 12, 15)",
+      "CASP client type (docs 4, 8, 22)",
+      "PEP status (docs 5, 17)",
+      "beneficial owner vs legal owner (docs 5, 17)",
+      "reporting provider nexus (docs 9)",
+      "significant actor threshold category (docs 4, 13, 15)",
+      "third-country firm vs EU/UK firm (docs 4, 8)",
+      "self-custody/self-hosted user type (docs 15, 16, 17, 10)",
+      "end user vs intermediary (docs 16, 17)"
+    ],
+    "activity": [],
+    "obligation_or_risk": []
+  },
+  "term_types": [
+    {
+      "id": "issuer_type",
+      "name": "Issuer Type",
+      "applies_to": "actor",
+      "question": "Who creates and controls the issuance of the asset?",
+      "asked_of": "any crypto-asset or digital asset issuer",
+      "description": "The corpus distinguishes issuers by whether they are identifiable legal persons, protocols, or none, which determines regulatory applicability and disclosure obligations.",
+      "aliases": ["issuing entity", "asset issuer", "originator"],
+      "values": [
+        {
+          "value": "Centralised issuer",
+          "definition": "A clearly identifiable legal person or entity that creates, controls issuance, and may promise returns or redemption.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Assets minted by a clearly identifiable legal person or entity creates, controls issuance, and may promise returns, redemption"}]
+        },
+        {
+          "value": "Protocol issuance",
+          "definition": "Assets minted or distributed algorithmically via smart contracts, often governed by a DAO or multisig, without single accountable party.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Assets minted or distributed algorithmically via smart contracts, often governed by a DAO or multisig structure"}]
+        },
+        {
+          "value": "No issuer",
+          "definition": "Assets minted from consensus mechanisms without any centralised or delegated issuance process.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Assets minted from consensus mechanisms, without any centralised or delegated issuance process"}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "This dimension captures who (if anyone) creates and makes commitments regarding the token"}],
+      "sources": {
+        "documents": [2, 4, 12, 13, 16, 21],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["taxonomy_framework", "legal_instrument"]
+      },
+      "notes": "EU MiCA speaks of issuers with control over creation; FATF and FinCEN distinguish administrators and creators."
+    },
+    {
+      "id": "issuer_entity_type",
+      "name": "Issuer Entity Type",
+      "applies_to": "actor",
+      "question": "What legal form or institutional category does the issuer belong to?",
+      "asked_of": "crypto-asset issuers whose issuer type is centralised issuer",
+      "description": "Legal instruments define which kinds of entities may issue certain assets and what authorization they need based on their institutional form.",
+      "aliases": ["issuer legal form", "permitted issuer class"],
+      "values": [
+        {
+          "value": "Credit institution",
+          "definition": "An entity authorized as a credit institution under banking legislation.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "credit institution as defined in Article 4(1), point (1), of Regulation (EU) No 575/2013"}]
+        },
+        {
+          "value": "Electronic money institution",
+          "definition": "An entity authorized under electronic money directive.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "electronic money institution as defined in Article 2, point (1), of Directive 2009/110/EC"}]
+        },
+        {
+          "value": "Insured depository subsidiary",
+          "definition": "A subsidiary of an insured depository institution approved to issue payment stablecoins.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "a subsidiary of an insured depository institution that has been approved to issue payment stablecoins"}]
+        },
+        {
+          "value": "Federal qualified nonbank",
+          "definition": "A nonbank entity approved by the Comptroller to issue payment stablecoins.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "a nonbank entity, other than a State qualified payment stablecoin issuer, approved by the Comptroller"}]
+        },
+        {
+          "value": "State qualified nonbank",
+          "definition": "An entity established under State law and approved by a State payment stablecoin regulator.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "legally established under the laws of a State and approved to issue payment stablecoins by a State payment stablecoin regulator"}]
+        },
+        {
+          "value": "Other undertaking",
+          "definition": "A legal form ensuring equivalent protection to legal persons and subject to equivalent supervision.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "other undertakings may issue asset-referenced tokens only if their legal form ensures a level of protection"}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "permitted payment stablecoin issuer means a person formed in the United States"}],
+      "sources": {
+        "documents": [4, 13],
+        "jurisdictions": ["EU", "US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "crypto_asset_service_type",
+      "name": "Crypto-Asset Service Type",
+      "applies_to": "actor",
+      "question": "Which crypto-asset or virtual asset service does the provider offer?",
+      "asked_of": "any crypto-asset or virtual asset service provider",
+      "description": "Providers are classified by their service activity, which determines authorization, conduct, and AML/CFT obligations.",
+      "aliases": ["VASP function", "CASP function", "crypto-asset service"],
+      "values": [
+        {
+          "value": "Custody and administration",
+          "definition": "Safekeeping or controlling crypto-assets or means of access on behalf of clients.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "providing custody and administration of crypto-assets on behalf of clients"}]
+        },
+        {
+          "value": "Operation of trading platform",
+          "definition": "Managing a multilateral system bringing together multiple third-party buying and selling interests in crypto-assets.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "operation of a trading platform for crypto-assets"}]
+        },
+        {
+          "value": "Exchange against funds",
+          "definition": "Concluding purchase or sale contracts concerning crypto-assets with clients for funds using proprietary capital.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "exchange of crypto-assets for funds"}]
+        },
+        {
+          "value": "Exchange against other crypto-assets",
+          "definition": "Concluding purchase or sale contracts concerning crypto-assets with clients for other crypto-assets using proprietary capital.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "exchange of crypto-assets for other crypto-assets"}]
+        },
+        {
+          "value": "Execution of orders",
+          "definition": "Concluding agreements on behalf of clients to purchase or sell crypto-assets.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "execution of orders for crypto-assets on behalf of clients"}]
+        },
+        {
+          "value": "Placing",
+          "definition": "Marketing crypto-assets to purchasers on behalf of the offeror.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "placing of crypto-assets"}]
+        },
+        {
+          "value": "Reception and transmission of orders",
+          "definition": "Receiving orders from a person and transmitting them to a third party for execution.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "reception and transmission of orders for crypto-assets on behalf of clients"}]
+        },
+        {
+          "value": "Advice",
+          "definition": "Giving personalised recommendations to a client in respect of crypto-asset transactions or services.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "providing advice on crypto-assets"}]
+        },
+        {
+          "value": "Portfolio management",
+          "definition": "Managing portfolios including crypto-assets in accordance with discretionary mandates.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "providing portfolio management of crypto-assets"}]
+        },
+        {
+          "value": "Transfer service",
+          "definition": "Transferring crypto-assets from one distributed ledger address or account to another on behalf of a person.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "providing transfer services for crypto-assets on behalf of clients"}]
+        },
+        {
+          "value": "Safekeeping and administration of virtual assets",
+          "definition": "Holding or managing virtual assets or instruments enabling control over virtual assets for another person.",
+          "citations": [{"doc": 17, "section": "Annex A: Recommendation 15, Interpretive Note and FATF Definitions; Glossary", "quote": "safekeeping and/or administration of virtual assets or instruments enabling control over virtual assets"}]
+        },
+        {
+          "value": "Participation in issuer services",
+          "definition": "Participating in or providing financial services related to an issuer's offer or sale of a virtual asset.",
+          "citations": [{"doc": 17, "section": "Annex A: Recommendation 15, Interpretive Note and FATF Definitions; Glossary", "quote": "participation in and provision of financial services related to an issuer's offer and/or sale of a virtual asset"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "crypto-asset service means any of the following services and activities relating to any crypto-asset"}],
+      "sources": {
+        "documents": [4, 17, 22],
+        "jurisdictions": ["EU", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "FATF and MiCA lists differ slightly; FATF focuses on VASP activities and includes issuer-related financial services."
+    },
+    {
+      "id": "casp_authorisation_class",
+      "name": "CASP Authorisation Class",
+      "applies_to": "actor",
+      "question": "Which authorization class applies to the service provider?",
+      "asked_of": "crypto-asset service providers authorised under MiCA",
+      "description": "The authorisation class of a CASP depends on the services it offers, setting minimum capital requirements among other things.",
+      "aliases": ["CASP class", "minimum capital class"],
+      "values": [
+        {
+          "value": "Class 1",
+          "definition": "Provider authorised for execution, placing, transfer, reception and transmission, advice, and/or portfolio management.",
+          "citations": [{"doc": 4, "section": "Annex IV: Minimum capital requirements for crypto-asset service providers", "quote": "execution of orders on behalf of clients; placing of crypto-assets; providing transfer services"}]
+        },
+        {
+          "value": "Class 2",
+          "definition": "Provider authorised for any class 1 service plus custody, exchange against funds, and exchange against other crypto-assets.",
+          "citations": [{"doc": 4, "section": "Annex IV: Minimum capital requirements for crypto-asset service providers", "quote": "providing custody and administration of crypto-assets on behalf of clients; exchange of crypto-assets for funds"}]
+        },
+        {
+          "value": "Class 3",
+          "definition": "Provider authorised for any class 2 service plus operation of a trading platform.",
+          "citations": [{"doc": 4, "section": "Annex IV: Minimum capital requirements for crypto-asset service providers", "quote": "operation of a trading platform for crypto-assets"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Annex IV: Minimum capital requirements for crypto-asset service providers", "quote": "Minimum capital requirements under Article 67(1), point (a)"}],
+      "sources": {
+        "documents": [4],
+        "jurisdictions": ["EU"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "digital_asset_intermediary_type",
+      "name": "Digital Asset Intermediary Type",
+      "applies_to": "actor",
+      "question": "Which digital commodity or restricted digital asset intermediary role is the person registered for?",
+      "asked_of": "persons engaged in digital asset or digital commodity intermediary activities",
+      "description": "US market structure legislation classifies intermediaries by whether they act as brokers, dealers, or exchanges in digital commodities or restricted digital assets.",
+      "aliases": ["digital commodity broker/dealer/exchange", "digital asset broker/dealer/trading system"],
+      "values": [
+        {
+          "value": "Digital commodity exchange",
+          "definition": "A trading facility offering or seeking to offer a cash or spot market in at least one digital commodity.",
+          "citations": [{"doc": 11, "section": "Title I, Secs. 101-104: Definitions", "quote": "digital commodity exchange means a trading facility that offers or seeks to offer a cash or spot market in at least 1 digital commodity"}]
+        },
+        {
+          "value": "Digital commodity broker",
+          "definition": "A person engaged in soliciting or accepting orders for digital commodities while controlling customer funds or execution.",
+          "citations": [{"doc": 11, "section": "Title I, Secs. 101-104: Definitions", "quote": "digital commodity broker means any person who, as a regular business, is engaged in soliciting or accepting an order"}]
+        },
+        {
+          "value": "Digital commodity dealer",
+          "definition": "A person acting as counterparty for digital commodity purchases or sales as a regular business.",
+          "citations": [{"doc": 11, "section": "Title I, Secs. 101-104: Definitions", "quote": "digital commodity dealer means any person who, as a regular business, is or offers to be a counterparty"}]
+        },
+        {
+          "value": "Digital asset custodian",
+          "definition": "An entity in the business of holding, maintaining, or safeguarding digital commodities or restricted digital assets for others.",
+          "citations": [{"doc": 12, "section": "Title I, Secs. 101-104: Definitions", "quote": "digital commodity custodian means an entity in the business of holding, maintaining, or safeguarding digital commodities for others"}]
+        },
+        {
+          "value": "Digital asset broker",
+          "definition": "A person engaged in effecting transactions in restricted digital assets for the account of others.",
+          "citations": [{"doc": 12, "section": "Title I, Secs. 101-104: Definitions", "quote": "digital asset broker means any person engaged in the business of effecting transactions in restricted digital assets for the account of others"}]
+        },
+        {
+          "value": "Digital asset dealer",
+          "definition": "A person engaged in buying and selling restricted digital assets for its own account.",
+          "citations": [{"doc": 12, "section": "Title I, Secs. 101-104: Definitions", "quote": "digital asset dealer means any person engaged in the business of buying and selling restricted digital assets"}]
+        }
+      ],
+      "citations": [{"doc": 11, "section": "Title I, Secs. 101-104: Definitions", "quote": "digital commodity intermediary means a person that is engaged in digital asset activities and required by law to register"}],
+      "sources": {
+        "documents": [10, 11, 12, 15],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "wallet_provider_type",
+      "name": "Wallet Provider Type",
+      "applies_to": "actor",
+      "question": "What type of wallet service does the provider offer?",
+      "asked_of": "providers of wallets for crypto-assets or virtual assets",
+      "description": "Classification hinges on whether the provider controls the assets or only provides software/hardware, and whether multiple signatures are required.",
+      "aliases": ["hosted vs unhosted wallet provider", "custodial vs non-custodial wallet provider"],
+      "values": [
+        {
+          "value": "Hosted wallet provider",
+          "definition": "A provider that receives, stores, and transmits CVCs on behalf of account holders, with total independent control over the value.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "Hosted wallet providers are account-based money transmitters that receive, store, and transmit CVCs"}]
+        },
+        {
+          "value": "Unhosted wallet provider",
+          "definition": "A provider of software or hardware that allows users to store and conduct transactions, without controlling the value.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "providers of unhosted wallets whose functions are only developing and/or selling the software//hardware"}]
+        },
+        {
+          "value": "Multiple-signature wallet provider",
+          "definition": "A provider that facilitates wallets requiring more than one private key, where the provider may hold one key for validation.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "facilitate the creation of wallets specifically for CVC that, for enhanced security, require more than one private key"}]
+        }
+      ],
+      "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "CVC wallets are interfaces for storing and transferring CVCs. There are different wallet types"}],
+      "sources": {
+        "documents": [16, 17, 22, 15],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": "FATF and FinCEN use control over value as the key distinction."
+    },
+    {
+      "id": "money_transmitter_status",
+      "name": "Money Transmitter Status",
+      "applies_to": "actor",
+      "question": "Does the person accept and transmit value, and under what exemption?",
+      "asked_of": "persons engaged in crypto-asset or virtual asset money transmission",
+      "description": "Whether a person is a money transmitter determines registration, AML program, recordkeeping, and reporting obligations under BSA regulations.",
+      "aliases": ["MSB status", "money transmission function"],
+      "values": [
+        {
+          "value": "Money transmitter",
+          "definition": "A person that accepts and transmits currency, funds, or value substituting for currency from one person to another.",
+          "citations": [{"doc": 16, "section": "Sec. 1.2.1: Definitions", "quote": "money transmitter as a person that provides money transmission services, or any other person engaged in the transfer of funds"}]
+        },
+        {
+          "value": "Exempt user",
+          "definition": "A person who obtains virtual currency to purchase goods or services on their own behalf, not acting as a business.",
+          "citations": [{"doc": 16, "section": "Secs. 2-3: General application of BSA regulations to money transmission; money transmission involving CVC", "quote": "A user is a person that obtains virtual currency to purchase goods or services on the user's own behalf"}]
+        },
+        {
+          "value": "Payment processor",
+          "definition": "A person facilitating purchase of goods or services through a clearance and settlement system of BSA-regulated institutions.",
+          "citations": [{"doc": 16, "section": "Secs. 2-3: General application of BSA regulations to money transmission; money transmission involving CVC", "quote": "acts as a payment processor to facilitate the purchase of, or payment of a bill"}]
+        },
+        {
+          "value": "Anonymizing services provider",
+          "definition": "A person accepting and retransmitting value designed to conceal the source of transmission.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "An anonymizing services provider is a money transmitter under FinCEN regulations"}]
+        },
+        {
+          "value": "CVC kiosk owner-operator",
+          "definition": "An owner-operator using electronic terminals to exchange CVC for currency or other CVC.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "An owner-operator of a CVC kiosk who uses an electronic terminal to accept currency and transmit the equivalent value in CVC qualifies as a money transmitter"}]
+        }
+      ],
+      "citations": [{"doc": 16, "section": "Sec. 1 (opening) and Sec. 1.1: Key concepts; Business model", "quote": "Whether a person is a money transmitter under FinCEN's regulations is a matter of facts and circumstances"}],
+      "sources": {
+        "documents": [16, 17],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "defi_controller_type",
+      "name": "DeFi Controller Type",
+      "applies_to": "actor",
+      "question": "Who controls or has sufficient influence over the DeFi arrangement?",
+      "asked_of": "creators, owners, operators, or influential persons in DeFi arrangements",
+      "description": "DeFi arrangements are classified by whether a person exercises control or sufficient influence, which may make them a VASP despite claims of decentralization.",
+      "aliases": ["DeFi owner/operator", "DApp owner/operator", "DeFi controller"],
+      "values": [
+        {
+          "value": "Identifiable controller",
+          "definition": "A creator, owner, or operator who maintains control or sufficient influence over assets or protocol, even via smart contracts.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "creators, owners and operators or some other persons who maintain control or sufficient influence in the DeFi arrangements"}]
+        },
+        {
+          "value": "Non-identifiable controller",
+          "definition": "A DeFi arrangement where a central owner/operator meeting the VASP definition may not be identifiable.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Where it has not been possible to identify a legal or natural person with control or sufficient influence over a DeFi arrangement"}]
+        },
+        {
+          "value": "Genuinely decentralised",
+          "definition": "A DeFi arrangement with no identifiable controller under the FATF Standards.",
+          "citations": [{"doc": 19, "section": "Executive Summary and next steps", "quote": "While truly decentralised arrangements fall outside the scope of the Standards"}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "Most arrangements are decentralised in name only"}],
+      "sources": {
+        "documents": [16, 17, 18, 19],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "network_support_actor_type",
+      "name": "Blockchain Network Support Actor Type",
+      "applies_to": "actor",
+      "question": "Which role does the actor play in operating, maintaining, or securing the network?",
+      "asked_of": "actors supporting the operation, maintenance, and security of a blockchain network",
+      "description": "Actors are classified by whether they validate transactions, operate nodes, provide infrastructure, or manage pools.",
+      "aliases": ["miner vs staker vs validator vs node provider", "blockchain network support participant"],
+      "values": [
+        {
+          "value": "Miner",
+          "definition": "A participant in proof-of-work who solves cryptographic puzzles to propose blocks and receives rewards.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "PoW blockchains require miners to solve a particular math problem to mine a new block"}]
+        },
+        {
+          "value": "Validator",
+          "definition": "An entity staking tokens and verifying transactions in proof-of-stake networks.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "selected validators are responsible for verifying transactions and producing the next block"}]
+        },
+        {
+          "value": "Node operator",
+          "definition": "A person operating software that maintains a copy of the ledger and may relay transactions.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "validates a digital commodity transaction, operates a node, or engages in similar activity"}]
+        },
+        {
+          "value": "Cloud miner",
+          "definition": "A person selling mining contracts permitting purchasers to use the provider's computers to mine.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "cloud mining, persons (contract purchasers) may purchase mining contracts from a seller of computer processing"}]
+        },
+        {
+          "value": "Infrastructure provider",
+          "definition": "A person providing ancillary services such as oracles, bridge providers, node providers, or data providers.",
+          "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Oracles provide data external to the blockchain to onchain smart contracts"}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)", "quote": "Various actors (such as miners, stakers, validators, and node providers) involved in the operation, maintenance, and security of a blockchain network"}],
+      "sources": {
+        "documents": [1, 15, 16],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["taxonomy_framework", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "investor_category",
+      "name": "Investor Category",
+      "applies_to": "actor",
+      "question": "What category of investor or holder is the person?",
+      "asked_of": "persons acquiring, holding, or trading crypto-assets",
+      "description": "Legal instruments impose different protections and exemptions based on whether a person is a retail holder, qualified investor, or professional.",
+      "aliases": ["client classification", "retail vs qualified investor", "holder type"],
+      "values": [
+        {
+          "value": "Retail holder",
+          "definition": "A natural person acting for purposes outside their trade, business, craft, or profession.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "retail holder means any natural person who is acting for purposes which are outside that person's trade, business, craft or profession"}]
+        },
+        {
+          "value": "Qualified investor",
+          "definition": "A person or entity listed in Annex II to MiFID II, generally professional clients or eligible counterparties.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "qualified investors means persons or entities that are listed in Section I, points (1) to (4), of Annex II to Directive 2014/65/EU"}]
+        },
+        {
+          "value": "Professional client",
+          "definition": "A client that meets criteria for professional knowledge and experience and may opt for such treatment.",
+          "citations": [{"doc": 8, "section": "Schedule 1: Offers not contravening the prohibition", "quote": "a person who has made a request a relevant firm to be treated as a professional client"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "retail holder means any natural person who is acting for purposes which are outside that person's trade"}],
+      "sources": {
+        "documents": [4, 8, 12, 15],
+        "jurisdictions": ["EU", "UK", "US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "counterparty_vasp_type",
+      "name": "Counterparty VASP Type",
+      "applies_to": "actor",
+      "question": "What is the relationship or regulatory location of the counterparty VASP?",
+      "asked_of": "VASPs transacting with other VASPs",
+      "description": "VASPs classify counterparties as domestic, cross-border correspondent, or unhosted, affecting due diligence and travel rule obligations.",
+      "aliases": ["counterparty type", "VASP counterparty relationship"],
+      "values": [
+        {
+          "value": "Domestic counterparty VASP",
+          "definition": "A VASP in the same jurisdiction, subject to the same regulation and supervision.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "VASPs will likely be entitled to assume that other regulated VASPs in the same jurisdiction are subject to the same levels of regulation and supervision"}]
+        },
+        {
+          "value": "Cross-border correspondent VASP",
+          "definition": "A VASP providing services to another VASP or financial institution in another jurisdiction on an ongoing basis.",
+          "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "a 'correspondent relationship' is the provision of VASP services by one VASP to another VASP or FI"}]
+        },
+        {
+          "value": "Unlicensed or weakly supervised VASP",
+          "definition": "A VASP in a jurisdiction with weak or non-existent AML/CFT regulation or supervision.",
+          "citations": [{"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "Offshore VASPs incorporated or physically located in jurisdictions with weak or underdeveloped AML/CFT/CPF regulatory and supervisory frameworks"}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "Not all VASPs are the same. They vary in size from small independent businesses to large multinational corporations"}],
+      "sources": {
+        "documents": [17, 18, 19],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "pep_status",
+      "name": "Politically Exposed Person Status",
+      "applies_to": "actor",
+      "question": "Is the customer or beneficial owner a politically exposed person?",
+      "asked_of": "customers and beneficial owners of obliged entities",
+      "description": "PEP status triggers additional due diligence and source-of-funds inquiries under AML/CFT frameworks.",
+      "aliases": ["PEP classification", "foreign PEP vs domestic PEP"],
+      "values": [
+        {
+          "value": "Foreign PEP",
+          "definition": "An individual entrusted with prominent public functions by a foreign country.",
+          "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "foreign PEPs are individuals who are or have been entrusted with prominent public functions by a foreign country"}]
+        },
+        {
+          "value": "Domestic PEP",
+          "definition": "An individual entrusted with prominent public functions domestically.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "domestic PEPs are individuals who are or have been entrusted domestically with prominent public functions"}]
+        },
+        {
+          "value": "International organisation PEP",
+          "definition": "A person entrusted with a prominent function by an international organisation.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "international organisation PEPs are persons who are or have been entrusted with a prominent function by an international organisation"}]
+        },
+        {
+          "value": "Family member or close associate",
+          "definition": "A family member or close associate of a PEP subject to related scrutiny.",
+          "citations": [{"doc": 5, "section": "Article 2: Definitions", "quote": "family member means a spouse, or a person in a registered partnership or civil union"}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "VASPs have appropriate risk management systems to determine whether customers or beneficial owners are foreign politically exposed persons"}],
+      "sources": {
+        "documents": [5, 17],
+        "jurisdictions": ["EU", "INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    }
+  ],
+  "coverage_notes": "Candidates like 'market participant category' and 'actor category' were merged into existing entry types such as issuer type, intermediary type, and network support actor type. Sections found to contain no actor-specific classification criteria: UN and Council of Europe cybercrime conventions; they define service providers but not actor subtypes."
+}

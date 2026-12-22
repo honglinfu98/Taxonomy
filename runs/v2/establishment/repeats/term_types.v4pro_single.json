@@ -1,0 +1,3293 @@
+{
+  "run": {
+    "task": "A",
+    "provider": "deepseek",
+    "model": "deepseek-v4-pro",
+    "served_model": "deepseek-v4-pro",
+    "effort": "none (thinking disabled)",
+    "thinking": false,
+    "stop_reason": "stop",
+    "max_tokens": 384000,
+    "prompt_tokens": 496993,
+    "calls": 2,
+    "seconds": 234.6,
+    "timestamp": "2026-12-21T01:33:02+00:00",
+    "usage": {
+      "input_tokens": 874050,
+      "output_tokens": 27897,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 119936
+    },
+    "probe_usage": {
+      "input_tokens": 496993,
+      "output_tokens": 1,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "answer_usage": {
+      "input_tokens": 377057,
+      "output_tokens": 27896,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 119936
+    }
+  },
+  "inventory": {
+    "asset": [
+      "native cryptocurrency / own cryptocurrency (docs 1, 2)",
+      "tokenisation (doc 1)",
+      "asset supply management (doc 1)",
+      "technical standard / token standard (doc 2)",
+      "centralisation (doc 2)",
+      "asset function (doc 2)",
+      "minting type / minting mechanism (doc 2)",
+      "yield source (doc 2)",
+      "distribution mechanism (doc 2)",
+      "reference asset (docs 2, 4, 13, 20)",
+      "redemption mechanism (doc 2)",
+      "legal classification / regulatory status (docs 2, 4, 10, 11, 12, 13)",
+      "form of claim (doc 2)",
+      "crypto-asset / virtual asset / digital asset (docs 4, 17, 20, 21, 22)",
+      "asset-referenced token / electronic money token / other (docs 4)",
+      "fungibility / uniqueness (docs 4, 17, 12)",
+      "disqualifying financial rights (docs 10, 11, 12)",
+      "prudential classification / Group 1/Group 2 (docs 20)",
+      "stablecoin backing / reserve composition (docs 2, 13, 22, 20)",
+      "stablecoin issuer type / permitted payment stablecoin issuer (doc 13)",
+      "payment vs non-payment stablecoin (doc 13)",
+      "significance (docs 4, 13)",
+      "digital commodity / commodity token / security token / commercial-use token (docs 11, 12, 15, 10)",
+      "investment contract asset / ancillary asset / network token (docs 10, 11, 12)",
+      "maturity of blockchain / mature blockchain system (docs 11, 12)",
+      "underlying asset / traditional asset referenced (docs 4, 20)",
+      "reference to single vs multiple currencies (docs 4, 20)",
+      "peg value / redemption for predefined amount (doc 20)",
+      "reserve asset quality (doc 20)",
+      "asset purpose / use (payment, investment, access) (docs 4, 17, 20, 21)",
+      "whether value represents financial asset vs virtual asset (docs 17, 20)",
+      "whether crypto-asset is marketable / transferable (docs 4, 8)",
+      "restricted digital asset (doc 12)",
+      "end user distribution (docs 11, 12, 10)",
+      "permissioned token / ERC-3643 (docs 2, 15)"
+    ],
+    "technology": [
+      "consensus network topology (doc 1)",
+      "consensus immutability and failure tolerance (doc 1)",
+      "gossiping (doc 1)",
+      "consensus agreement latency (doc 1)",
+      "consensus agreement finality (doc 1)",
+      "data structure in blockheader (doc 1)",
+      "transaction model (doc 1)",
+      "server storage (doc 1)",
+      "block storage (doc 1)",
+      "limits to scalability (doc 1)",
+      "interoperability (doc 1)",
+      "intraoperability (doc 1)",
+      "governance (doc 1)",
+      "script language (doc 1)",
+      "data encryption (doc 1)",
+      "data privacy (doc 1)",
+      "coding language (doc 1)",
+      "code license (doc 1)",
+      "software architecture (doc 1)",
+      "access and control layer / permission model (docs 1, 20)",
+      "identity layer (doc 1)",
+      "reward system (doc 1)",
+      "fee reward (doc 1)",
+      "fee structure (doc 1)",
+      "consensus mechanism (docs 1, 4, 15, 20)",
+      "proof of work vs proof of stake (docs 1, 15)",
+      "validator selection (docs 1, 15, 10)",
+      "delegated proof of stake (doc 1)",
+      "proof of authority (doc 1)",
+      "proof of capacity/storage (doc 1)",
+      "proof of burn (doc 1)",
+      "hybrid consensus (doc 1)",
+      "permissioned vs permissionless ledger (docs 1, 15, 20, 21)",
+      "governance model / technical rules of governance (docs 1, 10)",
+      "legal status of ledger / who runs it (docs 1, 15)",
+      "DLT vs blockchain vs DAG vs parachain / architecture type (docs 3, 21, 22)",
+      "whether network is decentralised / sufficient decentralisation (docs 10, 11, 12)",
+      "control / coordinated control (docs 10, 12)",
+      "access control / read write consensus management (doc 1)",
+      "privacy / anonymity (docs 1, 5, 16, 17, 19)",
+      "energy intensity / environmental impact (docs 1, 4, 15)",
+      "data storage location / on-chain vs off-chain (docs 1, 24)",
+      "whether code is public / open source (docs 1, 10, 11, 12, 15)",
+      "scalability limits (doc 1)",
+      "minting mechanism / issuance mechanism (docs 2, 15)",
+      "stabilisation mechanism (docs 2, 13, 20, 21, 22)",
+      "blockchain network support / actors involved in operation (docs 10, 15)",
+      "blockchain layer / Layer 1 vs Layer 2 (doc 15)",
+      "network participants (docs 1, 15)"
+    ],
+    "actor": [
+      "issuer type / centralised vs no issuer (docs 2, 4, 15, 17)",
+      " issuer status / issuer obligations (docs 4, 10)",
+      "service provider type / crypto-asset service provider (docs 4, 6, 21, 22)",
+      "money transmitter / money services business (docs 16, 9)",
+      "exchanger / administrator / user (docs 16, 17)",
+      "provision of custody / custody provider (docs 4, 8, 13, 15)",
+      "hosted vs unhosted wallet provider (docs 16, 17, 21, 22)",
+      "digital asset intermediary (docs 10, 11)",
+      "digital asset custodian (docs 10, 11, 12)",
+      "digital commodity exchange (docs 10, 11, 12)",
+      "digital commodity broker (docs 10, 11, 12)",
+      "digital commodity dealer (docs 10, 11, 12)",
+      "centralised vs decentralised trading platform (docs 10, 11, 15)",
+      "decentralised finance trading protocol / DeFi (docs 10, 11, 17, 18, 19)",
+      "stablecoin issuer / permitted payment stablecoin issuer (docs 13, 2)",
+      "foreign payment stablecoin issuer (doc 13)",
+      "state qualified payment stablecoin issuer (doc 13)",
+      "federal qualified payment stablecoin issuer (doc 13)",
+      "subsidiary of insured depository institution (doc 13)",
+      "significant asset-referenced token issuer (doc 4)",
+      "significant e-money token issuer (doc 4)",
+      "credit institution (docs 4, 5, 13)",
+      "electronic money institution (docs 4, 5)",
+      "miner / validator / node provider (docs 1, 15, 10)",
+      "staker / delegated validator (doc 15)",
+      "developer / provider (docs 10, 11, 15)",
+      "non-controlling developer / provider (docs 10, 11)",
+      "virtual asset service provider (VASP) (docs 17, 18, 19)",
+      "obliged entity (docs 5, 17)",
+      "crypto-asset automated teller machine operator (docs 6, 16)",
+      "payment processor (doc 16)",
+      "anonymising service provider / mixer (docs 16, 17, 5)",
+      "anonymising software provider (doc 16)",
+      "multiple-signature wallet provider (doc 16)",
+      "centralised mining pool / cloud miner (doc 16)",
+      "peer-to-peer exchanger (docs 16, 17)",
+      "jurisdiction / competent authority (docs 4, 5, 17)",
+      "person controlling / owning entity (docs 4, 13)",
+      "related person / affiliated person (docs 10, 11, 12)",
+      "management body (docs 4, 7)",
+      "intermediary crypto-asset service provider (doc 6)",
+      "originator crypto-asset service provider (doc 6)",
+      "beneficiary crypto-asset service provider (doc 6)",
+      "ancillary asset originator (doc 10)",
+      "certification covered party (doc 10)",
+      "investor / retail holder / qualified investor (docs 4, 15)",
+      "digital asset issuer (docs 11, 12, 15)",
+      "supplier / consumer (docs 8, 5)"
+    ],
+    "activity": [
+      "crypto-asset service / service type (docs 4, 6, 21, 22)",
+      "issuance / offer to the public (docs 4, 8, 15, 17)",
+      "admission to trading / listing (docs 4, 8, 22)",
+      "providing custody and administration (docs 4, 8, 13, 22)",
+      "operation of trading platform (docs 4, 8, 22)",
+      "exchange of crypto-assets for funds (doc 4)",
+      "exchange of crypto-assets for other crypto-assets (doc 4)",
+      "execution of orders (doc 4)",
+      "placing of crypto-assets (doc 4)",
+      "reception and transmission of orders (doc 4)",
+      "providing advice on crypto-assets (doc 4)",
+      "providing portfolio management (doc 4)",
+      "providing transfer services (docs 4, 6)",
+      "dealing as principal (doc 8)",
+      "dealing as agent (doc 8)",
+      "arranging deals (doc 8)",
+      "qualifying cryptoasset staking (doc 8)",
+      "mining / validation / block production (docs 1, 15, 10, 16)",
+      "staking / delegation (docs 10, 15, 8)",
+      "lending / borrowing crypto-assets (docs 15, 21, 22)",
+      "minting / issuance mechanism (docs 2, 13, 11)",
+      "redemption (docs 4, 13, 20)",
+      "investment / use as investment (docs 4, 17)",
+      "payment / use as means of payment (docs 4, 17)",
+      "exchanging digital assets for monetary value (docs 13, 16)",
+      "transfer of funds / wire transfer (docs 6, 17)",
+      "safekeeping and administration of virtual assets (doc 17)",
+      "participation in financial services related to issuer's offer (doc 17)",
+      "sale of goods or services (doc 8)",
+      "activities of cybercrime convention / service provider (docs 23, 24)",
+      "managing reserves / investment of reserve assets (docs 4, 13)",
+      "admission standards / listing eligibility (doc 22)",
+      "liquidity provision / market making (docs 11, 12, 22)",
+      "airdrops / gratuitous distributions (docs 10, 11, 12, 15)",
+      "initial coin offerings (docs 16, 17, 15)",
+      "trading / order handling (doc 22)",
+      "operating a kiosk / ATM (docs 16, 6)",
+      "customer due diligence (docs 5, 17)",
+      "transaction monitoring / surveillance (docs 4, 22)",
+      "reporting suspicious activity (docs 5, 16, 17)",
+      "freezing / seizure (docs 13, 17, 19)",
+      "mixing / tumbling / anonymising transactions (docs 16, 17)",
+      "safeguarding of client assets (docs 8, 13, 22)",
+      "placing / promotion / marketing (docs 4, 8, 22)",
+      "fund transfer / transaction type (docs 6, 17)",
+      "intermediation (doc 17)",
+      "transmission of information / communication (docs 17, 19)",
+      "exchanging between virtual assets and fiat (doc 17)"
+    ],
+    "obligation_or_risk": [
+      "risk category / type of risk (docs 2, 20, 21)",
+      "prudential treatment / capital requirement (docs 20, 13)",
+      "AML/CFT obligation / BSA obligation (docs 16, 17)",
+      "licensing / registration requirement (docs 4, 8, 13, 17, 21)",
+      "disclosure obligation (docs 4, 8, 10, 22)",
+      "governance requirement (docs 4, 21)",
+      "reserve requirement (docs 4, 13, 20)",
+      "redemption requirement / right of redemption (docs 4, 13, 22)",
+      "interest prohibition (docs 4, 13)",
+      "custody policy / segregation requirement (docs 4, 13, 22)",
+      "market abuse prohibition (docs 4, 8, 22)",
+      "travel rule / information accompanying transfer (docs 6, 17)",
+      "prudential safeguard / capital requirement for CASPs (doc 4)",
+      "significant status / additional obligations (docs 4, 13)",
+      "conflict of interest requirement (docs 4, 21, 22)",
+      "operational resilience / ICT risk (doc 7)",
+      "suitability / appropriateness assessment (doc 22)",
+      "investor compensation scheme (doc 4)",
+      "deposit guarantee scheme (doc 4)",
+      "white paper / disclosure document requirement (docs 4, 8)",
+      "record-keeping requirement (docs 5, 17, 22)",
+      "reporting obligation / suspicious transaction report (docs 5, 17)",
+      "cybersecurity requirement (docs 15, 22)",
+      "whether crypto-asset activity is regulated / in scope (docs 4, 8, 10, 11, 13)",
+      "exemption / derogation (docs 4, 8, 13, 10)",
+      "business continuity / recovery / resolution plan (docs 4, 21)",
+      "own funds requirement (docs 4, 13)",
+      "risk weight / capital charge (doc 20)",
+      "Group 2 exposure limit (doc 20)",
+      "infrastructure risk add-on (doc 20)",
+      "sanctions obligation / freezing action (docs 3, 17, 19)"
+    ]
+  },
+  "term_types": [
+    {
+      "id": "reference_asset",
+      "name": "Reference asset",
+      "applies_to": "asset",
+      "question": "What does the crypto-asset reference or purport to maintain a stable value against?",
+      "asked_of": "any crypto-asset",
+      "description": "MiCA and the GENIUS Act distinguish crypto-assets by whether they reference one official currency, other assets or nothing at all; Basel uses a similar peg criterion.",
+      "aliases": [
+        "peg",
+        "referenced to fiat",
+        "underlying reference asset"
+      ],
+      "values": [
+        {
+          "value": "single official currency",
+          "definition": "The crypto-asset purports to maintain a stable value by referencing the value of one official currency.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'electronic money token' or 'e-money token' means a type of crypto-asset that purports to maintain a stable value by referencing the value of one official currency",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "other value or right, or combination",
+          "definition": "The crypto-asset purports to maintain a stable value by referencing another value or right or a combination thereof, including one or more official currencies.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'asset-referenced token' means a type of crypto-asset that is not an electronic money token and that purports to maintain a stable value by referencing another value or right or a combination thereof, including one or more official currencies",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "no reference asset",
+          "definition": "The crypto-asset does not reference any asset or right and does not purport to maintain a stable value.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Recitals",
+              "quote": "The third type consists of crypto-assets other than asset-referenced tokens and e-money tokens, and covers a wide variety of crypto-assets, including utility tokens.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Recitals",
+          "quote": "This Regulation classifies crypto-assets into three types, which should be distinguished from one another and subject to different requirements depending on the risks they entail.",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          4,
+          13,
+          20
+        ],
+        "jurisdictions": [
+          "EU",
+          "US",
+          "INTL"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "Basel's Group 1b similarly requires a peg to a predefined amount of a reference asset; EU ARTs can reference a combination of assets."
+    },
+    {
+      "id": "stablecoin_reference_target",
+      "name": "Stablecoin reference target",
+      "applies_to": "asset",
+      "question": "Which type of asset does the stablecoin reference for its peg?",
+      "asked_of": "crypto-assets whose reference asset is single official currency or other value or right",
+      "description": "Sources subdivide stablecoins by whether the peg is against fiat currencies, other real-world assets, crypto-assets or algorithmic mechanisms.",
+      "aliases": [
+        "peg type",
+        "underlying in stablecoin"
+      ],
+      "values": [
+        {
+          "value": "fiat currency",
+          "definition": "The stablecoin reference asset is a fiat currency or currencies.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Fiat-pegged stablecoins: MiCAR EMT in the EU and payment stablecoins under the GENIUS Act (U.S.).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "other real-world assets",
+          "definition": "The stablecoin references securities, commodities, derivatives, real estate or other financial instruments and assets.",
+          "citations": [
+            {
+              "doc": 22,
+              "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets",
+              "quote": "Other real-world assets: stablecoins can reference other real-world assets, for example, securities, commodities, derivatives, real-estate, and/or other financial instruments and assets.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "other crypto-assets",
+          "definition": "The stablecoin is pegged to and backed by other crypto-assets.",
+          "citations": [
+            {
+              "doc": 22,
+              "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets",
+              "quote": "Finally, some stablecoins can also be pegged to and backed by other crypto-assets and/or market themselves as algorithmically controlled.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "algorithmic",
+          "definition": "The stablecoin uses an algorithm to maintain price stability by adjusting token supply rather than a peg to a specific asset.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "Stabilisation mechanisms that: (i) reference other cryptoassets as underlying assets ... or (ii) use protocols to increase or decrease the supply of the cryptoasset do not meet classification condition 1.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 22,
+          "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets",
+          "quote": "Stablecoin arrangements can take many forms and can reference one or more of the following asset types, or a combination of these asset types",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          2,
+          20,
+          22
+        ],
+        "jurisdictions": [
+          "EU",
+          "US",
+          "INTL"
+        ],
+        "document_classes": [
+          "legal_instrument",
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Algorithmic stablecoins use protocol-based supply adjustment; Basel excludes algorithmic and crypto-backed mechanisms from Group 1."
+    },
+    {
+      "id": "stablecoin_backing",
+      "name": "Stablecoin backing",
+      "applies_to": "asset",
+      "question": "What backs or supports the stable coin's value and redemption rights?",
+      "asked_of": "crypto-assets whose reference asset is single official currency or other value or right",
+      "description": "Basel and IOSCO classify stablecoins by reserve asset sufficiency, quality and segregation; GENIUS prescribes eligible reserve assets.",
+      "aliases": [
+        "reserve composition",
+        "collateral type"
+      ],
+      "values": [
+        {
+          "value": "reserve assets",
+          "definition": "The stablecoin is backed by a reserve of assets that can be liquidated to meet redemptions at peg value.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "The cryptoasset is designed to be redeemable for a predefined amount of a reference asset or assets (eg 1 USD, 1 oz gold) or cash equal to the current market value of the reference asset(s).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "general assets of issuer",
+          "definition": "Bank-issued tokenised payment assets backed by the general assets of the bank rather than a segregated reserve pool.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "bank-issued tokenised payment assets that are backed by the general assets of the bank and not by a pool of reserve assets may be referred to as 'stablecoins'",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "no reserve / reliance on secondary market",
+          "definition": "The stablecoin is not fully backed by reserve assets, and holders rely on secondary-market liquidity or algorithms.",
+          "citations": [
+            {
+              "doc": 22,
+              "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets",
+              "quote": "several currently traded stablecoins are not in fact fully 'backed' or 'collateralized' by reserve assets. Therefore, stablecoin holders may not be entitled to any redemption right",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 20,
+          "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+          "quote": "The objective of this test is to ensure that the reserve assets are sufficient to enable the cryptoassets to be redeemable at all times for the peg value",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          13,
+          20,
+          22
+        ],
+        "jurisdictions": [
+          "US",
+          "INTL",
+          "EU"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "A stablecoin may have a reserve but fail quality or sufficiency tests; the useful distinction is whether the reserve supports full redemption."
+    },
+    {
+      "id": "asset_function",
+      "name": "Asset function",
+      "applies_to": "asset",
+      "question": "What economic function does the crypto-asset serve for its holders?",
+      "asked_of": "any crypto-asset",
+      "description": "Academic and regulatory taxonomies partition assets into governance, utility, security and payment functions; FATF uses payment or investment purpose.",
+      "aliases": [
+        "economic function",
+        "use case",
+        "purpose"
+      ],
+      "values": [
+        {
+          "value": "governance token",
+          "definition": "The asset's defining feature is to convey on-chain governance or control rights over a protocol or pool.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Governance tokens: Assets whose defining feature is to convey on-chain governance or control rights over a protocol or pool, such as voting on parameter changes, upgrades, or treasury allocation",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "utility token",
+          "definition": "The asset's primary purpose is to provide digital access to a specific application, good or service on a DLT system.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'utility token' means a type of crypto-asset that is only intended to provide access to a good or a service supplied by its issuer",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "security or financial-instrument token",
+          "definition": "The asset's core economic function is exposure to underlying assets or cash flows, behaving like securities, fund units or deposit-like instruments.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Security tokens: Assets whose core economic function is to provide exposure to underlying assets or cash flows, and that therefore behave similarly to traditional securities, fund units, or deposit-like instruments.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "payment token / means of payment",
+          "definition": "The asset is used or designed to be used as a means of payment or settlement for goods, services or debts.",
+          "citations": [
+            {
+              "doc": 13,
+              "section": "Sec. 2: Definitions",
+              "quote": "'payment stablecoin' means a digital asset that is, or is designed to be, used as a means of payment or settlement",
+              "verified": false
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 2,
+          "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+          "quote": "While many governance tokens serve only protocol voting functions, some that embed economic or ownership rights may fall under MiFID II as financial instruments",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          2,
+          4,
+          13,
+          17
+        ],
+        "jurisdictions": [
+          "EU",
+          "US",
+          "INTL"
+        ],
+        "document_classes": [
+          "taxonomy_framework",
+          "legal_instrument"
+        ]
+      },
+      "notes": "FATF uses payment or investment purpose and excludes purely internal, non-transferable value such as airline miles."
+    },
+    {
+      "id": "legal_classification",
+      "name": "Legal classification",
+      "applies_to": "asset",
+      "question": "How is the crypto-asset classified under securities, banking or markets regulation?",
+      "asked_of": "any crypto-asset",
+      "description": "EU MiCA, US securities laws and state frameworks classify assets into financial instruments, stable-value tokens, deposit-like assets or residual crypto-assets.",
+      "aliases": [
+        "regulatory status",
+        "legal status",
+        "classification under law"
+      ],
+      "values": [
+        {
+          "value": "financial instrument / security",
+          "definition": "The crypto-asset qualifies as a financial instrument or security under MiFID II, Howey or equivalent securities law.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "This Regulation does not apply to crypto-assets that qualify as one or more of the following: (a) financial instruments",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "e-money token",
+          "definition": "The crypto-asset purports to maintain a stable value by referencing the value of one official currency and is treated as electronic money.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'electronic money token' or 'e-money token' means a type of crypto-asset that purports to maintain a stable value by referencing the value of one official currency",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "asset-referenced token",
+          "definition": "The crypto-asset is not an e-money token and purports to maintain a stable value by referencing another value or right or combination.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'asset-referenced token' means a type of crypto-asset that is not an electronic money token and that purports to maintain a stable value by referencing another value or right or a combination thereof",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "other crypto-asset / non-security",
+          "definition": "The crypto-asset is neither a financial instrument nor a stable-value token and falls into the residual category, including crypto-assets without a specific designation.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Recitals",
+              "quote": "The third type consists of crypto-assets other than asset-referenced tokens and e-money tokens, and covers a wide variety of crypto-assets, including utility tokens.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "deposit or deposit-like asset",
+          "definition": "The crypto-asset represents or is treated as a deposit, including tokenised deposits or bank liabilities.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "This Regulation does not apply to crypto-assets that qualify as one or more of the following: (a) financial instruments; (b) deposits, including structured deposits",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "digital commodity",
+          "definition": "The asset is a digital commodity intrinsically linked to a blockchain system, value derived from use of the blockchain system.",
+          "citations": [
+            {
+              "doc": 11,
+              "section": "Title I, Secs. 101-104: Definitions",
+              "quote": "The term 'digital commodity' means a digital asset that is intrinsically linked to a blockchain system, and the value of which is derived from or is reasonably expected to be derived from the use of the blockchain system.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Recitals",
+          "quote": "A dedicated and harmonised framework for markets in crypto-assets is therefore necessary at Union level",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          4,
+          13,
+          10,
+          11,
+          12
+        ],
+        "jurisdictions": [
+          "EU",
+          "US"
+        ],
+        "document_classes": [
+          "legal_instrument",
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "US CLARITY/FIT21 treat digital commodities as non-securities; MiCA excludes financial instruments and deposits from its scope."
+    },
+    {
+      "id": "prudential_group",
+      "name": "Prudential group",
+      "applies_to": "asset",
+      "question": "Into which prudential classification group does the crypto-asset fall for bank capital purposes?",
+      "asked_of": "banking book and trading book crypto-asset exposures",
+      "description": "Basel SCO60 classifies cryptoassets into Group 1a, 1b, 2a and 2b using classification conditions and hedging recognition criteria.",
+      "aliases": [
+        "Group classification",
+        "Basel classification"
+      ],
+      "values": [
+        {
+          "value": "Group 1a tokenised traditional asset",
+          "definition": "A digital representation of a traditional asset that meets all Group 1 classification conditions and confers equivalent legal rights.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "Group 1a: Tokenised traditional assets that meet the classification conditions.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "Group 1b stablecoin",
+          "definition": "A cryptoasset with an effective stabilisation mechanism meeting Group 1 classification conditions including redemption and supervision.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "Group 1b: Cryptoassets with effective stabilisation mechanisms that meet the classification conditions.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "Group 2a hedged cryptoasset",
+          "definition": "A cryptoasset that fails Group 1 conditions but passes the Group 2a hedging recognition criteria on liquidity and market size.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "Group 2a: Cryptoassets ... that fail to meet the classification conditions, but pass the Group 2a hedging recognition criteria.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "Group 2b unqualified cryptoasset",
+          "definition": "Any other cryptoasset failing to meet classification conditions and not passing Group 2a hedging recognition criteria.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "Group 2b: All other cryptoassets (ie tokenised traditional assets, stablecoins and unbacked cryptoasset that fail to meet the classification conditions and fail the Group 2a hedging recognition criteria).",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 20,
+          "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+          "quote": "the prudential treatment of a bank's cryptoasset exposures varies according to the prudential classification of the cryptoassets",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          20
+        ],
+        "jurisdictions": [
+          "INTL"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "Group 2b attracts a 1250% risk weight and a Group 2 exposure limit of 1-2% of Tier 1 capital."
+    },
+    {
+      "id": "stablecoin_designation",
+      "name": "Stablecoin designation",
+      "applies_to": "asset",
+      "question": "Is the stablecoin classified as a payment stablecoin, e-money token, asset-referenced token or other stablecoin?",
+      "asked_of": "any crypto-asset that is a stablecoin",
+      "description": "EU MiCA distinguishes e-money tokens from ARTs by the reference asset, while GENIUS defines payment stablecoins and CARF/by-product types.",
+      "aliases": [
+        "token category",
+        "stablecoin type"
+      ],
+      "values": [
+        {
+          "value": "payment stablecoin",
+          "definition": "A digital asset used as a means of payment or settlement whose issuer is obligated to redeem at fixed monetary value.",
+          "citations": [
+            {
+              "doc": 13,
+              "section": "Sec. 2: Definitions",
+              "quote": "'payment stablecoin' means a digital asset that is, or is designed to be, used as a means of payment or settlement; and the issuer of which is obligated to convert, redeem, or repurchase for a fixed amount of monetary value",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "value": "e-money token",
+          "definition": "A payment-adjacent token referencing one official currency, treated as electronic money under EU law.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'electronic money token' or 'e-money token' means a type of crypto-asset that purports to maintain a stable value by referencing the value of one official currency",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "asset-referenced token",
+          "definition": "A stablecoin that is not an e-money token and references another value or right or combination, including one or more currencies.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'asset-referenced token' means a type of crypto-asset that is not an electronic money token and that purports to maintain a stable value by referencing another value or right or a combination thereof",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "non-payment stablecoin",
+          "definition": "A stablecoin not meeting the payment stablecoin definition, including endogenously collateralised or algorithmic stablecoins.",
+          "citations": [
+            {
+              "doc": 13,
+              "section": "Secs. 14-20: Study on non-payment stablecoins; reports; banking institutions; not securities or commodities; foreign issuers; disclosure; effective date",
+              "quote": "The Secretary of the Treasury ... shall carry out a study of non-payment stablecoins, including endogenously collateralized payment stablecoins.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 13,
+          "section": "Sec. 2: Definitions",
+          "quote": "PERMITTED PAYMENT STABLECOIN ISSUER means ...",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          4,
+          13
+        ],
+        "jurisdictions": [
+          "US",
+          "EU"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "GENIUS payment stablecoins are treated as neither securities nor commodities; MiCA EMTs are a strict subset by reference to one official currency."
+    },
+    {
+      "id": "technical_standard",
+      "name": "Technical standard",
+      "applies_to": "asset",
+      "question": "What technical template or standard governs the asset's issuance and transfer?",
+      "asked_of": "any crypto-asset",
+      "description": "Doc 2 classifies assets by Native, ERC-20, ERC-721 and other token templates; the standard affects fungibility and DeFi integration.",
+      "aliases": [
+        "token standard",
+        "technical template"
+      ],
+      "values": [
+        {
+          "value": "native",
+          "definition": "Assets built on their own chain and governed by its protocol rules rather than a smart-contract token standard.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Native: Assets built on their own chain and governed by its own protocol rules rather than a smart-contract token standard. (e.g., BTC, ETH, TON).",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "ERC-20",
+          "definition": "Fungible, widely used token standard enabling broad DeFi integration and contagion surface during stress.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "ERC-20: Fungible, widely used standard (e.g., WETH, MKR). Its fungibility enables broad DeFi integration and indicates wider contagion surface during stress and protocol dependencies.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "other token template",
+          "definition": "Token templates across blockchains other than native or ERC-20, such as ERC-721, ERC-1400 or ERC-3643.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Other token templates across blockchains (e.g. AVAX on ERC-721 standard, BNP Paribas on ERC-1400 / ERC-3643 standards).",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 2,
+          "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+          "quote": "Crypto-assets follow different technical templates that define how they are issued and transferred across blockchains.",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          2
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension; doc 15 mentions ERC-3643 as permissioned token standard."
+    },
+    {
+      "id": "centralisation_control",
+      "name": "Centralisation control",
+      "applies_to": "asset",
+      "question": "How centralised is control over the asset's governance, issuance, yield and redemption?",
+      "asked_of": "any crypto-asset",
+      "description": "Doc 2 applies a Minimum Decentralisation Test over sub-dimensions; centralised, decentralised and hybrid categories decide issuer designation.",
+      "aliases": [
+        "centralisation",
+        "decentralisation vector",
+        "control surface"
+      ],
+      "values": [
+        {
+          "value": "centralised",
+          "definition": "Governance, minting, yield or redemption is controlled by a single entity or tightly-layered group with limited token-holder influence.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Centralised: The asset's governance, minting or redemption are controlled by a single entity or tightly-layered group; token-holder influence is limited; issuer liability exists.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "decentralised",
+          "definition": "Governance, issuance, redemption and yield mechanisms are broadly distributed with no single entity exercising unilateral control.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Decentralised: Governance, issuance, redemption and yield mechanisms are broadly distributed; no single entity exercises unilateral control; token-holders or protocol participants hold meaningful influence.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "hybrid",
+          "definition": "Some domains are decentralised while others remain centrally controlled, possibly gradually shifting over time.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Hybrid: Mixed or transitional models: some domains are decentralised, others remain centrally controlled; governance or redemption may gradually shift over time.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 2,
+          "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+          "quote": "A fundamental distinction in any taxonomy of crypto-assets concerns the degree of centralisation in governance and custody.",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          2
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "MiCA uses no-identifiable-issuer decentralisation carve-outs; US CLARITY uses a 20% governance/supply quantitative threshold."
+    },
+    {
+      "id": "form_of_claim",
+      "name": "Form of claim",
+      "applies_to": "asset",
+      "question": "What kind of legal claim or ownership right does the asset confer on its holder?",
+      "asked_of": "any crypto-asset",
+      "description": "Doc 2 distinguishes in personam from in rem positions and claims against issuer versus reserve, key to insolvency and investor protection.",
+      "aliases": [
+        "claim form",
+        "enforceable right"
+      ],
+      "values": [
+        {
+          "value": "in personam against issuer",
+          "definition": "The holder has a contractual or statutory claim against the issuer or platform, not to specific backing assets.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "In personam, against issuer, proceeds to issuer: The holder has a contractual or statutory claim against the issuer or platform, but no direct right to specific backing assets",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "in rem against reserve",
+          "definition": "The asset represents co-ownership or a beneficial interest in a defined asset pool or reserve.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "In rem, against reserve, proceeds to issuer: The asset represents co-ownership or a beneficial interest in a defined asset pool, net income accrues to investors.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "no claim",
+          "definition": "The asset confers no economic or legal claim on its holder beyond the token itself.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "No claim: Assets confer no economic claim. (e.g., DOGE, BTC)",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "against reserve with contractual claim",
+          "definition": "A contractual claim linked to a segregated pool of backing assets, with proceeds going to issuer or holders.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "In personam, against reserve, proceeds to issuer: The holder's right is still formulated as a claim for performance, but explicitly linked to a segregated pool of backing asset reserve",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 2,
+          "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+          "quote": "Crypto-assets can embed very different positions for their holders. Some merely provide a contractual claim against an issuer or platform, while others purport to give a property-type interest",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          2
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source dimension; sits at the asset-security boundary and complements legal classification."
+    },
+    {
+      "id": "consensus_mechanism",
+      "name": "Consensus mechanism",
+      "applies_to": "technology",
+      "question": "What consensus mechanism does the DLT system use to agree on transaction validity?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 taxonomy identifies the consensus component; PoW, PoS, DPoS, PoA, PoC, PoB and hybrids appear across academic and regulatory sources.",
+      "aliases": [
+        "consensus immutability and failure tolerance",
+        "protocol consensus mechanism",
+        "validation mechanism"
+      ],
+      "values": [
+        {
+          "value": "proof-of-work",
+          "definition": "Miners solve cryptographic puzzles to prove computational work, required to append blocks and validate transactions.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Proof-of-Work. The most widely used cryptocurrency, Bitcoin, uses Proof-of-Work (PoW) to ensure the immutability of the transaction records.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "proof-of-stake",
+          "definition": "Block generation is linked to proof of digital asset ownership, with selection probability increasing with stake size.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Proof-of-Stake. PoS links the block generation to the proof of ownership of a certain amount of digital assets (e.g., digital currencies) linked to the blockchain.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "delegated proof-of-stake",
+          "definition": "Blocks are forged by predetermined users delegated by the actual asset holders, with rewards and punishment for malicious behaviour.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "This problem can be addressed by Delegated Proof-of-Stake (DPoS) ... where blocks are forged by a predetermined users delegated by the user who has the actual stake.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "proof-of-authority",
+          "definition": "Hard-configured authorities are exclusively allowed to create new blocks and secure the blockchain via trusted signers.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Proof-of-Authority. In this case, participants are not asked to solve arbitrarily difficult mathematical problems like in PoW, but instead they are asked to use a hard-configured set of 'authorities' empowered to collaborate 'trustlessly'.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "proof-of-capacity / proof-of-space",
+          "definition": "The prover demonstrates allocation of non-volatile storage space rather than CPU cycles to mine blocks.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Proof-of-Capacity/Proof-of-Space and Proof-of-Storage. ... Here the focus is not on the CPU cycles but on the amount of actual memory (non-volatile) space the prover must employ to compute the proof.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "proof-of-burn",
+          "definition": "Miners prove that they burned digital assets by sending them to a verifiable unspendable address.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Proof-of-Burn. In Proof-of-Burn (PoB) miners must prove that they burned some digital assets.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "hybrid",
+          "definition": "Advanced methods combining PoB with PoS or PoW with PoS, with one chain acting as checkpoints.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Hybrid. The more advances hybrid consensus immutability and failure tolerance methods are 'PoB and PoS' where Proof-of-Burn blocks act as checkpoints and 'PoW and PoS' where PoW blocks act as checkpoints",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "byzantine fault tolerant",
+          "definition": "Deterministic consensus based on Lamport Byzantine Fault Tolerance, often used in private or partially synchronous systems.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "All the blockchains based on Lamport Byzantine Fault Tolerance (Lamport et al., 1982) achieve deterministic consensus.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 15,
+          "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+          "quote": "The different protocols utilized by blockchains, referred to as consensus mechanisms, can be predominantly characterized as either Proof-of-Work (PoW) or Proof-of-Stake (PoS).",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1,
+          15,
+          4
+        ],
+        "jurisdictions": [
+          "INTL",
+          "US",
+          "EU"
+        ],
+        "document_classes": [
+          "taxonomy_framework",
+          "legal_instrument"
+        ]
+      },
+      "notes": "Basel SCO60 treats unsupported consensus mechanisms as a potential Group 2 disqualifier under network risk."
+    },
+    {
+      "id": "consensus_finality",
+      "name": "Consensus finality",
+      "applies_to": "technology",
+      "question": "Is the DLT system's consensus finality deterministic or probabilistic?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes deterministic consensus, in which transactions are confirmed immediately, from probabilistic or stabilising consensus.",
+      "aliases": [
+        "finality",
+        "consensus convergence"
+      ],
+      "values": [
+        {
+          "value": "deterministic",
+          "definition": "Consensus agreement converges with certainty and transactions are immediately confirmed or rejected.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Deterministic. In this case, Consensus Agreement converges with certainty and transactions are immediately confirmed/rejected in/from the blockchain.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "non-deterministic / probabilistic",
+          "definition": "Consensus agreement eventually settles, with the probability of disagreement decreasing over time but never eliminated.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Non-Deterministic. In this case, consensus agreement 'eventually settles'. Non-deterministic are randomised or inherently probabilistic consensus (also called stabilising consensus)",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Finality: Non-Deterministic and Deterministic.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "consensus_network_topology",
+      "name": "Consensus network topology",
+      "applies_to": "technology",
+      "question": "What is the topology of interconnection among nodes for transaction validation?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes decentralised, hierarchical and centralised node topologies, often mapping to public, consortium and private blockchains.",
+      "aliases": [
+        "network topology",
+        "validator interconnection"
+      ],
+      "values": [
+        {
+          "value": "decentralised",
+          "definition": "All nodes are equivalent and connected in a peer-to-peer network for validation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Decentralised. There exist implementations that are decentralised. Bitcoin as the pioneer in digital currencies established a distributed P2P network",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "hierarchical / consortium",
+          "definition": "Nodes have irregular roles, such as tracking nodes and validating nodes in Ripple.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Hierarchical. There are other implementations that are not decentralised, and there exists an irregularity of the role the nodes have. For example, in Ripple",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "centralised",
+          "definition": "A central authority controls what is added to the ledger, as in central bank digital currencies or private blockchains.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Centralised. In some specific implementations, a central authority may need (or wish) to control what is added to the ledger.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Consensus Network Topology describes the type of interconnection between the nodes and the type of information flow between them",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension; closely related to access-control and centralisation."
+    },
+    {
+      "id": "consensus_latency",
+      "name": "Consensus latency",
+      "applies_to": "technology",
+      "question": "What message propagation timing model does the DLT system use?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 divides consensus agreement latency into synchronous and asynchronous communication models.",
+      "aliases": [
+        "communication timing",
+        "latency model"
+      ],
+      "values": [
+        {
+          "value": "synchronous",
+          "definition": "Systems set upper bounds on process speed interval and communication delay, with messages arriving within a predefined time period.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Synchronous Communication. Systems which set upper bounds on 'process speed interval' and 'communication delay' such that every message arrives within a certain known, predefined, time-interval (∆) are called synchronous.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "asynchronous",
+          "definition": "Systems set no bound on process speed or communication delay, so messages may take indefinite time to arrive.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Asynchronous Communication. Systems which do not set any bound on 'process speed interval' and 'communication delay' such that every message/packet can take an indefinite time to arrive are called asynchronous.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Latency is a sub-subcomponent which describes the rule of message propagation in the networks.",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "gossiping",
+      "name": "Gossiping",
+      "applies_to": "technology",
+      "question": "How does information travel through the network for block propagation?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 classifies the gossip process as local, reaching consensus in a neighbourhood first, or global across randomly selected peers.",
+      "aliases": [
+        "information propagation",
+        "gossip protocol"
+      ],
+      "values": [
+        {
+          "value": "local",
+          "definition": "Gossiping occurs locally through a local validation process until consensus is reached, then spreads, as in federated consensus.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Local. Gossiping occurs first in a local manner (through a local validation process) until consensus is reached. This is also called 'federated consensus' used e.g., in Ripple",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "global",
+          "definition": "Gossiping occurs to a list of peers selected by fallback nodes, with no concept of vicinity, as in Bitcoin or Ethereum.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Global. In most implementations – Bitcoin, Ethereum, etc. – Gossiping occurs to a list of peers that have been selected by what in the Bitcoin network are called fallback nodes.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Gossiping: Local and Global.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "data_structure_blockheader",
+      "name": "Data structure in blockheader",
+      "applies_to": "technology",
+      "question": "What data structure does the blockheader use to store transaction information?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 contrasts binary Merkle trees and Patricia Merkle trees, affecting transaction validation speed and partial verification.",
+      "aliases": [
+        "merkle structure",
+        "block header data structure"
+      ],
+      "values": [
+        {
+          "value": "binary Merkle tree",
+          "definition": "The block header stores transactions using a binary Merkle tree, as in Bitcoin.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Binary Merkle Tree. Bitcoin uses the Binary Merkle tree (Merkle, 1988) within the block header to store the transactions.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "Patricia Merkle tree",
+          "definition": "The block header uses a Patricia Merkle tree allowing faster and more flexible validation, as in Ethereum.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Patricia Merkle Tree. ... Ethereum (Ethereum, 2015) uses the Patricia Merkle Tree within the block header to store more information than what is possible in the Binary Merkle Tree.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Data Structure in the blockheader",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "transaction_model",
+      "name": "Transaction model",
+      "applies_to": "technology",
+      "question": "How does the DLT system store and update user information in the ledger?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes the UTXO model from a traditional account-based ledger model.",
+      "aliases": [
+        "ledger model",
+        "accounting model"
+      ],
+      "values": [
+        {
+          "value": "UTXO",
+          "definition": "A model tracking unspent transaction outputs with a refractory period preventing early spending of outputs.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "The Unspent Transaction Output (UTXO). UTXO model includes a refractory number of blocks during which network participants are prevented of using the transaction output in new transactions.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "traditional ledger",
+          "definition": "A ledger that lists every transaction and registers balance increments and decrements, as in Stellar and Ripple.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Traditional Ledger. In comparison to the UTXO model, different implementations of blockchain systems - like Stellar and Ripple use a more traditional ledger model",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Transaction Model in the widely used blockchain-based systems",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "server_storage",
+      "name": "Server storage",
+      "applies_to": "technology",
+      "question": "Whether all nodes store complete information or only a subset of the ledger?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 separates full nodes from thin nodes with partial information, affecting scalability and resilience.",
+      "aliases": [
+        "full vs thin nodes"
+      ],
+      "values": [
+        {
+          "value": "full nodes",
+          "definition": "All nodes connected to the network are of the same kind and contain complete blockchain information.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Full Nodes. All nodes connected to the network, and which are part of the validation process, are of the same kind.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "thin nodes",
+          "definition": "Some nodes contain only a selected subset of all blockchain information.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Thin Nodes Capabilities. In this setup, some nodes connected to the network contain only a selected subset of all the information contained in the blockchain.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Server Storage",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "block_storage",
+      "name": "Block storage",
+      "applies_to": "technology",
+      "question": "What kind of information is stored in the blockchain?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 distinguishes storing transactions only from storing user balances, impacting scalability and rollback capability.",
+      "aliases": [
+        "stored data",
+        "ledger content"
+      ],
+      "values": [
+        {
+          "value": "transactions",
+          "definition": "Only transactions are stored, containing inputs and outputs identifying emitters and receivers.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Transactions. In systems like Bitcoin, only the transactions are stored. They contain both, a set of inputs and outputs",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "user balances",
+          "definition": "The storage also contains information about the user balance in specific assets, reducing accountability and rollback ability.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "User balance. In systems like Ripple, the decentralised storage also contains information about the user balance in the specific assets.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Block Storage",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "limits_to_scalability",
+      "name": "Limits to scalability",
+      "applies_to": "technology",
+      "question": "Which factor most limits the scalability of the DLT system?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 identifies the most limiting element: number of transactions, number of users or number of nodes.",
+      "aliases": [
+        "scaling bottleneck"
+      ],
+      "values": [
+        {
+          "value": "number of transactions",
+          "definition": "The hard-coded block size or transaction throughput restricts the number of operations included.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Limit by number of transactions. We start from the most common real-world example. Bitcoin has a limitation in the number of transactions it can process in every block",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "number of users",
+          "definition": "The number of users or objects whose state is stored limits scalability, as in Ripple or Ethereum.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Limit by number of users. Bitcoin only stores transactions in its public ledger. ... Ripple, on the other hand, stores not only transactions, but also the state of the Ripple accounts.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "number of nodes",
+          "definition": "Gossiping and consensus propagation times limit the number of validating nodes.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Limit by number of nodes. The number of nodes connected to the network, acting as verifiers ... presupposes a limiting factor because of the mechanism of information diffusion adopted.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify four possible layouts as Limits to Scalability",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Doc 1 notes these layouts can take values from indifferent to worse than quadratic."
+    },
+    {
+      "id": "interoperability",
+      "name": "Interoperability",
+      "applies_to": "technology",
+      "question": "What capability does the blockchain have to exchange information with other systems?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 classifies interoperability and intraoperability of blockchains as implicit, explicit or none.",
+      "aliases": [
+        "interoperability",
+        "intraoperability"
+      ],
+      "values": [
+        {
+          "value": "implicit",
+          "definition": "Turing-complete smart contracts allow specifying conditions involving status in other systems.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Implicit interoperability. It occurs when the smart contracts that specify conditions under which a particular transaction (or event) is to take place can be written in a Turing-complete blockchain script language.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "explicit",
+          "definition": "Language is not Turing complete but specific built-in tools allow interoperability, as with Bitcoin and Counterparty.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Explicit interoperability. If the script language is not Turing complete or the system has specific tools implemented that enable interoperability with the real world",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "none",
+          "definition": "No possibility to interact with other systems or blockchains without external solutions.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "No Interoperability. A blockchain without any kind of possibility to interact with other systems.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "Interoperability illustrates the overall capability of blockchains to exchange information with other systems, outside of blockchains.",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Two related but distinct dimensions in doc 1 are merged here as repeatedly using the same values in both interoperability and intraoperability."
+    },
+    {
+      "id": "governance_technical_type",
+      "name": "Governance technical type",
+      "applies_to": "technology",
+      "question": "What type of technical governance rules are used to manage the DLT system?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 distinguishes technical self-governance by participants, open-source communities, technical providers and alliances.",
+      "aliases": [
+        "technical governance",
+        "governance model"
+      ],
+      "values": [
+        {
+          "value": "open-source community",
+          "definition": "Open communities of developers and validators coordinate upgrades and technical adjustments.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Open-source Community. In this case, open communities of developers (following open-source principles) and validators (very often in coordination with the blockchain foundation) coordinate upgrades and technical adjustments",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "technical provider",
+          "definition": "A technical enterprise dictates the technical rules of blockchain governance according to its business goals.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Technical. Since the blockchain technology is very versatile ... enterprises with a strong technical strength ... have proposed themselves as technical solution providers",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "alliance",
+          "definition": "Industry consortia composed of companies with common business or technological demands govern the blockchain.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Alliance. This is the blockchain governance model proposed by industry consortia (e.g., B3i, R3) composed of companies with common business or technological progress demands.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two type of governance rules: 1) technical rules of self-governance defined by the participants... 2) regulatory rules defined by external regulatory bodies",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "US CLARITY uses decentralised governance systems as a separate category."
+    },
+    {
+      "id": "script_language",
+      "name": "Script language",
+      "applies_to": "technology",
+      "question": "What computational expressiveness does the DLT system's script language have?",
+      "asked_of": "any blockchain or smart-contract-enabled DLT system",
+      "description": "Doc 1 lists Turing-complete, generic non-Turing-complete, application-specific non-Turing-complete and non-Turing-complete with external data.",
+      "aliases": [
+        "smart contract language expressiveness",
+        "code language capability"
+      ],
+      "values": [
+        {
+          "value": "Turing complete",
+          "definition": "The language can execute code of arbitrary algorithmic complexity, as in Ethereum EVM.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Turing Complete. Ethereum refers to a suite of protocols that define a platform for decentralised applications. ... Ethereum is 'Turing complete'",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "generic non-Turing complete",
+          "definition": "The language is intentionally limited in scope, preventing undefined termination, as in Bitcoin's script.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Generic Non-Turing Complete. When designing Bitcoin, a decision was made to keep the scripting language limited in scope, to allow for a low impact of these calculations",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "application-specific non-Turing complete",
+          "definition": "Non-Turing-complete languages designed for specific limited cases, such as DAML for financial rights and obligations.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Application-specific Non-Turing Complete. There are some non-Turing complete languages ... purposely designed for certain cases. ... Digital Asset Modelling Language (DAML)",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "value": "non-Turing complete with external data",
+          "definition": "A non-Turing-complete language with oracles as trustful external data sources.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Non-Turing Complete + External Data. There exists a third category barely used so far that ... allows for existence of oracles.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify four possible layouts for Script Language: Turing Complete, Generic Non-Turing Complete, Application-specific Non-Turing Complete, Non-Turing Complete + External Data",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "data_encryption",
+      "name": "Data encryption",
+      "applies_to": "technology",
+      "question": "Which cryptographic primitive or scheme is used for authenticity, integrity and privacy?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes SHA-2-based systems from ZK-SNARK-based systems for data encryption and validation.",
+      "aliases": [
+        "cryptographic primitive",
+        "hash function"
+      ],
+      "values": [
+        {
+          "value": "SHA-2",
+          "definition": "The system uses SHA-256 or SHA-512 for hashing, digital signatures and integrity.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "SHA-2. SHA stands for Secure Hash Algorithm. In its two incarnations, SHA-256 and SHA-512, SHA ... is the most widely variants for hashing functions",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "ZK-SNARKs",
+          "definition": "Zero-Knowledge Succinct Non-interactive Argument of Knowledge provides validation without revealing data.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "ZK-SNARKS. The Zero-Knowledge - Succinct Non-interactive Argument of Knowledge is a newer technology where no data whatsoever has to be provided to validate a specific hash",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two major layouts for Data Encryption: SHA-2 and ZK-SNARKS.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "data_privacy",
+      "name": "Data privacy",
+      "applies_to": "technology",
+      "question": "How is data privacy achieved in the DLT system?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes built-in privacy mechanisms from add-on privacy tools such as mixing, ring signatures and stealth addresses.",
+      "aliases": [
+        "privacy model",
+        "obfuscation technique"
+      ],
+      "values": [
+        {
+          "value": "built-in data privacy",
+          "definition": "Blockchains provide obfuscation by default, such as ZeroCash, Enigma or Corda's encrypted transactions.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Built-in data privacy. With built-in data privacy we include all those blockchains that by default provide obfuscation of information. For example ZeroCash uses built-in zero-knowledge cryptography",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "add-on data privacy",
+          "definition": "Pseudonymous or public blockchains require external solutions like mixing services, ring signatures or stealth addresses.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Add-on data privacy. In this case, pseudonymous or public blockchains must resort on external solutions in order to obfuscate the information.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts: Built-in data privacy and Add-on data privacy.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Related to anonymity-enhanced coins and mixers identified by FinCEN and FATF."
+    },
+    {
+      "id": "software_architecture",
+      "name": "Software architecture",
+      "applies_to": "technology",
+      "question": "Is the blockchain software designed as a monolithic or polylithic architecture?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 differentiates single-tier monolithic designs from modular polylithic designs, impacting extensibility.",
+      "aliases": [
+        "monolithic vs polylithic"
+      ],
+      "values": [
+        {
+          "value": "monolithic design",
+          "definition": "A single-tier software application handling all aspects without modularity, like Bitcoin and Ethereum.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Monolithic Design. In this case, all the aspects of a decentralised ledger ... are handled by a blockchain built as a single-tier software application without modularity.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "polylithic design",
+          "definition": "Decouples consensus and P2P layers from the application state, as in Tendermint or Hyperledger Fabric.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Polylithic Design. The Polylithic approach decouples the consensus engine and P2P layers from the details of the application state",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Software Architecture: Monolithic Design and Polylithic Design.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "code_license",
+      "name": "Code license",
+      "applies_to": "technology",
+      "question": "What source code licensing model does the DLT system use?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 classifies codebases as open source or closed source based on source code access.",
+      "aliases": [
+        "licence model",
+        "source code availability"
+      ],
+      "values": [
+        {
+          "value": "open source",
+          "definition": "Source code is openly distributed, regardless of the exact licence used, allowing forking and adoption.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Open Source. Regardless of the exact licence used for specific projects, we refer only to the openness in the source code as the only differentiating factor.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "closed source",
+          "definition": "Source code is not necessarily openly distributed, as in private Ethereum Enterprise Alliance implementations.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Closed Source. For private implementations of blockchain-based systems, the source code is not necessarily openly distributed.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify thee possible layouts for Code License: Open Source and Closed Source.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "US CLARITY and EO 14178 also require publicly available source code in blockchain definitions."
+    },
+    {
+      "id": "coding_language_count",
+      "name": "Coding language count",
+      "applies_to": "technology",
+      "question": "Does the DLT system use a single or multiple coding languages?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 differentiates single-language codebases from multiple-language codebases, affecting interconnectivity.",
+      "aliases": [
+        "coding language",
+        "language count"
+      ],
+      "values": [
+        {
+          "value": "single language",
+          "definition": "The blockchain is implemented in a single primary language, such as Bitcoin Core in C++.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Single Language. Bitcoin has released The Bitcoin Core version 0.13.1 with the underlying coding language C++.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "multiple languages",
+          "definition": "The blockchain is implemented in multiple languages or maintains SDKs in several languages.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Multiple Languages. Ethereum uses C++, Ethereum Virtual Machine Language and Go",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Coding Language: Single Language and Multiple Languages.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "access_control_layer",
+      "name": "Access and control layer",
+      "applies_to": "technology",
+      "question": "Who has read, write and consensus-management access to the DLT system?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 splits blockchains into public, permissioned public and permissioned private based on access rights.",
+      "aliases": [
+        "access control",
+        "permission model",
+        "permissioned vs permissionless"
+      ],
+      "values": [
+        {
+          "value": "public",
+          "definition": "All participants have read/write access and can contribute to ledger update and management without control, as in Bitcoin.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Public blockchain. In this case, there is no preference in access or in managing consensus. All participants (nodes), have 'read/write' access",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "permissioned public",
+          "definition": "Read access is open but write access and consensus management require permission from a preselected set of nodes.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Permissioned Public blockchain. In this case 'read' access is enabled for all users, however 'write' access and/or 'consensus management' require permission",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "permissioned private",
+          "definition": "Read/write and consensus management rights can only be granted by a centralised organisation.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Permissioned Private blockchain. In this case, 'read/write' and 'consensus management' rights can only be granted by a centralised organisation.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 20,
+          "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+          "quote": "the degree of access (ie whether the network is restricted or un-restricted)",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1,
+          20
+        ],
+        "jurisdictions": [
+          "INTL"
+        ],
+        "document_classes": [
+          "taxonomy_framework",
+          "legal_instrument"
+        ]
+      },
+      "notes": "Basel also uses restricted vs unrestricted network as a risk factor; PWG distinguishes permissioned from permissionless."
+    },
+    {
+      "id": "identity_layer",
+      "name": "Identity layer",
+      "applies_to": "technology",
+      "question": "Does the DLT system support KYC/AML-compliant identity or is it anonymous/pseudonymous?",
+      "asked_of": "any DLT system",
+      "description": "Doc 1 distinguishes KYC/AML-compliant systems from anonymous/pseudonymous ones with no identity layer.",
+      "aliases": [
+        "identity management",
+        "KYC/AML status"
+      ],
+      "values": [
+        {
+          "value": "KYC/AML compliant",
+          "definition": "The system validates organisation data from authoritative sources and requires identity verification, as in Stellar or Ripple.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "KYC/AML. Compliant blockchains have the ability to validate organisations and their attribute data from authoritative sources to ensure the quality of data written to the blockchain",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "anonymous / pseudonymous",
+          "definition": "The protocol has no identity layer to identify users, as in Bitcoin.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Anonymous. In general the common misunderstanding of the anonymity level within Bitcoin networks is that the majority of the users do not distinguish between anonymity and the pseudo-anonymity.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts: KYC/AML and Anonymous.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "fee_structure",
+      "name": "Fee structure",
+      "applies_to": "technology",
+      "question": "Are DLT system fees structured as variable, fixed or absent?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 split fee rewards between optional, mandatory and none, and fee structure between variable and fixed.",
+      "aliases": [
+        "fee model",
+        "fee system"
+      ],
+      "values": [
+        {
+          "value": "variable fees",
+          "definition": "Fees are linked to the size of the request, as in Bitcoin's fee per transaction byte.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Variable Fees. In this case, the fee is somehow linked to the 'size' of the request. In Bitcoin, the larger the transaction size, the higher will be the fee",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "fixed fees",
+          "definition": "Fees are fixed per request type, independent of size, as in Enigma or Peercoin.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Fixed Fees. In this case, the fee is linked to the request, not to its 'size'. ... Another example of blockchain with a fixed transaction fee is Peercoin",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "value": "no fees",
+          "definition": "The system has no transaction fees, as in Hyperledger Fabric.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "No Fees. In comparison, the Hyperledger Fabric is a blockchain solution for businesses, which combines a permissioned network and an identity layer without any transaction fees.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "when provided by the system, fees can follow either a fixed or a variable structure",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "reward_system",
+      "name": "Reward system",
+      "applies_to": "technology",
+      "question": "What reward mechanism does the DLT system use to compensate validators?",
+      "asked_of": "any blockchain or DLT system",
+      "description": "Doc 1 separates lump-sum reward from block plus security reward, which additionally rewards cross-validation of forked blocks.",
+      "aliases": [
+        "block reward structure"
+      ],
+      "values": [
+        {
+          "value": "lump-sum reward",
+          "definition": "A single block reward compensates validators for their work, fixed or variable, as in Bitcoin or Enigma.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Lump-sum Reward. Individuals taking part of the storage, validation or verification process ... may be rewarded for their action.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "block plus security reward",
+          "definition": "The reward includes compensation for including valid forked blocks, incentivising cross-validation, as in Ethereum.",
+          "citations": [
+            {
+              "doc": 1,
+              "section": "Body: Sections I-XII (introduction through conclusion)",
+              "quote": "Block + Security Reward. In other blockchain-based technologies, like Ethereum, the blockchain rewarding system includes, besides the block reward, a reward for including in the validation forked blocks that are still valid.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 1,
+          "section": "Body: Sections I-XII (introduction through conclusion)",
+          "quote": "We identify two possible layouts for Reward System: Lump-sum Reward and Block + Security Reward.",
+          "verified": false
+        }
+      ],
+      "sources": {
+        "documents": [
+          1
+        ],
+        "jurisdictions": [],
+        "document_classes": [
+          "taxonomy_framework"
+        ]
+      },
+      "notes": "Single-source academic dimension."
+    },
+    {
+      "id": "issuer_type",
+      "name": "Issuer type",
+      "applies_to": "actor",
+      "question": "Is the crypto-asset issuer an identifiable entity, a protocol or a decentralised arrangement?",
+      "asked_of": "any crypto-asset issuer or arrangement",
+      "description": "MiCA, MiCAR recitals and academic work distinguish centralised issuers, protocol issuers and no-issuer consensus-minted assets.",
+      "aliases": [
+        "issuer existence",
+        "issuer identification"
+      ],
+      "values": [
+        {
+          "value": "centralised issuer",
+          "definition": "A clearly identifiable legal person or entity creates, controls issuance and may promise returns or redemption.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Centralised issuer: Assets minted by a clearly identifiable legal person or entity creates, controls issuance, and may promise returns, redemption, or other performance.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "protocol issuance",
+          "definition": "Assets are minted or distributed algorithmically via smart contracts, often governed by a DAO or multisig.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "Protocol issuance: Assets minted or distributed algorithmically via smart contracts, often governed by a DAO or multisig structure, without a single accountable party post-deployment",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "no issuer",
+          "definition": "Assets are minted from consensus mechanisms without any centralised or delegated issuance process, as in Bitcoin.",
+          "citations": [
+            {
+              "doc": 2,
+              "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)",
+              "quote": "No issuer: Assets minted from consensus mechanisms, without any centralised or delegated issuance process (e.g., BTC, XMR).",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Recitals",
+          "quote": "Where crypto-assets have no identifiable issuer, they should not fall within the scope of Title II, III or IV of this Regulation.",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          2,
+          4
+        ],
+        "jurisdictions": [
+          "EU"
+        ],
+        "document_classes": [
+          "taxonomy_framework",
+          "legal_instrument"
+        ]
+      },
+      "notes": "UK FSMA captures the issuer through controlled issuance and redemption functions, even if minting itself is excluded from the activity."
+    },
+    {
+      "id": "crypto_asset_service_type",
+      "name": "Crypto-asset service type",
+      "applies_to": "activity",
+      "question": "What crypto-asset service or activity is being provided?",
+      "asked_of": "any crypto-asset service or regulated activity",
+      "description": "MiCA Article 3 lists ten services; IOSCO, FATF and FSB use equivalent categories; UK FSMA specifies regulated activities.",
+      "aliases": [
+        "crypto-asset service",
+        "VASP activity",
+        "regulated activity"
+      ],
+      "values": [
+        {
+          "value": "custody and administration",
+          "definition": "Safekeeping or controlling crypto-assets or means of access, including private keys, on behalf of clients.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'providing custody and administration of crypto-assets on behalf of clients' means the safekeeping or controlling, on behalf of clients, of crypto-assets or of the means of access to such crypto-assets, where applicable in the form of private cryptographic keys",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "operation of a trading platform",
+          "definition": "Management of one or more multilateral systems bringing together third-party buying and selling interests in crypto-assets.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'operation of a trading platform for crypto-assets' means the management of one or more multilateral systems, which bring together or facilitate the bringing together of multiple third-party purchasing and selling interests in crypto-assets",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "exchange between crypto-assets and funds",
+          "definition": "Conclusion of purchase or sale contracts between crypto-assets and funds using proprietary capital.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'exchange of crypto-assets for funds' means the conclusion of purchase or sale contracts concerning crypto-assets with clients for funds by using proprietary capital",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "exchange between crypto-assets",
+          "definition": "Conclusion of purchase or sale contracts between one crypto-asset and another using proprietary capital.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'exchange of crypto-assets for other crypto-assets' means the conclusion of purchase or sale contracts concerning crypto-assets with clients for other crypto-assets by using proprietary capital",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "execution of orders",
+          "definition": "Conclusion of agreements on behalf of clients to purchase or sell crypto-assets.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'execution of orders for crypto-assets on behalf of clients' means the conclusion of agreements, on behalf of clients, to purchase or sell one or more crypto-assets",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "placing",
+          "definition": "Marketing crypto-assets to purchasers on behalf of the offeror or a related party.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'placing of crypto-assets' means the marketing, on behalf of or for the account of the offeror or a party related to the offeror, of crypto-assets to purchasers",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "reception and transmission of orders",
+          "definition": "Reception of an order from a person and its transmission to a third party for execution.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'reception and transmission of orders for crypto-assets on behalf of clients' means the reception from a person of an order ... and the transmission of that order to a third party for execution",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "providing advice",
+          "definition": "Offering or giving personalised recommendations to a client on crypto-asset transactions or services.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'providing advice on crypto-assets' means offering, giving or agreeing to give personalised recommendations to a client",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "portfolio management",
+          "definition": "Managing portfolios including crypto-assets in accordance with discretionary client mandates.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'providing portfolio management of crypto-assets' means managing portfolios in accordance with mandates given by clients on a discretionary client-by-client basis",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "transfer services",
+          "definition": "Providing transfer services for crypto-assets from one distributed ledger address or account to another on behalf of a client.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'providing transfer services for crypto-assets on behalf of clients' means providing services of transfer, on behalf of a natural or legal person, of crypto-assets from one distributed ledger address or account to another",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "dex / trading protocol",
+          "definition": "A decentralised finance trading protocol through which multiple participants execute financial transactions algorithmically without custody.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Title III: Responsible Innovation in Decentralized Finance (Secs. 301-313)",
+              "quote": "The term 'decentralized finance trading protocol' means a distributed ledger system through which multiple participants can execute a financial transaction ... without reliance on a person other than the user to maintain custody",
+              "cited_section": "Senate Banking Committee substitute, Sec. 2: Definitions (ancillary asset, digital asset, distributed ledger, etc.)",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Articles 2-3: Scope and Definitions",
+          "quote": "'crypto-asset service' means any of the following services and activities relating to any crypto-asset",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          4,
+          10,
+          17,
+          21,
+          22
+        ],
+        "jurisdictions": [
+          "EU",
+          "US",
+          "INTL"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "FATF VASP definition contains five equivalent limbs; FSB lists services including lending and advisory."
+    },
+    {
+      "id": "actor_role",
+      "name": "Actor role",
+      "applies_to": "actor",
+      "question": "What role or function does the actor perform in the crypto-asset ecosystem?",
+      "asked_of": "any crypto-asset actor or service provider",
+      "description": "The corpus distinguishes issuers, service providers, validators, developers, custodians, exchangers and users by function.",
+      "aliases": [
+        "market participant category",
+        "ecosystem role"
+      ],
+      "values": [
+        {
+          "value": "issuer",
+          "definition": "A natural or legal person or undertaking who issues crypto-assets.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'issuer' means a natural or legal person, or other undertaking, who issues crypto-assets",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "crypto-asset service provider",
+          "definition": "A legal person whose business is providing crypto-asset services to clients on a professional basis and authorised accordingly.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'crypto-asset service provider' means a legal person or other undertaking whose occupation or business is the provision of one or more crypto-asset services to clients on a professional basis",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "virtual asset service provider",
+          "definition": "A natural or legal person who, as a business, conducts exchange, transfer, safekeeping or issuance-related services for another person.",
+          "citations": [
+            {
+              "doc": 17,
+              "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)",
+              "quote": "'virtual asset service provider' is any natural or legal person who is not covered elsewhere under the Recommendations and as a business conducts one or more of the following activities",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "miner / validator / node operator",
+          "definition": "Actor involved in operation, maintenance and security of a blockchain network, including miners, stakers, validators and node providers.",
+          "citations": [
+            {
+              "doc": 15,
+              "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+              "quote": "Blockchain Network Support: Various actors (such as miners, stakers, validators, and node providers) involved in the operation, maintenance, and security of a blockchain network.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "developer / software provider",
+          "definition": "Person or business creating or publishing software to facilitate DLT or blockchain services.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Title VI: Protecting Software Developers and Software Innovation (Secs. 601-605)",
+              "quote": "The term 'developer or provider' means any person or business that creates or publishes software to facilitate the creation of, or provide maintenance to, a distributed ledger",
+              "cited_section": "Senate Banking Committee substitute, Sec. 2: Definitions (ancillary asset, digital asset, distributed ledger, etc.)",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "custodian / wallet provider",
+          "definition": "Entity providing custodial or safekeeping services or wallets for client digital assets.",
+          "citations": [
+            {
+              "doc": 13,
+              "section": "Sec. 2: Definitions",
+              "quote": "'digital asset custodian' means an entity in the business of holding, maintaining, or safeguarding digital commodities for others.",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "value": "digital asset intermediary",
+          "definition": "A person engaged in digital asset activities required to register with the CFTC or SEC.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Sec. 2: Definitions (ancillary asset, digital asset, distributed ledger, etc.)",
+              "quote": "'digital asset intermediary' means a person that is engaged in digital asset activities and required by law to register with the Commodity Futures Trading Commission or with the Commission",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "payment stablecoin issuer",
+          "definition": "A person, including nonbanks and banks, permitted or qualified to issue payment stablecoins under the GENIUS Act.",
+          "citations": [
+            {
+              "doc": 13,
+              "section": "Sec. 2: Definitions",
+              "quote": "'payment stablecoin' ... the issuer of which is obligated to convert, redeem, or repurchase for a fixed amount of monetary value",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "ancillary asset originator",
+          "definition": "The person who initially offers, sells or distributes an ancillary asset or controls such offer within twelve months.",
+          "citations": [
+            {
+              "doc": 10,
+              "section": "Senate Banking Committee substitute, Title I: Responsible Securities Innovation (Secs. 101-104)",
+              "quote": "'ancillary asset originator' means, with respect to a particular ancillary asset, a person that initially offers, sells, or distributes the ancillary asset",
+              "cited_section": "Senate Banking Committee substitute, Sec. 2: Definitions (ancillary asset, digital asset, distributed ledger, etc.)",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "management body / senior management",
+          "definition": "The bodies or persons empowered to set strategy and oversee decision-making in an issuer or service provider.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Articles 2-3: Scope and Definitions",
+              "quote": "'management body' means the body or bodies of an issuer, offeror or person seeking admission to trading ... which are empowered to set the entity's strategy, objectives and overall direction",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "supervisor / competent authority",
+          "definition": "Public authority or body entrusted with ensuring compliance by obliged entities with AML/CFT or markets regulation.",
+          "citations": [
+            {
+              "doc": 5,
+              "section": "Article 2: Definitions",
+              "quote": "'supervisor' means the body entrusted with responsibilities aimed at ensuring compliance by obliged entities with the requirements of this Regulation",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "user / holder / retail participant",
+          "definition": "Natural or legal person who obtains virtual assets or crypto-assets for their own behalf or as a client.",
+          "citations": [
+            {
+              "doc": 16,
+              "section": "Secs. 2-3: General application of BSA regulations to money transmission; money transmission involving CVC",
+              "quote": "A user is a person that obtains virtual currency to purchase goods or services on the user's own behalf.",
+              "cited_section": "Sec. 1.3: Convertible Virtual Currency (CVC)",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 15,
+          "section": "Chapter II: The Digital Asset Ecosystem (market participants, DeFi architecture, consensus, infrastructure providers)",
+          "quote": "The digital asset ecosystem includes a range of market participants, each playing a role in providing products, offering services, or supplying capital.",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          4,
+          10,
+          13,
+          15,
+          16,
+          17
+        ],
+        "jurisdictions": [
+          "EU",
+          "US",
+          "INTL"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "Actors can take multiple roles simultaneously; separation is functional and not mutually exclusive."
+    },
+    {
+      "id": "issuer_status_significant",
+      "name": "Issuer significance status",
+      "applies_to": "actor",
+      "question": "Is the issuer of stable value crypto-assets classified as significant?",
+      "asked_of": "issuers of asset-referenced tokens or e-money tokens",
+      "description": "MiCA classifies significant ARTs/EMTs by holders, value, transaction volume, interconnectedness and other criteria; GENIUS uses a 10 billion issuance threshold.",
+      "aliases": [
+        "significance",
+        "significance super-criterion"
+      ],
+      "values": [
+        {
+          "value": "significant",
+          "definition": "Issuer meets at least three MiCA Article 43(1) criteria: over 10 million holders, €5 billion value or reserve, 2.5 million daily transactions.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title III: Asset-referenced tokens (Articles 16-47)",
+              "quote": "(a) the number of holders of the asset-referenced token is larger than 10 million; (b) the value of the asset-referenced token issued, its market capitalisation or the size of the reserve of assets of the issuer of the asset-referenced token is higher than EUR 5 000 000 000",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "non-significant",
+          "definition": "Issuer does not meet significant criteria.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Recitals",
+              "quote": "Asset-referenced tokens and e-money tokens should be deemed significant when they meet, or are likely to meet, certain criteria, including a large customer base, a high market capitalisation, or a large number of transactions.",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Title III: Asset-referenced tokens (Articles 16-47)",
+          "quote": "The criteria for classifying asset-referenced tokens as significant asset-referenced tokens shall be the following",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          4,
+          13
+        ],
+        "jurisdictions": [
+          "EU",
+          "US"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "MiCA explicitly counts at least three of seven criteria; GENIUS uses a simpler $10 billion threshold with transition."
+    },
+    {
+      "id": "obligation_type",
+      "name": "Obligation type",
+      "applies_to": "obligation_or_risk",
+      "question": "What category of regulatory obligation is imposed on crypto-asset actors?",
+      "asked_of": "any regulatory obligation or requirement",
+      "description": "EU and UK instruments group obligations into authorisation, governance, prudential, conduct, disclosure, record-keeping, reporting and AML/CFT types.",
+      "aliases": [
+        "requirement category",
+        "regulatory obligation"
+      ],
+      "values": [
+        {
+          "value": "authorisation or registration",
+          "definition": "Requirement to be authorised or registered before carrying on the activity, including licence and registration conditions.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)",
+              "quote": "A person shall not make an offer to the public of a crypto-asset ... unless that person: (a) is a legal person; (b) has drawn up a crypto-asset white paper",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "governance requirement",
+          "definition": "Obligations concerning management bodies, fit and proper, internal controls, conflicts of interest and organisational arrangements.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title III: Asset-referenced tokens (Articles 16-47)",
+              "quote": "Issuers of asset-referenced tokens shall have robust governance arrangements, including a clear organisational structure with well-defined, transparent and consistent lines of responsibility",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "prudential / capital requirement",
+          "definition": "Own funds, minimum capital, insurance or reserve requirements tied to the entity's financial capacity.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Annex IV: Minimum capital requirements for crypto-asset service providers",
+              "quote": "Crypto-asset service provider authorised for any crypto-asset services under class 1 and: ... providing custody and administration of crypto-assets on behalf of clients; exchange of crypto-assets for funds",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "disclosure / transparency requirement",
+          "definition": "Obligations to prepare, publish and update white papers, marketing communications, inside information or ongoing disclosures.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)",
+              "quote": "The crypto-asset white paper shall contain all of the following information ... information on the crypto-asset project; information about the crypto-asset",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "value": "conduct requirement",
+          "definition": "Obligations to act honestly, fairly and professionally, best execution, suitability and client order handling.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)",
+              "quote": "Crypto-asset service providers shall act honestly, fairly and professionally in accordance with the best interests of their clients and prospective clients.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "safeguarding / custody requirement",
+          "definition": "Obligations to segregate, hold and protect client assets and reserve assets, and to disclose custody arrangements.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)",
+              "quote": "Crypto-asset service providers that hold crypto-assets belonging to clients or the means of access to such crypto-assets shall make adequate arrangements to safeguard the ownership rights of clients",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "record-keeping and reporting requirement",
+          "definition": "Requirements to maintain records and report transactions, reserves, suspicious activities or information to competent authorities.",
+          "citations": [
+            {
+              "doc": 5,
+              "section": "Article 2: Definitions",
+              "quote": "obliged entities",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "AML/CFT obligation",
+          "definition": "Requirements under BSA, AMLR or FATF standards: customer due diligence, travel rule, suspicious transaction reporting and sanctions compliance.",
+          "citations": [
+            {
+              "doc": 5,
+              "section": "Article 2: Definitions",
+              "quote": "An obliged entity",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "market integrity / abuse prohibition",
+          "definition": "Prohibitions on insider dealing, unlawful disclosure and market manipulation, and surveillance obligations.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title VI: Prevention and prohibition of market abuse involving crypto-assets (Articles 86-92)",
+              "quote": "No person shall engage in or attempt to engage in market manipulation.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "operational resilience / cybersecurity requirement",
+          "definition": "ICT risk management, business continuity, security and incident reporting obligations.",
+          "citations": [
+            {
+              "doc": 7,
+              "section": "Article 3: Definitions",
+              "quote": "'digital operational resilience' means the ability of a financial entity to build, assure and review its operational integrity and reliability",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "redemption requirement",
+          "definition": "Obligation to redeem asset-referenced or e-money tokens at any time at par or against reserve assets and not grant interest.",
+          "citations": [
+            {
+              "doc": 4,
+              "section": "Title III: Asset-referenced tokens (Articles 16-47)",
+              "quote": "Holders of asset-referenced tokens shall have a right of redemption at all times against the issuers of the asset-referenced tokens",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 4,
+          "section": "Title I, Article 1: Subject matter",
+          "quote": "This Regulation lays down uniform requirements for the offer to the public and admission to trading",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          13
+        ],
+        "jurisdictions": [
+          "EU",
+          "UK",
+          "US"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "FSMA obtains obligations through regulated and designated activities, while EU regulations divide by instrument category."
+    },
+    {
+      "id": "risk_category",
+      "name": "Risk category",
+      "applies_to": "obligation_or_risk",
+      "question": "What category of risk does an activity, asset or service pose?",
+      "asked_of": "any crypto-asset activity or service risk",
+      "description": "Basel, FSB, IOSCO and central bank reports classify risks into credit, market, liquidity, operational, legal, AML and systemic categories.",
+      "aliases": [
+        "risk type",
+        "risk class"
+      ],
+      "values": [
+        {
+          "value": "credit risk",
+          "definition": "Risk of default by a counterparty causing a loss to the holder or service provider.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)",
+              "quote": "the risk of default of the redeemer and the risks arising when intermediaries perform the redemption function should be treated in line with the minimum risk-based capital requirements for credit risk",
+              "cited_section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "market risk",
+          "definition": "Risk of losses from changes in market prices, interest rates or exchange rates.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "the risks associated to the assets referenced by the asset-referenced tokens are covered",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "value": "liquidity risk",
+          "definition": "Risk that reserve or client assets cannot be liquidated quickly enough to meet redemptions or obligations.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)",
+              "quote": "the liquidity risks associated to the permanent rights of redemption of the holders are addressed",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "value": "operational and cybersecurity risk",
+          "definition": "Risk of loss from failed processes, systems, human error, cyberattacks or loss of private keys.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)",
+              "quote": "When losses result from inadequate or failed processes, people or systems of the bank (eg loss of a private cryptographic key by the bank), such losses would be operational losses.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "AML/CFT risk",
+          "definition": "Money laundering, terrorist financing, sanctions evasion or proliferation financing exposure.",
+          "citations": [
+            {
+              "doc": 5,
+              "section": "Article 2: Definitions",
+              "quote": "'money laundering' means the conduct set out in Article 3, paragraphs 1 and 5, of Directive (EU) 2018/1673",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "financial stability / systemic risk",
+          "definition": "Risk of spillovers to the wider financial system through interconnections, scale or loss of confidence.",
+          "citations": [
+            {
+              "doc": 21,
+              "section": "Introduction and Recommendations 1-9",
+              "quote": "Crypto-asset markets are fast evolving and could reach a point where they represent a threat to global financial stability",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "legal and regulatory risk",
+          "definition": "Uncertainty or loss from unclear legal status, unenforceable rights, tax treatment or regulatory non-compliance.",
+          "citations": [
+            {
+              "doc": 20,
+              "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)",
+              "quote": "Legal risks: Cryptoasset activities are still recent and quickly evolving. Thus, their legal framework remains uncertain and banks' legal exposure is heightened",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "value": "market integrity risk",
+          "definition": "Risk of market manipulation, insider dealing or fraudulent practice undermining market confidence.",
+          "citations": [
+            {
+              "doc": 22,
+              "section": "Executive Summary",
+              "quote": "In line with IOSCO's established approach for financial market regulation, these Recommendations are addressed to relevant authorities.",
+              "cited_section": "Chapters 1-9: Recommendations 1-18 with supporting guidance",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "doc": 20,
+          "section": "SCO60.23 onwards: Requirements for Group 1 and Group 2 cryptoassets (capital, liquidity, leverage ratio, exposure limit, risk management, supervisory review, disclosure)",
+          "quote": "Banks with direct or indirect exposures or that provide related services to any form of cryptoasset must establish policies and procedures to identify, assess and mitigate the risks",
+          "verified": true
+        }
+      ],
+      "sources": {
+        "documents": [
+          5,
+          20,
+          21,
+          22
+        ],
+        "jurisdictions": [
+          "INTL",
+          "EU"
+        ],
+        "document_classes": [
+          "legal_instrument"
+        ]
+      },
+      "notes": "Risk categories are used to assign different capital requirements, thresholds and supervisory actions."
+    }
+  ],
+  "coverage_notes": "Academic dimensions from doc 1 are all retained; legal dimensions from MiCA, UK FSMA, US GENIUS/CLARITY/FIT21, Basel, FSB, IOSCO and FATF are included. Cybercrime conventions only define technical terms without asset-token or DLT-specific classification criteria. Some dimensions, such as DLT-Corpus sub-domain coverage and PWG market-size metrics, are excluded as not classification criteria for the five categories."
+}

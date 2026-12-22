@@ -1,0 +1,1192 @@
+{
+  "inventory": {
+    "asset": [],
+    "technology": [],
+    "actor": [],
+    "activity": [],
+    "obligation_or_risk": [
+      "authorisation requirement / licensing status (docs 4, 8, 13, 17, 18, 19, 21)",
+      "follow-up: stablecoin authorisation tier, under authorisation requirement = required (docs 13, 20)",
+      "follow-up: MiCA authorisation class, under authorisation requirement = required (docs 4)",
+      "prudential classification of cryptoasset exposure (docs 20)",
+      "capital requirement class (docs 4, 20)",
+      "prudential safeguard form (docs 4)",
+      "prudential safeguard size class (docs 4)",
+      "obligation to publish a white paper / disclosure document (docs 4, 8, 13)",
+      "follow-up: white paper approval regime, under obligation to publish a white paper = required (docs 4, 13)",
+      "interest granting prohibition (docs 4, 13, 15)",
+      "redemption obligation (docs 2, 4, 13, 20)",
+      "follow-up: redemption mechanism class, under redemption obligation = exists (docs 2)",
+      "reserve asset requirement (docs 4, 13, 20)",
+      "follow-up: reserve asset investment rule, under reserve asset requirement = required (docs 4, 13, 20)",
+      "custody obligation for client assets (docs 4, 8, 22)",
+      "segregation requirement (docs 4, 8, 22)",
+      "reconciliation and audit frequency (docs 4, 13, 22)",
+      "market abuse regime (docs 4, 8)",
+      "AML/CFT obligation (docs 5, 16, 17)",
+      "follow-up: due diligence risk tier, under AML/CFT obligation = applies (docs 17)",
+      "follow-up: travel rule information threshold, under AML/CFT obligation = applies (docs 6, 17)",
+      "sanctions / freeze-and-seize obligation (docs 13, 15, 17, 19)",
+      "insolvency / resolution treatment (docs 4, 10, 11, 13)",
+      "tax reporting / classification (docs 9, 15)",
+      "insider dealing / MNPI controls (docs 4, 8, 22)",
+      "risk management framework requirement (docs 21, 22)",
+      "operational resilience requirement (docs 7)",
+      "disclosure and transparency requirement (docs 21, 22)",
+      "cyber risk / security risk category (docs 15, 22)",
+      "ML/TF risk factor (docs 17, 18, 19, 20)",
+      "follow-up: risk factor anonymity tool, under ML/TF risk factor = anonymity/obfuscation (docs 17, 18, 19)",
+      "financial stability risk (docs 21)",
+      "vulnerability / attack surface (docs 15)",
+      "quantum risk exposure (docs 15)",
+      "ICT risk type (docs 7)",
+      "regulatory treatment / perimeter classification (docs 4, 11, 15, 16)",
+      "pre- and post-trade transparency obligation (docs 22)",
+      "order handling obligation class (docs 22, 4)",
+      "governance obligation (docs 4, 21, 22)",
+      "recovery and resolution plan obligation (docs 4, 21, 22)",
+      "redemption plan / wind-down plan obligation (docs 4, 8, 22)"
+    ]
+  },
+  "term_types": [
+    {
+      "id": "authorisation_requirement",
+      "name": "Authorisation or licensing requirement",
+      "applies_to": "obligation_or_risk",
+      "question": "From which authorisation, registration or notification regime does the service provider or issuer need status to operate?",
+      "asked_of": "any crypto-asset service provider or issuer",
+      "description": "Corpus instruments require crypto-asset actors to obtain authorisation or registration, or notify authorities, before carrying on the activity, with different regimes for different classes of actor and asset.",
+      "aliases": ["authorization", "licensing", "registration", "notification"],
+      "values": [
+        {
+          "value": "Authorisation required",
+          "definition": "The activity may not be carried on without prior authorisation or registration by the competent authority.",
+          "citations": [{"doc": 4, "section": "Articles 2-3: Scope and Definitions", "quote": "‘crypto-asset service provider’ means a legal person or other undertaking … that is allowed to provide crypto-asset services in accordance with Article 59"}]
+        },
+        {
+          "value": "Notification required",
+          "definition": "The actor may operate if it notifies the competent authority and provides the required information, without a separate approval decision.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "A credit institution may provide crypto-asset services if it notifies the information referred to in paragraph 7 to the competent authority"}]
+        },
+        {
+          "value": "Exempt",
+          "definition": "The actor is outside the authorisation or registration requirement because of its status, the asset or the activity.",
+          "citations": [{"doc": 16, "section": "Sec. 1.2 (remainder): Value that substitutes for currency", "quote": "a natural person who engages in certain identified MSB activity … but does so on an infrequent basis and not for gain or profit"}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "VASPs should be required to be licensed or registered. At a minimum, VASPs should be required to be licensed or registered in the jurisdiction(s) where they are created."}],
+      "sources": {
+        "documents": [4, 16, 17],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": "EU MiCA distinguishes authorisation for CASPs and ART issuers from notification for credit institutions; US GENIUS Act uses approval by a Federal or State regulator."
+    },
+    {
+      "id": "stablecoin_authorisation_tier",
+      "name": "Stablecoin authorisation tier",
+      "applies_to": "obligation_or_risk",
+      "question": "Which tier of the stablecoin authorisation regime applies to the issuer?",
+      "asked_of": "stablecoin issuers whose authorisation requirement is authorisation required",
+      "description": "US GENIUS Act creates tiered authorisation approaches for payment stablecoin issuers: Federal approval, State qualification, or foreign registration, with transitions at a size threshold.",
+      "aliases": ["payment stablecoin issuer approval", "permitted payment stablecoin issuer"],
+      "values": [
+        {
+          "value": "Federal approval",
+          "definition": "The issuer is approved by the Office of the Comptroller of the Currency and is a Federal qualified payment stablecoin issuer.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "FEDERAL QUALIFIED PAYMENT STABLECOIN ISSUER.—The term “Federal qualified payment stablecoin issuer” means— (A) a nonbank entity … approved by the Comptroller"}]
+        },
+        {
+          "value": "State qualification",
+          "definition": "The issuer is approved by a State payment stablecoin regulator and is a State qualified payment stablecoin issuer.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "STATE QUALIFIED PAYMENT STABLECOIN ISSUER.—The term “State qualified payment stablecoin issuer” means an entity that— (A) is legally established under the laws of a State and approved to issue payment stablecoins by a State payment stablecoin regulator"}]
+        },
+        {
+          "value": "Subsidiary of insured depository institution",
+          "definition": "The issuer is a subsidiary of an insured depository institution that has been approved to issue payment stablecoins.",
+          "citations": [{"doc": 13, "section": "Sec. 2: Definitions", "quote": "PERMITTED PAYMENT STABLECOIN ISSUER.—The term “permitted payment stablecoin issuer” means a person formed in the United States that is— (A) a subsidiary of an insured depository institution"}]
+        },
+        {
+          "value": "Foreign registration",
+          "definition": "The issuer is a foreign payment stablecoin issuer registered with the Comptroller and subject to a comparable foreign regime.",
+          "citations": [{"doc": 13, "section": "Secs. 14-20: Study on non-payment stablecoins; reports; banking institutions; not securities or commodities; foreign issuers; disclosure; effective date", "quote": "A foreign payment stablecoin issuer may offer or sell payment stablecoins using a digital asset service provider if the foreign payment stablecoin issuer is registered with the Comptroller."}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 5-7: Approval of subsidiaries of insured depository institutions; supervision and enforcement; State qualified payment stablecoin issuers", "quote": "A primary Federal payment stablecoin regulator shall evaluate and make a determination on each application based on the criteria established under this Act."}],
+      "sources": {
+        "documents": [13],
+        "jurisdictions": ["US"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "prudential_classification_of_cryptoasset_exposure",
+      "name": "Prudential classification of cryptoasset exposure",
+      "applies_to": "obligation_or_risk",
+      "question": "Which prudential group does the cryptoasset exposure fall into for bank capital purposes?",
+      "asked_of": "any bank cryptoasset exposure",
+      "description": "The Basel SCO60 standard sorts bank cryptoasset exposures into Group 1a, Group 1b, Group 2a and Group 2b based on their risk profile, each group carrying a different capital treatment.",
+      "aliases": ["cryptoasset exposure group", "Group 1/Group 2 classification"],
+      "values": [
+        {
+          "value": "Group 1a tokenised traditional asset",
+          "definition": "Tokenised traditional assets that satisfy all SCO60.8-SCO60.19 classification conditions and carry traditional risk weights.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 1a: Tokenised traditional assets that meet the classification conditions."}]
+        },
+        {
+          "value": "Group 1b stablecoin",
+          "definition": "Stablecoins with effective stabilisation mechanisms that satisfy the classification conditions and redemption risk test.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 1b: Cryptoassets with effective stabilisation mechanisms that meet the classification conditions."}]
+        },
+        {
+          "value": "Group 2a hedgeable cryptoasset",
+          "definition": "Group 2 cryptoassets that fail the classification conditions but pass the Group 2a hedging recognition criteria.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 2a: Cryptoassets … that fail to meet the classification conditions, but pass the Group 2a hedging recognition criteria."}]
+        },
+        {
+          "value": "Group 2b cryptoasset",
+          "definition": "Group 2 cryptoassets that fail the classification conditions and provide no hedging recognition, attracting a 1250% risk weight.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Group 2b: All other cryptoassets … that fail to meet the classification conditions and fail the Group 2a hedging recognition criteria."}]
+        }
+      ],
+      "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "the prudential treatment of a bank’s cryptoasset exposures varies according to the prudential classification of the cryptoassets."}],
+      "sources": {
+        "documents": [20],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "capital_requirement_class",
+      "name": "Capital requirement class",
+      "applies_to": "obligation_or_risk",
+      "question": "Which minimum capital requirement class applies to the service or issuer?",
+      "asked_of": "any crypto-asset service provider or asset-referenced token issuer",
+      "description": "EU MiCA and Basel classify providers and issuers into capital requirement classes with fixed minimum capital amounts or own funds percentages.",
+      "aliases": ["own funds requirement", "prudential safeguard size class"],
+      "values": [
+        {
+          "value": "CASPs per class",
+          "definition": "Class 1, Class 2 or Class 3 service providers with different minimum capital amounts under MiCA Annex IV.",
+          "citations": [{"doc": 4, "section": "Annex IV: Minimum capital requirements for crypto-asset service providers", "quote": "Class 1 … EUR 50 000. Class 2 … EUR 125 000. Class 3 … EUR 150 000"}]
+        },
+        {
+          "value": "Asset-referenced token issuer own funds",
+          "definition": "Higher of EUR 350 000, a percentage of reserve assets, or a quarter of fixed overheads.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "Issuers of asset-referenced tokens shall, at all times, have own funds equal to an amount of at least the highest of the following: (a) EUR 350 000"}]
+        },
+        {
+          "value": "Significant issuer own funds",
+          "definition": "A 3% of reserve assets percentage for issuers of significant asset-referenced tokens.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "The percentage referred to in Article 35(1), first subparagraph, point (b), shall be set at 3 % of the average amount of the reserve assets for issuers of significant asset-referenced tokens."}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers shall, at all times, have in place prudential safeguards equal to an amount of at least the higher of the following:"}],
+      "sources": {
+        "documents": [4, 20],
+        "jurisdictions": ["EU", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "prudential_safeguard_form",
+      "name": "Prudential safeguard form",
+      "applies_to": "obligation_or_risk",
+      "question": "Which form may the required prudential safeguard take?",
+      "asked_of": "crypto-asset service providers subject to a prudential requirement",
+      "description": "MiCA allows the required prudential safeguard to take the form of own funds, an insurance policy, or a combination, with potentially different coverage implications.",
+      "aliases": ["safeguard instrument"],
+      "values": [
+        {
+          "value": "Own funds",
+          "definition": "Common Equity Tier 1 items and instruments after deductions.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "(a) own funds, consisting of Common Equity Tier 1 items and instruments referred to in Articles 26 to 30 of Regulation (EU) No 575/2013"}]
+        },
+        {
+          "value": "Insurance policy",
+          "definition": "An insurance policy covering the Union territories or a comparable guarantee.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "(b) an insurance policy covering the territories of the Union where crypto-asset services are provided or a comparable guarantee."}]
+        },
+        {
+          "value": "Combination",
+          "definition": "A combination of own funds and insurance.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "The prudential safeguards referred to in paragraph 1 shall take any of the following forms or a combination thereof:"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "The prudential safeguards referred to in paragraph 1 shall take any of the following forms or a combination thereof:"}],
+      "sources": {
+        "documents": [4],
+        "jurisdictions": ["EU"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "disclosure_document_obligation",
+      "name": "Disclosure document obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "Is a white paper or equivalent disclosure document required before the offer, admission or service?",
+      "asked_of": "any crypto-asset offeror, person seeking admission to trading or stablecoin issuer",
+      "description": "EU MiCA, UK FSMA Regulations and US GENIUS Act condition public offers or admissions on an approved or notified disclosure document, with exemptions for small offers or qualified investors.",
+      "aliases": ["white paper requirement", "crypto-asset disclosure document", "disclosure document"],
+      "values": [
+        {
+          "value": "White paper required",
+          "definition": "A crypto-asset white paper must be drawn up, notified and published before the offer or admission.",
+          "citations": [{"doc": 4, "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)", "quote": "A person shall not make an offer to the public of a crypto-asset other than an asset-referenced token or e-money token in the Union unless that person: (b) has drawn up a crypto-asset white paper"}]
+        },
+        {
+          "value": "Exempt from white paper",
+          "definition": "The offer or admission falls under an exemption, such as offers below EUR 1 000 000 or addressed solely to qualified investors.",
+          "citations": [{"doc": 4, "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)", "quote": "Paragraph 1, points (b), (c), (d) and (f), shall not apply to any of the following offers to the public of crypto-assets … (a) an offer to fewer than 150 natural or legal persons per Member State"}]
+        },
+        {
+          "value": "UK disclosure document required",
+          "definition": "UK FSMA Regulations require publication of a qualifying cryptoasset disclosure document with compensation for untrue statements.",
+          "citations": [{"doc": 8, "section": "Part 2, Chapter 1: Qualifying cryptoasset public offers and admissions to trading", "quote": "A qualifying cryptoasset disclosure document must contain the information which is material to a person considering buying or subscribing for the qualifying cryptoasset"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)", "quote": "A person shall not make an offer to the public of a crypto-asset other than an asset-referenced token or e-money token in the Union unless that person: (b) has drawn up a crypto-asset white paper"}],
+      "sources": {
+        "documents": [4, 8, 13],
+        "jurisdictions": ["EU", "UK", "US"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": "MiCA white papers for ARTs and EMTs are subject to approval or notification; offers of other crypto-assets are only notified."
+    },
+    {
+      "id": "white_paper_approval_regime",
+      "name": "White paper approval regime",
+      "applies_to": "obligation_or_risk",
+      "question": "Which regime applies to the approval of the white paper?",
+      "asked_of": "disclosure document obligations whose disclosure document obligation is white paper required",
+      "description": "MiCA distinguishes approved white papers for asset-referenced tokens and credit-institution-issued ARTs from notified white papers for other crypto-assets and e-money tokens, with different scrutiny levels.",
+      "aliases": ["white paper authorisation", "white paper notification"],
+      "values": [
+        {
+          "value": "Approved",
+          "definition": "The white paper must be approved by the competent authority before publication.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "a crypto-asset white paper as referred to in Article 19 for the asset-referenced token, submits that crypto-asset white paper for approval by the competent authority"}]
+        },
+        {
+          "value": "Notified",
+          "definition": "The white paper is notified to the competent authority but does not require prior approval.",
+          "citations": [{"doc": 4, "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)", "quote": "Competent authorities shall not require prior approval of crypto-asset white papers, nor of any marketing communications relating thereto, before their respective publication."}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "the crypto-asset white paper drawn up by that issuer should also be deemed approved"}],
+      "sources": {
+        "documents": [4, 13],
+        "jurisdictions": ["EU", "US"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "interest_granting_prohibition",
+      "name": "Interest granting prohibition",
+      "applies_to": "obligation_or_risk",
+      "question": "Is the granting of interest or yield to holders of the asset prohibited?",
+      "asked_of": "any stablecoin issuer or crypto-asset service provider",
+      "description": "MiCA prohibits interest on asset-referenced tokens and e-money tokens; GENIUS Act prohibits interest on payment stablecoins, a key boundary between payment and investment assets.",
+      "aliases": ["yield prohibition", "no interest rule"],
+      "values": [
+        {
+          "value": "Interest prohibited",
+          "definition": "Issuers and CASPs may not grant any remuneration related to the length of time the holder holds the token.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "Issuers of asset-referenced tokens shall not grant interest in relation to asset-referenced tokens."}]
+        },
+        {
+          "value": "Interest permitted",
+          "definition": "The instrument imposes no prohibition and the asset may grant interest or yield.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Direct yield from staking may often causes LSTs to be classified as asset-referenced token (ART)s"}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "No permitted payment stablecoin issuer or foreign payment stablecoin issuer shall pay the holder of any payment stablecoin any form of interest or yield"}],
+      "sources": {
+        "documents": [4, 13, 15],
+        "jurisdictions": ["EU", "US", "US"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "redemption_obligation",
+      "name": "Redemption obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "What redemption right or obligation exists in respect of the asset?",
+      "asked_of": "any stablecoin or referenced crypto-asset",
+      "description": "MiCA, GENIUS Act, Basel and the crypto-asset taxonomy distinguish permanent redemption at par, protocol-based redemption, physical redemption or no redemption, determining whether a claim exists.",
+      "aliases": ["redeemability", "permanent right of redemption"],
+      "values": [
+        {
+          "value": "Redemption at par",
+          "definition": "The issuer must redeem the token at any time and at par value on request.",
+          "citations": [{"doc": 4, "section": "Title IV: E-money tokens (Articles 48-58)", "quote": "Upon request by a holder of an e-money token, the issuer of that e-money token shall redeem it, at any time and at par value"}]
+        },
+        {
+          "value": "Redemption for market value or reference assets",
+          "definition": "The issuer redeems by paying an amount equivalent to the market value of the referenced assets or delivering the assets.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "an issuer of such token shall redeem either by paying an amount in funds … equivalent to the market value of the assets referenced"}]
+        },
+        {
+          "value": "Protocol-based redemption",
+          "definition": "Redemption occurs through smart-contract mechanisms such as burn-to-unlock or queued withdrawal rather than issuer redemption.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Burn-to-unlock: Holder repays or burns and withdraws collateral from protocol custody (e.g., DAI (maker vaults))."}]
+        },
+        {
+          "value": "No redemption right",
+          "definition": "The asset provides no redemption right and is not designed to be redeemable.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Non-stablecoins without redemption: Assets providing no redemption right. (e.g., BTC, ETH, UNI, etc)"}]
+        }
+      ],
+      "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "The cryptoasset is designed to be redeemable for a predefined amount of a reference asset or assets"}],
+      "sources": {
+        "documents": [2, 4, 13, 20],
+        "jurisdictions": ["EU", "US", "INTL", "EU"],
+        "document_classes": ["taxonomy_framework", "legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": "MiCA grants ART holders a permanent right of redemption; EMT holders have a par value claim; uncollateralised tokens have none."
+    },
+    {
+      "id": "redemption_mechanism_class",
+      "name": "Redemption mechanism class",
+      "applies_to": "obligation_or_risk",
+      "question": "Which operational mechanism executes redemption of the asset?",
+      "asked_of": "stablecoins or referenced crypto-assets whose redemption obligation exists",
+      "description": "The crypto-asset taxonomy sorts redemption mechanisms by their operational location and control, influencing counterparty and settlement risk.",
+      "aliases": ["redemption operation"],
+      "values": [
+        {
+          "value": "Off-chain issuer redemption",
+          "definition": "The issuer or custodian redeems off chain and unilaterally authorises the release of reserve assets.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Off-chain issuer redemption: Issuer or custodian redeems off chain (e.g., USDC, USDT)."}]
+        },
+        {
+          "value": "Burn-to-unlock",
+          "definition": "Holder burns the token and withdraws collateral from protocol custody by smart contract.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Burn-to-unlock: Holder repays or burns and withdraws collateral from protocol custody (e.g., DAI (maker vaults))."}]
+        },
+        {
+          "value": "Bridge burn-and-release",
+          "definition": "Burning or locking a wrapped asset releases the underlying asset on another chain.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Bridge burn-and-release: Burn or lock a wrapped asset to release the underlying on another chain (e.g., WBTC)."}]
+        },
+        {
+          "value": "Queued withdrawal",
+          "definition": "Redemption is subject to queues or withdrawal windows pre-established in the protocol.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Queued withdrawal: Redemption subject to queues or withdrawal windows preestablished in the protocol (e.g., stETH, rETH)."}]
+        },
+        {
+          "value": "Secondary-market exit",
+          "definition": "The holder exits by swapping to others, relying on issuer discretion over capitalised returns.",
+          "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Secondary-market exit: holder exits by swapping to others (e.g., cbETH, BETH)."}]
+        }
+      ],
+      "citations": [{"doc": 2, "section": "Sections 1-5: motivation, related work, methodology, taxonomy dimensions, dataclass and decision rules, mapping results (summary)", "quote": "Redemption mechanism … The mechanism determines how a holder converts the token into its reference asset, shaping liquidity, run dynamics, and settlement risk."}],
+      "sources": {
+        "documents": [2],
+        "jurisdictions": ["EU"],
+        "document_classes": ["taxonomy_framework"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "reserve_asset_requirement",
+      "name": "Reserve asset requirement",
+      "applies_to": "obligation_or_risk",
+      "question": "Is a reserve of assets required to back the stablecoin?",
+      "asked_of": "any stablecoin issuer",
+      "description": "MiCA, GENIUS Act and Basel condition stablecoin classification on holding a reserve of assets to cover redemption claims, with different standards and composition.",
+      "aliases": ["reserve of assets", "identifiable reserves"],
+      "values": [
+        {
+          "value": "Reserve required",
+          "definition": "The issuer must constitute and maintain a reserve of assets of specified composition and value.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "Issuers of asset-referenced tokens shall constitute and at all times maintain a reserve of assets."}]
+        },
+        {
+          "value": "Reserve not required",
+          "definition": "The stablecoin or asset does not require a reserve because it is not purporting to stabilise value or is fully algorithmic.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "Cryptoassets that use protocols to maintain their value are in some cases referred to as “algorithm-based stablecoins”."}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "maintain identifiable reserves backing the outstanding payment stablecoins of the permitted payment stablecoin issuer on an at least 1 to 1 basis"}],
+      "sources": {
+        "documents": [4, 13, 20],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "reserve_asset_investment_rule",
+      "name": "Reserve asset investment rule",
+      "applies_to": "obligation_or_risk",
+      "question": "What are the investment restrictions applicable to the reserve assets?",
+      "asked_of": "stablecoin issuers whose reserve asset requirement is reserve required",
+      "description": "MiCA and GENIUS Act restrict reserve asset investment to secure, low-risk, high-liquidity assets, with severity differing between normal and significant tokens.",
+      "aliases": ["permitted reserve assets", "reserve asset composition"],
+      "values": [
+        {
+          "value": "Minimal risk, high liquidity",
+          "definition": "Reserve assets may be invested only in highly liquid financial instruments with minimal market, credit and concentration risk.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "Issuers of asset-referenced tokens that invest a part of the reserve of assets shall only invest those assets in highly liquid financial instruments with minimal market risk, credit risk and concentration risk."}]
+        },
+        {
+          "value": "Specified assets for payment stablecoins",
+          "definition": "US GENIUS Act narrows reserve assets to coins, demand deposits, Treasury bills, overnight repos and Government money market funds.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "reserves comprising— (i) United States coins and currency … (iii) Treasury bills, notes, or bonds— (I) with a remaining maturity of 93 days or less"}]
+        },
+        {
+          "value": "Denominated in the same official currency",
+          "definition": "EMT funds received in exchange for e-money tokens must be deposited or invested in assets denominated in the same official currency.",
+          "citations": [{"doc": 4, "section": "Title IV: E-money tokens (Articles 48-58)", "quote": "Where an issuer of e-money tokens invests the funds received in exchange for e-money tokens, such funds should be invested in assets denominated in the same official currency"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "Issuers of asset-referenced tokens that invest a part of the reserve of assets shall only invest those assets in highly liquid financial instruments with minimal market risk, credit risk and concentration risk."}],
+      "sources": {
+        "documents": [4, 13, 20],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "custody_obligation_for_client_assets",
+      "name": "Custody obligation for client assets",
+      "applies_to": "obligation_or_risk",
+      "question": "What safekeeping and custody requirements apply to crypto-assets held for clients?",
+      "asked_of": "any crypto-asset custodian or service provider",
+      "description": "MiCA, UK FSMA Regulations and IOSCO impose custody obligations on providers holding or controlling client assets, with distinct requirements for proprietary and client holdings.",
+      "aliases": ["safeguarding", "custody and administration"],
+      "values": [
+        {
+          "value": "Custody obligations apply",
+          "definition": "The provider must keep client assets safe, segregated, and protect ownership rights.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers that hold crypto-assets belonging to clients … shall make adequate arrangements to safeguard the ownership rights of clients"}]
+        },
+        {
+          "value": "No custody obligations",
+          "definition": "Providers of non-custodial wallets that do not control the assets are not burdened with custody obligations.",
+          "citations": [{"doc": 4, "section": "Recitals", "quote": "Hardware or software providers of non-custodial wallets should not fall within the scope of this Regulation."}]
+        }
+      ],
+      "citations": [{"doc": 8, "section": "Regulation 40: Amendment of the Regulated Activities Order (new cryptoasset specified activities, arts 9M-9Z, 88F-88G)", "quote": "a person (“C”) is to be regarded as safeguarding the cryptoasset if C has control of the cryptoasset through any means that would enable C to bring about a transfer of the benefit of the cryptoasset to another person"}],
+      "sources": {
+        "documents": [4, 8, 22],
+        "jurisdictions": ["EU", "UK", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "segregation_requirement",
+      "name": "Segregation requirement",
+      "applies_to": "obligation_or_risk",
+      "question": "Are the reserve assets or client assets required to be segregated from the provider's own estate?",
+      "asked_of": "any crypto-asset custodian or stablecoin issuer",
+      "description": "EU, UK and international standards require legal and operational segregation of client assets and reserve assets to make them bankruptcy remote.",
+      "aliases": ["asset segregation", "segregation"],
+      "values": [
+        {
+          "value": "Segregation required",
+          "definition": "The provider or issuer must legally and operationally segregate the assets from its own estate and other clients or tokens.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "The reserve of assets shall be legally segregated from the issuers’ estate, as well as from the reserve of assets of other asset-referenced tokens"}]
+        },
+        {
+          "value": "No segregation requirement",
+          "definition": "The assets are not necessarily segregated, exposing holders to claims of the provider's creditors.",
+          "citations": [{"doc": 22, "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets", "quote": "there is a lack of segregation of reserve assets from other creditors of the stablecoin issuer."}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "The reserve of assets shall be legally segregated from the issuers’ estate, as well as from the reserve of assets of other asset-referenced tokens"}],
+      "sources": {
+        "documents": [4, 8, 22],
+        "jurisdictions": ["EU", "UK", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "reconciliation_and_audit_frequency",
+      "name": "Reconciliation and audit frequency",
+      "applies_to": "obligation_or_risk",
+      "question": "How frequently must client assets or reserves be reconciled and independently audited?",
+      "asked_of": "any service provider holding client assets or reserve assets",
+      "description": "IOSCO and GENIUS Act prescribe periodic reconciliations and independent audits, with frequencies varying for normal and significant issuers.",
+      "aliases": ["audit frequency", "reconciliation frequency"],
+      "values": [
+        {
+          "value": "Monthly examination",
+          "definition": "The issuer must have its previous month-end report examined by a registered public accounting firm each month.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "A permitted payment stablecoin issuer shall, each month, have the information disclosed in the previous month-end report required under paragraph (1)(D) examined by a registered public accounting firm."}]
+        },
+        {
+          "value": "Annual independent audit",
+          "definition": "The custodian must engage an independent auditor on an annual basis to review the client asset environment.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "engaging an independent auditor, on an annual basis, to: o conduct an independent audit of the CASP’s Client Asset environment"}]
+        },
+        {
+          "value": "Six-month audit of reserve",
+          "definition": "The ART issuer must mandate an independent audit of the reserve of assets every six months.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "issuers of asset-referenced tokens shall mandate an independent audit of the reserve of assets every six months, assessing compliance with the rules of this Chapter"}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "A permitted payment stablecoin issuer shall, each month, have the information disclosed in the previous month-end report required under paragraph (1)(D) examined by a registered public accounting firm."}],
+      "sources": {
+        "documents": [4, 13, 22],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "market_abuse_regime",
+      "name": "Market abuse regime",
+      "applies_to": "obligation_or_risk",
+      "question": "Which market abuse rules apply to the crypto-asset or related instrument?",
+      "asked_of": "any crypto-asset admitted to trading or related instrument",
+      "description": "MiCA and UK FSMA Regulations apply bespoke market abuse regimes to crypto-assets, distinguishing inside information, insider dealing, unlawful disclosure and market manipulation.",
+      "aliases": ["market integrity rules", "abusive practices"],
+      "values": [
+        {
+          "value": "MiCA market abuse rules",
+          "definition": "The EU market abuse provisions of Title VI apply to crypto-assets admitted to trading or with a request for admission.",
+          "citations": [{"doc": 4, "section": "Title VI: Prevention and prohibition of market abuse involving crypto-assets (Articles 86-92)", "quote": "This Title shall apply to acts carried out by any person concerning crypto-assets that are admitted to trading or in respect of which a request for admission to trading has been made."}]
+        },
+        {
+          "value": "UK designated activity market abuse rules",
+          "definition": "UK rules prohibit insider dealing, disclosure of inside information and market manipulation in qualifying cryptoassets.",
+          "citations": [{"doc": 8, "section": "Part 2, Chapter 2: Market abuse in qualifying cryptoassets and related instruments", "quote": "‘market abuse’ means any activity prohibited by— (a) regulation 22 (prohibited use of inside information (insider dealing)); (b) regulation 24 (prohibition on the disclosure of inside information); (c) regulation 28 (prohibition of market manipulation)"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title VI: Prevention and prohibition of market abuse involving crypto-assets (Articles 86-92)", "quote": "This Title shall apply to acts carried out by any person concerning crypto-assets that are admitted to trading or in respect of which a request for admission to trading has been made."}],
+      "sources": {
+        "documents": [4, 8],
+        "jurisdictions": ["EU", "UK"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "aml_cft_obligation",
+      "name": "AML/CFT obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "Do anti-money laundering and counter-terrorist financing obligations apply to the activity or actor?",
+      "asked_of": "any actor or activity in the crypto-asset ecosystem",
+      "description": "FATF, EU AMLR and FinCEN guidance sort actors into obliged entities and non-obliged entities, with different preventative measures, thresholds and recordkeeping.",
+      "aliases": ["AML/CFT requirements", "BCFT obligations", "BSA obligations"],
+      "values": [
+        {
+          "value": "Obliged entity",
+          "definition": "The actor is a financial institution, VASP or crypto-asset service provider subject to AML/CFT obligations.",
+          "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "‘virtual asset service provider’ means any natural or legal person who is not covered elsewhere under the Recommendations and as a business conducts one or more of the following activities"}]
+        },
+        {
+          "value": "Non-obliged entity",
+          "definition": "The actor, such as an unhosted wallet provider or software developer, is outside the scope of AML/CFT obligations.",
+          "citations": [{"doc": 16, "section": "Secs. 4-5: Common CVC business models (P2P exchangers, wallets, kiosks, DApps, anonymity-enhanced CVC, trading platforms, ICOs, mining pools)", "quote": "The provider is not a money transmitter because it does not accept and transmit value."}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Two: What is a virtual asset? What is a VASP? Scope of the definitions (incl. stablecoins, P2P, DeFi, NFTs)", "quote": "‘virtual asset service provider’ means any natural or legal person who is not covered elsewhere under the Recommendations and as a business conducts one or more of the following activities"}],
+      "sources": {
+        "documents": [5, 16, 17],
+        "jurisdictions": ["EU", "US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": "FATF distinguishes VASPs from other financial institutions and exempts certain software providers, miners and unhosted wallet providers."
+    },
+    {
+      "id": "due_diligence_risk_tier",
+      "name": "Due diligence risk tier",
+      "applies_to": "obligation_or_risk",
+      "question": "Which customer due diligence tier applies based on the risk profile?",
+      "asked_of": "actors subject to AML/CFT obligations",
+      "description": "FATF and EU AMLR require a risk-based approach, with higher-risk categories receiving enhanced due diligence and lower-risk categories simplified measures.",
+      "aliases": ["EDD / SDD tier"],
+      "values": [
+        {
+          "value": "Enhanced due diligence",
+          "definition": "Additional measures are required for high-risk relationships, such as anonymity-enhanced transactions or high-risk countries.",
+          "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "In the context of VA-related activities and VASPs, for example, countries should consider country- or geographic-specific risk factors."}]
+        },
+        {
+          "value": "Standard due diligence",
+          "definition": "Normal CDD measures apply for ordinary customers and transactions.",
+          "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "Initial CDD comprises identifying the customer and, where applicable, the customer’s beneficial owner"}]
+        },
+        {
+          "value": "Simplified due diligence",
+          "definition": "Reduced measures may be applied to lower-risk scenarios.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "VASPs and other obliged entities may also simplify the extent of the CDD measures where the risk associated with the business relationship of activities is lower."}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "VASPs and other obliged entities must therefore increase the amount or type of information obtained or the extent to which they verify such information where the risks associated with the business relationship or VA activities is higher"}],
+      "sources": {
+        "documents": [17],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "travel_rule_information_threshold",
+      "name": "Travel rule information threshold",
+      "applies_to": "obligation_or_risk",
+      "question": "Which information requirements accompany the transfer of crypto-assets?",
+      "asked_of": "transfers where AML/CFT travel rule applies",
+      "description": "The EU Transfer of Funds Regulation and FATF Recommendation 16 distinguish full travel rule information from de minimis requirements below USD/EUR 1 000.",
+      "aliases": ["travel rule requirement", "wire transfer information"],
+      "values": [
+        {
+          "value": "Total information requirement",
+          "definition": "The transfer must be accompanied by originator and beneficiary name, address, account number and LEI or date and place of birth.",
+          "citations": [{"doc": 6, "section": "Chapter III: Obligations on crypto-asset service providers (Articles 14-22)", "quote": "The crypto-asset service provider of the originator shall ensure that transfers of crypto-assets are accompanied by the following information on the originator"}]
+        },
+        {
+          "value": "De minimis information",
+          "definition": "For transfers below USD/EUR 1 000, only originator and beneficiary name and wallet address or transaction reference are required.",
+          "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "For VA transfers under the threshold, countries should require that VASPs collect: a. the name of the originator and the beneficiary; and b. the VA wallet address for each or a unique transaction reference number."}]
+        }
+      ],
+      "citations": [{"doc": 6, "section": "Article 3: Definitions", "quote": "‘transfer of crypto-assets’ means any transaction with the aim of moving crypto-assets from one distributed ledger address, crypto-asset account or other device allowing the storage of crypto-assets to another"}],
+      "sources": {
+        "documents": [6, 17],
+        "jurisdictions": ["EU", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "sanctions_freeze_and_seize_obligation",
+      "name": "Sanctions freeze and seize obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "Is the issuer or provider required to comply with freezing, blocking or seizure orders for the asset?",
+      "asked_of": "any stablecoin issuer, VASP or digital asset service provider",
+      "description": "US GENIUS Act and FATF require technical capabilities to comply with lawful orders and target sanctions, distinguishing issuers that can freeze or burn from those that cannot.",
+      "aliases": ["freezing capability", "blocking power"],
+      "values": [
+        {
+          "value": "Freeze and seize capability required",
+          "definition": "The issuer must have the technological capability to comply with lawful orders and coordinate with Treasury to block assets.",
+          "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "A permitted payment stablecoin issuer may issue payment stablecoins only if the issuer has the technological capability to comply, and will comply, with the terms of any lawful order."}]
+        },
+        {
+          "value": "No freeze capability",
+          "definition": "The asset is designed to resist freezing and is marketed as immune to law enforcement intervention.",
+          "citations": [{"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "launched a USD-pegged stablecoin marketed as immune to asset freezing and outside the oversight of traditional regulatory authorities."}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 4: Requirements for issuing payment stablecoins", "quote": "A permitted payment stablecoin issuer may issue payment stablecoins only if the issuer has the technological capability to comply, and will comply, with the terms of any lawful order."}],
+      "sources": {
+        "documents": [13, 15, 17, 19],
+        "jurisdictions": ["US", "US", "INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "insolvency_or_resolution_treatment",
+      "name": "Insolvency or resolution treatment",
+      "applies_to": "obligation_or_risk",
+      "question": "How are the assets and holders treated in the insolvency or resolution of the issuer or provider?",
+      "asked_of": "any stablecoin issuer or crypto-asset service provider",
+      "description": "US, EU and international standards specify bankruptcy remoteness, priority of holder claims and resolution frameworks, distinguishing protected from unprotected structures.",
+      "aliases": ["bankruptcy remoteness", "resolution framework"],
+      "values": [
+        {
+          "value": "Prioritised holder claim",
+          "definition": "The claim of payment stablecoin holders ranks senior over other claims in the issuer's insolvency.",
+          "citations": [{"doc": 13, "section": "Sec. 10-13: Custody of reserves; insolvency proceedings; interoperability standards; rulemaking", "quote": "the claim of a person holding payment stablecoins issued by the permitted payment stablecoin issuer shall have priority, on a ratable basis with the claims of other persons holding such payment stablecoins"}]
+        },
+        {
+          "value": "Bankruptcy remote reserve",
+          "definition": "The reserve assets are held in a bankruptcy remote special purpose vehicle with direct claims for holders.",
+          "citations": [{"doc": 20, "section": "SCO60.6-60.22: Classification conditions (Group 1a/1b/2a/2b cryptoassets)", "quote": "The underlying reserve assets are held in a bankruptcy remote special purpose vehicle (SPV) on behalf of the holders of cryptoassets"}]
+        },
+        {
+          "value": "No special treatment",
+          "definition": "The issuer or provider is subject to ordinary insolvency procedures without a special holder priority.",
+          "citations": [{"doc": 22, "section": "Annex C: Overview of stablecoins, their roles and uses in crypto-asset markets", "quote": "If the stablecoin issuer becomes insolvent, even stablecoin holders that have a direct right of redemption from an issuer may not be able to redeem their stablecoins, thus facing loss of their entire value."}]
+        }
+      ],
+      "citations": [{"doc": 13, "section": "Sec. 10-13: Custody of reserves; insolvency proceedings; interoperability standards; rulemaking", "quote": "the claim of a person holding payment stablecoins issued by the permitted payment stablecoin issuer shall have priority, on a ratable basis with the claims of other persons holding such payment stablecoins"}],
+      "sources": {
+        "documents": [4, 10, 11, 13],
+        "jurisdictions": ["EU", "US", "US", "US"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "tax_reporting_classification",
+      "name": "Tax reporting classification",
+      "applies_to": "obligation_or_risk",
+      "question": "Which tax reporting or classification regime applies to the asset or transaction?",
+      "asked_of": "any crypto-asset or crypto-asset transaction",
+      "description": "UK CARF Regulations and US Treasury comment sort transactions into reportable and non-reportable categories and different tax classes.",
+      "aliases": ["CARF reporting", "tax treatment"],
+      "values": [
+        {
+          "value": "Reportable transaction",
+          "definition": "A relevant transaction involving a reportable user must be reported to HMRC.",
+          "citations": [{"doc": 9, "section": "Regulations 2-3: Interpretation; UK reporting cryptoasset service provider", "quote": "A UK reporting cryptoasset service provider must, for each calendar year, make a report to HMRC setting out the information in paragraph (2)"}]
+        },
+        {
+          "value": "Non-reportable transaction",
+          "definition": "Transactions outside the CARF rules, such as certain closed-loop or non-relevant transactions, are not reported.",
+          "citations": [{"doc": 16, "section": "Sec. 1.3: Convertible Virtual Currency (CVC)", "quote": "transactions denominated in CVC will be subject to FinCEN regulations regardless of whether the CVC is represented by a physical or digital token"}]
+        }
+      ],
+      "citations": [{"doc": 9, "section": "Schedule: Defined terms", "quote": "relevant transaction: as defined in the rules, Section IV(C)(1)"}],
+      "sources": {
+        "documents": [9, 15],
+        "jurisdictions": ["UK", "US"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "insider_dealing_mnpi_controls",
+      "name": "Insider dealing and MNPI controls",
+      "applies_to": "obligation_or_risk",
+      "question": "Which controls apply to the handling of material non-public information?",
+      "asked_of": "any crypto-asset service provider or market participant",
+      "description": "IOSCO, MiCA and UK rules require systems, policies and procedures to manage material non-public information, with violations subject to enforcement.",
+      "aliases": ["MNPI controls"],
+      "values": [
+        {
+          "value": "Full MNPI controls",
+          "definition": "The provider must classify, restrict, monitor and prevent misuse of material non-public information.",
+          "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "Regulators should require a CASP to put in place systems, policies and procedures around the management of material non-public information"}]
+        },
+        {
+          "value": "No specific controls",
+          "definition": "The actor is not subject to such requirements or the activity is outside the scope.",
+          "citations": [{"doc": 4, "section": "Title VI: Prevention and prohibition of market abuse involving crypto-assets (Articles 86-92)", "quote": "This Title shall also apply to any transaction, order or behaviour concerning crypto-assets as referred to in paragraph 1, irrespective of whether such transaction, order or behaviour takes place on a trading platform."}]
+        }
+      ],
+      "citations": [{"doc": 22, "section": "Chapters 1-9: Recommendations 1-18 with supporting guidance", "quote": "Regulators should require a CASP to put in place systems, policies and procedures around the management of material non-public information"}],
+      "sources": {
+        "documents": [4, 8, 22],
+        "jurisdictions": ["EU", "UK", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "risk_management_framework_requirement",
+      "name": "Risk management framework requirement",
+      "applies_to": "obligation_or_risk",
+      "question": "Is a comprehensive risk management framework required for the provider or issuer?",
+      "asked_of": "any crypto-asset service provider or issuer",
+      "description": "FSB and IOSCO require service providers to have an effective risk management framework addressing all material risks, proportionate to their size and complexity.",
+      "aliases": ["risk governance", "risk assessment requirement"],
+      "values": [
+        {
+          "value": "Comprehensive framework required",
+          "definition": "The framework must identify, measure, monitor, report and control all material risks, including credit, liquidity and operational risk.",
+          "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "Authorities, as appropriate, should require crypto-asset service providers to have an effective risk management framework in place that comprehensively addresses all material risks associated with their activities."}]
+        },
+        {
+          "value": "Proportionate framework required",
+          "definition": "The framework is tailored to the provider's size, complexity and risk profile.",
+          "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "The framework should be proportionate to the risk, size, complexity, and systemic importance"}]
+        }
+      ],
+      "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "Authorities, as appropriate, should require crypto-asset service providers to have an effective risk management framework in place that comprehensively addresses all material risks associated with their activities."}],
+      "sources": {
+        "documents": [21, 22],
+        "jurisdictions": ["INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "operational_resilience_requirement",
+      "name": "Operational resilience requirement",
+      "applies_to": "obligation_or_risk",
+      "question": "Which digital operational resilience requirements apply to the financial entity?",
+      "asked_of": "any financial entity or crypto-asset service provider",
+      "description": "DORA imposes ICT risk management, incident reporting, testing and third-party risk requirements on financial entities, including crypto-asset service providers.",
+      "aliases": ["ICT risk management", "DORA requirements"],
+      "values": [
+        {
+          "value": "DORA requirements applicable",
+          "definition": "The entity must comply with ICT risk management, classification, reporting and testing requirements.",
+          "citations": [{"doc": 7, "section": "Article 3: Definitions", "quote": "‘digital operational resilience’ means the ability of a financial entity to build, assure and review its operational integrity and reliability"}]
+        },
+        {
+          "value": "Not in scope",
+          "definition": "Entities or activities outside the DORA scope do not bear those specific obligations.",
+          "citations": [{"doc": 7, "section": "Article 3: Definitions", "quote": "‘crypto-asset service provider’ means a crypto-asset service provider as defined in the relevant provision of the Regulation on markets in crypto-assets"}]
+        }
+      ],
+      "citations": [{"doc": 7, "section": "Article 3: Definitions", "quote": "‘digital operational resilience’ means the ability of a financial entity to build, assure and review its operational integrity and reliability"}],
+      "sources": {
+        "documents": [7],
+        "jurisdictions": ["EU"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "disclosure_and_transparency_requirement",
+      "name": "Disclosure and transparency requirement",
+      "applies_to": "obligation_or_risk",
+      "question": "What general disclosure and transparency obligations apply to the issuer or service provider?",
+      "asked_of": "any crypto-asset issuer or service provider",
+      "description": "FSB and IOSCO require comprehensive, clear and transparent disclosures about governance, operations, risk profiles and products, including conflicts of interest.",
+      "aliases": ["disclosure obligations"],
+      "values": [
+        {
+          "value": "Full disclosure required",
+          "definition": "The provider or issuer must disclose governance framework, risk profile, product details and conflicts.",
+          "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "Authorities should require that crypto-asset issuers and service providers disclose to users and relevant stakeholders comprehensive, clear and transparent information regarding their governance framework, operations, risk profiles and financial conditions"}]
+        },
+        {
+          "value": "No disclosure required",
+          "definition": "The particular type of asset or activity is not subject to such disclosure requirements.",
+          "citations": [{"doc": 4, "section": "Title II: Crypto-assets other than asset-referenced tokens or e-money tokens (Articles 4-15)", "quote": "This Title shall not apply to offers to the public of crypto-assets other than asset-referenced tokens or e-money tokens where any of the following apply: (a) the crypto-asset is offered for free"}]
+        }
+      ],
+      "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "Authorities should require that crypto-asset issuers and service providers disclose to users and relevant stakeholders comprehensive, clear and transparent information regarding their governance framework, operations, risk profiles and financial conditions"}],
+      "sources": {
+        "documents": [21, 22],
+        "jurisdictions": ["INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "cyber_or_security_risk_category",
+      "name": "Cyber or security risk category",
+      "applies_to": "obligation_or_risk",
+      "question": "Which category of cyber or security risk does the activity or infrastructure pose?",
+      "asked_of": "any crypto-asset activity or infrastructure component",
+      "description": "US PWG report and IOSCO classify cyber risks by area, including custody, smart contracts and network validation, with distinct mitigation measures.",
+      "aliases": ["security risk", "cyber risk"],
+      "values": [
+        {
+          "value": "Custody risk",
+          "definition": "Risks associated with securing private keys and funds held in custodial infrastructure.",
+          "citations": [{"doc": 15, "section": "Chapter VI: Countering Illicit Finance", "quote": "Custody: Digital asset firms that custody digital assets for retail or institutional customers can be attractive to illicit actors because of the large amount of funds that they hold."}]
+        },
+        {
+          "value": "Smart contract risk",
+          "definition": "Risk arising from vulnerabilities in smart contracts that allow unauthorised removal of funds.",
+          "citations": [{"doc": 15, "section": "Chapter VI: Countering Illicit Finance", "quote": "Smart Contracts: Smart contracts are programs on blockchain networks that automatically execute the terms of an agreement when specific conditions are met. Malicious actors can exploit unpatched vulnerabilities."}]
+        },
+        {
+          "value": "Network validation risk",
+          "definition": "Risks in the blockchain network validation process, including mining and consensus vulnerabilities.",
+          "citations": [{"doc": 15, "section": "Chapter VI: Countering Illicit Finance", "quote": "This section discusses some of the cybersecurity challenges that the digital asset ecosystem faces and identifies measures that can be implemented to bolster cybersecurity."}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter VI: Countering Illicit Finance", "quote": "Strong cybersecurity practices are needed to safeguard digital assets from theft, fraud, and cyberattacks."}],
+      "sources": {
+        "documents": [15, 22],
+        "jurisdictions": ["US", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "ml_tf_risk_factor",
+      "name": "ML/TF risk factor",
+      "applies_to": "obligation_or_risk",
+      "question": "Which ML/TF risk factor characterises the asset, transaction or service?",
+      "asked_of": "any virtual asset, transaction or service",
+      "description": "FATF and Basel sort AML/CFT and financial crime risks by technological features, geographic risks, transaction patterns and anonymity enhancement, affecting mitigation measures.",
+      "aliases": ["money laundering risk", "terrorist financing risk"],
+      "values": [
+        {
+          "value": "Anonymity enhancement",
+          "definition": "The use of mixers, tumblers, AECs or zero-knowledge tools that hide identity or transaction flows.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "Technological features that increase anonymity - such as mixers, tumblers or AECs"}]
+        },
+        {
+          "value": "Geographic risk",
+          "definition": "Jurisdictions with weak or absent AML/CFT controls or sanctioned countries.",
+          "citations": [{"doc": 17, "section": "Part Three: Application of FATF Standards to countries and competent authorities", "quote": "Countries identified by credible sources as having weak governance, law enforcement, and regulatory regimes"}]
+        },
+        {
+          "value": "Transaction pattern risk",
+          "definition": "Structuring, layering or unusual transaction patterns to avoid reporting.",
+          "citations": [{"doc": 17, "section": "Part Four: Application of FATF Standards to VASPs and other obliged entities", "quote": "Transaction patterns – including transactions which are structured to avoid reporting or appear irregular, unusual or uncommon"}]
+        },
+        {
+          "value": "P2P or unhosted wallet risk",
+          "definition": "Direct transfers without an obliged intermediary, lacking CDD and STR obligations.",
+          "citations": [{"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "P2P transfers via unhosted wallets present elevated illicit finance risks, as such transactions occur directly between parties without involvement of a regulated intermediary"}]
+        },
+        {
+          "value": "Offshore VASP risk",
+          "definition": "VASPs incorporated or operating from jurisdictions with weak supervision or misrepresenting themselves as retail users.",
+          "citations": [{"doc": 19, "section": "Section Two: ML/TF/PF Risks (stablecoins, P2P/unhosted wallets, offshore VASPs, DeFi)", "quote": "Offshore VASPs (oVASPs) are VASPs that provide services to clients in jurisdictions outside its jurisdiction of incorporation or physical location."}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part One: Introduction", "quote": "In particular, the virtual asset ecosystem has seen the rise of anonymity-enhanced cryptocurrencies (AECs), mixers and tumblers, decentralized platforms and exchanges, privacy wallets"}],
+      "sources": {
+        "documents": [17, 18, 19, 20],
+        "jurisdictions": ["INTL", "INTL", "INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": "FATF treats an ML/TF risk factor as a classification criterion for determining higher or lower risk categories and the corresponding due diligence measures."
+    },
+    {
+      "id": "anonymity_tool_risk_factor",
+      "name": "Anonymity tool risk factor",
+      "applies_to": "obligation_or_risk",
+      "question": "Which anonymity-enhancing tool or feature is involved?",
+      "asked_of": "ML/TF risk factors where the risk factor is anonymity enhancement",
+      "description": "FATF distinguishes mixers, tumblers, privacy wallets and anonymity-enhanced cryptocurrencies as separate risk subcategories with different mitigation capabilities.",
+      "aliases": ["anonymity-enhancing technology"],
+      "values": [
+        {
+          "value": "Mixer or tumbler",
+          "definition": "Services that accept and retransmit VAs to prevent tracing back to the source.",
+          "citations": [{"doc": 17, "section": "Part One: Introduction", "quote": "mixers and tumblers, decentralized platforms and exchanges, privacy wallets"}]
+        },
+        {
+          "value": "Anonymity-enhanced cryptocurrency",
+          "definition": "Crypto-assets engineered with built-in features to conceal transfer information.",
+          "citations": [{"doc": 5, "section": "Article 2: Definitions", "quote": "‘anonymity-enhancing coins’ means crypto-assets that have built-in features designed to make crypto-asset transfer information anonymous, either systematically or optionally"}]
+        },
+        {
+          "value": "Privacy wallet",
+          "definition": "Wallets, also called mixing-enabled wallets, that combine multiple transactions into a single transfer.",
+          "citations": [{"doc": 17, "section": "Part One: Introduction", "quote": "Privacy wallets, also called mixing-enabled wallets, allow transfers where multiple people’s transactions are combined into a single transfer."}]
+        }
+      ],
+      "citations": [{"doc": 17, "section": "Part One: Introduction", "quote": "In particular, the virtual asset ecosystem has seen the rise of anonymity-enhanced cryptocurrencies (AECs), mixers and tumblers, decentralized platforms and exchanges, privacy wallets"}],
+      "sources": {
+        "documents": [17, 18, 19],
+        "jurisdictions": ["INTL", "INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "financial_stability_risk",
+      "name": "Financial stability risk",
+      "applies_to": "obligation_or_risk",
+      "question": "How significant is the potential financial stability risk posed by the activity or market?",
+      "asked_of": "any crypto-asset activity or market",
+      "description": "FSB and Basel use systemic importance, interconnectedness and scale to calibrate regulatory intensity and prudential requirements.",
+      "aliases": ["systemic risk"],
+      "values": [
+        {
+          "value": "Systemically important",
+          "definition": "Activities with global reach, mass adoption or significant financial system interconnectedness that could threaten stability.",
+          "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "Global stablecoin (GSC): A stablecoin with an existing or potential reach and use across multiple jurisdictions and which could become systemically important in and across one or many jurisdictions"}]
+        },
+        {
+          "value": "Not systemically important",
+          "definition": "Smaller, less interconnected activities that pose limited stability risk.",
+          "citations": [{"doc": 4, "section": "Recitals", "quote": "Markets in crypto-assets are still modest in size and do not at present pose a threat to financial stability."}]
+        }
+      ],
+      "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "Global stablecoin (GSC): A stablecoin with an existing or potential reach and use across multiple jurisdictions and which could become systemically important"}],
+      "sources": {
+        "documents": [21],
+        "jurisdictions": ["INTL"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "ict_risk_type",
+      "name": "ICT risk type",
+      "applies_to": "obligation_or_risk",
+      "question": "Which type of ICT or technology risk does the system or activity present?",
+      "asked_of": "any system or activity using network and information systems",
+      "description": "DORA defines ICT risk, ICT-related incidents and cyber threats, distinguishing security compromises from operational failures for incident classification and reporting.",
+      "aliases": ["digital operational risk", "cyber threat"],
+      "values": [
+        {
+          "value": "ICT-related incident risk",
+          "definition": "A single event or series of linked events compromising network security and impacting availability, authenticity, integrity or confidentiality.",
+          "citations": [{"doc": 7, "section": "Article 3: Definitions", "quote": "‘ICT-related incident’ means a single event or a series of linked events unplanned by the financial entity that compromises the security of the network and information systems"}]
+        },
+        {
+          "value": "Major ICT-related incident risk",
+          "definition": "An ICT-related incident that has a high adverse impact on critical or important functions.",
+          "citations": [{"doc": 7, "section": "Article 3: Definitions", "quote": "‘major ICT-related incident’ means an ICT-related incident that has a high adverse impact on the network and information systems that support critical or important functions"}]
+        },
+        {
+          "value": "Cyber threat risk",
+          "definition": "A cyber threat with technical characteristics that could result in a major incident.",
+          "citations": [{"doc": 7, "section": "Article 3: Definitions", "quote": "‘significant cyber threat’ means a cyber threat the technical characteristics of which indicate that it could have the potential to result in a major ICT-related incident"}]
+        }
+      ],
+      "citations": [{"doc": 7, "section": "Article 3: Definitions", "quote": "‘ICT risk’ means any reasonably identifiable circumstance in relation to the use of network and information systems which, if materialised, may compromise the security of the network and information systems"}],
+      "sources": {
+        "documents": [7],
+        "jurisdictions": ["EU"],
+        "document_classes": ["legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "regulatory_treatment_classification",
+      "name": "Regulatory treatment classification",
+      "applies_to": "obligation_or_risk",
+      "question": "Which regulatory regime or classification applies to the asset, actor or activity?",
+      "asked_of": "any crypto-asset, actor or activity",
+      "description": "EU, US and FinCEN instruments route assets and activities into security, commodity, payment stablecoin, money transmission or other regulatory treatments, determining applicable obligations.",
+      "aliases": ["regulatory classification", "legal treatment"],
+      "values": [
+        {
+          "value": "Security treatment",
+          "definition": "The asset or activity is treated as a security or investment contract under securities laws.",
+          "citations": [{"doc": 15, "section": "Chapter III: Digital Asset Market Structure", "quote": "Security Tokens: Certain digital assets may constitute securities … or be offered and sold as part of a type of security called an “investment contract”"}]
+        },
+        {
+          "value": "Commodity treatment",
+          "definition": "The asset is treated as a digital commodity subject to the Commodity Exchange Act.",
+          "citations": [{"doc": 12, "section": "Title I, Secs. 101-104: Definitions", "quote": "The term ‘digital commodity’ has the meaning given that term under section 1a of the Commodity Exchange Act"}]
+        },
+        {
+          "value": "Payment stablecoin treatment",
+          "definition": "The asset is treated as a payment stablecoin and excluded from securities and commodities treatment.",
+          "citations": [{"doc": 13, "section": "Secs. 14-20: Study on non-payment stablecoins; reports; banking institutions; not securities or commodities; foreign issuers; disclosure; effective date", "quote": "The term ‘security’ does not include a payment stablecoin issued by a permitted payment stablecoin issuer"}]
+        },
+        {
+          "value": "Money transmission treatment",
+          "definition": "The activity is treated as money transmission and the entity as a money transmitter under BSA regulations.",
+          "citations": [{"doc": 16, "section": "Sec. 1.2.1: Definitions", "quote": "‘money transmitter’ to include a person that provides money transmission services, or any other person engaged in the transfer of funds"}]
+        }
+      ],
+      "citations": [{"doc": 15, "section": "Chapter III: Digital Asset Market Structure", "quote": "As the economic functions of digital assets vary, the appropriate federal regulator for digital asset markets—when there is one—should generally depend on such digital assets’ functions."}],
+      "sources": {
+        "documents": [4, 11, 15, 16],
+        "jurisdictions": ["EU", "US", "US", "US"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "pre_post_trade_transparency_obligation",
+      "name": "Pre- and post-trade transparency obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "Which pre-trade or post-trade transparency requirements apply to the trading platform?",
+      "asked_of": "any crypto-asset trading platform",
+      "description": "IOSCO and MiCA impose pre-trade bid and ask disclosure and post-trade transaction reporting on market operators, with consequences for market integrity.",
+      "aliases": ["trade transparency", "pre/post-trade disclosure"],
+      "values": [
+        {
+          "value": "Pre-trade transparency required",
+          "definition": "The platform must make public current bid and ask prices and depth of trading interests on a continuous basis.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers operating a trading platform for crypto-assets shall make public any bid and ask prices and the depth of trading interests at those prices"}]
+        },
+        {
+          "value": "Post-trade transparency required",
+          "definition": "The platform must publish price, volume and time of executed transactions as close to real-time as technically possible.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers operating a trading platform for crypto-assets shall make public the price, volume and time of the transactions executed"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers operating a trading platform for crypto-assets shall make public any bid and ask prices and the depth of trading interests at those prices which are advertised for crypto-assets through their trading platforms."}],
+      "sources": {
+        "documents": [22, 4],
+        "jurisdictions": ["INTL", "EU"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "order_handling_obligation",
+      "name": "Order handling obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "Which order and execution rules apply to the service provider?",
+      "asked_of": "any crypto-asset trading intermediary or platform",
+      "description": "MiCA and IOSCO distinguish best execution for intermediaries from fair and orderly trading rules for operators, with different levels of client protection.",
+      "aliases": ["best execution", "order execution policy"],
+      "values": [
+        {
+          "value": "Best execution obligation",
+          "definition": "The provider must take sufficient steps to obtain the best possible result for clients, considering price, costs, speed and likelihood of execution.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers executing orders for crypto-assets on behalf of clients shall take all necessary steps to obtain, while executing orders, the best possible result for their clients"}]
+        },
+        {
+          "value": "Fair and orderly trading obligation",
+          "definition": "Market operators must put in place non-discretionary rules and procedures to ensure fair and orderly trading.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "set non-discretionary rules and procedures to ensure fair and orderly trading and objective criteria for the efficient execution of orders"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers executing orders for crypto-assets on behalf of clients shall take all necessary steps to obtain, while executing orders, the best possible result for their clients"}],
+      "sources": {
+        "documents": [22, 4],
+        "jurisdictions": ["INTL", "EU"],
+        "document_classes": ["legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },    
+    {
+      "id": "governance_obligation",
+      "name": "Governance obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "What governance and organisational requirements apply to the issuer or service provider?",
+      "asked_of": "any crypto-asset issuer or service provider",
+      "description": "MiCA, FSB and IOSCO require robust governance arrangements, fit and proper management, and conflict of interest policies, varying by risk and systemic importance.",
+      "aliases": ["governance framework"],
+      "values": [
+        {
+          "value": "Robust governance required",
+          "definition": "The framework must include a clear organisational structure, defined lines of responsibility, fit and proper members, and effective risk management.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "Issuers of asset-referenced tokens shall have robust governance arrangements, including a clear organisational structure with well-defined, transparent and consistent lines of responsibility"}]
+        },
+        {
+          "value": "Proportionate governance required",
+          "definition": "The framework is proportionate to the risk, size, complexity and systemic importance of the provider.",
+          "citations": [{"doc": 21, "section": "Introduction and Recommendations 1-9", "quote": "It should include clear and direct lines of responsibility and accountability, clear definition of the roles and responsibilities of the management body"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "Issuers of asset-referenced tokens shall have robust governance arrangements, including a clear organisational structure with well-defined, transparent and consistent lines of responsibility"}],
+      "sources": {
+        "documents": [4, 21, 22],
+        "jurisdictions": ["EU", "INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    },
+    {
+      "id": "recovery_and_resolution_plan_obligation",
+      "name": "Recovery and resolution plan obligation",
+      "applies_to": "obligation_or_risk",
+      "question": "Is a recovery, redemption or wind-down plan required to be prepared and maintained?",
+      "asked_of": "any crypto-asset issuer or service provider",
+      "description": "MiCA and FSB distinguish recovery plans for restoring compliance, redemption plans for orderly wind-down, and wind-down plans for service providers, with different triggers.",
+      "aliases": ["recovery plan", "redemption plan", "wind-down plan"],
+      "values": [
+        {
+          "value": "Recovery plan required",
+          "definition": "The plan must provide measures to restore compliance with reserve requirements, including liquidity fees, limits and suspension of redemptions.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "An issuer of an asset-referenced token shall draw up and maintain a recovery plan providing for measures to be taken by the issuer to restore compliance"}]
+        },
+        {
+          "value": "Redemption plan required",
+          "definition": "The plan must support orderly redemption of each token upon insolvency or withdrawal of authorisation.",
+          "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "An issuer of an asset-referenced token shall draw up and maintain an operational plan to support the orderly redemption of each asset-referenced token"}]
+        },
+        {
+          "value": "Wind-down plan required",
+          "definition": "The provider must have a plan to support an orderly wind-down of its activities without undue economic harm to clients.",
+          "citations": [{"doc": 4, "section": "Title V: Authorisation and operating conditions for crypto-asset service providers (Articles 59-85)", "quote": "Crypto-asset service providers that provide the services referred to in Articles 75 to 79 shall have in place a plan that is appropriate to support an orderly wind-down of their activities"}]
+        }
+      ],
+      "citations": [{"doc": 4, "section": "Title III: Asset-referenced tokens (Articles 16-47)", "quote": "An issuer of an asset-referenced token shall draw up and maintain a recovery plan providing for measures to be taken by the issuer to restore compliance"}],
+      "sources": {
+        "documents": [4, 21, 22],
+        "jurisdictions": ["EU", "INTL", "INTL"],
+        "document_classes": ["legal_instrument", "legal_instrument", "legal_instrument"]
+      },
+      "notes": ""
+    }
+  ],
+  "coverage_notes": "Candidates considered but omitted as ungrounded for this category: 'cybersecurity audit requirement', 'penalty or enforcement tier', 'prudential supervision intensity', 'consumer protection measure', 'minimum denomination obligation', 'complaints-handling procedure', 'conflict of interest disclosure requirement', 'whistleblower protection requirement'. These dimensions did not yield sufficiently distinct, grounded values for the obligations category. Sections found to contain no classification criteria for obligations and risks: doc 23 Article 2 and doc 24 Article 1 are definitional only and do not classify obligations or risks."
+}
