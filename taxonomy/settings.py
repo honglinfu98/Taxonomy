@@ -4,7 +4,8 @@
 taxonomy/settings.py -> taxonomy -> <repo root>); `ROOT` is the same path under its short name.
 
     sources/legal/      legal instruments (PDF)
-    sources/context/    taxonomy papers (PDF) and the derived taxonomy_corpus.txt
+    sources/context/    taxonomy papers (PDF) and the derived corpus files: taxonomy_corpus.txt
+                        (extended, read by every run after v1) and taxonomy_corpus_v1.txt (run v1)
     reference/, WWW/    reading material, not read by any code
     data/               downloaded DLT-Corpus shards and samples (gitignored, shared by all runs)
     runs/{run}/         every result of one version of the research
@@ -38,7 +39,13 @@ OUTPUT = RUNS / RUN                      # results of the active run
 SOURCES = ROOT / "sources"
 LEGAL = SOURCES / "legal"
 CONTEXT = SOURCES / "context"
-CORPUS_FILE = CONTEXT / "taxonomy_corpus.txt"
+# The corpus is versioned with the run. Run v1 was produced from the definitional sections
+# only (about 234K tokens); every later run reads the extended corpus (826K tokens, held
+# under 850K), which keeps those sections first in each document and adds further parts of the
+# same PDFs and three further papers.
+CORPUS_V1_FILE = CONTEXT / "taxonomy_corpus_v1.txt"
+CORPUS_EXTENDED_FILE = CONTEXT / "taxonomy_corpus.txt"
+CORPUS_FILE = CORPUS_V1_FILE if RUN == "v1" else CORPUS_EXTENDED_FILE
 
 DATA = ROOT / "data"
 PAPER_TABLES = ROOT / "paper" / "tables"

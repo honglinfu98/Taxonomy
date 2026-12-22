@@ -18,7 +18,11 @@ NOISE = re.compile(
     r"STRENGTHENING AMERICAN LEADERSHIP|FATF/OECD|Targeted Update on Implementation|"
     r"VIRTUAL ASSETS AND VIRTUAL ASSET SERVICE PROVIDERS|VIRTUAL ASSETS: TARGETED UPDATE|"
     r"STREN ?GTH ?EN ?I ?N ?G AMERI ?CAN|.*•\ufeff\s*$|"                                        # PWG report
-    r"arXiv:\d{4}\.\d{4,5}v\d"                                                                   # arXiv stamp
+    r"arXiv:\d{4}\.\d{4,5}v\d|"                                                                  # arXiv stamp
+    r"Downloaded from direct|Quantitative Science Studies\s*$|"                                  # QSS download stamp, running head
+    r"Evolution of ESG-focused Distributed Ledger Technology research\s*$|"
+    r"Cong et al\.: An Anatomy of Crypto-Enabled Cybercrimes\s*$|Management Science, 2025, vol\. 71|"   # Management Science running heads
+    r"Preprint\s*$"                                                                              # arXiv preprint running head
     r")"
 )
 ONLY_NUMBER = re.compile(r"^\s*\d{1,4}\s*$")           # bare page numbers
@@ -39,18 +43,25 @@ def pdf_to_lines(pdf: Path, layout: bool) -> list[str]:
     return text.replace("\x0c", "").split("\n")
 
 
-def select(lines: list[str], start: int | str, end: int | str) -> list[str]:
-    """Slice by 1-indexed line numbers and/or regex markers (end is exclusive for regex,
-    inclusive for an int). A regex end that never matches runs to end of file."""
+def resolve(lines: list[str], start: int | str, end: int | str) -> tuple[int, int]:
+    """The half-open, 0-indexed line interval of a range spec: 1-indexed line numbers and/or
+    regex markers (end is exclusive for regex, inclusive for an int). A regex end that never
+    matches runs to end of file."""
     if isinstance(start, int):
         s = start - 1
     else:
         s_re = re.compile(start)
         s = next(i for i, ln in enumerate(lines) if s_re.search(ln))
     if isinstance(end, int):
-        return lines[s:end]
+        return s, end
     e_re = re.compile(end)
     e = next((i for i in range(s + 1, len(lines)) if e_re.search(lines[i])), len(lines))
+    return s, e
+
+
+def select(lines: list[str], start: int | str, end: int | str) -> list[str]:
+    """The lines of a range spec (see resolve)."""
+    s, e = resolve(lines, start, end)
     return lines[s:e]
 
 
