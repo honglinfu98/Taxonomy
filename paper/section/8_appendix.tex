@@ -16,10 +16,10 @@
 \end{table*}
 \begin{table*}[t]
   \centering
-  \caption{Term types added by the \NIterWord\ maintenance iterations
+  \caption{Facets added by the \NIterWord\ maintenance iterations
   (\cref{sec:exp:rq3}), with the node they were discovered under, the number
   of shown residual items supporting them and the increase in branching gain
-  at that node in bits. Values added to existing nodes (\EAddedValues\ and
+  at that node in bits. Types added to existing facets (\EAddedValues\ and
   \TAddedValues) are not listed.}
   \label{tab:accepted}
   \scriptsize
@@ -31,8 +31,8 @@
   \caption{Tagging evaluation on \GItems\ held-out items with \GLabels\
   gold labels adjudicated from two passes of \texttt{\GModel} (pass agreement
   micro-F$_1$ \GAgreement\%; no human labels), catalogue version \EvalCat,
-  mean $\pm$ sd over \EvalRunsWord\ runs. Label metrics are over (term type, value) pairs, type
-  metrics over term types.}
+  mean $\pm$ sd over \EvalRunsWord\ runs. Label metrics are over (facet, type) pairs, facet
+  metrics over facets.}
   \label{tab:evaltag}
   \scriptsize
   \begin{minipage}{0.78\textwidth}\input{tables/eval_tagging_paper}\end{minipage}
@@ -41,7 +41,7 @@
 \begin{table*}[t]
   \centering
   \caption{Retrieval evaluation on the same \GItems\ items over
-  \NQueries\ judged queries (\NQValue\ value, \NQNode\ node, \NQAnd\ two-atom
+  \NQueries\ judged queries (\NQValue\ type, \NQNode\ node, \NQAnd\ two-atom
   AND), $k{=}10$, relevance graded from the gold labels. Each system ranks
   with its own tags or text; the last column is the mean latency per query
   on the judged collection; mean $\pm$ sd over \EvalRunsWord\ runs.}
@@ -76,40 +76,33 @@
 The system instructions (\cref{fig:promptsys}) precede the cached corpus and are
 identical for every task; the Task A user prompt (\cref{fig:prompttask}) is
 followed at run time by the manifest of document indexes and section labels;
-the Task B is-a prompt (\cref{fig:prompttaskb}) is sent once per term type,
+the Task B is-a prompt (\cref{fig:prompttaskb}) is sent once per facet,
 after the corpus and a second cached block holding the compact catalogue; the
 tagging prompt (\cref{fig:prompttag}) is sent once per item. The discovery
 prompt and the consolidation prompt are in the released artefact.
 
-%% Each prompt listing sits in its own float so it is never split across
-%% pages by the surrounding tables and figures.
-\begin{figure}[tbp]
-\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true]{tables/prompt_system.txt}
-\caption{System instructions, verbatim.}
-\label{fig:promptsys}
-\end{figure}
+The three prompts of taxonomy generation are printed in their present form,
+which uses the vocabulary of \cref{sec:problem}. The run reported in
+\cref{sec:exp} used their first version, kept in the artefact. That version
+wrote \emph{term type} for a facet and \emph{value} for a type, did not ask
+Task~A for the parent type of a facet, and did not ask Task~B to name the
+parent type within the facet it chose. The tagging prompt is printed as it
+was run and keeps the earlier wording, as do the released files, in which a
+facet is a record of \texttt{term\_types} and its types are listed under
+\texttt{values}.
 
-\begin{figure}[tbp]
-\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true]{tables/prompt_task_a.txt}
-\caption{Task A user prompt, verbatim. The manifest appended at run time is
-one line per document: \texttt{doc 4 (Regulation (EU) 2023/1114 ...): "Articles
-2-3: Scope and Definitions"}.}
-\label{fig:prompttask}
-\end{figure}
+%% The three prompts of taxonomy generation are set inline (captioned listings that break
+%% across columns): as figure* floats they stayed queued to the end of the document and
+%% pdflatex ran out of main memory at the final \clearpage. The short tagging prompt floats.
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={System instructions, present version.}, label=fig:promptsys, captionpos=b]{tables/prompt_system.txt}
 
-\begin{figure}[tbp]
-\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true]{tables/prompt_task_b.txt}
-\caption{Task B is-a prompt, verbatim, sent once per term type $x$ with
-\texttt{\{child\}} and \texttt{\{child\_id\}} filled by the record of $x$,
-\texttt{\{candidates\}} by the other term types of its category, and
-\texttt{\{k\}} by the entry limit of six. The compact catalogue precedes it
-as a second cached system block after the corpus.}
-\label{fig:prompttaskb}
-\end{figure}
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task A user prompt, present version. The manifest appended at run time is one line per document: \texttt{doc 4 (Regulation (EU) 2023/1114 ...): "Articles 2-3: Scope and Definitions"}.}, label=fig:prompttask, captionpos=b]{tables/prompt_task_a.txt}
+
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task B is-a prompt, present version, sent once per facet $x$ with \texttt{\{child\}} and \texttt{\{child\_id\}} filled by the record of $x$, \texttt{\{candidates\}} by the other facets of its category, and \texttt{\{k\}} by the entry limit of six. The compact catalogue precedes it as a second cached system block after the corpus.}, label=fig:prompttaskb, captionpos=b]{tables/prompt_task_b.txt}
 
 \begin{figure}[tbp]
 \lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true]{tables/prompt_tag.txt}
-\caption{Task C tagging prompt, verbatim; the catalogue block is a cached
+\caption{Task C tagging prompt, verbatim as run; the catalogue block is a cached
 system block that follows the instructions.}
 \label{fig:prompttag}
 \end{figure}
@@ -120,10 +113,9 @@ system block that follows the instructions.}
 \Cref{fig:spectrum} is the threshold sweep of \cref{sec:exp:rq2}.
 \Cref{tab:errors}
 lists the rejected citations discussed there; \cref{tab:accepted} lists the
-term types the maintenance iterations added; \cref{tab:evaltag,tab:evalret}
+facets the maintenance iterations added; \cref{tab:evaltag,tab:evalret}
 hold the gold-set evaluation of \cref{sec:exp:rq3}: \GItems\ held-out
-items were annotated twice by \texttt{\GModel} at effort high, and a (term
-type, value) label is gold when both passes assert it with verified evidence
+items were annotated twice by \texttt{\GModel} at effort high, and a (facet, type) label is gold when both passes assert it with verified evidence
 (pass agreement micro-F$_1$ \GAgreement\%, \GDropped\ labels dropped); no
 human labels are involved; each system is run \EvalRunsWord\ times. \Cref{tab:billing}
 is the billing of every stage. The seed catalogue, the case study,

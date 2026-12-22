@@ -3,12 +3,29 @@
 
 \begin{figure*}[t]
   \centering
+  \includegraphics[width=0.72\textwidth]{figs/taxonomy_pipeline.pdf}
+  \caption{The \sys pipeline, read from left to right. \emph{Taxonomy
+  generation}: legal documents and taxonomy literature are reduced to a
+  definitions-first corpus, which is held in a cached system instruction; the
+  LLM generates the types, grouped under facets, as the nodes (Task~A) and the is-a relations
+  as the edges (Task~B) of the taxonomy DAG. \emph{Classification and
+  update}: content is tagged onto the nodes of the DAG (Task~C), and the DAG
+  maintains itself by adding the nodes that the tagged content calls for
+  (Task~D). \emph{Information retrieval}: the items tagged at each node are
+  indexed as a bitset, the bitset of every node is precomputed over its
+  descendants, and a query is answered by bit operations; a facet question
+  narrows the result along a path of the DAG.}
+  \label{fig:pipeline}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
   \input{figs/overview}
-  \caption{Overview of \sys. Definitional sections of 24 documents become one
+  \caption{The modules of the pipeline of \cref{fig:pipeline} in detail. Definitional sections of 24 documents become one
   XML corpus (4.1), which is held in a cached system prompt; one call with the
-  task prompt and a manifest of exact section labels returns term types as JSON
+  task prompt and a manifest of exact section labels returns facets with their types as JSON
   (4.2--4.3); every citation is checked against the corpus and either accepted,
-  relabelled or rejected (4.4); one cited is-a query per term type gives the
+  relabelled or rejected (4.4); one cited is-a query per facet gives the
   weighted DAG (4.5). Second row: content is tagged onto the DAG, the tags
   measure each node, and candidates discovered at impure nodes are consolidated
   into the next catalogue version (4.6). Third row: the tagged items are
@@ -18,9 +35,11 @@
   \label{fig:overview}
 \end{figure*}
 
-\sys has six modules (\cref{fig:overview}), described in data-flow order:
-corpus construction, extraction, verification, hierarchy, maintenance and
-retrieval.
+\sys has three stages (\cref{fig:pipeline}): taxonomy generation (Part~1,
+Tasks~A and~B), classification and update (Part~2, Tasks~C and~D) and
+information retrieval (Part~3). \Cref{fig:overview} expands them into six
+modules, described in data-flow order: corpus construction, extraction,
+verification, hierarchy, maintenance and retrieval.
 
 \subsection{Definitions-First Corpus Construction}
 \label{sec:method:corpus}
@@ -37,7 +56,7 @@ large tables removed.
 \begin{table}[t]
   \centering
   \caption{\corpus: the 24 source documents, the sections kept from each,
-  their length in thousands of words, and the number of term types that cite
+  their length in thousands of words, and the number of facets that cite
   each document in the run of \cref{sec:exp:rq1}.}
   \label{tab:corpus}
   \scriptsize
@@ -58,15 +77,21 @@ as 235,298 tokens.
 \label{sec:method:task}
 
 
-The prompts are given verbatim in \cref{app:prompts}. The system instructions
+The prompts are given in \cref{app:prompts} in their present form; the run
+reported in \cref{sec:exp} used their first version, which differs in wording
+as the appendix states. The system instructions
 define the objects of \cref{sec:problem} in the model's terms and state the grounding and quality
 rules; they precede the corpus and never change, so the cache survives every
 task. The user prompt states the scope (assets, DLT systems, actors, activities,
 obligations or risks), gives the JSON schema, asks for ordering by category
-and grounding count, and declares the corpus the only source of truth.
+and grounding count, and declares the corpus the only source of truth. An
+answer is a list of facets. Each names the type it divides, asks one
+question of the things of that type, and lists the types that answer it,
+each with a membership test as its definition and a citation; a type is
+named as a kind of thing, so that it can stand as a node of the taxonomy.
 
 \textbf{Manifest.} Our first run cited section labels from memory and got
-them wrong in 9\% of citations, with 65 term types. We therefore append a
+them wrong in 9\% of citations, with 65 facets. We therefore append a
 \emph{manifest}: one line per document listing its index, title and every
 exact section label, with the instruction that no other labels exist. The
 manifest is generated from the corpus at run time, so it cannot drift from the
@@ -88,7 +113,7 @@ prompt and the output priced in full; we report measurements in
 
 A single streamed call produces the output. We disable adaptive thinking, which on
 a first attempt spent more than 100,000 tokens without emitting text. We parse the JSON and, if a response is cut off by the output limit,
-salvage every complete term type and flag the result as truncated.
+salvage every complete facet and flag the result as truncated.
 
 \subsection{Citation Verification}
 \label{sec:method:verify}
@@ -106,21 +131,30 @@ correcting the section, keeping the model's label alongside, and counting the
 citation as verified. Everything else is rejected; every citation carries a
 verified flag, and the rejection rate measures desideratum~(D1). Verification establishes that the quote exists where the
 model says it does; it does not establish that the quote supports the
-dimension, a limit we return to in \cref{sec:exp:rq1}.
+facet or type, a limit we return to in \cref{sec:exp:rq1}.
 
-\subsection{From Term Types to a Hierarchy (Task B)}
+\subsection{From Facets to an Is-a Hierarchy of Types (Task B)}
 \label{sec:method:hierarchy}
 
-\textbf{One question per node.} With the catalogue $\mathcal{Y}$ in hand, Task~B
-asks the model, for each term type $x$, how probable it is that $x$ is-a $y$
-for every other term type $y$ in the same category, plus \emph{none}, meaning
-$x$ is a top-level dimension. The prompt is given verbatim in
-\cref{fig:prompttaskb}. One user message per $x$ carries the definition of
-is-a from \cref{sec:problem}, the full record of $x$ and the candidate parents
-by identifier, name and question. The model returns at most six entries, each
-with a probability, a rationale of at most thirty words, and citations in the
-format of Task~A; the top entry, unless it is \emph{none}, must cite at least
-one passage. The corpus and a second cached block holding the compact
+\textbf{One question per facet.} The types of a facet share their parent
+type, so with the catalogue $\mathcal{Y}$ in hand Task~B asks the model, once
+for each facet $x$, of which type the types of $x$ are kinds. The candidates
+are the other facets $y$ of the same category, each standing for the types
+it lists, plus \emph{none}, meaning that the types of $x$ are kinds of the
+root type of the category only, so that $x$ is an entry facet. The model
+states how probable it is that the parent type of $x$ is one of the types of
+$y$. The prompt is given in \cref{fig:prompttaskb}. One user message per $x$
+carries the definition of is-a from \cref{sec:problem} with three tests
+(every thing of a type of $x$ is a thing of the parent type; $x$'s question
+is asked of the things of that type; no other type lies between), the full
+record of $x$ and the candidates by identifier, name and question. The model
+returns at most six entries, each with the parent types it names in the
+candidate, a probability, a rationale of at most thirty words, and citations
+in the format of Task~A; the top entry, unless it is \emph{none}, must cite
+at least one passage. The run reported in \cref{sec:exp:rq2} used the first
+version of this prompt, which stopped at the candidate facet and did not
+name the type within it; its edges are therefore edges of $G$ between
+facets, each standing for the is-a edges of the child's types. The corpus and a second cached block holding the compact
 catalogue are read from cache, so each call sends only the record of $x$ and
 its candidates.
 
@@ -135,16 +169,19 @@ from the child, which would close a cycle; a mutual pair $x \to y$, $y \to x$
 thus resolves to the stronger direction, and an exact tie resolves by identifier
 order and is reported. No weight threshold is applied; a display threshold
 can hide weak edges later. The first kept edge of a node is its primary parent,
-which gives a tree view.
+which gives a tree view. Where the parent types are named, the taxonomy is
+also written out type by type: every type of $x$ goes under each named type
+of $y$ with the weight of the edge $x \to y$, and the types of a facet
+without a parent go under the root type of its category.
 
 \subsection{The DAG as a Label Space and Its Maintenance}
 \label{sec:method:maintain}
 
 Part~2 treats $G$ as the label space for Web content and runs the same loop
-over every batch: sample, tag (Task~C), measure and discover (Task~E), and
+over every batch: sample, tag (Task~C), measure and discover (Task~D), and
 evolve. Catalogue version $t$ is in force for one iteration; version 0 is the
 DAG of Part~1 and is never modified, later versions only add to it, and every
-node, edge and value added after the seed carries a \emph{candidate} status
+facet, edge and type added after the seed carries a \emph{candidate} status
 with the iteration that produced it, so seed and discovered structure stay
 distinguishable. Batches are disjoint, the sampler excluding every item drawn
 before; an item is a title and abstract (for a patent, its abstract section)
@@ -152,29 +189,29 @@ capped at 450 words, kept when it is in English and its title or abstract
 matches a fixed list of DLT terms (\cref{sec:exp:setup}).
 
 \textbf{Tagging (Task C).} The model receives one cached system block, the
-\emph{catalogue}: every term type with its identifier, question, values as
-codes $v_1, v_2, \dots$ with their definitions, and its is-a parents with weights,
-listed as the term types it refines. The Part~1 corpus is not sent, so a
+\emph{catalogue}: every facet with its identifier, question, types as
+codes $v_1, v_2, \dots$ with their definitions, and its parents in $G$ with weights,
+listed as the facets it refines. The Part~1 corpus is not sent, so a
 request is the cached catalogue plus the item. The instructions
 (\cref{app:prompts}) state what a tag asserts, that the text is about,
 describes or clearly exhibits the category, and that a word used in passing
-is not a tag; that several values of one term type may apply; that the most
-specific applicable term type is preferred and ancestors are not repeated
-unless they carry a value of their own; and that the model may propose, under
-a separate key and only when confident, at most three values or term types the
-catalogue lacks. For each item it returns tags $(y, v, \kappa, e)$, a term type, a value code, a confidence in $[0,1]$, and an evidence span of at most twenty
+is not a tag; that several types of one facet may apply; that the most
+specific applicable facet is preferred and ancestors are not repeated
+unless the text shows a type of their own; and that the model may propose, under
+a separate key and only when confident, at most three types or facets the
+catalogue lacks. For each item it returns tags $(y, v, \kappa, e)$, a facet, the code of one of its types, a confidence in $[0,1]$, and an evidence span of at most twenty
 words copied from the item, plus the proposals and an off-topic flag. We
-reject a tag whose term type is not in the catalogue; a value given as a code
-or a label is resolved to a catalogue value exactly, then by string similarity
+reject a tag whose facet is not in the catalogue; a type given as a code
+or a name is resolved to a type of that facet exactly, then by string similarity
 at ratio 0.85, and rejected otherwise; the confidence is clipped to $[0,1]$;
 every evidence span is checked against the title and text with the matcher of
 \cref{sec:method:verify}, and the result is recorded on the tag, which is kept
-either way and reported as verified or not. We record the is-a ancestors of
-each tagged term type, under every edge of $G$, as the item's implied term
-types. The first item of a batch is tagged alone to write the cache, the rest
+either way and reported as verified or not. We record the ancestors of
+each tagged facet, under every edge of $G$, as the item's implied
+facets: a thing of a type is, by is-a, a thing of the parent type, which a facet above lists. The first item of a batch is tagged alone to write the cache, the rest
 with 6 to 24 requests in flight at effort \texttt{medium}; a response that is
 not valid JSON counts as an item with no tags. Proposals are grouped by the
-term type they target and become seeds for discovery.
+facet they target and become seeds for discovery.
 
 \textbf{Metrics for maintenance.} The consolidated DAG of
 \cref{sec:method:hierarchy} is the label space that Part~2 maintains, so we
@@ -211,7 +248,10 @@ hand.
     \bottomrule
   \end{tabular}
   \caption{A worked example for the three metrics. Top: a DAG of one root
-  and four leaves with the kept edge weights $w(x \to y)$. Bottom: the
+  and four leaves with the kept edge weights $w(x \to y)$; apart from the
+  root, each node is named after the type its facet divides, so that proof
+  of stake stands for the facet that asks a further question of
+  proof-of-stake systems. Bottom: the
   branching distributions and their entropies, and the leaf a random descent
   ends at with its probability and depth. The DAG resolves 1.55 bits per
   descent, has an AUC of 0.55 and 2.9 effective leaves.}
@@ -306,9 +346,9 @@ $0.84$ because two walks in three end at depth~0. That is the pattern the
 sweep reports on the real DAG.
 
 \textbf{Label space.} Tagging places an item on node $y$ and, by is-a, on every
-ancestor. Let $I$ be the items of the batch, $V(y)$ the values of term type
+ancestor. Let $I$ be the items of the batch, $V(y)$ the types of facet
 $y$, and $T$ the accepted tags, each a triple $(i, y, v)$ with $i \in I$,
-$y \in \mathcal{Y}$ and $v \in V(y)$ placing item $i$ at $y$ with value $v$.
+$y \in \mathcal{Y}$ and $v \in V(y)$ saying that item $i$ is about a thing of type $v$, one of the types of $y$.
 For node $y$ let
 \begin{equation}
   \label{eq:closure}
@@ -337,87 +377,87 @@ and $C(y)$ but not to $R(y)$.
     \toprule
     Item & Tags $(y, v)$ \\
     \midrule
-    a & consensus mechanism: PoS; \; finality: deterministic \\
+    a & consensus mechanism: PoS; \; staking form: delegated \\
     b & consensus mechanism: PoW \\
-    c & finality: probabilistic \\
+    c & staking form: liquid \\
     d & consensus mechanism: PoS \\
     \bottomrule
   \end{tabular}
   \par\vspace{4pt}
   \begin{tabular}{@{}llr@{\qquad}lrr@{}}
     \toprule
-    Set & Items & Size & Value $v$ & $n_v(y)$ & $p_y(v)$ \\
+    Set & Items & Size & Type $v$ & $n_v(y)$ & $p_y(v)$ \\
     \midrule
     $S(y)$              & $\{a, b, d\}$    & 3 & PoS & 2 & $2/3$ \\
-    $C(\mathrm{fin})$   & $\{a, c\}$       & 2 & PoW & 1 & $1/3$ \\
+    $C(\mathrm{stk})$   & $\{a, c\}$       & 2 & PoW & 1 & $1/3$ \\
     $C(y)$              & $\{a, b, c, d\}$ & 4 & PoA & 0 & $0$   \\
     $R(y)$              & $\{b, d\}$       & 2 &     &   &       \\
     \bottomrule
   \end{tabular}
   \caption{A worked example for the label-space statistics. Top: four items
-  and their accepted tags on a node $y$, consensus mechanism, with values
-  PoW, PoS and PoA, and its one child, finality (fin), with values
-  deterministic and probabilistic. Bottom left: the item sets of
-  \cref{eq:closure,eq:residual} at $y$ and at the child. Bottom right: the
-  value counts and value distribution of \cref{eq:valcount} at $y$. The node
-  has value entropy 0.92 bits, dominance 0.67, residual fraction 0.5 and
-  branching gain 1 bit.}
+  and their accepted tags on a node $y$, the facet consensus mechanism, with
+  types PoW, PoS and PoA, and its one child, the facet staking form (stk),
+  which divides the proof-of-stake systems into delegated and liquid. Bottom
+  left: the item sets of \cref{eq:closure,eq:residual} at $y$ and at the
+  child. Bottom right: the type counts and type distribution of
+  \cref{eq:valcount} at $y$. The node has type entropy 0.92 bits, dominance
+  0.67, residual fraction 0.5 and branching gain 1 bit.}
   \label{fig:toylabel}
 \end{figure}
 
 We illustrate the sets and the four statistics that follow on the example of
-\cref{fig:toylabel}: a node $y$, consensus mechanism, with one child,
-finality, and four tagged items. The values of $y$ are alternative answers
-to its question, which mechanism validates a transaction; the child asks a
-different question, whether settlement is deterministic, that an item about
-consensus may go on to answer. The two never overlap in meaning: a child is
-a further question, not a sub-answer. Item a answers both questions, b and
+\cref{fig:toylabel}: a node $y$, the facet consensus mechanism, with one
+child, the facet staking form, and four tagged items. The types of $y$ are
+the alternative answers to its question, which mechanism validates a
+transaction; the child asks a further question of the things of one of
+those types, how a proof-of-stake system lets stake be committed, and its
+types are narrower kinds of that type. Item a answers both questions, b and
 d answer only the parent's, and c answers only the child's. The direct set
 $S(y) = \{a, b, d\}$ holds the items tagged at $y$; item c enters the
-closure $C(y) = \{a, b, c, d\}$ only through the child, since a tag at
-finality implies consensus mechanism by is-a; and the residual
+closure $C(y) = \{a, b, c, d\}$ only through the child, since a system with
+liquid staking is a proof-of-stake system by is-a; and the residual
 $R(y) = \{b, d\}$ drops item a, which the child also covers. From these
 sets we compute four statistics per node: two describe the node's own
-split into values and use the direct tags only, since these alone carry a
-value of $y$; two describe how the node's items divide among its children
+split into types and use the direct tags only, since these alone name a
+type of $y$; two describe how the node's items divide among its children
 and use the closure.
 
-\subsubsection{Value entropy}
+\subsubsection{Type entropy}
 For $v \in V(y)$ let
 \begin{equation}
   \label{eq:valcount}
   n_v(y) = |\{\, i \in I : (i, y, v) \in T \,\}|, \qquad
   p_y(v) = \frac{n_v(y)}{\sum_{v' \in V(y)} n_{v'}(y)},
 \end{equation}
-where $n_v(y)$ is the number of items carrying value $v$ at $y$: the braces
+where $n_v(y)$ is the number of items of type $v$ at $y$: the braces
 collect every item $i$ of the batch $I$ for which the tag set $T$ holds a
-triple $(i, y, v)$, item $i$ tagged at term type $y$ with value $v$, and the
+triple $(i, y, v)$, item $i$ tagged at facet $y$ with type $v$, and the
 bars $|\cdot|$ count them. The second quantity, $p_y(v)$, divides that count
-by the total count over every value of $y$, the dummy index $v'$ running over
+by the total count over every type of $y$, the dummy index $v'$ running over
 $V(y)$ in the denominator, so that $p_y$ is a probability distribution over
-the values of $y$ summing to one: the share of the node's answers that fall
-on $v$. An item tagged at $y$ with two values counts once under each, so
-$\sum_v n_v(y) \ge |S(y)|$, with equality when no item carries two values
-at $y$. The \emph{value entropy} is
+the types of $y$ summing to one: the share of the node's answers that fall
+on $v$. An item tagged at $y$ with two types counts once under each, so
+$\sum_v n_v(y) \ge |S(y)|$, with equality when no item carries two types
+of $y$. The \emph{type entropy} is
 $\entropy(p_y) = -\sum_{v} p_y(v) \log_2 p_y(v)$, the impurity of the node's
-own split: $\log_2 |V(y)|$ when the values are used equally and near zero
-when one value absorbs everything. It is undefined when $S(y) = \emptyset$.
+own split: $\log_2 |V(y)|$ when the types are used equally and near zero
+when one type absorbs everything. It is undefined when $S(y) = \emptyset$.
 In the example item c never answered the consensus question and is ignored.
 The counts are $n_{\mathrm{PoS}} = 2$, $n_{\mathrm{PoW}} = 1$ and
 $n_{\mathrm{PoA}} = 0$, summing to $3 = |S(y)|$ because no item carried two
-consensus values; had item d also been tagged PoA, the sum would be 4 while
-$|S(y)|$ stayed 3. The value distribution is $p_y = (2/3, 1/3, 0)$, so
+consensus types; had item d also been tagged PoA, the sum would be 4 while
+$|S(y)|$ stayed 3. The type distribution is $p_y = (2/3, 1/3, 0)$, so
 \begin{equation*}
   \entropy(p_y) = -\tfrac{2}{3}\log_2\tfrac{2}{3} - \tfrac{1}{3}\log_2\tfrac{1}{3} = 0.92 \text{ bits},
 \end{equation*}
-against a ceiling of $\log_2 3 = 1.58$ if the three values were used
+against a ceiling of $\log_2 3 = 1.58$ if the three types were used
 equally and a floor of 0 if every item said PoS. At 0.92 bits the node's
 question still separates items on this content, though not as well as it
 could.
 
 \subsubsection{Dominance}
 The \emph{dominance} is $\max_v p_y(v)$, the share of the most frequent
-value, the same information as the value entropy in a blunter form that is
+type, the same information as the type entropy in a blunter form that is
 easier to threshold: a node whose dominance is high has a question with, on
 this content, effectively one answer. Like the entropy it is undefined when
 $S(y) = \emptyset$. In the example the dominance is $2/3 = 0.67$, below the
@@ -434,8 +474,8 @@ In the example the closure is used, so item c now counts, and the residual
 fraction is $|R(y)|/|C(y)| = 2/4 = 0.5$: half the items that belong to
 consensus mechanism go no further than the node itself, since b and d state
 which mechanism is used but say nothing the child asks. A large residual
-with many items is the signal that a child dimension may be missing. With a
-real batch, enough such items would make $y$ a discovery target, and Task~E
+with many items is the signal that a child facet may be missing. With a
+real batch, enough such items would make $y$ a discovery target, and Task~D
 would be shown b and d and asked what question about consensus the catalogue
 does not yet pose.
 
@@ -461,7 +501,7 @@ overlap, so $|R(y)| + \sum_x |C(x)|$ can exceed $|C(y)|$; when they are
 disjoint, $Z_y = |C(y)|$ and $\hat q_y$ is simply the share of each child's
 closure and of the residual in the node's closure. A node without children
 has $\hat q_y(\mathrm{stop}) = 1$ and $g(y) = 0$. In the example the walk
-arriving at $y$ either steps to finality, with mass $|C(\mathrm{fin})| =
+arriving at $y$ either steps to staking form, with mass $|C(\mathrm{stk})| =
 2$, or stops, with mass $|R(y)| = 2$, so $Z_y = 4 = |C(y)|$,
 $\hat q_y = (1/2, 1/2)$ and
 \begin{equation*}
@@ -469,11 +509,11 @@ $\hat q_y = (1/2, 1/2)$ and
 \end{equation*}
 the step from $y$ resolves one full bit of uncertainty about where an item
 ends up. The normaliser matters once closures overlap: with a second child,
-reward mechanism, and item a tagged there too, the masses would be finality
+reward mechanism, and item a tagged there too, the masses would be staking form
 2, reward 1 and stop 2, summing to $Z_y = 5$ against $|C(y)| = 4$, and
 dividing by $|C(y)|$ would give shares summing to $1.25$; dividing by $Z_y$
 gives $\hat q_y = (0.4, 0.2, 0.4)$. The child itself has no children, so
-$\hat q_{\mathrm{fin}}(\mathrm{stop}) = 1$ and $g(\mathrm{fin}) = 0$.
+$\hat q_{\mathrm{stk}}(\mathrm{stop}) = 1$ and $g(\mathrm{stk}) = 0$.
 
 A random descent now starts at a root with probability proportional to its
 closure and at $y$ stops with $\hat q_y(\mathrm{stop})$ or moves to child
@@ -489,7 +529,7 @@ Read together, the four statistics of the example say the following.
 Entropy 0.92 and dominance 0.67 say the node's question still separates
 items; a residual fraction of 0.5 says half of them have nowhere to go
 beneath it; a gain of 1 bit says the one existing child is taken about as
-often as not. The node is healthy on its own values and under-served by
+often as not. The node is healthy on its own types and under-served by
 children, the profile of a discovery target rather than of a collapsed or
 dormant one.
 
@@ -498,21 +538,21 @@ a model call, the \emph{dormant} nodes ($C(y) = \emptyset$), the
 \emph{collapsed} nodes (dominance $\ge 0.85$ with $|S(y)| \ge 10$), the nodes
 of highest branching gain, and the \emph{discovery targets}, nodes with
 $|R(y)| \ge 5$ and $|R(y)|/|C(y)| \ge 0.3$: enough items stop at $y$ to ask
-whether a dimension below it is missing. Dormant and collapsed nodes are
+whether a facet below it is missing. Dormant and collapsed nodes are
 reported, not removed. On technical content the legal branches are dormant by
 nature of the batch, and removing a node is a decision across batches that
 the loop does not take.
 
-\textbf{Discovery (Task E).} One call per target, without the corpus, at
+\textbf{Discovery (Task D).} One call per target, without the corpus, at
 effort \texttt{medium}. The model sees the node's identifier, name, question,
-category, values and child term types; the seeds the tagger proposed at that
+category, types and child facets; the seeds the tagger proposed at that
 node, marked as possibly wrong; and up to 40 residual items, those with the
 most confident tag at $y$ first, each as its identifier, title, the evidence
 spans of its tags at $y$ and its first sixty words, with the total residual
 count stated. It proposes at most four candidates, most useful first: a new
-value of $y$, when the residual items exhibit a category of the node's
-question that its value list lacks, or a new child term type with a question
-and two to six values, when they can be split by a question the catalogue
+type of $y$, when the residual items exhibit an answer to the node's
+question that its list of types lacks, or a new child facet with a question
+and two to six types, when they can be split by a question the catalogue
 does not ask; each with the identifiers of the residual items that support it
 and one evidence span of at most twenty words, and an empty list when the
 residual is the natural end of the branch. A candidate is accepted when three
@@ -528,7 +568,7 @@ becomes a child that captures $\hat m$ items out of the residual,
   \Delta(y, \hat m) = \entropy(\hat q_y^{+}) - \entropy(\hat q_y) \ge 0.1,
 \end{equation}
 where $\hat q_y^{+}$ replaces the stop option of \cref{eq:gain} by two options
-of mass $\hat m/|C(y)|$ and $(|R(y)| - \hat m)/|C(y)|$, renormalised. A value
+of mass $\hat m/|C(y)|$ and $(|R(y)| - \hat m)/|C(y)|$, renormalised. A type
 candidate is scored the same way, as the split its items would make. Without
 the extrapolation a node with thousands of residual items could accept
 nothing, since support is capped by the forty items shown. \emph{Evidence}:
@@ -540,22 +580,22 @@ the loop and were the same in every iteration.
 candidates of an iteration into version $t{+}1$. It sees every existing node
 as identifier, category, name and question, grouped by category, and every
 accepted candidate with its kind, target node, label, question, definition,
-values, gain and supporting items, and must merge candidates that ask the same
-question at different nodes, taking the union of their values (two to eight)
-and items; place each new term type under the existing node or nodes it
+types, gain and supporting items, and must merge candidates that ask the same
+question at different nodes, taking the union of their types (two to eight)
+and items; place each new facet under the existing node or nodes it
 refines, under the category root when it applies across the category, and
-under two parents only when it refines both; keep a candidate value unless it
+under two parents only when it refines both; keep a candidate type unless it
 duplicates an existing one; and invent nothing the candidates do not support.
-The answer is validated: a new term type needs a unique identifier, parents
-that exist, at least two values and a valid category, or it is skipped; a new
-value is skipped when the term type already has it under another case.
+The answer is validated: a new facet needs a unique identifier, parents
+that exist, at least two types and a valid category, or it is skipped; a new
+type is skipped when the facet already has it under another case.
 Additions carry the candidate status, the iteration, the labels merged into
 them and their supporting items, and a new edge carries weight one until the
 is-a query of \cref{sec:method:hierarchy} re-estimates it against the corpus.
 When nothing was accepted no version is written. Every iteration appends to a
 log its sample, items, tags and verified evidence, the objectives from tags
 and from the prior, the dormant, collapsed and target counts, the candidates
-and the accepted ones, what was added and the resulting node, edge and value
+and the accepted ones, what was added and the resulting facet, edge and type
 counts, and the tokens, cost at list price, API seconds, wall time and
 parallelism of its three stages.
 
@@ -583,23 +623,23 @@ and AND with the complement of two integers, and the size of a set is the
 number of its one bits. Each operation is one pass over two $N$-bit
 integers, a machine word at a time, in place of a merge of two lists of item
 identifiers, so its cost is small but still linear in $N$. Node $y$ stores
-three kinds of posting: its direct items $S(y)$; for each value $v \in V(y)$,
-the items that carry $v$ at $y$,
+three kinds of posting: its direct items $S(y)$; for each type $v \in V(y)$,
+the items of type $v$,
 \begin{equation}
   \label{eq:pair}
   S(y, v) = \{\, i \in I : (i, y, v) \in T \,\},
 \end{equation}
 so that $n_v(y) = |S(y, v)|$ in \cref{eq:valcount}; and its closure $C(y)$,
 stored once rather than recomputed by each query. Each of the five
-categories of term type (asset, technology, actor, activity, obligation or
+categories (asset, technology, actor, activity, obligation or
 risk) stores the items with a direct tag on one of its nodes. On the example
 of \cref{fig:toylabel}, number the items a, b, c, d as 0 to 3 and write a
 bitset as four bits with item d first. Then $S(y) = 1011$ sets the bits of
-a, b and d. The values split it into $S(y, \text{PoS}) = 1001$ and
-$S(y, \text{PoW}) = 0010$, and $S(y, \text{PoA})$ is empty. Finality, a
-leaf, has $S(\mathrm{fin}) = C(\mathrm{fin}) = 0101$. The closure
-$C(y) = S(y) \cup C(\mathrm{fin}) = 1111$ is one OR. The residual of
-\cref{eq:residual} is $C(y) \setminus C(\mathrm{fin}) = 1010$, items b and d,
+a, b and d. The types split it into $S(y, \text{PoS}) = 1001$ and
+$S(y, \text{PoW}) = 0010$, and $S(y, \text{PoA})$ is empty. Staking form, a
+leaf, has $S(\mathrm{stk}) = C(\mathrm{stk}) = 0101$. The closure
+$C(y) = S(y) \cup C(\mathrm{stk}) = 1111$ is one OR. The residual of
+\cref{eq:residual} is $C(y) \setminus C(\mathrm{stk}) = 1010$, items b and d,
 and $C(y) \setminus S(y) = 0100$ is item c, which reaches $y$ only through
 its child.
 
@@ -637,8 +677,8 @@ their ancestor sets. A subtree query reads the stored posting $C(y)$ and
 does not walk $\mathrm{desc}(y)$, so the node bitsets add nothing to its
 cost.
 
-The closure follows every is-a edge, whatever its weight. How strongly a
-descendant $x$ is a kind of $y$ is its \emph{path strength},
+The closure follows every edge of $G$, whatever its weight. How strongly the
+types of a descendant $x$ are kinds of a type of $y$ is its \emph{path strength},
 \begin{equation}
   \label{eq:rho}
   \rho(x, y) = \max_{x = z_0 \to z_1 \to \cdots \to z_m = y} \;
@@ -672,7 +712,7 @@ takes $|C(y)|$ as the number of one bits of the closure, counting an empty
 closure as one half so that the value stays finite. A node is more
 informative the fewer items its subtree holds. In \cref{fig:toylabel}, with
 $N = 4$, consensus mechanism holds every item and has $\mathrm{IC}(y) = 0$,
-and finality holds two and has $\mathrm{IC}(\mathrm{fin}) = 1$ bit. The
+and staking form holds two and has $\mathrm{IC}(\mathrm{stk}) = 1$ bit. The
 \emph{similarity} of two nodes,
 \begin{equation}
   \label{eq:sim}
@@ -711,7 +751,7 @@ than updated in place.
     \midrule
     \texttt{y}                         & the subtree $C(y)$                  & \texttt{PoS}: $i_2, i_3, i_5$ \\
     \texttt{y!}                        & the direct items $S(y)$             & \texttt{PoS!}: $i_3$ \\
-    \texttt{y=v}                       & the items with value $v$, $S(y, v)$ & no values in the example \\
+    \texttt{y=v}                       & the items of type $v$, $S(y, v)$ & no types in the example \\
     \texttt{y\textasciitilde}$\sigma$  & the strong subtree $C_\sigma(y)$    & \texttt{CM\textasciitilde 0.3}: $i_1, i_2, i_3, i_4$ \\
     \texttt{@c}                        & the items tagged in category $c$    & \texttt{@technology}: all five \\
     \bottomrule
@@ -728,10 +768,10 @@ than updated in place.
 listed in \cref{fig:toyquery} with their results on a small example. For a
 node $y$, the atom \texttt{y} denotes the subtree $C(y)$ and \texttt{y!} the
 direct items $S(y)$. The atom \texttt{y=v} denotes $S(y, v)$ of
-\cref{eq:pair}. Its value is given either as a code $v_j$, the $j$th value of
-$y$, or as a label, matched first ignoring case and then as the only label of
-$y$ that contains it; a value that matches neither way is rejected with the
-list of values of $y$. The atom \texttt{y\textasciitilde}$\sigma$ denotes the
+\cref{eq:pair}. Its type is given either as a code $v_j$, the $j$th type of
+$y$, or as a name, matched first ignoring case and then as the only name in
+$y$ that contains it; a type that matches neither way is rejected with the
+list of types of $y$. The atom \texttt{y\textasciitilde}$\sigma$ denotes the
 subtree restricted to strong descendants,
 \begin{equation}
   \label{eq:strongsub}
@@ -815,34 +855,34 @@ reports the shared nodes. An item tagged only at a parent or a sibling of
 $i$'s nodes is not a candidate, however close its vector.
 
 \textbf{Free text.} A request in words becomes a query in one of two ways.
-The lexical route treats each node and each value of the catalogue as a
-short document, made of a node's name, question, description and aliases or
-of a value's label and definition. Each distinct word of the request with
+The lexical route treats each facet and each type of the catalogue as a
+short document, made of a facet's name, question, description and aliases or
+of a type's name and definition. Each distinct word of the request with
 three or more characters adds its inverse document frequency
 $\log(M / \mathrm{df}(w))$ to every document that contains it, with $M$
 documents of which $\mathrm{df}(w)$ contain $w$. The three best documents
-become atoms, \texttt{y} for a node and \texttt{y=v} for a value, joined by
+become atoms, \texttt{y} for a facet and \texttt{y=v} for a type, joined by
 OR. The join favours recall, and one atom can contain another. For ``rug
 pull scam on a decentralised exchange'' the atoms are the subtree of
-\ttype{exchange\_venue\_type}, its own value ``decentralised exchange
-(DEX)'', which that subtree already contains, and the value ``fraud / scam
+\ttype{exchange\_venue\_type}, its own type ``decentralised exchange
+(DEX)'', which that subtree already contains, and the type ``fraud / scam
 (investment or romance)'' of \ttype{risk\_type\_illicit\_finance}; the words
 rug and pull occur in no catalogue entry. The model route makes one call to
 Haiku~5.5 at effort \texttt{low} with thinking disabled. The call carries the
 catalogue block of Task~C as a cached system block and an instruction that
-offers subtree atoms, value atoms and the boolean operators, but not the
+offers subtree atoms, type atoms and the boolean operators, but not the
 direct, strength-restricted or category atoms, and asks for the query string
 alone. The string is parsed and run like a typed query, and one that names
-an unknown node or value is rejected. Neither route sees the result of the
+an unknown facet or type is rejected. Neither route sees the result of the
 query it writes. Neither is evaluated in this paper, since the judged queries
 of \cref{sec:exp:rq3} and the workloads of \cref{sec:exp:rq4} are written in
 the query language directly.
 
-\textbf{Facets.} For a result set of $n$ items and a node $y$ it touches, the
+\textbf{Next question.} For a result set of $n$ items and a node $y$ it touches, the
 query nodes or, for a category query, the roots of that category, two kinds
 of question could be asked next: the child subtrees of $y$, where each child $x$ with items is an option of size $n_x = |C(x) \cap \text{result}|$ and the
-items on no child form a residual option, and the values of $y$, where each
-value with items is an option and the items not tagged at $y$ form the
+items on no child form a residual option, and the types of $y$, the facet's
+own question, where each type with items is an option and the items not tagged at $y$ form the
 residual. Picking option $o$ with probability proportional to its size $n_o$,
 the expected narrowing is
 \begin{equation}
@@ -856,13 +896,13 @@ for choosing facets over a database. Options may overlap, as an item can sit
 in two child subtrees. The normalisation by the total option size, which
 FACeTOR~\cite{kashyap2010facetor} also uses for its entropy, keeps the
 weights a distribution, but they are then no longer the probabilities of the
-answers a user gives. The engine returns the six facets of highest
+answers a user gives. The engine returns the six questions of highest
 $\mathcal{N}$ with their options and sizes, and the one at the top is the
 next question. On the result set $C(y)$ with the child subtrees and the
 residual as options, $\mathcal{N}(y) = g(y) - \log_2 (Z_y / |C(y)|)$, so
 \cref{eq:facet} equals the branching gain of \cref{eq:gain} when no item lies
 in two child subtrees and falls below it otherwise: the objective that grows
 the DAG also routes a search through it. The navigation experiment of
-\cref{sec:exp:rq4} uses this directly, offering at each step the facets of
+\cref{sec:exp:rq4} uses this directly, offering at each step the questions of
 every node the remaining items carry tags on and taking the option that
 contains the target.

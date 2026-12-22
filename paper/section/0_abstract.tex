@@ -6,22 +6,23 @@ each definition discriminates along dimensions the text never names. Manual
 taxonomies capture one perspective and go stale, while LLM taxonomy and
 ontology-learning methods assume a fixed label space and do not trace their
 output to a legal source. In this paper we
-propose \sys, a framework that induces the classification dimensions, which we
-call term types, from the definitions themselves. \sys (1) builds a
+propose \sys, a framework that induces, from the definitions themselves, the
+types of things they distinguish and the classification dimensions, which we
+call facets, that divide one type into narrower types. \sys (1) builds a
 definitions-first corpus from 24 legal instruments and academic taxonomies,
-(2) extracts term types in a single pass over the whole corpus held in a cached
-context, requiring a document, section and verbatim quote for every dimension
-and value, (3) verifies every quote against the source, (4) orders the term types into a directed acyclic graph from one cited
-is-a distribution per term type, and (5) uses the graph as the label
+(2) extracts facets and their types in a single pass over the whole corpus held in a cached
+context, requiring a document, section and verbatim quote for every facet
+and type, (3) verifies every quote against the source, (4) orders the types into a directed acyclic graph from one cited
+is-a distribution per facet, since the types of a facet share their parent type, and (5) uses the graph as the label
 space for Web content, grows it only where tagged content raises its
 information gain, and (6) indexes the tagged content on the graph for
 retrieval and navigation by the same gain. On a corpus spanning the EU, the UK, the
-US and six international bodies, \sys produces 93 term types with 317 values and
+US and six international bodies, \sys produces 93 facets holding 317 types, with
 480 citations, 97.9\% of which verify, and links them by 279 weighted is-a
-edges for a few dollars of API calls. \NIterCap\ maintenance iterations tag the whole on-topic DLT-Corpus of
+edges between facets for a few dollars of API calls. \NIterCap\ maintenance iterations tag the whole on-topic DLT-Corpus of
 \AllItems\ papers and patents, verify \EvidMin--\EvidMax\% of tag evidence and
-grow the graph by \AllAddedTypes\ dimensions and \AllAddedValues\ values for
-\$\AllCost; dimensions discovered in one iteration are among the most used
+grow the graph by \AllAddedTypes\ facets and \AllAddedValues\ types for
+\$\AllCost; facets discovered in one iteration are among the most used
 in the next. The index answers queries
 over \RItems\ items in microseconds, \RSpeedMin\ to \RSpeedMax\ times faster
 than a flat scan, and facet gain reaches ten items in \RGainSteps\ questions. On a 300-item gold set the catalogue prompt does not raise tagging
@@ -29,10 +30,10 @@ accuracy over a flat label list, the model does (micro-F$_1$ \DagMicro\ to
 \SonMicro), while the DAG index lifts retrieval over the same tags without
 closure and beats BM25 on NDCG@10 at a twentieth of the latency. Against
 zero-shot, chunked RAG, RAPTOR and TnT-LLM pipelines over the same corpus and
-model, our catalogue scores highest downstream (type micro-F$_1$ 0.34 against
+model, our catalogue scores highest downstream (facet micro-F$_1$ 0.34 against
 0.12--0.24), and without the corpus the same model recovers a quarter of the
 expert key. Removing the citation requirement alone cuts the catalogue from
-93 to 39 term types: having to quote is what makes the model read. On 378 Web token descriptions
+93 to 39 facets: having to quote is what makes the model read. On 378 Web token descriptions
 labelled by a market-data site without our catalogue, the ontology as prompt
 context adds nothing, but its tags as learned features match 8,334 TF-IDF
 features on micro-F$_1$ and beat them by 15 points on macro-F$_1$. The corpus, taxonomy and code are available at an anonymised repository.\footnote{\url{https://anonymous.4open.science/r/Taxonomy-77BF/}}

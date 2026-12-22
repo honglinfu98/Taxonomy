@@ -31,7 +31,7 @@ an ontology; Graphusion~\cite{yang2025graphusion} fuses retrieved triples into
 a knowledge graph. These methods take the label space as
 given or generate it without provenance, and enrichment from a
 corpus~\cite{zhang2025teleclass,lee2022taxocom} has no criterion for when the
-taxonomy should change. We require every class and value to cite a verified
+taxonomy should change. We require every facet and type to cite a verified
 passage and admit content-derived additions only when they raise a measured
 information gain.
 
@@ -73,8 +73,9 @@ bring the next question to Web search when a query is ambiguous. Our facet
 score is that information gain when the options are disjoint, normalised over
 overlapping options by their total size as FACeTOR's entropy is, so we do not
 claim the criterion. What differs is where the questions come from and what
-else the score decides. Our facets are the is-a children and values of a DAG
-induced from cited definitions, not the attributes of a schema or a category
+else the score decides. Our questions are the facets of a DAG
+induced from cited definitions, each answered by its types or narrowed
+through its child facets, not the attributes of a schema or a category
 system, and the score that orders them at query time also decides, during
-maintenance, whether a new child or value enters the DAG, so the DAG grows
+maintenance, whether a new child facet or type enters the DAG, so the DAG grows
 only by questions that would narrow a search.

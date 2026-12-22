@@ -1,22 +1,37 @@
-Task B: place one term type in an is-a hierarchy of term types.
+Task B: place the types of one facet in the is-a hierarchy of the taxonomy.
 
-"X is-a Y" between two term types means Y is a more general classification dimension of which X is a specialisation: everything X classifies is also classified by Y, X refines Y's question, and X's values could sit beneath one or more of Y's values. The relation is directional and not reflexive. "none" means X is a top-level dimension in its category with no more general term type in the candidate list.
+How the hierarchy is used. The taxonomy holds types and is-a between them. Content tagged with a type counts under every type above it, and a search is narrowed by walking down: the facet question of a type is asked, the answer is one of the types under that facet, and the facets of that type are asked next. A type hung under a parent that is merely related to it puts content and searches in the wrong place.
 
-CHILD (X):
+X is a facet: one question and the types that answer it. Those types share one parent type, because the question is asked of the things of that type, and the task is to find it. "A is-a P" between two types means that every thing of type A is also a thing of type P: A is a kind of P. The parent type P of X passes all three tests:
+- Subsumption: every thing that belongs to any type of X also belongs to P.
+- Division: X's question is asked of the things of type P, and X's types divide them.
+- Directness: no other type lies between. If X's types are kinds of P and P is a kind of Q, the parent type is P, and Q gets little or no weight.
+
+Each option is another facet of the same category and stands for the types listed under it. Choose the option that lists the parent type of X, and name that type. Where a facet has "parent_type", it records the type that Task A took its question to be asked of; start there. If X's parent_type names a type listed under an option, test that option first. If it names a root type, X is an entry facet and "none" is the likely answer. Task A wrote parent_type from the same corpus and it can be wrong or missing, so check it against the types of the option and against the corpus before relying on it.
+
+Is-a is the only relation of the taxonomy, and it is directional and not reflexive: two types that are related in another way are not in an is-a relation. That covers a part and its whole, a thing and its attribute, a cause and its consequence, a rule and the class it applies to, and two types that merely concern the same topic or come from the same source. Two facets that divide the same type in different ways are siblings: neither lists the parent type of the other.
+
+X has two parent types only when its types are kinds of both, independently of each other.
+
+"none" means no option lists the parent type: the types of X are kinds of the root type of the category and of nothing narrower. It is a correct answer whenever that is the case; do not settle for the closest topic.
+
+FACET (X):
 {child}
 
-CANDIDATE PARENTS (Y), all from the same category as X; use their ids exactly:
+CANDIDATES (Y), the other facets of X's category; use their ids exactly. Each line gives the id, the name, the facet question and, in brackets where recorded, the parent type. The types listed under each candidate are in the type catalogue above:
 {candidates}
 
-Decide how probable it is that X is-a Y for each candidate, using the corpus as the only evidence of how the sources relate these dimensions. Return a single JSON object:
+Decide how probable it is, for each candidate, that the parent type of X is one of its types, using the corpus as the only evidence of how the sources relate these types. Return a single JSON object, with the keys of each entry in this order:
 
 {{
   "child": "{child_id}",
   "distribution": [
-    {{"parent": "<candidate id or none>", "probability": 0.0,
-     "rationale": "at most 30 words on why X specialises (or does not specialise) this parent",
-     "citations": [{{"doc": 4, "section": "exact section label", "quote": "verbatim, at most 30 words"}}]}}
+    {{"parent": "<candidate id or none>",
+     "parent_types": ["the types of this candidate that X's types are kinds of, named as in the catalogue; empty for none or when no type fits"],
+     "rationale": "at most 30 words on which tests pass or fail for this candidate",
+     "probability": 0.0,
+     "citations": [{{"doc": 4, "section": "exact section label", "quote": "verbatim, 6 to 30 words"}}]}}
   ]
 }}
 
-Rules: probabilities are non-negative and sum to 1 across the distribution; include "none" as an entry (it may have probability 0); list at most {k} entries and omit candidates whose probability would be below 0.01; order by probability, highest first; citations may be empty for "none" or for low-probability entries, but the top entry (if not "none") must cite at least one passage. Output valid JSON only.
+Rules: probabilities are non-negative and sum to 1 across the distribution; give weight only to candidates that list a type passing the tests, and give "none" the weight of the case that no candidate does; a candidate for which you can name no type in "parent_types" fails the tests and gets little or no weight; include "none" as an entry (it may have probability 0); list at most {k} entries and omit candidates whose probability would be below 0.01; order by probability, highest first. The top entry, unless it is "none", must cite at least one passage in which a source defines a type of X as a kind of the parent type, or divides the parent type by X's question; citations may be empty for "none" or for low-probability entries. Output valid JSON only.

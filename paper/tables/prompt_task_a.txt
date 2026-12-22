@@ -1,35 +1,51 @@
-Task A: enumerate the term types available in the corpus.
+Task A: discover the types that the corpus defines or sets apart, and the facets that divide them. The types are the nodes of the taxonomy; Task B settles the is-a edges afterwards.
 
-Read the whole corpus. Produce every grounded term type used, explicitly or implicitly, to classify (a) crypto-assets, digital assets and tokens, (b) DLT systems, networks and protocols, (c) actors, service providers and intermediaries, (d) activities, services and transactions, and (e) obligations, risks and regulatory treatments when they are themselves used as classification criteria.
+Read the whole corpus. Produce every grounded facet, with its types, that the corpus uses, explicitly or implicitly, to classify (a) crypto-assets, digital assets and tokens, (b) DLT systems, networks and protocols, (c) actors, service providers and intermediaries, (d) activities, services and transactions, and (e) obligations, risks and regulatory treatments when they are themselves used as classification criteria.
 
-Return a single JSON object with exactly this schema:
+Each facet belongs to exactly one of these five categories, given in "applies_to": the category of the root type that its types are kinds of. A facet that divides assets, DLT systems (technology), actors or activities has that category even when its types are legal classes. Use obligation_or_risk for a facet whose types are obligations, risks or regulatory treatments themselves, such as the kinds of risk an activity poses or the tiers of a requirement. A facet has the category of its parent type; Task B looks for the parent type of a facet only inside its category.
+
+Find the types at every level the corpus supports. In each category start with the entry facets, which divide the root type (crypto-asset, DLT system, actor, activity, obligation or risk). Then expand: for each type you have written, check whether the corpus tells the things of that type apart by a further criterion, such as a sub-class, a threshold, an exemption or a design choice. If it does, write a facet whose "parent_type" is that type and list the narrower types under it. Expand those types in the same way, as deep as the corpus goes. A type that most things of a category belong to is where a further facet is needed most, because nothing below it tells those things apart. A facet and its types have to be grounded like any other: do not invent one to fill a level. When the things a question is asked of are not yet a type in your list, write that type first if the corpus grounds it; otherwise describe them in "parent_type" in the words of the corpus.
+
+Do not let one umbrella facet absorb a category. A facet that asks which kind of asset, actor, service or obligation a thing is lists whole classes as its types and is one entry facet, no more. The corpus tells those classes apart, and divides each of them, by further criteria: the sub-classes that one instrument names under a class, a role in a process, a status reached by crossing a threshold, a form of authorisation or registration, a property of the design. Each such criterion is a facet of its own, usually with one of the umbrella's types as its parent type. Every candidate of the inventory ends in one of three places: as a facet, as a type under a facet that asks exactly that question, or in "coverage_notes" with the reason it was left out. A candidate is not dropped because a broader facet touches its topic.
+
+Work in two steps inside one answer. First fill "inventory": for each of the five categories, the working names of every candidate facet you noticed, each followed by the indexes of the documents that use it. Place a candidate after the candidate that lists its parent type and mark it with that type, as in the schema. Go through the documents one by one for this, including the operative sections of the legal instruments and every dimension the academic taxonomies list. Then merge the candidates that ask the same question and write one record under "facets" for each remaining one that is grounded.
+
+Return a single JSON object with exactly this schema, keys in this order:
 
 {
-  "term_types": [
+  "inventory": {
+    "asset": ["working name (docs 2, 4, 13)", "working name, under <parent type> (docs 4)"],
+    "technology": [],
+    "actor": [],
+    "activity": [],
+    "obligation_or_risk": []
+  },
+  "facets": [
     {
       "id": "snake_case_identifier",
-      "name": "Human-readable name",
+      "name": "Name of the facet, at most 5 words",
       "applies_to": "asset | technology | actor | activity | obligation_or_risk",
-      "question": "The one question this dimension answers, e.g. 'What does the asset reference to maintain a stable value?'",
-      "description": "2-3 sentences on how the corpus uses this dimension and why it matters for classification.",
-      "aliases": ["other names the sources use for the same dimension"],
-      "values": [
+      "parent_type": "The type this facet divides, at most 8 words. Entry facet: a root type, e.g. 'DLT system'. Otherwise the name of a type listed under another facet, e.g. 'proof-of-stake system'",
+      "question": "The facet question, at most 20 words, e.g. 'What does the token reference to maintain a stable value?'",
+      "description": "1-2 sentences, at most 40 words, on how the corpus uses this facet to draw a boundary.",
+      "aliases": ["other names the sources use for the same facet"],
+      "types": [
         {
-          "value": "short label",
-          "definition": "at most 25 words",
-          "citations": [{"doc": 4, "section": "exact section label", "quote": "verbatim, at most 30 words"}]
+          "type": "name of the type as a kind of thing, at most 6 words",
+          "definition": "membership test, at most 25 words",
+          "citations": [{"doc": 4, "section": "exact section label", "quote": "verbatim, 6 to 30 words"}]
         }
       ],
-      "citations": [{"doc": 4, "section": "exact section label", "quote": "verbatim, at most 30 words"}],
+      "citations": [{"doc": 4, "section": "exact section label", "quote": "verbatim, 6 to 30 words"}],
       "sources": {
         "documents": [4, 13],
         "jurisdictions": ["EU", "US"],
         "document_classes": ["legal_instrument", "taxonomy_framework"]
       },
-      "notes": "Jurisdictional or source conflicts and boundary cases, or an empty string."
+      "notes": "Jurisdictional or source conflicts and boundary cases in at most 40 words, or an empty string."
     }
   ],
-  "coverage_notes": "Dimensions considered but omitted as ungrounded, and sections found to contain no classification criteria."
+  "coverage_notes": "Facets considered but omitted as ungrounded, and sections found to contain no classification criteria."
 }
 
-Order term types by applies_to (asset, technology, actor, activity, obligation_or_risk), then by the number of documents that ground them, most first. Aim for completeness: a thorough result has several dozen term types. Keep quotes short and verbatim.
+Order facets by applies_to (asset, technology, actor, activity, obligation_or_risk). Within a category, write each entry facet and then the facets below its types before the next entry facet, and take the entry facets grounded in the most documents first. Aim for completeness. There is no limit on the number of facets or types: write every grounded one of the inventory, in all five categories, and do not stop while any remains unwritten. Do not pad the list either: a facet or a type that is not grounded stays out. Keep every field within its word limit. Keep quotes short and verbatim.

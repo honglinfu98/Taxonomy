@@ -4,7 +4,7 @@
 We answer seven research questions.
 \textbf{RQ1}: How many dimensions does the corpus support, how widely are
 they shared, and how faithful are the citations?
-\textbf{RQ2}: What hierarchy do the term types form and how grounded are its
+\textbf{RQ2}: What hierarchy do the types form and how grounded are its
 edges?
 \textbf{RQ3}: Does the DAG serve as a label space for Web content, and does
 the content reveal where it must grow?
@@ -21,7 +21,7 @@ token descriptions whose labels were made without it?
 \label{sec:exp:setup}
 
 \textbf{Datasets.} \corpus is described in \cref{tab:corpus}. No benchmark
-exists for term type induction, so \corpus is both the input and, via its
+exists for type induction, so \corpus is both the input and, via its
 citations, the ground truth for faithfulness. For RQ3 the
 content is DLT-Corpus~\cite{hernandez2026dltcorpus}, 37,440 scientific papers
 and 49,023 USPTO patents, of which we keep English items whose title or
@@ -43,14 +43,14 @@ kept, 351 items have at least one and the mean is 2.26 per item. The site
 assigned these labels without our catalogue in view, so the task does not
 favour our label space.
 
-\textbf{Baselines.} For tagging, the same model given a flat list of term
-types and value labels without questions, definitions or hierarchy, and a
+\textbf{Baselines.} For tagging, the same model given a flat list of
+facets and type names without questions, definitions or hierarchy, and a
 supervised TF-IDF with one-vs-rest logistic regression trained on the
 production tags outside the gold set; both LLM taggers are also run with
 \texttt{claude-sonnet-5-5}. For retrieval, Boolean match on the
 flat tags, the supervised labels through our index, and BM25 over title and
-text with the query rendered as the term type's name, question and values.
-For term type induction (RQ5), four alternative Task~A pipelines over the
+text with the query rendered as the facet's name, question and types.
+For type induction (RQ5), four alternative Task~A pipelines over the
 same corpus, model and output schema, so that the same verifier, Task~B and
 tagger apply to every catalogue: \emph{zero-shot}, which sees the task, the
 schema and the 24 document titles but no text; \emph{chunked RAG}, which
@@ -59,43 +59,43 @@ BM25 top~8 for each of 40 model-written queries, runs the Task~A instructions
 with the citation rule over each retrieved set, and consolidates the
 per-query proposals in one call; \emph{RAPTOR}~\cite{sarthi2024raptor}, the
 same with a three-level summary tree added to the retrieval pool, where a
-summary may inform a term type but cannot be quoted; and
+summary may inform a facet but cannot be quoted; and
 \emph{TnT-LLM}~\cite{wan2024tntllm}, which summarises every passage and
 builds the taxonomy bottom-up over batches of 30 summaries with a final
 review pass. As an expert key we extract, with verified quotes, the 39
 dimensions that the two taxonomy papers in the corpus propose. For RQ6,
 Task~A is rerun with one ingredient changed and everything else as in the
 main run: the manifest removed, the citation requirement removed, the
-definitions of term, term type and grounded removed, effort set to
+definitions of term, facet and grounded removed, effort set to
 \texttt{low}; and, for the model, a second Haiku run with the same prompt and
 two \texttt{claude-sonnet-5-5} runs at effort \texttt{medium} and \texttt{high}.
 For RQ7, six systems. Without the ontology, the model sees the description
 and the category list. With the ontology as context, it also sees the
-cached catalogue block and must state the catalogue values the description
+cached catalogue block and must state the catalogue types the description
 instantiates before choosing categories. With the ontology as the only
 evidence, the unchanged tagger tags the description and a second call sees
 those tags with their definitions, never the description. Three supervised
 classifiers, one-vs-rest logistic regression on 1--2-gram TF-IDF (8,334
-features), on 432 binary indicators of the tagger's (term type, value)
-pairs, term types and implied ancestors, and on both.
+features), on 432 binary indicators of the tagger's (facet, type)
+pairs, facets and implied ancestors, and on both.
 
 \textbf{Metrics.} For faithfulness, the share of citations whose quote the
 verifier finds in the cited document (exact or relabelled) and the rejection
-rate; smaller is better. For coverage, the number of term types, values, aliases, grounding documents
-per term type and recorded conflicts. For the hierarchy we report the structural counts and the objectives of
+rate; smaller is better. For coverage, the number of facets, types, aliases, grounding documents
+per facet and recorded conflicts. For the hierarchy we report the structural counts and the objectives of
 \cref{sec:method:maintain}; for retrieval, latency against a flat scan with
 identical results and the steps and bits a navigation needs to reach $k$
 items. For tagging against the gold set, micro- and macro-F$_1$ over
-(term type, value) labels and over term types; for retrieval on the gold
+(facet, type) labels and over facets; for retrieval on the gold
 items, P@10, R@10, NDCG@10 and MAP with relevance graded from the gold
-labels. For RQ5, agreement with our catalogue as F$_1$ over term types
+labels. For RQ5, agreement with our catalogue as F$_1$ over facets
 paired by an LLM judge that sees both catalogues and keeps a pair only when
 it is found in both directions; coverage of the expert key by the same judge;
-the structure metrics of Task~B; and type-level micro- and macro-F$_1$ of the
-tagger on the gold items when given each catalogue, with a baseline's types
+the structure metrics of Task~B; and facet-level micro- and macro-F$_1$ of the
+tagger on the gold items when given each catalogue, with a baseline's facets
 mapped onto the gold space by the judge. For RQ6, the same size, verification,
 judged agreement and expert coverage, with the agreement split into recall of
-the main run's term types and precision of the variant's, and the share of citations whose section label needed no relabelling. For
+the main run's facets and precision of the variant's, and the share of citations whose section label needed no relabelling. For
 RQ7, micro- and macro-F$_1$, precision and recall over the 28 site
 categories; a predicted name outside the list is dropped.
 
@@ -117,14 +117,14 @@ Task~B and tagger. RQ6 variants are run once each. The RQ7 LLM systems use
 classifiers use five-fold cross-validation repeated over three shuffles with
 balanced class weights, with tag features from the first tagging run.
 
-\subsection{RQ1: Term Types Generated and Their Faithfulness}
+\subsection{RQ1: Facets and Types Generated and Their Faithfulness}
 \label{sec:exp:rq1}
 
 \begin{table}[t]
   \centering
-  \caption{Term types by category. Docs is the mean number of source documents
-  grounding a term type; Single counts term types grounded in one document;
-  Confl.\ counts term types whose notes record a disagreement between sources;
+  \caption{Facets and types by category. Docs is the mean number of source documents
+  grounding a facet; Single counts facets grounded in one document;
+  Confl.\ counts facets whose notes record a disagreement between sources;
   Verif.\ is the share of citations whose quote the verifier found in the cited
   document, exact or relabelled. Single run.}
   \label{tab:taska}
@@ -133,20 +133,20 @@ balanced class weights, with tag features from the first tagging run.
 \end{table}
 
 
-\textbf{What the corpus supports.} The run produced 93 term types with 317
-values and 212 aliases (\cref{tab:taska}). We make the
+\textbf{What the corpus supports.} The run produced 93 facets holding 317
+types, with 212 aliases (\cref{tab:taska}). We make the
 following observations. (1) Technology dimensions are the largest group,
 because the blockchain taxonomy of Tasca and Tessone contributes architectural
 dimensions that no legal instrument uses. (2) Asset and actor dimensions are the most
-widely shared: an asset term type is grounded in 4.5 documents on average,
-and service-provider status in 13 of the 24. (3) Twenty term types rest on a single document, mostly distinctions the
+widely shared: a facet in the asset category is grounded in 4.5 documents on average,
+and service-provider status in 13 of the 24. (3) Twenty facets rest on a single document, mostly distinctions the
 academic taxonomies draw and the law does not yet make. Every document is
-cited by at least one term type, the 2021 FATF guidance most, by 27.
+cited by at least one facet, the 2021 FATF guidance most, by 27.
 
 
-Sixty-nine term types carry a note recording a disagreement between sources.
-The reference-asset dimension of \cref{fig:one} is returned with five
-values, seven grounding documents across four jurisdictions, and a note
+Sixty-nine facets carry a note recording a disagreement between sources.
+The reference-asset facet of \cref{fig:one} is returned with five
+types, seven grounding documents across four jurisdictions, and a note
 recording the jurisdictional split (full record in the artefact).
 
 
@@ -162,19 +162,19 @@ definition, two drop the enumerated items of a statutory list, as in
 ``'blockchain' means any technology (i) where data is shared across a
 network'', and three reproduce most of a sentence and then rephrase its end.
 They point at the right passage but are not verbatim, so we keep them as
-unverified. Every term type keeps at
-least one verified citation, but five values were supported only by a rejected
+unverified. Every facet keeps at
+least one verified citation, but five types were supported only by a rejected
 quote and are therefore unverified.
 
 Verification checks existence, not relevance: whether the 470 verified
-citations support their term types is left to the expert validation deferred
+citations support their facets and types is left to the expert validation deferred
 to the next version (\cref{sec:conclusion}). The run is one call of 302
 seconds with 85,729 output tokens and 235,298 cached input tokens,
 \$\BillTaskA\ at list price.
 
 \textbf{Stability.} A second Haiku run with the same prompt returned
-\AgHTypes\ term types, \AgHMatched\ of which match one of the first run's 93
-by name, question or alias (F$_1$ \AgHF, value Jaccard \AgHJaccard), with
+\AgHTypes\ facets, \AgHMatched\ of which match one of the first run's 93
+by name, question or alias (F$_1$ \AgHF, type Jaccard \AgHJaccard), with
 \AgHVerifiedPct\% of its \AgHCites\ citations verified; a
 \texttt{claude-sonnet-5-5} run, cut off at the output limit, returned
 \AgSTypes\ with \AgSMatched\ matched (F$_1$ \AgSF) and \AgSVerifiedPct\% of
@@ -262,7 +262,7 @@ half of the DAG: in iteration 2, \TCovTech\ items carry a technology tag
 against \TCovActor\ an actor tag and \TCovOblig\ an obligation tag; the legal
 nodes need regulatory content. (2) Dimensions discovered in one iteration are among the
 most used in the next: ledger purpose, added in iteration 1, was tagged on
-\TLedgerPurpose\ items in iteration 2 with a value entropy of
+\TLedgerPurpose\ items in iteration 2 with a type entropy of
 \TEntLedgerPurpose\ bits, and every dimension added in iterations 2 and 3
 received items in the next. (3) Tagging cost \$\LCostPerItem\ per item; all \NIterWord\ iterations took
 \$\AllCost\ and \AllWallMin\ minutes at up to \WorkersMax\ parallel requests.
@@ -278,8 +278,8 @@ residual pools, where discovery is pointed; dormant nodes fall from
 
 \textbf{Discovery and evolution.} The iterations found \TargetsSeq\ targets
 and accepted \AcceptedSeq\ of \CandidatesSeq\ candidates, producing version
-\VLastNum\ with \VLastNodes\ term types, \VLastEdges\ edges and \VLastValues\
-values (\cref{tab:accepted}, \cref{app:results}). The additions are
+\VLastNum\ with \VLastNodes\ facets, \VLastEdges\ edges and \VLastValues\
+types (\cref{tab:accepted}, \cref{app:results}). The additions are
 dimensions a legal corpus would not contain, such as the cryptographic family
 behind a privacy guarantee, and later iterations refine earlier ones, as when
 iteration 3 placed a zero-knowledge proof system variant under that family. Two failures are visible. Consolidation does
@@ -293,7 +293,7 @@ in iteration 2, which is why support is extrapolated to the residual (21 of
 
 \textbf{Gold-set evaluation.} Verified evidence shows that a span exists,
 not that the tag is right. On \GItems\ held-out items with \GLabels\
-LLM-adjudicated labels over \GTypes\ term types (\cref{tab:evaltag,tab:evalret},
+LLM-adjudicated labels over \GTypes\ facets (\cref{tab:evaltag,tab:evalret},
 \cref{app:results}), the Haiku tagger with the catalogue reaches label
 micro-F$_1$ \DagMicro, level with the same model given a flat label list
 (\FlatMicro) and with the supervised classifier (\SupMicro), whose macro-F$_1$
@@ -316,10 +316,10 @@ queries \RetSonNode\ against \RetSonFlatNode), \RetDagNDCG\ against
   \caption{Our catalogue against four alternative Task~A pipelines over the
   same corpus and model, and against a second run of ours. Cited is the share
   of citations the verifier finds; Agr.\ F$_1$ is the judged agreement of
-  term types with our first run; Expert cov.\ is the share of the 39
+  facets with our first run; Expert cov.\ is the share of the 39
   expert-key dimensions a catalogue contains, contaminated for every
   corpus-based row because both papers are in the corpus; Bits/desc.\ and
-  AUC come from the unchanged Task~B; Micro- and Macro-F$_1$ are type-level
+  AUC come from the unchanged Task~B; Micro- and Macro-F$_1$ are facet-level
   scores of the tagger on the gold items with each catalogue, mean $\pm$ sd
   over three runs. Zero-shot and TnT-LLM cannot cite.}
   \label{tab:rq5}
@@ -332,10 +332,10 @@ queries \RetSonNode\ against \RetSonFlatNode), \RetDagNDCG\ against
   \caption{Task~A with one ingredient changed, everything else as in the main
   run. Cited is the share of citations the verifier finds; Label exact the
   share whose section label needed no relabelling; Agr.\ F$_1$ the judged
-  agreement of term types with the main run; Expert cov.\ the share of the 39
+  agreement of facets with the main run; Expert cov.\ the share of the 39
   expert-key dimensions contained, contaminated as in \cref{tab:rq5}; USD the
   cost of the call at list price. One run per variant. The Sonnet run at
-  effort high hit the output limit and keeps its 72 complete term types.}
+  effort high hit the output limit and keeps its 72 complete facets.}
     \label{tab:rq6}
   \scriptsize
   \input{tables/rq6}
@@ -366,9 +366,9 @@ queries \RetSonNode\ against \RetSonFlatNode), \RetDagNDCG\ against
 
 \textbf{Index.} The on-topic, tagged items of all \RIterWord\ batches,
 \RItems\ with \RTags\ tags, are placed on version \RCat, where \RNodesTagged\
-of \RNodes\ nodes and \RPairs\ node--value pairs hold items; the index builds in \RBuildSec\
+of \RNodes\ nodes and \RPairs\ node--type pairs hold items; the index builds in \RBuildSec\
 seconds and occupies \RIndexMB~MB. \Cref{tab:retrieval} times eight workloads,
-\RQueries\ queries over the nodes and values that hold items, against a flat
+\RQueries\ queries over the nodes and types that hold items, against a flat
 scan with precomputed ancestor sets.
 (1) Every workload runs in \RLatMin\ to \RLatMax\ microseconds against
 \RFlatMinMs\ to \RFlatMaxMs\ milliseconds for the scan, \RSpeedMin\ to
@@ -394,18 +394,18 @@ corpus is most of the catalogue. Without it the same model and prompt return
 obligation branches that only the legal instruments define are nearly
 absent. Zero-shot is also the one uncontaminated expert-coverage number:
 0.26 of the key, against 0.67 for ours. (2) Retrieval fragments the
-catalogue. Chunked RAG proposes 498 term types over its 40 queries and keeps
-81 after consolidation, with 750 values, 2.4 times ours per type, padded with
+catalogue. Chunked RAG proposes 498 facets over its 40 queries and keeps
+81 after consolidation, with 750 types, 2.4 times ours per facet, padded with
 near-duplicates drawn from different passages; its citations verify because
-each is cut from a retrieved passage, but only 39 of its types map to a gold
+each is cut from a retrieved passage, but only 39 of its facets map to a gold
 dimension. RAPTOR's summaries lose verbatim text, 87\% of citations verified
 against 98--99\% for the passage-based catalogues, and do not recover
 coverage. (3) Bottom-up generation over-generates. TnT-LLM accumulates 170
-term types from 129 summaries and its review pass removes none; it has the
+facets from 129 summaries and its review pass removes none; it has the
 highest raw expert coverage at the lowest precision (0.18), cannot cite, and
-scores lowest downstream because 37 of its 170 types map to a gold dimension.
+scores lowest downstream because 37 of its 170 facets map to a gold dimension.
 (4) Our second run agrees with the first at F$_1$ 0.60 by the judge, against
-0.51 by the lexical matcher of \cref{sec:exp:rq1}: 51 of its 76 types ask a
+0.51 by the lexical matcher of \cref{sec:exp:rq1}: 51 of its 76 facets ask a
 question the first run asked. Structure after Task~B separates the catalogues
 little, 3.6 to 5.9 bits per descent; the Task~A stage does.
 
@@ -432,8 +432,8 @@ catalogues.
 
 \Cref{tab:rq6} removes or changes one ingredient of Task~A at a time. We make
 four observations. (1) The citation requirement is what makes the model read
-the corpus. Without it the same model, prompt and corpus return 39 term
-types in 111 seconds, with recall 0.36 of the main run's types at the
+the corpus. Without it the same model, prompt and corpus return 39
+facets in 111 seconds, with recall 0.36 of the main run's facets at the
 highest precision (0.85) and under half the expert key. The quality rules
 alone do not force a section-by-section pass; having to quote does. Dropping
 citations does not add ungrounded dimensions, it shortens the catalogue.
@@ -441,13 +441,13 @@ citations does not add ungrounded dimensions, it shortens the catalogue.
 name a section label that the verifier had to relabel (57 of 271) and six
 more are rejected, against 1.5\% relabelled with it, worse than the 9\% of
 the uncontrolled first run that motivated the manifest
-(\cref{sec:method:task}); the catalogue itself, 62 term types at judged
+(\cref{sec:method:task}); the catalogue itself, 62 facets at judged
 agreement 0.65, sits inside the run-to-run band. (3) The definitions block
-controls granularity. Without the definitions of term, term type and grounded
-the model returns 111 term types with the highest recall of the main run
+controls granularity. Without the definitions of term, facet and grounded
+the model returns 111 facets with the highest recall of the main run
 (0.68) and the lowest precision (0.57): more splitting and more topic-like
 dimensions, at 0.29 precision against the expert key. (4) Effort and model
-trade size for precision. Effort low gives 46 term types; Sonnet 5.5 gives
+trade size for precision. Effort low gives 46 facets; Sonnet 5.5 gives
 54 at effort medium and 72 at effort high before hitting the output ceiling,
 at ten times the cost; all three verify every citation and exceed the Haiku
 repeat in precision against the main run. The dimension set is
@@ -486,10 +486,10 @@ while the word classifier errs the other way, precision 0.83 at recall 0.35.
 
 \textbf{Failure case.} Stacks is a Bitcoin layer~2, labelled Infrastructure,
 Layer~2 and Smart Contract Platform. The description alone gets all three.
-With the catalogue the model first claims a base-chain value of the DLT
+With the catalogue the model first claims a base-chain type of the DLT
 architecture dimension and then answers Layer~1, because catalogue version
-\EvalCat\ has no term type whose question asks whether a system is a base
-chain or a second layer; the nearest is a candidate value two levels down,
+\EvalCat\ has no facet whose question asks whether a system is a base
+chain or a second layer; the nearest is a candidate type two levels down,
 \emph{layered main and sub-chains}, which the model did not use. Classifying
 through the catalogue forced a base-chain reading. The same mechanism helps
 KuCoin, where the actor dimensions lead the catalogue prompt to the gold
