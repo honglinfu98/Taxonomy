@@ -15,6 +15,14 @@ venv/
 # Env
 .env
 
+# HPC automation (never commit): control sockets, run registry, rendered jobs, pulled logs
+.ssh-control/
+.runs/
+jobs/gen/
+jobs/logs/
+outputs/runs/
+experiments/
+
 # Downloaded datasets (DLT-Corpus shards, samples)
 data/
 runs/*/retrieval/index.pkl

@@ -1,0 +1,10 @@
+# GPU stack for work on local models (text embeddings, clustering, classifiers, open-weight
+# LLMs). Installed on the cluster on top of requirements.txt:
+#
+#   bash scripts/hpc_sync.sh code env --gpu
+#
+# torch is pinned to the CUDA 12.4 build that the simulation repo runs on this cluster's
+# GPUs (CentOS 7, glibc 2.17). Locally (macOS) install plain `torch` instead of this file.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+sentence-transformers
