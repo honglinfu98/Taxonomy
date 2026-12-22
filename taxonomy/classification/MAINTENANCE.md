@@ -74,7 +74,7 @@ targets** (`|R(y)| >= min_items` and residual fraction >= `min_residual`; defaul
 legal branches are dormant by nature of the batch, and pruning is a Part 3 decision made
 across batches.
 
-## 5. Discovery (Task E, `maintain.py`)
+## 5. Discovery (Task D, `maintain.py`)
 
 For each discovery target the model is shown the node (question, values, child term
 types), the tagger's novel seeds for that node, and up to 40 residual items (title,

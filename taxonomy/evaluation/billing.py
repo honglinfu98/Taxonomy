@@ -42,13 +42,13 @@ def rows() -> list[dict]:
         out.append({"stage": stage, "model": model, "usd": round(c, 4), "seconds": secs, "tokens": u, "note": note})
 
     a = json.loads((EST / "term_types.json").read_text(encoding="utf-8"))["run"]
-    add("Task A term types (run 1)", a["model"], a["usage"], a.get("seconds"), True, f"{a.get('effort')} effort, 1 streamed call")
+    add("Task A types (run 1)", a["model"], a["usage"], a.get("seconds"), True, f"{a.get('effort')} effort, 1 streamed call")
     for p in sorted((EST / "repeats").glob("term_types.*.json")):
         if p.name.endswith(".verification.json") or p.name.endswith(".agreement.json"):
             continue
         r = json.loads(p.read_text(encoding="utf-8")).get("run", {})
         if r.get("usage"):
-            add(f"Task A term types ({p.stem.split('.')[-1]})", r["model"], r["usage"], r.get("seconds"), True, "repeat")
+            add(f"Task A types ({p.stem.split('.')[-1]})", r["model"], r["usage"], r.get("seconds"), True, "repeat")
     b = json.loads((EST / "is_a.json").read_text(encoding="utf-8"))["run"]
     add("Task B is-a distributions", b["model"], b["usage"], b.get("seconds"), True, f"{b.get('calls', b.get('children'))} calls")
     for e in cat.read_log():

@@ -3,9 +3,13 @@
 The DAG is the label space. Content is tagged onto its nodes (Task C), the node statistics
 drive the three maintenance objectives, information gain, AUC of the reach-a-leaf curve and
 effective leaves / nodes, and entropy impurity at a node marks where new values or term
-types are discovered (Task E). The pilot uses an LLM with the DAG in its prompt; the tagged
-items are the training set for a cheaper in-house classifier later. Retrieval (Task D) is
-deferred.
+types are discovered (Task D). The pilot uses an LLM with the DAG in its prompt; the tagged
+items are the training set for a cheaper in-house classifier later. Retrieval is the third
+stage of the pipeline and lives in `taxonomy/retrieval/`.
+
+Task letters follow the main pipeline figure, `paper/figs/taxonomy_pipeline.pdf`: Task C
+tags content and Task D maintains the DAG. Before 2026-12-20 the maintenance step was
+called Task E and retrieval was called Task D.
 
 ## Content: DLT-Corpus
 
@@ -29,7 +33,7 @@ a DLT term; about 40% of papers and 49% of patents pass.
 ```bash
 python -m taxonomy.classification.sample --iter 2 --fraction 0.1   # disjoint batch -> data/dlt_corpus/sample_iter02.jsonl
 python -m taxonomy.classification.tag --iter 2                     # Task C with the latest catalogue -> runs/{run}/evolution/iter_02/
-python -m taxonomy.classification.maintain --iter 2                # label space, objectives, discovery (Task E)
+python -m taxonomy.classification.maintain --iter 2                # label space, objectives, discovery (Task D)
 python -m taxonomy.classification.evolve --iter 2                  # consolidate accepted candidates -> next version, log
 ```
 
@@ -40,9 +44,11 @@ evolution log live in `runs/{run}/evolution/` (`v0/` is the Part 1 seed, never m
 | File | Role |
 |---|---|
 | `sample.py` | Draws a disjoint batch per iteration (`--iter`, `--fraction` of each dataset's size or `--per-source`). An item = title + abstract (patents: the `### Abstract` section), capped at 450 words; English, on-topic by keyword. |
+| `fetch.py` | Downloads the DLT-Corpus shards from Hugging Face into `data/dlt_corpus/raw/`, skipping shards already present, and counts their rows: by default the 18 shards the pipeline reads (5 of scientific literature, 13 of patents), with `--only tweet` the 14 shards of DLT-Tweets. |
+| `embed.py` | One unit vector per item with `all-MiniLM-L6-v2` (384 dimensions), for neighbourhood and DBSCAN analyses: papers and patents by default, tweets with `--only tweet`; see "Item embeddings" below. Needs `requirements-gpu.txt`. |
 | `prompts.py` | `TAGGER_INSTRUCTIONS` (what a tag asserts, closed value lists, evidence rule, novel proposals) and the per-item `TAG_PROMPT`. |
 | `catalogue.py` | Versioned catalogue (`v0` seed copied from Part 1, `v{n}` evolved), iteration folders, evolution log. |
-| `maintain.py` | Label space, empirical objectives, deterministic proposals, Task E discovery with gain-scored acceptance. |
+| `maintain.py` | Label space, empirical objectives, deterministic proposals, Task D discovery with gain-scored acceptance. |
 | `evolve.py` | Consolidates accepted candidates (merge, placement) into the next version; appends the evolution log entry with cost and time. |
 | `tag.py` | Task C runner. Builds the **catalogue block** from Part 1 (every term type with question, value codes `v1..vn` with definitions, and its is-a parents from the DAG), caches it, and tags items in parallel. No corpus is sent. |
 
@@ -61,6 +67,66 @@ existing term type, or a missing term type), plus an `off_topic` flag. The runne
   (grouped by target term type, seeds for discovery) and `tags.md`.
 
 Cost: Haiku 5.5 with the ~24K-token catalogue cached, about $0.0014 per item.
+
+## Item embeddings (`embed.py`)
+
+```bash
+python scripts/classify.py fetch      # all shards -> data/dlt_corpus/raw/ (3.5 GB)
+python scripts/classify.py embed      # -> data/dlt_corpus/embeddings/all-MiniLM-L6-v2/
+```
+
+Every English paper with a title and every patent with a title is embedded, on-topic or not.
+The text is the item the tagger sees (title, then the abstract or the start of the body capped
+at 450 words), built by the sampler's readers, so the ids match `sample*.jsonl` and the tags.
+The model reads at most 256 word pieces, fewer than many items hold. A longer item is cut into
+consecutive windows at word boundaries, each window is embedded, and the item vector is the
+token-weighted mean of the window vectors rescaled to unit length, so no text is dropped.
+
+| File | Content |
+|---|---|
+| `vectors.npy` | float32 array (N, 384); row i is the unit vector of item i. With unit vectors the Euclidean distance d and the cosine c obey d² = 2 − 2c. |
+| `items.jsonl` | Line i: `row`, `id`, `source`, `title`, `year`, `words`, `tokens`, `windows`, `on_topic` (the sampler's keyword filter). |
+| `meta.json` | Model, dimension, counts per source, norm check, device, library versions, time. |
+
+The folder is under `data/`, so it is gitignored and shared by all runs. On the cluster:
+`bash scripts/submit_run.sh --tag embed --gpu --tmem 16G --h-rt 1:00:00 -- python scripts/classify.py embed`.
+
+### Tweets
+
+```bash
+python scripts/classify.py fetch --only tweet     # 14 shards -> data/dlt_corpus/raw/twt-000NN.parquet (3.6 GB)
+python scripts/classify.py embed --only tweet     # -> data/dlt_corpus/embeddings/all-MiniLM-L6-v2/tweets/
+python scripts/classify.py embed --verify         # checks every shard, writes tweets/meta.json
+```
+
+DLT-Tweets holds 22,033,090 English tweets (2013 to 2023) with a timestamp and sentiment fields;
+the tagging pipeline does not read them and they carry no taxonomy tags. The embedded text is the
+`tweet` field as published, with no cleaning. A tweet has no id in the dataset, so a tweet is
+named by its position, `tweet:<shard number>:<row>`, and the output keeps that position:
+
+| File | Content |
+|---|---|
+| `tweets/vectors-000NN.npy` | float32 array (rows of `raw/twt-000NN.parquet`, 384); row i is the unit vector of row i of that shard. |
+| `tweets/tokens-000NN.npy` | int32 token count per row. A row with 0 tokens holds the zero vector; drop those rows before clustering. |
+| `tweets/meta-000NN.json` | Rows, `rows_done`, `complete`, counts, norm check, device, time for the shard. |
+| `tweets/meta.json` | Totals over all shards, written by `--verify`. |
+
+The timestamp, year and sentiment of row i are in the same row of the raw shard. Each shard is
+written through a memory map and its progress is saved after every block, so a job that stops
+(`--deadline <Unix time>`, or the scheduler's time limit) is continued by the next call.
+`--shards K ...` picks shards, which lets parallel jobs embed one shard each. On the cluster,
+one job per shard on the 11 GB cards (about 16 minutes a shard on a GTX 1080 Ti, 11 on an
+RTX 2080 Ti; 12 GB of memory was enough):
+
+```bash
+for k in $(seq 0 13); do
+  bash scripts/submit_run.sh --tag "twt_$(printf %02d "$k")" --gpu-type 'gtx1080ti|rtx2080ti' --tmem 12G --h-rt 1:00:00 \
+    --cmd "python scripts/classify.py embed --only tweet --shards $k --block 50000 --batch-size 512 --deadline \$(( \$(date +%s) + 3000 ))"
+done
+```
+
+Run of 2026-12-19: 22,033,090 vectors in 14 shards (33.9 GB), no empty rows, 2,601 tweets longer
+than one window, mean 50.3 tokens per tweet, 3.2 GPU-hours in total.
 
 ## Pilot results (2026-10-26, 300 items: 150 papers, 150 patents)
 
@@ -97,7 +163,7 @@ python -m taxonomy.classification.maintain [--no-discover] [--min-items 5] [--mi
 3. **Deterministic proposals.** Dormant nodes (no items), collapsed nodes (>= 10 items with
    one value >= 85%), highest-gain nodes, and discovery targets (residual >= 30% and >= 5
    items).
-4. **Discovery (Task E).** For each target the model sees the node, its values and
+4. **Discovery (Task D).** For each target the model sees the node, its values and
    children, the tagger's novel seeds for it, and up to 40 residual items with their
    evidence spans, and proposes missing values or child term types with supporting item
    ids. Each candidate is scored by the branching-gain increase it would bring at that
@@ -176,7 +242,8 @@ Full per-iteration log with costs: `runs/{run}/evolution/evolution.md`.
   exercised; decide prune/merge for collapsed nodes across batches (Part 3).
 - Gold review of a slice of `tags.jsonl` for precision/recall; then train an in-house
   multi-label classifier on the tagged items to replace the LLM for bulk tagging.
-- Task D retrieval by DAG walk is deferred.
+- Retrieval by DAG walk was deferred here and is now in `taxonomy/retrieval/` (the
+  information retrieval stage).
 
 ## Full run: six iterations over the whole on-topic DLT-Corpus (2026-10-26)
 

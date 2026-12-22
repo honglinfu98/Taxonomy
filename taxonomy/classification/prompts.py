@@ -52,7 +52,7 @@ Set "off_topic" to true (with empty tags) when the text is not about DLT or cryp
 """
 
 
-# Task E: discovery at an impure node. The node's residual items (tagged at the node but at
+# Task D: discovery at an impure node. The node's residual items (tagged at the node but at
 # none of its child term types) are shown; the model proposes missing values or child term types.
 DISCOVER_INSTRUCTIONS = """\
 You maintain a taxonomy of distributed-ledger technology (DLT) and crypto-asset concepts: \

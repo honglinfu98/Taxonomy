@@ -23,7 +23,7 @@ share) or moves to a child in proportion to the child's closure share.
 
 Maintenance proposals (deterministic): dormant nodes (no items), collapsed nodes (many
 items, one value), high-gain nodes, and discovery targets (residual >= --min-residual and
->= --min-items items). Discovery (Task E) sends each target's residual items to the model,
+>= --min-items items). Discovery (Task D) sends each target's residual items to the model,
 which proposes missing values or child term types with supporting item ids. The shown items
 are a sample of the residual (at most --max-items), so the candidate's support share among
 them is extrapolated to the whole residual; a candidate is scored by the branching-gain
@@ -157,7 +157,7 @@ def descent_metrics(space: dict, stats: dict[str, dict]) -> dict:
             "stop_mass_top": {k: round(v, 4) for k, v in sorted(stop_at.items(), key=lambda kv: -kv[1])[:15]}}
 
 
-# ---------------------------------------------------------------- discovery (Task E)
+# ---------------------------------------------------------------- discovery (Task D)
 def candidate_gain(stats_y: dict, space: dict, y: str, supporting: set[str], shown: int) -> tuple[float, int]:
     """Branching-gain change at y if a new child captured the candidate's items.
 
@@ -243,7 +243,7 @@ def render_md(m: dict, stats: dict, by_id: dict) -> str:
     lines += ["", f"**Highest-gain nodes**:"] + [f"- {by_id[x['node']]['name']} `{x['node']}`: {x['bits']} bits over {x['n_closure']} items" for x in pr["high_gain"]]
     lines += ["", f"**Discovery targets ({len(pr['discovery_targets'])})**, residual >= threshold:"]
     lines += [f"- {by_id[x['node']]['name']} `{x['node']}`: {x['residual']} residual of {x['n_closure']} ({x['frac']})" for x in pr["discovery_targets"]]
-    lines += ["", "## Discovery (Task E) candidates", ""]
+    lines += ["", "## Discovery (Task D) candidates", ""]
     for c in m["discovery"]["candidates"]:
         st = "ACCEPTED" if c["accepted"] else "rejected"
         lines.append(f"- [{st}] at `{c['node']}`: new {c['kind']} **{c['label']}** — {c['definition']} "

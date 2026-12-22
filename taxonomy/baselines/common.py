@@ -15,7 +15,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from taxonomy.establishment.term_types import DOC_RE, parse_corpus, verify
+from taxonomy.establishment.term_types import DOC_RE, legacy_shape, parse_corpus, verify
 from taxonomy.evaluation.common import NO_DISABLE, add_usage, cost
 from taxonomy.llm_context import build_request, load_corpus
 from taxonomy.settings import OUTPUT
@@ -144,9 +144,10 @@ def extract_json(text: str) -> dict | list:
         raise ValueError("no JSON in model output")
     e = max(text.rfind("}"), text.rfind("]"))
     try:
-        return json.loads(text[s:e + 1])
+        d = json.loads(text[s:e + 1])
     except json.JSONDecodeError:
         return salvage_term_types(text)
+    return legacy_shape(d) if isinstance(d, dict) else d      # "facets"/"types" of the present Task A prompt
 
 
 def salvage_term_types(text: str) -> dict:
@@ -160,12 +161,12 @@ def salvage_term_types(text: str) -> dict:
             obj, end = dec.raw_decode(text, m.start())
         except json.JSONDecodeError:
             continue
-        if isinstance(obj, dict) and isinstance(obj.get("values"), list):
+        if isinstance(obj, dict) and (isinstance(obj.get("values"), list) or isinstance(obj.get("types"), list)):
             items.append(obj)
             pos = end
     if not items:
         raise ValueError("unparseable JSON")
-    return {"term_types": items, "truncated": True}
+    return legacy_shape({"term_types": items, "truncated": True})
 
 
 # ---- catalogue hygiene ---------------------------------------------------------------------
@@ -205,8 +206,10 @@ def clean_term_types(raw: list[dict]) -> list[dict]:
                          "citations": [c for c in (v.get("citations") or []) if isinstance(c, dict)]})
         if not vals:
             continue
+        asked = str(t.get("asked_of", "") or "").strip()     # what the facet question is asked of (Task A, since 2026-12-21)
         out.append({"id": tid, "name": str(t.get("name") or tid.replace("_", " ")).strip(), "applies_to": cat,
-                    "question": str(t.get("question", "") or "").strip(), "description": str(t.get("description", "") or "").strip(),
+                    "question": str(t.get("question", "") or "").strip(), **({"asked_of": asked} if asked else {}),
+                    "description": str(t.get("description", "") or "").strip(),
                     "aliases": [str(a) for a in (t.get("aliases") or []) if a], "values": vals,
                     "citations": [c for c in (t.get("citations") or []) if isinstance(c, dict)],
                     "sources": t.get("sources", {}) if isinstance(t.get("sources"), dict) else {},

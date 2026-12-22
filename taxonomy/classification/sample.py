@@ -61,34 +61,45 @@ def patent_abstract(text: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+def paper_items(shard: Path):
+    """Items of one scientific-literature shard: English papers with a title."""
+    t = pq.read_table(shard, columns=["paperId", "title", "abstract", "text", "year", "venue", "lang", "fieldsOfStudy"])
+    for r in t.to_pylist():
+        if (r.get("lang") or "") != "en" or not r.get("title"):
+            continue
+        body = r.get("abstract") or ""
+        yield {"id": f"paper:{r['paperId']}", "source": "paper", "title": r["title"].strip(),
+               "body": body if len(body.split()) >= 40 else (r.get("text") or "")[:6000],
+               "year": r.get("year"), "meta": {"venue": r.get("venue") or "", "fields": r.get("fieldsOfStudy") or []}}
+
+
+def patent_items(shard: Path):
+    """Items of one patent shard: patents with a title."""
+    t = pq.read_table(shard, columns=["Patent Number", "Title", "text", "Date Published", "CPCI", "Assignee"])
+    for r in t.to_pylist():
+        if not r.get("Title"):
+            continue
+        body = patent_abstract(r.get("text") or "")
+        year = re.search(r"(19|20)\d{2}", r.get("Date Published") or "")
+        yield {"id": f"patent:{r['Patent Number']}", "source": "patent", "title": r["Title"].strip(),
+               "body": body if len(body.split()) >= 40 else (r.get("text") or "")[:6000],
+               "year": int(year.group(0)) if year else None,
+               "meta": {"cpc": r.get("CPCI") or "", "assignee": r.get("Assignee") or ""}}
+
+
+SHARD_PREFIX = {"paper": "sci", "patent": "pat", "tweet": "twt"}
+
+
+def shards(source: str) -> list[Path]:
+    return sorted(RAW.glob(f"{SHARD_PREFIX[source]}-*.parquet"))
+
+
 def load_papers() -> list[dict]:
-    items = []
-    for f in sorted(RAW.glob("sci-*.parquet")):
-        t = pq.read_table(f, columns=["paperId", "title", "abstract", "text", "year", "venue", "lang", "fieldsOfStudy"])
-        for r in t.to_pylist():
-            if (r.get("lang") or "") != "en" or not r.get("title"):
-                continue
-            body = r.get("abstract") or ""
-            items.append({"id": f"paper:{r['paperId']}", "source": "paper", "title": r["title"].strip(),
-                          "body": body if len(body.split()) >= 40 else (r.get("text") or "")[:6000],
-                          "year": r.get("year"), "meta": {"venue": r.get("venue") or "", "fields": r.get("fieldsOfStudy") or []}})
-    return items
+    return [it for f in shards("paper") for it in paper_items(f)]
 
 
 def load_patents() -> list[dict]:
-    items = []
-    for f in sorted(RAW.glob("pat-*.parquet")):
-        t = pq.read_table(f, columns=["Patent Number", "Title", "text", "Date Published", "CPCI", "Assignee"])
-        for r in t.to_pylist():
-            if not r.get("Title"):
-                continue
-            body = patent_abstract(r.get("text") or "")
-            year = re.search(r"(19|20)\d{2}", r.get("Date Published") or "")
-            items.append({"id": f"patent:{r['Patent Number']}", "source": "patent", "title": r["Title"].strip(),
-                          "body": body if len(body.split()) >= 40 else (r.get("text") or "")[:6000],
-                          "year": int(year.group(0)) if year else None,
-                          "meta": {"cpc": r.get("CPCI") or "", "assignee": r.get("Assignee") or ""}})
-    return items
+    return [it for f in shards("patent") for it in patent_items(f)]
 
 
 def main() -> None:
