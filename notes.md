@@ -1,6 +1,10 @@
 !!!!!!!!!!!The information gain is only applied to the DAG of term type rn.
 !!!!!!!!!!!We can cover 1. the value to the term type 2. the item new topic
 !!!!!!!!!!!Taxonomy is ontology that keeps only term type, value, and is-a
+!!!!!!!!!!!Need benchmark for new topic discovery (self maintain)
+!!!!!!!!!!!Dimension question for the type generation
+
+
 1. Simulation, 100 random messages
 2. Term type and values. (Term types are just another level of values). Need to be retrievable.
 3. Classifier and modifier. 
@@ -26,3 +30,8 @@ The reply is stripped of whitespace and backticks and printed as the routed quer
 17. ********The information retrieval is based on DAG of term type, value, and is-a relation which and information gain. Novelty.  
 18. bitset or bit space for retrieval 
 19. ????How term type and value edges construct as well as value and item edges construct
+20. !!!!!!!!!!!!Task C: when classify the contents which tagged at the descendants, the tag should avoid the upper ancesters. (When can potentially train a netwrok graph for task C)
+21. !!!!!!!!!!!!Task D: once a batch is tagged, we run updates for new topics and self maintain. 
+22. ablation
+
+For self maintain: once the basic taxonoy is generated and classification is done, we update the node from the items. We use DBSCAN (spacital anomaly detection) for the embeddings of item texts to sort out the new potential topics. Then we use the LLM to extract the new topics. Once the topics are extracted, we run the task B, is - a relation again to establish new DAG graph. 
