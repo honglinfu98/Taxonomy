@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLT taxonomy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a title, a sticky control bar, then the whole tree as a folding outline beside a
+   detail panel that follows the selected type. One hue carries the only measure, the weight. */
+:root {
+  --bg: #f6f7f4; --panel: #ffffff; --fg: #1d2420; --muted: #66706a; --line: #d9ded8;
+  --accent: #0f6e68; --accent-soft: #d6ebe8; --hover: #eef2ee;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #15191a; --panel: #1d2224; --fg: #e6eae6; --muted: #98a39c; --line: #313a3b;
+  --accent: #5fc2b9; --accent-soft: #1f3a38; --hover: #242b2c;
+  color-scheme: dark; } }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.45 var(--sans); margin: 0; padding: 20px 16px 48px; }
+.wrap { max-width: 1400px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 16px; font-weight: 600; margin: 0; }
+h3 { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 14px; max-width: 110ch; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.controls { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end;
+  padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.ctl { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ctl > label, .ctl > span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ctl input[type=search] { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 9px; width: 300px; max-width: 70vw; }
+.levels { display: flex; gap: 4px; }
+.levels button { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; min-width: 34px; text-align: center; }
+.levels button[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); }
+.found { font-size: 12px; color: var(--muted); padding: 0 4px 8px 8px; }
+.found:empty { display: none; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; }
+.stat { display: flex; flex-direction: column; }
+.stat b { font-family: var(--mono); font-size: 18px; font-weight: 500; }
+.stat span { font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; margin-top: 16px; align-items: start; }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; } .detail { position: static !important; max-height: none !important; } }
+.treebox { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px 8px; min-width: 0; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) 124px 52px; gap: 10px; padding: 0 4px 6px 8px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.head span:last-child { text-align: right; }
+.axis { display: flex; justify-content: space-between; font-family: var(--mono); letter-spacing: 0; }
+
+ul.tree, ul.tree ul { list-style: none; margin: 0; padding: 0; }
+ul.tree ul { margin-left: 12px; padding-left: 10px; border-left: 1px solid var(--line); }
+li.closed > ul { display: none; }
+.row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 124px 52px; gap: 0 10px; align-items: center;
+  padding: 2px 4px 2px 0; border-radius: 5px; min-height: 26px; }
+.row:hover { background: var(--hover); }
+.row.sel { background: var(--accent-soft); }
+.tog { width: 20px; height: 22px; color: var(--muted); border-radius: 4px; display: grid; place-items: center; }
+.tog::before { content: ""; border: 4.5px solid transparent; border-top: 6px solid currentColor; border-bottom: 0; }
+li.closed > .row > .tog::before { border: 4.5px solid transparent; border-left: 6px solid currentColor; border-right: 0; }
+.tog:hover { color: var(--fg); }
+.name { min-width: 0; overflow-wrap: anywhere; padding: 1px 0; }
+.name:hover { text-decoration: underline; text-decoration-color: var(--muted); }
+.d0 > .row .name { font-weight: 600; font-size: 16px; }
+.d1 > .row .name { font-weight: 600; }
+.cnt { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.bar { height: 8px; background: var(--line); border-radius: 0 4px 4px 0; position: relative; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 4px 4px 0; }
+.w { text-align: right; font-size: 13px; }
+.tag { grid-column: 4 / 6; text-align: right; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
+.tree.filtering li:not(.hit):not(.has) { display: none; }
+.tree.filtering li.has > ul { display: block; }
+.none { color: var(--muted); padding: 14px 10px; }
+
+.detail { position: sticky; top: 78px; max-height: calc(100vh - 94px); overflow: auto; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 16px; }
+.detail p { margin: 0; }
+.detail .id { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.path { display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.path button { color: var(--accent); }
+.path button:hover, .kids button:hover .kn { text-decoration: underline; }
+.big { font-family: var(--mono); font-size: 28px; font-weight: 500; line-height: 1.2; }
+.stmt { font-style: italic; }
+.note { color: var(--muted); font-size: 13px; margin-top: 4px !important; }
+.detail ul.q { margin: 0; padding-left: 18px; }
+.kids { display: flex; flex-direction: column; }
+.kids button { display: grid; grid-template-columns: minmax(0, 1fr) 7ch; gap: 8px; padding: 3px 4px; border-radius: 4px; }
+.kids button:hover { background: var(--hover); }
+.kids .kw { text-align: right; font-family: var(--mono); font-size: 13px; }
+
+.tip { position: fixed; z-index: 20; pointer-events: none; max-width: 340px; background: var(--fg); color: var(--bg);
+  border-radius: 6px; padding: 7px 10px; font-size: 12px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+.tip b { display: block; font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.tip[hidden] { display: none; }
+</style>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="controls">
+    <div class="ctl">
+      <label for="q">Find a type</label>
+      <input id="q" type="search" placeholder="name, id or alias" autocomplete="off">
+    </div>
+    <div class="ctl">
+      <span id="lvl-label">Levels open</span>
+      <div class="levels" id="levels" role="group" aria-labelledby="lvl-label"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="main">
+    <div class="treebox">
+      <div class="found" id="found" aria-live="polite"></div>
+      <div class="head">
+        <span>Type, with the number of types below it</span>
+        <span class="axis"><span>0</span><span>1</span></span>
+        <span>weight</span>
+      </div>
+      <ul class="tree" id="tree"></ul>
+      <div class="none" id="none" hidden>No type matches.</div>
+    </div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const DATA = __DATA__;
+const TOP = "\u0000top";                       // id of the root of the tree, which is no type of Task A
+const BAR = 124;                               // width of the weight bar in px: the scale runs from 0 to 1
+
+// ---------------------------------------------------------------- the tree
+const rootNode = { id: TOP, name: DATA.name, p: null, d: "", f: [], a: [], w: null, s: null, o: null };
+const byId = new Map([[TOP, rootNode], ...DATA.nodes.map(n => [n.id, n])]);
+const kids = new Map();
+for (const n of DATA.nodes) {
+  const p = n.p ?? TOP;                        // a root type sits directly under the root of the tree
+  n.parent = p;
+  if (!kids.has(p)) kids.set(p, []);
+  kids.get(p).push(n);
+}
+for (const [p, list] of kids) if (p !== TOP) list.sort((a, b) => (b.w ?? -1) - (a.w ?? -1));   // root types keep Task A's order
+let deepest = 0;
+(function measure(n, depth) {
+  n.depth = depth;
+  deepest = Math.max(deepest, depth);
+  n.below = 0;
+  for (const c of kids.get(n.id) || []) n.below += 1 + measure(c, depth + 1);
+  return n.below;
+})(rootNode, 0);
+
+const fmt = w => w == null ? "\u2013" : w.toFixed(3);
+const plural = (n, one, many) => `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;       // names and definitions come from model output: never as HTML
+  return e;
+}
+const statement = n => `One kind of \u2018${byId.get(n.parent).name}\u2019 is \u2018${n.name}\u2019`;
+
+// ---------------------------------------------------------------- the outline
+const li = new Map();
+function build(n) {
+  const item = el("li", `d${Math.min(n.depth, 2)}`);
+  item.dataset.id = n.id;
+  const row = el("div", "row");
+  const has = (kids.get(n.id) || []).length > 0;
+  if (has) {
+    const t = el("button", "tog");
+    t.setAttribute("aria-expanded", "true");
+    t.setAttribute("aria-label", `Fold ${n.name}`);
+    t.addEventListener("click", () => setOpen(n.id, item.classList.contains("closed")));
+    row.append(t);
+  } else row.append(el("span"));
+  const name = el("button", "name", n.name);
+  name.addEventListener("click", () => select(n.id));
+  row.append(name);
+  row.append(el("span", "cnt", n.below ? n.below.toLocaleString("en") : ""));
+  if (n.w != null) {
+    const bar = el("span", "bar"), fill = el("i");
+    fill.style.width = `${Math.round(n.w * BAR * 10) / 10}px`;
+    bar.append(fill);
+    row.append(bar, el("span", "w mono", fmt(n.w)));
+  } else row.append(el("span", "tag", n.id === TOP ? "root" : n.p == null ? "root type" : "not weighed"));
+  row.addEventListener("pointermove", e => showTip(n, e.clientX, e.clientY));
+  row.addEventListener("pointerleave", hideTip);
+  name.addEventListener("focus", () => { const r = row.getBoundingClientRect(); showTip(n, r.left + 40, r.bottom - 6); });
+  name.addEventListener("blur", hideTip);
+  item.append(row);
+  if (has) {
+    const ul = el("ul");
+    for (const c of kids.get(n.id)) ul.append(build(c));
+    item.append(ul);
+  }
+  li.set(n.id, item);
+  return item;
+}
+const tree = document.getElementById("tree");
+tree.append(build(rootNode));
+
+function setOpen(id, open) {
+  const item = li.get(id), t = item.querySelector(":scope > .row > .tog");
+  if (!t) return;
+  item.classList.toggle("closed", !open);
+  t.setAttribute("aria-expanded", String(open));
+  t.setAttribute("aria-label", `${open ? "Fold" : "Unfold"} ${byId.get(id).name}`);
+}
+
+// ---------------------------------------------------------------- levels
+const levels = document.getElementById("levels");
+function openTo(level) {                       // level k shows every type at most k steps under the root
+  for (const [id, n] of byId) setOpen(id, n.depth < level);
+  for (const b of levels.children) b.setAttribute("aria-pressed", String(Number(b.dataset.level) === level));
+}
+for (let k = 1; k <= deepest; k++) {
+  const b = el("button", "", k === deepest ? "All" : String(k));
+  b.dataset.level = k;
+  b.title = k === deepest ? "Open the whole tree" : k === 1 ? "Root types only" : `Open ${k} levels under the root`;
+  b.addEventListener("click", () => openTo(k));
+  levels.append(b);
+}
+openTo(deepest);
+
+// ---------------------------------------------------------------- search
+const q = document.getElementById("q"), found = document.getElementById("found"), none = document.getElementById("none");
+function paint(n, needle) {
+  const name = li.get(n.id).querySelector(":scope > .row > .name");
+  name.textContent = "";
+  const at = needle ? n.name.toLowerCase().indexOf(needle) : -1;
+  if (at < 0) { name.textContent = n.name; return; }
+  name.append(n.name.slice(0, at), el("mark", "", n.name.slice(at, at + needle.length)), n.name.slice(at + needle.length));
+}
+function search() {
+  const needle = q.value.trim().toLowerCase();
+  for (const item of li.values()) item.classList.remove("hit", "has");
+  let hits = 0;
+  for (const n of DATA.nodes) {
+    const hit = needle && (n.name.toLowerCase().includes(needle) || n.id.includes(needle.replace(/[\s-]+/g, "_")) ||
+                           n.a.some(a => a.toLowerCase().includes(needle)));
+    paint(n, needle);
+    if (!hit) continue;
+    hits++;
+    li.get(n.id).classList.add("hit");
+    for (let p = n.parent; p != null; p = byId.get(p).parent ?? null) li.get(p).classList.add("has");
+  }
+  tree.classList.toggle("filtering", Boolean(needle));
+  none.hidden = !needle || hits > 0;
+  found.textContent = needle ? `${plural(hits, "type matches", "types match")}; each is shown under its parents` : "";
+}
+q.addEventListener("input", search);
+
+// ---------------------------------------------------------------- tooltip
+const tip = document.getElementById("tip");
+function showTip(n, x, y) {
+  tip.textContent = "";
+  if (n.w != null) tip.append(el("b", "", fmt(n.w)), el("span", "", `${statement(n)}. Weight among the ${plural(n.s, "type", "types")} under this parent.`));
+  else tip.append(el("span", "", n.id === TOP ? `The root of the tree, above the ${DATA.roots.length} root types.`
+                                               : `Root type with ${plural(n.below, "type", "types")} below it. Its edge to ${DATA.name} has no weight.`));
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - r.width - 8))}px`;
+  tip.style.top = `${y + 18 + r.height > innerHeight ? y - r.height - 10 : y + 18}px`;
+}
+function hideTip() { tip.hidden = true; }
+
+// ---------------------------------------------------------------- detail panel
+const detail = document.getElementById("detail");
+let selected = null;
+function childList(n) {
+  const box = el("div", "kids");
+  for (const c of kids.get(n.id) || []) {
+    const b = el("button");
+    b.append(el("span", "kn", c.name), el("span", "kw", c.w == null ? `${c.below.toLocaleString("en")}` : fmt(c.w)));
+    b.addEventListener("click", () => select(c.id, true));
+    box.append(b);
+  }
+  return box;
+}
+function select(id, reveal) {
+  if (selected) li.get(selected).querySelector(":scope > .row").classList.remove("sel");
+  selected = id;
+  const n = byId.get(id), item = li.get(id);
+  item.querySelector(":scope > .row").classList.add("sel");
+  if (reveal) {
+    if (tree.classList.contains("filtering") && !item.classList.contains("hit") && !item.classList.contains("has")) { q.value = ""; search(); }
+    for (let p = n.parent; p != null; p = byId.get(p).parent ?? null) setOpen(p, true);
+    item.querySelector(":scope > .row").scrollIntoView({ block: "center", behavior: reveal === "now" ? "auto" : "smooth" });
+  }
+  detail.textContent = "";
+  detail.append(el("h2", "", n.name));
+  const direct = (kids.get(id) || []).length;
+  if (id === TOP) {
+    detail.append(el("p", "note", `The root of the tree. The ${DATA.roots.length} root types that Task A found sit directly under it. ` +
+                                  "These edges are not is-a statements, so Task B gave them no weight."));
+    detail.append(el("h3", "", `Root types, with the number of types below each`), childList(n));
+    return;
+  }
+  detail.append(el("p", "id mono", n.id));
+  const path = el("div", "path");
+  const chain = [];
+  for (let p = n.parent; p != null; p = byId.get(p).parent ?? null) chain.unshift(byId.get(p));
+  chain.forEach(a => { const b = el("button", "", a.name); b.addEventListener("click", () => select(a.id, true)); path.append(b, el("span", "", "\u203A")); });
+  path.append(el("span", "", n.name));
+  detail.append(path);
+
+  detail.append(el("h3", "", "Edge to its parent"));
+  if (n.p == null) detail.append(el("p", "note", `A root type of Task A. Its edge to ${DATA.name} is not an is-a statement and has no weight.`));
+  else {
+    detail.append(el("p", "stmt", `\u201C${statement(n)}\u201D`), el("p", "big", fmt(n.w)));
+    const parent = byId.get(n.parent), per = DATA.run.per_question;
+    let note;
+    if (n.w == null) note = "This edge was not weighed.";
+    else if (n.s === 1) note = "The only type under its parent, so its weight is 1 without a question.";
+    else {
+      note = `Weight among the ${n.s} types under \u2018${parent.name}\u2019, which sum to 1. An even share is ${(1 / n.s).toFixed(3)}.`;
+      if (per && n.s > per) {
+        const g = Math.ceil(n.s / per), m = Math.ceil(n.s / g);
+        note += ` The ${n.s} types were weighed in ${g} groups of at most ${m}, and a group holds the share of the mass that its size gives it, so no weight here can exceed ${(m / n.s).toFixed(3)}.`;
+      }
+      if (n.o != null && DATA.run.orders) note += ` Read in ${n.o} of ${DATA.run.orders} orders.`;
+    }
+    detail.append(el("p", "note", note));
+  }
+  if (n.d) detail.append(el("h3", "", "Definition"), el("p", "", n.d));
+  if (n.a.length) detail.append(el("h3", "", "Also called"), el("p", "", n.a.join(", ")));
+  if (n.f.length) {
+    const ul = el("ul", "q");
+    n.f.forEach(f => ul.append(el("li", "", f)));
+    detail.append(el("h3", "", `Facet questions (${n.f.length})`), ul);
+  }
+  if (direct) detail.append(el("h3", "", `${plural(direct, "type", "types")} directly under it, by weight`), childList(n));
+  else detail.append(el("h3", "", "Types under it"), el("p", "note", "None: a leaf of the tree."));
+}
+
+// ---------------------------------------------------------------- header
+const r = DATA.run, weighed = DATA.nodes.filter(n => n.w != null).length;
+document.title = DATA.name;
+document.getElementById("title").textContent = DATA.name;
+document.getElementById("sub").textContent =
+  `The whole tree: ${DATA.nodes.length.toLocaleString("en")} types found by Task A (${r.task_a_model}, ${r.task_a_date}) under ${DATA.roots.length} root types, ` +
+  `with the is-a edges weighed by Task B (${r.model}, ${r.date}, mean of ${r.orders} orders; ${r.file}). The number and the bar after a type give the ` +
+  `weight of its edge, the likelihood of the statement \u201COne kind of \u2018parent\u2019 is \u2018type\u2019\u201D among the types under the same parent. ` +
+  `The weights under one parent sum to 1, and the types under a parent are listed from the largest weight down.`;
+const stats = document.getElementById("stats");
+for (const [v, label] of [[DATA.nodes.length, "types"], [DATA.roots.length, "root types"], [weighed, "weighted edges"], [deepest, "levels under the root"]]) {
+  const s = el("div", "stat");
+  s.append(el("b", "", v.toLocaleString("en")), el("span", "", label));
+  stats.append(s);
+}
+const asked = new URLSearchParams(location.search).get("q");
+if (asked) { q.value = asked; search(); }
+const named = decodeURIComponent(location.hash.slice(1));
+if (named && byId.has(named) && named !== TOP) select(named, "now"); else select(TOP);
+addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (byId.has(id) && id !== TOP) select(id, true); });
+</script>
+</html>

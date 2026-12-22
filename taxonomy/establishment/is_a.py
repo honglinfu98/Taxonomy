@@ -25,6 +25,16 @@ Where the probabilities come from (--provider):
   the distribution itself (TASK_B_PROMPT), one call per child; this reproduces the Haiku 5.5
   run of 2026-10-26.
 
+Types and facets (prompts of 2026-12-21). A record of term_types.json is a facet: a question, the
+type it divides (its parent type) and the types that answer it, stored under "values". Task B is
+asked once per facet, because sibling types share their parent type: the options are the other
+facets of the category, the choice is the facet that lists the parent type, and the answer names
+that type under "parent_types". The weighted edges between facets are consolidated as before, so
+every metric and every later stage keeps its meaning. taxonomy_dag.json also holds the taxonomy
+at the level of types under "types": each type of a facet is-a the parent types named for the
+facet's kept edges, and the types of a facet without a parent are kinds of the root type of their
+category. A parent type that matches no type of the chosen facet is listed under "unplaced".
+
 Writes is_a.json (all distributions, verified citations), is_a_edges.csv (child, parent,
 probability) and is_a.md (per category, the consolidated DAG) to runs/{run}/establishment, or to
 --out-dir.
@@ -50,6 +60,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import json
 import math
 import random
@@ -64,8 +75,8 @@ from pathlib import Path
 from taxonomy import llm_deepseek as deepseek
 from taxonomy.establishment.dag_metrics import dag_metrics, summary
 from taxonomy.llm_context import build_request, client, load_corpus
-from taxonomy.settings import OUTPUT, ROOT
-from taxonomy.establishment.prompts import TASK_B_CATALOGUE_HEADER, TASKS
+from taxonomy.settings import OUTPUT, ROOT, RUN
+from taxonomy.establishment.prompts import TASK_B_CATALOGUE_FOOTER, TASK_B_CATALOGUE_HEADER, TASK_B_NONE_OPTION, TASKS
 from taxonomy.establishment.term_types import JSON_OUT as TERM_TYPES_JSON, parse_corpus, quote_found
 
 OUT_DIR = OUTPUT / "establishment"
@@ -106,22 +117,55 @@ def load_term_types() -> list[dict]:
     return json.loads(TERM_TYPES_JSON.read_text(encoding="utf-8"))["term_types"]
 
 
+# Run v1 keeps the wording of its prompts in the blocks built here ("values"); every later run
+# shows a record as a facet with its "types" and "parent_type", the words of the present prompts.
+V1 = RUN == "v1"
+ROOT_TYPE = {"asset": "crypto-asset", "technology": "DLT system", "actor": "actor", "activity": "activity",
+             "obligation_or_risk": "obligation or risk"}
+
+
+def parent_type(t: dict) -> str:
+    """The type a facet divides, as Task A recorded it ("parent_type", or "asked_of" in the runs of 2026-12-21)."""
+    return t.get("parent_type") or t.get("asked_of") or ""
+
+
+def _head(t: dict) -> dict:
+    """Identity and facet question of a record. The parent type is added only when Task A recorded
+    it, so a catalogue made before that field existed gives the same prompt text as it did."""
+    row = {"id": t["id"], "name": t["name"], "applies_to": t["applies_to"], "question": t["question"]}
+    if parent_type(t):
+        row["asked_of" if V1 else "parent_type"] = parent_type(t)
+    return row
+
+
+def _asked(t: dict) -> str:
+    """The bracket appended to a candidate or option line when the record names its parent type."""
+    return f' [{"asked of" if V1 else "parent type"}: {parent_type(t)}]' if parent_type(t) else ""
+
+
 def catalogue_block(tts: list[dict]) -> str:
-    """Compact catalogue of all term types: the cached system block for Task B."""
-    rows = [{"id": t["id"], "name": t["name"], "applies_to": t["applies_to"], "question": t["question"],
-             "values": [v["value"] for v in t["values"]], "aliases": t.get("aliases", [])} for t in tts]
-    return TASK_B_CATALOGUE_HEADER + json.dumps(rows, ensure_ascii=False, indent=0) + "\n</term_type_catalogue>\n"
+    """Compact catalogue of all records: the cached system block for Task B."""
+    rows = [{**_head(t), "values" if V1 else "types": [v["value"] for v in t["values"]], "aliases": t.get("aliases", [])}
+            for t in tts]
+    return TASK_B_CATALOGUE_HEADER + json.dumps(rows, ensure_ascii=False, indent=0) + TASK_B_CATALOGUE_FOOTER
 
 
 def child_text(t: dict) -> str:
-    return json.dumps({"id": t["id"], "name": t["name"], "applies_to": t["applies_to"], "question": t["question"],
-                       "description": t["description"], "aliases": t.get("aliases", []),
-                       "values": [{"value": v["value"], "definition": v["definition"]} for v in t["values"]]},
-                      ensure_ascii=False, indent=1)
+    kids = ([{"value": v["value"], "definition": v["definition"]} for v in t["values"]] if V1 else
+            [{"type": v["value"], "definition": v["definition"]} for v in t["values"]])
+    return json.dumps({**_head(t), "description": t["description"], "aliases": t.get("aliases", []),
+                       "values" if V1 else "types": kids}, ensure_ascii=False, indent=1)
 
 
 def candidates_text(cands: list[dict]) -> str:
-    return "\n".join(f'- {c["id"]}: {c["name"]} — {c["question"]}' for c in cands)
+    return "\n".join(f'- {c["id"]}: {c["name"]} — {c["question"]}{_asked(c)}' for c in cands)
+
+
+def parent_types(entry: dict) -> list[str]:
+    """The types of the chosen facet that the child facet's types are kinds of, as the model wrote
+    them (may be empty). "under_values" was the name of this field in the prompts of 2026-12-21."""
+    uv = entry.get("parent_types") or entry.get("under_values")
+    return [str(v).strip() for v in uv if str(v).strip()] if isinstance(uv, list) else []
 
 
 def extract_json(text: str) -> dict:
@@ -131,7 +175,8 @@ def extract_json(text: str) -> dict:
 
 def normalise(dist: list[dict], allowed: set[str]) -> tuple[list[dict], float, list[str]]:
     """Drop unknown parents and the "none" entry, clamp negatives, merge duplicates, and
-    renormalise over candidate parents to sum exactly 1. Returns (distribution, p_none, dropped)."""
+    renormalise over candidate parents to sum exactly 1. Returns (distribution, p_none, dropped).
+    An entry keeps "parent_types" when the model named any."""
     merged: dict[str, dict] = {}
     dropped, p_none = [], 0.0
     for e in dist:
@@ -148,6 +193,8 @@ def normalise(dist: list[dict], allowed: set[str]) -> tuple[list[dict], float, l
         else:
             merged[pid] = {"parent": pid, "probability": p, "rationale": e.get("rationale", ""),
                            "citations": e.get("citations", []) or []}
+            if parent_types(e):
+                merged[pid]["parent_types"] = parent_types(e)
     total = sum(e["probability"] for e in merged.values())
     for e in merged.values():
         e["probability"] = round(e["probability"] / total, 4) if total > 0 else round(1 / len(merged), 4)
@@ -205,10 +252,10 @@ def options_text(ids: list[str], by_id: dict[str, dict]) -> str:
     lines = []
     for label, i in zip(LABELS, ids):
         if i == "none":
-            lines.append(f"{label}. none: X has no more general term type among these options (a top-level dimension)")
+            lines.append(f"{label}. {TASK_B_NONE_OPTION}")
         else:
             c = by_id[i]
-            lines.append(f'{label}. {c["id"]}: {c["name"]} — {c["question"]}')
+            lines.append(f'{label}. {c["id"]}: {c["name"]} — {c["question"]}{_asked(c)}')
     return "\n".join(lines)
 
 
@@ -318,6 +365,7 @@ def combine_orders(child: dict, runs: list[dict], allowed: set[str], k: int, min
             continue
         s = support.get(o, (0.0, {}))[1]
         entries.append({"parent": o, "probability": q, "rationale": s.get("rationale", ""),
+                        "parent_types": parent_types(s),
                         "citations": [c for c in (s.get("citations") or []) if isinstance(c, dict)]})
     dist, p_none, dropped = normalise(entries + [{"parent": "none", "probability": full.get("none", 0.0)}], allowed)
     return {"child": child["id"], "name": child["name"], "category": child["applies_to"], "distribution": dist,
@@ -360,16 +408,49 @@ def run_task_b(tts: list[dict], children: list[dict], docs, *, provider: str = "
 
     jobs = [(t, o) for t in children for o in range(n_orders)]
     t0 = time.time()
-    first = job(*jobs[0])                                    # warm the prompt cache once before fanning out
-    u = first["usage"]
-    print(f"warm-up: {u['input_tokens']} uncached input tokens, {u['cache_creation_input_tokens']} written to cache, "
-          f"{u['cache_read_input_tokens']} read from cache ({time.time() - t0:.0f}s)", file=sys.stderr)
-    if provider == "deepseek":
-        time.sleep(5)                                        # DeepSeek builds the prefix cache within seconds
-    raw = {(jobs[0][0]["id"], jobs[0][1]): first}
+    # Warm the prompt cache before fanning out, so the parallel calls read the system message at
+    # the cached rate. Claude: one call writes the cache. DeepSeek stores a new prompt over time
+    # (on 2026-12-21, 120K of 497K tokens were readable 10 seconds after the first request and all
+    # of them four minutes later), so calls are sent one at a time, each followed by a pause of a
+    # second per 5,000 tokens it paid for uncached, until a call reads 90% of its prompt from the
+    # cache. If the fifth call still does not, the run stops: every parallel call would pay for
+    # the whole system message.
+    raw, n_warm, warm_limit = {}, 0, (5 if provider == "deepseek" else 1)
+    while n_warm < min(len(jobs), warm_limit):
+        r = raw[(jobs[n_warm][0]["id"], jobs[n_warm][1])] = job(*jobs[n_warm])
+        n_warm += 1
+        u = r["usage"]
+        n_prompt = u["input_tokens"] + u["cache_creation_input_tokens"] + u["cache_read_input_tokens"]
+        share = u["cache_read_input_tokens"] / n_prompt if n_prompt else 0.0
+        print(f"warm-up {n_warm}: {u['input_tokens']:,} uncached input tokens, {u['cache_creation_input_tokens']:,} written to "
+              f"cache, {u['cache_read_input_tokens']:,} read from cache ({share:.1%}; {time.time() - t0:.0f}s)", file=sys.stderr, flush=True)
+        if provider != "deepseek":
+            break
+        time.sleep(max(5.0, u["input_tokens"] / 5000))
+        if share >= 0.9:
+            break
+    else:
+        if provider == "deepseek" and len(jobs) > warm_limit:
+            raise SystemExit(f"after {warm_limit} calls in sequence the prompt is still not read from DeepSeek's cache; "
+                             "stopped before the parallel calls")
+
+    failed = []
+
+    def safe(t: dict, o: int) -> dict:
+        """One failed call (after the client's retries) must not discard the calls already paid for:
+        it is recorded as an ordering without a choice, and the run fails at the end if too many did."""
+        try:
+            return job(t, o)
+        except Exception as e:
+            failed.append((t["id"], o))
+            print(f"  FAILED {t['id']} (order {o + 1}): {type(e).__name__}: {str(e)[:200]}", file=sys.stderr, flush=True)
+            return {"text": "", "stop_reason": f"error: {type(e).__name__}", "labels": {}, "choice": None,
+                    "usage": dict.fromkeys(("input_tokens", "output_tokens", "cache_creation_input_tokens",
+                                            "cache_read_input_tokens"), 0)}
+
     with ThreadPoolExecutor(max_workers=workers or (16 if provider == "deepseek" else 4)) as ex:
-        futs = {ex.submit(job, t, o): (t["id"], o) for t, o in jobs[1:]}
-        for i, f in enumerate(as_completed(futs), 2):
+        futs = {ex.submit(safe, t, o): (t["id"], o) for t, o in jobs[n_warm:]}
+        for i, f in enumerate(as_completed(futs), n_warm + 1):
             raw[futs[f]] = f.result()
             cid, o = futs[f]
             print(f"  {i}/{len(jobs)} {cid}" + (f" (order {o + 1})" if n_orders > 1 else ""), file=sys.stderr)
@@ -397,6 +478,25 @@ def run_task_b(tts: list[dict], children: list[dict], docs, *, provider: str = "
         n_cit[1] += ok
         results.append(rec)
     return results, usage, n_cit
+
+
+def estimate_usd(tts: list[dict], children: list[dict], orders: int, model: str, off_peak: bool | None = None) -> float:
+    """Estimated cost in USD of a DeepSeek run over `children`, 15% above the arithmetic. The first
+    call pays for the system message (instructions, corpus, catalogue) uncached; every other call
+    reads it from the cache and pays for its own question and an answer of about 800 tokens.
+    Characters per token come from the Task A run when it recorded its prompt length, else 4.2,
+    the ratio of the DeepSeek run of 2026-11-06."""
+    system = deepseek.system_text(TASKS["B-logprob"][0], [catalogue_block(tts)])
+    run = json.loads(TERM_TYPES_JSON.read_text(encoding="utf-8")).get("run", {}) if TERM_TYPES_JSON.exists() else {}
+    per_token = len(deepseek.system_text(TASKS["A"][0])) / run["prompt_tokens"] if run.get("prompt_tokens") else 4.2
+    by_cat: dict[str, int] = {}
+    for t in tts:
+        by_cat[t["applies_to"]] = by_cat.get(t["applies_to"], 0) + len(t["id"]) + len(t["name"]) + len(t["question"]) + len(_asked(t)) + 8
+    question = sum(len(TASKS["B-logprob"][1]) + len(child_text(t)) + by_cat[t["applies_to"]] for t in children) / max(1, len(children))
+    rate, calls = deepseek.prices(model, off_peak), len(children) * orders
+    sys_tokens, q_tokens = len(system) / per_token, question / per_token
+    return 1.15 * (sys_tokens * rate["input"]
+                   + calls * (sys_tokens * rate["cache_read"] + q_tokens * rate["input"] + 800 * rate["output"]))
 
 
 def logprob_summary(results: list[dict]) -> dict:
@@ -536,14 +636,66 @@ def render_md(results: list[dict], by_id: dict[str, dict], dag: dict, metrics: d
     return "\n".join(lines)
 
 
+def _slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", str(s).lower()).strip("_")
+
+
+def type_taxonomy(by_id: dict[str, dict], dag: dict, named: dict[tuple[str, str], list[str]]) -> dict:
+    """The taxonomy at the level of types: nodes are the types of every facet and the root type of
+    each category, and an edge says that the child type is-a the parent type.
+
+    `named` maps a kept facet edge (child facet, parent facet) to the parent types Task B wrote.
+    Each is matched to a type of the parent facet by its name (case and punctuation aside, then by
+    string similarity at 0.85); every type of the child facet then goes under each matched type
+    with the weight of the facet edge. A facet without a kept parent has its types under the root
+    type of its category. A kept edge with no parent type named or matched is listed in
+    "unplaced", and the types of a facet all of whose edges are unplaced hang under the root type."""
+    def tid(facet: str, name: str) -> str:
+        return f"{facet}/{_slug(name)}"
+
+    nodes = [{"id": f"root/{cat}", "name": ROOT_TYPE[cat], "category": cat, "root": True} for cat in CATEGORIES
+             if any(by_id[c]["applies_to"] == cat for c in dag["nodes"])]
+    edges, unplaced = [], []
+    for c, node in dag["nodes"].items():
+        t = by_id[c]
+        kids = [tid(c, v["value"]) for v in t["values"]]
+        nodes += [{"id": k, "name": v["value"], "category": t["applies_to"], "facet": c, "question": t["question"],
+                   "definition": v.get("definition", "")} for k, v in zip(kids, t["values"])]
+        placed = False
+        for q, p in node["parents"]:
+            labels = {_slug(v["value"]): v["value"] for v in by_id[q]["values"]}
+            hits = []
+            for name in named.get((c, q), []):
+                key = _slug(name)
+                if key not in labels:
+                    close = difflib.get_close_matches(key, list(labels), n=1, cutoff=0.85)
+                    key = close[0] if close else None
+                if key and tid(q, labels[key]) not in hits:
+                    hits.append(tid(q, labels[key]))
+            if not hits:
+                unplaced.append({"facet": c, "parent_facet": q, "probability": p, "named": named.get((c, q), [])})
+                continue
+            placed = True
+            edges += [{"child": k, "parent": h, "probability": p, "facet": c} for k in kids for h in hits]
+        if not placed:
+            edges += [{"child": k, "parent": f"root/{t['applies_to']}", "probability": 1.0, "facet": c} for k in kids]
+    return {"relation": "is-a", "nodes": nodes, "edges": edges, "unplaced": unplaced}
+
+
 def export_dag(results: list[dict], by_id: dict[str, dict], dag: dict, metrics: dict) -> None:
     nodes = dag["nodes"]
+    # the types of the parent facet that the child facet's types are kinds of, where Task B named them
+    named = {(r["child"], e["parent"]): parent_types(e) for r in results for e in r["distribution"] if parent_types(e)}
     out = {"relation": "is-a", "threshold": None,
            "nodes": [{"id": c, "name": by_id[c]["name"], "category": by_id[c]["applies_to"],
                       "question": by_id[c]["question"], "root": not nodes[c]["parents"], "p_none": nodes[c]["p_none"]}
                      for c in nodes],
-           "edges": [{"child": c, "parent": q, "probability": p} for c in nodes for q, p in nodes[c]["parents"]],
+           "edges": [{"child": c, "parent": q, "probability": p,
+                      **({"parent_types": named[(c, q)]} if (c, q) in named else {})}
+                     for c in nodes for q, p in nodes[c]["parents"]],
            "ties": dag["ties"], "dropped_for_cycle": dag["dropped_for_cycle"], "metrics": metrics}
+    if not V1:                       # run v1 keeps the file it was published with
+        out["types"] = type_taxonomy(by_id, dag, named)
     DAG_OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     dot = ["digraph is_a {", "  rankdir=BT; node [shape=box, fontsize=10];"]
     for cat in CATEGORIES:
@@ -587,6 +739,13 @@ def main() -> None:
     ap.add_argument("--top-logprobs", type=int, default=20, help="deepseek: alternatives returned per token (maximum 20)")
     ap.add_argument("--seed", type=int, default=0, help="deepseek: seed of the option orders")
     ap.add_argument("--workers", type=int, default=0, help="parallel requests (default 4 for anthropic, 16 for deepseek)")
+    ap.add_argument("--balance-wait", type=float, default=None, metavar="HOURS",
+                    help="deepseek: before the first call compare the account balance with the estimated cost of the run; "
+                         "while it is short, check again every 5 minutes for at most HOURS hours, then exit with status 4 "
+                         "(0: check once). Default: no check")
+    ap.add_argument("--off-peak", action="store_true",
+                    help="deepseek: before the first call, wait for an off-peak period of at least an hour (half price; "
+                         "peak is 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday)")
     ap.add_argument("--only", default="", help="comma-separated categories to run")
     ap.add_argument("--limit", type=int, default=0, help="run only the first N children (smoke test)")
     ap.add_argument("--out-dir", default="", help="write here instead of runs/<run>/establishment; --render-only reads from it")
@@ -615,24 +774,43 @@ def main() -> None:
         return
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     docs = parse_corpus(load_corpus())
+    deep = args.provider == "deepseek"
+    waited = 0.0
+    if deep and args.balance_wait is not None:
+        need = estimate_usd(tts, children, max(1, args.orders), model, off_peak=True if args.off_peak else None)
+        deepseek.wait_for_balance(need, args.balance_wait, f"this run ({len(children)} types x {max(1, args.orders)} orders on {model})")
+    if deep and args.off_peak:
+        waited = deepseek.off_peak_wait(3600)
+        if waited:
+            print(f"--off-peak: waiting {waited / 60:.0f} minutes for DeepSeek's off-peak hours", file=sys.stderr, flush=True)
+            time.sleep(waited)
     t0 = time.time()
     results, usage, n_cit = run_task_b(tts, children, docs, provider=args.provider, model=model, effort=args.effort,
                                        k=args.k, workers=args.workers, orders=args.orders, temperature=args.temperature,
                                        top_logprobs=args.top_logprobs, min_p=args.min_p, seed=args.seed)
-    deep = args.provider == "deepseek"
+    calls = len(children) * (max(1, args.orders) if deep else 1)
+    prompt_tokens = usage["input_tokens"] + usage["cache_creation_input_tokens"] + usage["cache_read_input_tokens"]
+    n_failed = sum(str(o.get("stop_reason", "")).startswith("error") for r in results for o in r.get("orders", [r]))
     meta = {"task": "B", "provider": args.provider, "model": model,
             "effort": "none (thinking disabled)" if deep else args.effort, "k": args.k, "children": len(children),
-            "calls": len(children) * (max(1, args.orders) if deep else 1),
+            "calls": calls, "failed_calls": n_failed,
             "seconds": round(time.time() - t0, 1), "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "usage": usage, "citations": n_cit[0], "citations_verified": n_cit[1]}
+            "usage": usage, "cache_read_share": round(usage["cache_read_input_tokens"] / prompt_tokens, 4) if prompt_tokens else None,
+            "citations": n_cit[0], "citations_verified": n_cit[1]}
     if deep:
         meta.update({"probability": "token probability of the option label written as the choice, averaged over orderings",
                      "orders": max(1, args.orders), "min_p": args.min_p, "temperature": args.temperature,
-                     "top_logprobs": args.top_logprobs, "seed": args.seed, "checks": logprob_summary(results)})
+                     "top_logprobs": args.top_logprobs, "seed": args.seed, "off_peak_wait_seconds": round(waited),
+                     "checks": logprob_summary(results)})
     finish(results, by_id, {"run": meta, "is_a": results})
-    print(f"citations {n_cit[1]}/{n_cit[0]} verified; usage {usage}; {meta['seconds']}s")
+    print(f"citations {n_cit[1]}/{n_cit[0]} verified; usage {usage}; "
+          f"{meta['cache_read_share']} of the prompt tokens read from cache; {meta['seconds']}s")
     if deep:
         print(f"token-probability checks: {meta['checks']}")
+    if n_failed > max(5, 0.02 * calls):
+        raise SystemExit(f"{n_failed} of {calls} calls failed: the outputs were written but are incomplete")
+    if n_failed:
+        print(f"WARNING: {n_failed} of {calls} calls failed and count as orderings without a choice", file=sys.stderr)
 
 
 def finish(results: list[dict], by_id: dict[str, dict], saved: dict) -> None:

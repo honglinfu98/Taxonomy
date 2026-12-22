@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLT taxonomy DAG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a title, one row of controls, then the plot (a canvas that zooms and drags) beside a
+   detail panel for the selected type. Edges carry the only measure, the weight, in one hue. */
+:root {
+  --bg: #f6f7f4; --panel: #ffffff; --fg: #1d2420; --muted: #66706a; --line: #d9ded8;
+  --accent: #0f6e68; --accent-soft: #d6ebe8; --hover: #eef2ee; --edge: #5b6660;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #15191a; --panel: #1d2224; --fg: #e6eae6; --muted: #98a39c; --line: #313a3b;
+  --accent: #5fc2b9; --accent-soft: #1f3a38; --hover: #242b2c; --edge: #a9b4ad;
+  color-scheme: dark; } }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.45 var(--sans); margin: 0; padding: 14px 16px 16px;
+  display: flex; flex-direction: column; gap: 10px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0; }
+h2 { font-size: 16px; font-weight: 600; margin: 0; }
+h3 { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 4px; }
+.sub { color: var(--muted); margin: 2px 0 0; font-size: 13px; max-width: 150ch; }
+.sub a { color: var(--accent); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+button, select, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; padding: 10px 14px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; }
+.ctl { display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative; }
+.ctl > label, .ctl > span.lab { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ctl input[type=search], .ctl select { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; }
+.ctl input[type=search] { width: 210px; max-width: 60vw; }
+.seg { display: flex; gap: 4px; }
+.seg button { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; min-width: 32px; text-align: center; }
+.seg button[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); }
+.rowc { display: flex; align-items: center; gap: 8px; height: 31px; }
+input[type=range] { width: 150px; accent-color: var(--accent); }
+.val { font-family: var(--mono); min-width: 5ch; }
+.results { position: absolute; top: 100%; left: 0; z-index: 30; margin-top: 4px; width: 340px; max-width: 80vw; max-height: 320px; overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); padding: 4px; }
+.results[hidden] { display: none; }
+.results button { display: block; width: 100%; padding: 5px 8px; border-radius: 5px; }
+.results button:hover, .results button:focus-visible { background: var(--hover); }
+.results small { color: var(--muted); display: block; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-left: auto; }
+.stat { display: flex; flex-direction: column; }
+.stat b { font-family: var(--mono); font-size: 17px; font-weight: 500; }
+.stat span { font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+
+.main { flex: 1; min-height: 420px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); gap: 12px; }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; } body { height: auto; } .stage { height: 70vh; flex: none; } }
+.plot { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
+.stage { position: relative; flex: 1; min-height: 0; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+canvas.drag { cursor: grabbing; }
+canvas.over { cursor: pointer; }
+.legend { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding: 6px 12px; display: flex; flex-wrap: wrap; gap: 4px 26px; align-items: center; }
+.legend .r { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.legend .k { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.legend i.ln { display: inline-block; width: 22px; background: var(--edge); border-radius: 2px; }
+.legend i.dash { display: inline-block; width: 22px; border-top: 1px dashed var(--muted); }
+.legend i.dot { display: inline-block; border-radius: 50%; }
+.zoom { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; }
+.zoom button { width: 30px; height: 30px; text-align: center; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 16px; line-height: 1; }
+.zoom button.fit { width: auto; padding: 0 9px; font-size: 13px; }
+.zoom button:hover { background: var(--hover); }
+
+.detail { overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 16px; min-height: 0; }
+.detail p { margin: 0; }
+.detail .id { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.path { display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.path button { color: var(--accent); }
+.path button:hover, .kids button:hover .kn { text-decoration: underline; }
+.acts { display: flex; gap: 6px; margin-top: 10px; }
+.acts button { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font-size: 13px; }
+.acts button:hover { background: var(--hover); }
+.big { font-family: var(--mono); font-size: 26px; font-weight: 500; line-height: 1.2; }
+.stmt { font-style: italic; }
+.note { color: var(--muted); font-size: 13px; margin-top: 4px !important; }
+.detail ul.q { margin: 0; padding-left: 18px; }
+.kids { display: flex; flex-direction: column; }
+.kids button { display: grid; grid-template-columns: minmax(0, 1fr) 7ch; gap: 8px; padding: 3px 4px; border-radius: 4px; }
+.kids button:hover { background: var(--hover); }
+.kids .kw { text-align: right; font-family: var(--mono); font-size: 13px; }
+
+.tip { position: fixed; z-index: 40; pointer-events: none; max-width: 340px; background: var(--fg); color: var(--bg);
+  border-radius: 6px; padding: 7px 10px; font-size: 12px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+.tip b { display: block; font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.tip strong { display: block; font-weight: 600; font-size: 13px; }
+.tip[hidden] { display: none; }
+</style>
+
+<div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+</div>
+
+<div class="controls">
+  <div class="ctl">
+    <label for="q">Find a type</label>
+    <input id="q" type="search" placeholder="name, id or alias" autocomplete="off">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <div class="ctl">
+    <span class="lab" id="lay-label">Layout</span>
+    <div class="seg" id="layouts" role="group" aria-labelledby="lay-label">
+      <button data-layout="radial">Radial</button><button data-layout="tree">Left to right</button>
+    </div>
+  </div>
+  <div class="ctl">
+    <span class="lab" id="lvl-label">Levels open</span>
+    <div class="seg" id="levels" role="group" aria-labelledby="lvl-label"></div>
+  </div>
+  <div class="ctl">
+    <label for="min">Hide edges below weight</label>
+    <div class="rowc"><input id="min" type="range" min="0" max="0.5" step="0.005" value="0"><span class="val" id="minv">0.000</span></div>
+  </div>
+  <div class="ctl">
+    <label for="run">Weights from</label>
+    <select id="run"></select>
+  </div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<div class="main">
+  <div class="plot">
+   <div class="stage" id="plot">
+    <canvas id="c" tabindex="0" aria-label="Node-link plot of the taxonomy. The same types and weights are listed in the detail panel and in the outline page."></canvas>
+    <div class="zoom">
+      <button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button>
+      <button id="zfit" class="fit" title="Show the whole plot">Fit</button>
+    </div>
+   </div>
+    <div class="legend" aria-hidden="true">
+      <div class="r">
+        <span>Edge weight</span>
+        <span class="k"><i class="ln" id="lg1"></i>0.01</span><span class="k"><i class="ln" id="lg2"></i>0.1</span>
+        <span class="k"><i class="ln" id="lg3"></i>0.5</span><span class="k"><i class="ln" id="lg4"></i>1</span>
+        <span class="k"><i class="dash"></i>not weighed</span>
+      </div>
+      <div class="r">
+        <span class="k"><i class="dot" style="width:6px;height:6px;background:var(--muted)"></i>type</span>
+        <span class="k"><i class="dot" style="width:9px;height:9px;border:1.5px solid var(--edge);background:var(--panel)"></i>has types under it</span>
+        <span class="k"><i class="dot" style="width:10px;height:10px;background:var(--accent)"></i>folded</span>
+      </div>
+      <div>Scroll to zoom, drag to move, click a type for its details, double-click it to fold or unfold.</div>
+    </div>
+  </div>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const DATA = __DATA__;
+const TOP = "\u0000top";                        // id of the root of the plot, which is no type of Task A
+
+// ---------------------------------------------------------------- the tree
+const rootNode = { id: TOP, name: DATA.name, p: null, d: "", f: [], a: [], i: -1, kids: [], parent: null };
+const byId = new Map([[TOP, rootNode]]);
+DATA.nodes.forEach((n, i) => { n.i = i; n.kids = []; byId.set(n.id, n); });
+for (const n of DATA.nodes) { n.parent = byId.get(n.p ?? TOP); n.parent.kids.push(n); }   // a root type hangs from the root
+(function measure(n, depth) {
+  n.depth = depth; n.below = 0;
+  for (const c of n.kids) n.below += 1 + measure(c, depth + 1);
+  return n.below;
+})(rootNode, 0);
+const ALL = [rootNode, ...DATA.nodes];
+const deepest = Math.max(...ALL.map(n => n.depth));
+
+const state = { run: 0, layout: "radial", min: 0, open: new Set(ALL.filter(n => n.kids.length).map(n => n.id)),
+                sel: null, hover: null, hits: new Set(), k: 1, tx: 0, ty: 0 };
+const W = n => n.i < 0 ? null : DATA.runs[state.run].w[n.i];           // weight of the edge from n to its parent
+const fmt = w => w == null ? "\u2013" : w.toFixed(3);
+const plural = (n, one, many) => `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
+const statement = n => `One kind of \u2018${n.parent.name}\u2019 is \u2018${n.name}\u2019`;
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;        // names and definitions come from model output: never as HTML
+  return e;
+}
+
+// ---------------------------------------------------------------- layout
+// Every drawn type gets two coordinates: u along the leaves (an angle, or a height) and v across
+// the levels (a radius, or a distance from the left). A type without drawn types under it takes
+// one slot; a parent stands in the middle of its children; the root types are set apart by a gap.
+const GAP = 3, ROW = 16, COL = 250;
+let shown = [], slots = 1, ring = 600;
+function levelV(depth) {
+  if (state.layout === "tree") return depth * COL;
+  return depth === 0 ? 0 : depth === 1 ? 0.42 * ring : ring + (depth - 2) * 150;
+}
+function layout(animate) {
+  const before = new Map(shown.map(n => [n, [n.cu, n.cv]]));
+  for (const n of ALL) n.vis = false;
+  shown = [];
+  let slot = 0, lastTop = null;
+  (function place(n, top) {
+    n.vis = true; shown.push(n);
+    const kids = state.open.has(n.id) ? n.kids.filter(c => c.depth === 1 || (W(c) ?? 0) >= state.min) : [];
+    kids.sort((a, b) => (W(b) ?? -1) - (W(a) ?? -1) || a.i - b.i);
+    n.drawn = kids;
+    if (!kids.length) {
+      if (lastTop !== null && top !== lastTop) slot += GAP;
+      lastTop = top;
+      n.slot = slot++; n.leaves = 1;
+    } else {
+      n.leaves = 0;
+      for (const c of kids) { place(c, n.depth === 0 ? c : top); n.leaves += c.leaves; }
+      n.slot = (kids[0].slot + kids[kids.length - 1].slot) / 2;
+    }
+  })(rootNode, null);
+  slots = slot + GAP;
+  ring = Math.min(950, Math.max(300, slots * 5 / (2 * Math.PI)));
+  for (const n of shown) {
+    n.tu = state.layout === "tree" ? n.slot * ROW : (n.slot + 0.5) / slots * 2 * Math.PI - Math.PI / 2;
+    n.tv = levelV(n.depth);
+    if (animate && !before.has(n)) {              // a type that appears grows out of its nearest drawn ancestor
+      let a = n.parent;
+      while (a && !before.has(a)) a = a.parent;
+      [n.su, n.sv] = a ? before.get(a) : [n.tu, n.tv];
+    } else if (animate) [n.su, n.sv] = before.get(n);
+    else [n.su, n.sv] = [n.tu, n.tv];
+    [n.cu, n.cv] = [n.su, n.sv];
+    n.reach = n.tv;
+  }
+  for (let i = shown.length - 1; i > 0; i--) { const n = shown[i]; if (n.parent.depth >= 1) n.parent.reach = Math.max(n.parent.reach, n.reach); }
+  const tops = rootNode.drawn;
+  tops.forEach((n, i) => { n.rim = Math.max(n.reach, tops[(i + 1) % tops.length].reach, tops[(i + tops.length - 1) % tops.length].reach); });
+  updateStats();
+  if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) tween(); else { for (const n of shown) [n.cu, n.cv] = [n.tu, n.tv]; draw(); }
+}
+let anim = 0;
+function tween() {
+  const id = ++anim, t0 = performance.now(), ms = 320;
+  (function step(now) {
+    if (id !== anim) return;
+    const t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+    for (const n of shown) { n.cu = n.su + (n.tu - n.su) * e; n.cv = n.sv + (n.tv - n.sv) * e; }
+    draw();
+    if (t < 1) requestAnimationFrame(step);
+  })(t0);
+}
+const point = (u, v) => state.layout === "tree" ? [v, u] : [v * Math.cos(u), v * Math.sin(u)];
+const screen = (u, v) => { const [x, y] = point(u, v); return [x * state.k + state.tx, y * state.k + state.ty]; };
+// Height on screen of the room a type has for its label: its slots along the leaves.
+function room(n) {
+  const unit = state.layout === "tree" ? ROW : n.tv * 2 * Math.PI / slots;
+  return unit * n.leaves * state.k;
+}
+
+// ---------------------------------------------------------------- canvas
+const canvas = document.getElementById("c"), ctx = canvas.getContext("2d"), plot = document.getElementById("plot");
+let cw = 0, ch = 0, ink = {};
+function readInk() {
+  const s = getComputedStyle(document.documentElement);
+  for (const k of ["panel", "fg", "muted", "line", "accent", "edge"]) ink[k] = s.getPropertyValue(`--${k}`).trim();
+  ink.sans = s.getPropertyValue("--sans").trim();
+}
+let moved = false;                               // true once the reader has zoomed or dragged the view
+function resize() {
+  const r = plot.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cw = r.width; ch = r.height;
+  canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  if (shown.length && !moved) fit(); else draw();
+}
+const edgeWidth = w => 0.5 + 2.5 * Math.sqrt(w), edgeAlpha = w => 0.2 + 0.7 * Math.sqrt(w);
+function lineage(n) { const s = new Set(); for (let a = n; a; a = a.parent) s.add(a); return s; }
+
+function draw() {
+  if (!cw) return;
+  const dpr = devicePixelRatio || 1, radial = state.layout === "radial";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  const focus = state.hover || state.sel, path = focus ? lineage(focus) : new Set();
+  const lit = n => path.has(n) || Boolean(focus && n.parent === focus);         // edges on the way to the root, and to the children
+  for (const n of shown) [n.x, n.y] = screen(n.cu, n.cv);
+
+  // edges: the plain ones first, the lit ones on top
+  ctx.lineCap = "round";
+  for (const pass of [false, true]) {
+    for (const n of shown) {
+      const p = n.parent;
+      if (!p || lit(n) !== pass) continue;
+      if (Math.max(n.x, p.x) < -40 || Math.min(n.x, p.x) > cw + 40 || Math.max(n.y, p.y) < -40 || Math.min(n.y, p.y) > ch + 40) continue;
+      const w = W(n), mid = (p.cv + n.cv) / 2;
+      const [ax, ay] = screen(radial && p.depth === 0 ? n.cu : p.cu, mid), [bx, by] = screen(n.cu, mid);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.bezierCurveTo(ax, ay, bx, by, n.x, n.y);
+      ctx.setLineDash(w == null ? [5, 4] : []);
+      ctx.strokeStyle = pass ? ink.accent : w == null ? ink.muted : ink.edge;
+      ctx.globalAlpha = pass ? 1 : w == null ? 0.7 : edgeAlpha(w);
+      ctx.lineWidth = w == null ? 1 : edgeWidth(w) + (pass ? 0.6 : 0);
+      ctx.stroke();
+    }
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+  // nodes
+  for (const n of shown) {
+    if (n.x < -20 || n.x > cw + 20 || n.y < -20 || n.y > ch + 20) continue;
+    const folded = n.kids.length && !n.drawn.length, on = path.has(n) || state.hits.has(n.id);
+    const r = n.depth === 0 ? 6.5 : n.depth === 1 ? 5 : folded ? 4.5 : n.kids.length ? 3.8 : 2.4;
+    ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+    if (folded) { ctx.fillStyle = ink.accent; ctx.fill(); }
+    else if (n.depth <= 1) { ctx.fillStyle = on ? ink.accent : ink.fg; ctx.fill(); }
+    else if (n.kids.length) { ctx.fillStyle = ink.panel; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = on ? ink.accent : ink.edge; ctx.stroke(); }
+    else { ctx.fillStyle = on ? ink.accent : ink.muted; ctx.fill(); }
+    if (n === state.sel || state.hits.has(n.id)) {
+      ctx.beginPath(); ctx.arc(n.x, n.y, r + 3.5, 0, 2 * Math.PI);
+      ctx.lineWidth = n === state.sel ? 2 : 1.2; ctx.strokeStyle = ink.accent; ctx.stroke();
+    }
+  }
+
+  // labels: where a type has room for one, and always for the root types and the types in focus
+  ctx.lineJoin = "round"; ctx.textBaseline = "middle";
+  const placed = [];                                                     // boxes of the names already written around the disc
+  for (const pass of [false, true]) for (const n of shown) {             // the root types and the types in focus are written last, on top
+    const strong = n.depth <= 1 || path.has(n) || n === state.sel;
+    if (strong !== pass) continue;
+    const must = strong || state.hits.has(n.id) || (focus && n.parent === focus && room(n) >= 6);
+    if (!must && room(n) < 12) continue;
+    const folded = n.kids.length && !n.drawn.length;
+    const text = folded ? `${n.name} (+${n.below.toLocaleString("en")})` : n.name;
+    ctx.font = `${n.depth <= 1 ? 600 : path.has(n) || n === state.sel ? 500 : 400} ${n.depth <= 1 ? 12.5 : 11.5}px ${ink.sans}`;
+    ctx.fillStyle = strong || state.hits.has(n.id) ? ink.fg : ink.muted;
+    ctx.strokeStyle = ink.panel; ctx.lineWidth = 3.5;
+    const out = !n.drawn.length;                                         // a leaf of the drawing: its label points away from the root
+    if (!radial) {
+      if (n.x < -360 || n.x > cw + 360 || n.y < -12 || n.y > ch + 12) continue;
+      ctx.textAlign = out ? "left" : "right";
+      ctx.textBaseline = out ? "middle" : "bottom";
+      const x = n.x + (out ? 8 : -8), y = n.y - (out ? 0 : 3);
+      ctx.strokeText(text, x, y); ctx.fillText(text, x, y);
+      ctx.textBaseline = "middle";
+      continue;
+    }
+    if (n.depth === 0) { ctx.textAlign = "center"; ctx.strokeText(text, n.x, n.y - 16); ctx.fillText(text, n.x, n.y - 16); continue; }
+    if (n.depth === 1 && n.drawn.length && 0.42 * ring * state.k < 260) {
+      // zoomed out: the names of the root types stand around the rim, each at the middle of its sector
+      const [x, y] = screen(n.cu, n.rim), c = Math.cos(n.cu), s = Math.sin(n.cu), tw = ctx.measureText(text).width;
+      ctx.textAlign = c > 0.25 ? "left" : c < -0.25 ? "right" : "center";
+      let box;
+      for (let off = 14; off < 200; off += 9) {
+        const tx = x + off * c, ty = y + off * s, x0 = ctx.textAlign === "left" ? tx : ctx.textAlign === "right" ? tx - tw : tx - tw / 2;
+        box = [x0 - 4, ty - 9, x0 + tw + 4, ty + 9, tx, ty];
+        if (!placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) break;
+      }
+      placed.push(box);
+      ctx.strokeText(text, box[4], box[5]); ctx.fillText(text, box[4], box[5]);
+      continue;
+    }
+    if (n.x < -360 || n.x > cw + 360 || n.y < -360 || n.y > ch + 360) continue;
+    const left = Math.cos(n.cu) < 0;                                     // on the left half the text is turned to stay upright
+    ctx.save();
+    ctx.translate(n.x, n.y);
+    ctx.rotate(n.cu + (left ? Math.PI : 0));
+    ctx.textAlign = out !== left ? "left" : "right";
+    const dx = out !== left ? 8 : -8;
+    ctx.textBaseline = out ? "middle" : "bottom";
+    ctx.strokeText(text, dx, out ? 0 : -3); ctx.fillText(text, dx, out ? 0 : -3);
+    ctx.restore();
+    ctx.textBaseline = "middle";
+  }
+}
+
+// ---------------------------------------------------------------- view
+function fit() {
+  moved = false;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const n of shown) { const [x, y] = point(n.tu, n.tv); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const radial = state.layout === "radial";
+  const padL = radial ? 190 : 110, padR = radial ? 190 : 330, padT = radial ? 58 : 30, padB = radial ? 58 : 30;
+  const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
+  if (radial) state.k = Math.min((cw - padL - padR) / w, (ch - padT - padB) / h);
+  else state.k = Math.min(1.1, (cw - padL - padR) / w);                 // the left-to-right plot is fitted to the width and read from the top
+  state.k = Math.max(0.02, Math.min(8, state.k));
+  state.tx = radial ? padL + (cw - padL - padR - w * state.k) / 2 - x0 * state.k : padL - x0 * state.k;
+  state.ty = radial ? padT + (ch - padT - padB - h * state.k) / 2 - y0 * state.k
+                    : (h * state.k < ch - padT - padB ? (ch - h * state.k) / 2 : padT + 40) - y0 * state.k;
+  draw();
+}
+function zoomAt(x, y, f) {
+  moved = true;
+  const k = Math.max(0.02, Math.min(8, state.k * f)), g = k / state.k;
+  state.tx = x - (x - state.tx) * g; state.ty = y - (y - state.ty) * g; state.k = k;
+  draw();
+}
+function centre(n, k) {
+  moved = true;
+  if (k) state.k = k;
+  const [x, y] = point(n.tu, n.tv);
+  state.tx = cw / 2 - x * state.k; state.ty = ch / 2 - y * state.k;
+  draw();
+}
+function nearest(x, y) {
+  let best = null, d = 14 * 14;
+  for (const n of shown) { const q = (n.x - x) ** 2 + (n.y - y) ** 2; if (q < d) { d = q; best = n; } }
+  return best;
+}
+
+let drag = null;
+canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, tx: state.tx, ty: state.ty, moved: false }; });
+canvas.addEventListener("pointermove", e => {
+  const r = canvas.getBoundingClientRect();
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && dx * dx + dy * dy < 16) return;
+    drag.moved = true; moved = true; canvas.classList.add("drag"); hideTip();
+    state.tx = drag.tx + dx; state.ty = drag.ty + dy; draw();
+    return;
+  }
+  const n = nearest(e.clientX - r.left, e.clientY - r.top);
+  canvas.classList.toggle("over", Boolean(n));
+  if (n !== state.hover) { state.hover = n; draw(); }
+  if (n) showTip(n, e.clientX, e.clientY); else hideTip();
+});
+canvas.addEventListener("pointerup", e => {
+  const r = canvas.getBoundingClientRect(), was = drag;
+  drag = null; canvas.classList.remove("drag");
+  if (was && !was.moved) select(nearest(e.clientX - r.left, e.clientY - r.top));
+});
+canvas.addEventListener("pointerleave", () => { if (!drag && state.hover) { state.hover = null; draw(); } hideTip(); });
+canvas.addEventListener("dblclick", e => {
+  const r = canvas.getBoundingClientRect(), n = nearest(e.clientX - r.left, e.clientY - r.top);
+  if (n && n.kids.length) fold(n); else if (!n) zoomAt(e.clientX - r.left, e.clientY - r.top, 1.7);
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = canvas.getBoundingClientRect();
+  zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)));
+}, { passive: false });
+canvas.addEventListener("keydown", e => {
+  const step = 60;
+  if (e.key === "+" || e.key === "=") zoomAt(cw / 2, ch / 2, 1.3);
+  else if (e.key === "-") zoomAt(cw / 2, ch / 2, 1 / 1.3);
+  else if (e.key === "0") fit();
+  else if (e.key === "ArrowLeft") { moved = true; state.tx += step; draw(); } else if (e.key === "ArrowRight") { moved = true; state.tx -= step; draw(); }
+  else if (e.key === "ArrowUp") { moved = true; state.ty += step; draw(); } else if (e.key === "ArrowDown") { moved = true; state.ty -= step; draw(); }
+  else return;
+  e.preventDefault();
+});
+document.getElementById("zin").addEventListener("click", () => zoomAt(cw / 2, ch / 2, 1.4));
+document.getElementById("zout").addEventListener("click", () => zoomAt(cw / 2, ch / 2, 1 / 1.4));
+document.getElementById("zfit").addEventListener("click", fit);
+
+// ---------------------------------------------------------------- fold, levels, weight, layout, run
+function fold(n) {
+  if (state.open.has(n.id)) state.open.delete(n.id); else state.open.add(n.id);
+  layout(true);
+  if (state.sel === n) showDetail(n);
+  markLevel(null);
+}
+const levels = document.getElementById("levels");
+function markLevel(level) { for (const b of levels.children) b.setAttribute("aria-pressed", String(Number(b.dataset.level) === level)); }
+function openTo(level) {                         // level k draws every type at most k steps from the root
+  state.open = new Set(ALL.filter(n => n.kids.length && n.depth < level).map(n => n.id));
+  markLevel(level);
+  layout(false); fit();
+}
+for (let k = 1; k <= deepest; k++) {
+  const b = el("button", "", k === deepest ? "All" : String(k));
+  b.dataset.level = k;
+  b.title = k === deepest ? "Unfold the whole DAG" : k === 1 ? "Root types only" : `Unfold ${k} levels from the root`;
+  b.addEventListener("click", () => openTo(k));
+  levels.append(b);
+}
+const min = document.getElementById("min"), minv = document.getElementById("minv");
+function setMin(v) { state.min = v; min.value = v; minv.textContent = v.toFixed(3); }
+min.addEventListener("input", () => { setMin(Number(min.value)); layout(false); fit(); });
+const layouts = document.getElementById("layouts");
+function setLayout(name) {
+  state.layout = name === "tree" ? "tree" : "radial";
+  for (const b of layouts.children) b.setAttribute("aria-pressed", String(b.dataset.layout === state.layout));
+}
+for (const b of layouts.children) b.addEventListener("click", () => { setLayout(b.dataset.layout); layout(false); fit(); });
+const runSel = document.getElementById("run");
+DATA.runs.forEach((r, i) => { const o = el("option", "", `${r.model} (${r.date})`); o.value = i; runSel.append(o); });
+runSel.addEventListener("change", () => { state.run = Number(runSel.value); layout(true); showDetail(state.sel || rootNode); describe(); });
+
+// ---------------------------------------------------------------- search
+const q = document.getElementById("q"), results = document.getElementById("results");
+function search() {
+  const needle = q.value.trim().toLowerCase();
+  state.hits = new Set();
+  results.textContent = "";
+  if (!needle) { results.hidden = true; draw(); return; }
+  const key = needle.replace(/[\s-]+/g, "_");
+  const hits = DATA.nodes.filter(n => n.name.toLowerCase().includes(needle) || n.id.includes(key) || n.a.some(a => a.toLowerCase().includes(needle)));
+  hits.sort((a, b) => (b.name.toLowerCase() === needle) - (a.name.toLowerCase() === needle) || a.name.length - b.name.length);
+  for (const n of hits) state.hits.add(n.id);
+  results.append(el("small", "", `${plural(hits.length, "type matches", "types match")}${hits.length > 30 ? "; the first 30 are listed" : ""}`));
+  results.firstChild.style.padding = "4px 8px";
+  for (const n of hits.slice(0, 30)) {
+    const b = el("button");
+    b.append(el("span", "", n.name), el("small", "", lineageNames(n)));
+    b.addEventListener("click", () => { results.hidden = true; reveal(n); });
+    results.append(b);
+  }
+  results.hidden = false;
+  draw();
+}
+const lineageNames = n => { const s = []; for (let a = n.parent; a; a = a.parent) s.unshift(a.name); return s.join(" \u203A "); };
+q.addEventListener("input", search);
+q.addEventListener("focus", () => { if (q.value.trim()) results.hidden = false; });
+q.addEventListener("keydown", e => {
+  if (e.key === "Enter") { const first = results.querySelector("button"); if (first) first.click(); }
+  else if (e.key === "Escape") { q.value = ""; search(); }
+});
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".ctl")) results.hidden = true; });
+function reveal(n, k) {                           // unfold the way to a type, select it and bring it to the middle
+  for (let a = n.parent; a; a = a.parent) state.open.add(a.id);
+  for (let a = n; a && a.depth > 1; a = a.parent) if ((W(a) ?? 0) < state.min) { setMin(0); break; }
+  layout(false);
+  select(n);
+  centre(n, k ?? Math.max(state.k, 1.4));
+}
+
+// ---------------------------------------------------------------- tooltip
+const tip = document.getElementById("tip");
+function showTip(n, x, y) {
+  tip.textContent = "";
+  tip.append(el("strong", "", n.name));
+  if (W(n) != null) tip.append(el("b", "", fmt(W(n))), el("span", "", `${statement(n)}. Weight among the ${plural(n.parent.kids.length, "type", "types")} under this parent.`));
+  else tip.append(el("span", "", n === rootNode ? `The root, above the ${DATA.roots.length} root types.`
+                                : n.depth === 1 ? `Root type with ${plural(n.below, "type", "types")} below it. Its edge to ${DATA.name} has no weight.`
+                                : "This edge was not weighed."));
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - r.width - 8))}px`;
+  tip.style.top = `${y + 18 + r.height > innerHeight ? y - r.height - 10 : y + 18}px`;
+}
+function hideTip() { tip.hidden = true; }
+
+// ---------------------------------------------------------------- detail panel
+const detail = document.getElementById("detail");
+function select(n) { state.sel = n && n !== rootNode ? n : null; showDetail(n || rootNode); draw(); }
+function childList(n) {
+  const box = el("div", "kids");
+  for (const c of [...n.kids].sort((a, b) => (W(b) ?? -1) - (W(a) ?? -1) || a.i - b.i)) {
+    const b = el("button");
+    b.append(el("span", "kn", c.name), el("span", "kw", W(c) == null ? c.below.toLocaleString("en") : fmt(W(c))));
+    b.addEventListener("click", () => reveal(c, state.k));
+    box.append(b);
+  }
+  return box;
+}
+function showDetail(n) {
+  detail.textContent = "";
+  detail.append(el("h2", "", n.name));
+  if (n === rootNode) {
+    detail.append(el("p", "note", `The root of the DAG. The ${DATA.roots.length} root types that Task A found hang from it by edges that are not ` +
+                                  "is-a statements, so Task B gave them no weight. Click a type in the plot to see it here."));
+    detail.append(el("h3", "", "Root types, with the number of types below each"), childList(n));
+    return;
+  }
+  detail.append(el("p", "id mono", n.id));
+  const path = el("div", "path"), chain = [];
+  for (let a = n.parent; a; a = a.parent) chain.unshift(a);
+  for (const a of chain) { const b = el("button", "", a.name); b.addEventListener("click", () => a === rootNode ? select(null) : reveal(a, state.k)); path.append(b, el("span", "", "\u203A")); }
+  path.append(el("span", "", n.name));
+  detail.append(path);
+  const acts = el("div", "acts");
+  if (n.kids.length) { const b = el("button", "", state.open.has(n.id) ? "Fold" : "Unfold"); b.addEventListener("click", () => fold(n)); acts.append(b); }
+  const c = el("button", "", "Centre"); c.addEventListener("click", () => centre(n)); acts.append(c);
+  detail.append(acts);
+
+  const run = DATA.runs[state.run], w = W(n), sib = n.parent.kids.length;
+  detail.append(el("h3", "", `Edge to its parent, weighed by ${run.model}`));
+  if (n.depth === 1) detail.append(el("p", "note", `A root type of Task A. Its edge to ${DATA.name} is not an is-a statement and has no weight.`));
+  else {
+    detail.append(el("p", "stmt", `\u201C${statement(n)}\u201D`), el("p", "big", fmt(w)));
+    let note;
+    if (w == null) note = "This edge was not weighed.";
+    else if (sib === 1) note = "The only type under its parent, so its weight is 1 without a question.";
+    else {
+      note = `Weight among the ${sib} types under \u2018${n.parent.name}\u2019, which sum to 1. An even share is ${(1 / sib).toFixed(3)}.`;
+      if (run.per_question && sib > run.per_question) {
+        const g = Math.ceil(sib / run.per_question), m = Math.ceil(sib / g);
+        note += ` The ${sib} types were weighed in ${g} groups of at most ${m}, and a group holds the share of the mass that its size gives it, so no weight here can exceed ${(m / sib).toFixed(3)}.`;
+      }
+    }
+    detail.append(el("p", "note", note));
+    if (DATA.runs.length > 1) {
+      const others = DATA.runs.map((r, i) => i === state.run ? null : `${r.model} ${fmt(r.w[n.i])}`).filter(Boolean);
+      detail.append(el("p", "note", `Other runs: ${others.join(", ")}.`));
+    }
+  }
+  if (n.d) detail.append(el("h3", "", "Definition"), el("p", "", n.d));
+  if (n.a.length) detail.append(el("h3", "", "Also called"), el("p", "", n.a.join(", ")));
+  if (n.f.length) {
+    const ul = el("ul", "q");
+    n.f.forEach(f => ul.append(el("li", "", f)));
+    detail.append(el("h3", "", `Facet questions (${n.f.length})`), ul);
+  }
+  if (n.kids.length) detail.append(el("h3", "", `${plural(n.kids.length, "type", "types")} directly under it, by weight`), childList(n));
+  else detail.append(el("h3", "", "Types under it"), el("p", "note", "None: a leaf of the DAG."));
+}
+
+// ---------------------------------------------------------------- header
+const stats = document.getElementById("stats");
+function updateStats() {
+  stats.textContent = "";
+  const drawn = shown.length - 1;
+  for (const [v, label] of [[`${drawn.toLocaleString("en")} / ${DATA.nodes.length.toLocaleString("en")}`, "types drawn"]]) {
+    const s = el("div", "stat");
+    s.append(el("b", "", typeof v === "number" ? v.toLocaleString("en") : v), el("span", "", label));
+    stats.append(s);
+  }
+}
+function describe() {
+  const r = DATA.runs[state.run], sub = document.getElementById("sub");
+  sub.textContent = `${DATA.nodes.length.toLocaleString("en")} types found by Task A (${DATA.task_a.model}, ${DATA.task_a.date}) under ${DATA.roots.length} root types. ` +
+    `Each edge says \u201COne kind of \u2018parent\u2019 is \u2018type\u2019\u201D, and its width and darkness show the weight that Task B gave it ` +
+    `(${r.model}, ${r.date}, mean of ${r.orders} orders): the likelihood of the statement among the types under the same parent, which sum to 1. `;
+  const a = el("a", "", "The same types as a list");
+  a.href = r.file === "edges.json" ? "taxonomy_tree.html" : r.file.replace(/^edges\./, "taxonomy_tree.").replace(/\.json$/, ".html");
+  sub.append(a, ".");
+}
+document.title = `${DATA.name} DAG`;
+document.getElementById("title").textContent = `${DATA.name} DAG`;
+[["lg1", 0.01], ["lg2", 0.1], ["lg3", 0.5], ["lg4", 1]].forEach(([id, w]) => {
+  const i = document.getElementById(id);
+  i.style.height = `${edgeWidth(w)}px`; i.style.opacity = edgeAlpha(w);
+});
+
+// ---------------------------------------------------------------- start: the address may set the view
+// taxonomy_dag.html?layout=tree&levels=2&min=0.05&run=deepseek-v4-pro&q=wallet#stablecoin
+const params = new URLSearchParams(location.search);
+const wantRun = params.get("run");
+if (wantRun) { const i = DATA.runs.findIndex((r, i) => r.model === wantRun || r.file === wantRun || String(i) === wantRun); if (i >= 0) state.run = i; }
+runSel.value = state.run;
+setLayout(params.get("layout"));
+if (params.get("min")) setMin(Math.max(0, Math.min(0.5, Number(params.get("min")) || 0)));
+const wantLevels = Number(params.get("levels"));
+if (wantLevels >= 1 && wantLevels < deepest) state.open = new Set(ALL.filter(n => n.kids.length && n.depth < wantLevels).map(n => n.id));
+markLevel(wantLevels >= 1 && wantLevels < deepest ? wantLevels : deepest);
+describe();
+readInk();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readInk(); draw(); });
+new ResizeObserver(() => { const first = !cw; resize(); if (first) start(); }).observe(plot);
+function start() {
+  layout(false);
+  fit();
+  if (params.get("q")) { q.value = params.get("q"); search(); results.hidden = true; }
+  const named = decodeURIComponent(location.hash.slice(1));
+  if (named && byId.has(named) && named !== TOP) reveal(byId.get(named), Number(params.get("zoom")) || undefined); else showDetail(rootNode);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+</script>
+</html>
