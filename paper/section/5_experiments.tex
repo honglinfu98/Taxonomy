@@ -1,15 +1,16 @@
 \section{Experiments}
 \label{sec:exp}
 
-We answer seven research questions.
-\textbf{RQ1}: How many dimensions does the corpus support, how widely are
-they shared, and how faithful are the citations?
-\textbf{RQ2}: What hierarchy do the types form and how grounded are its
-edges?
-\textbf{RQ3}: Does the DAG serve as a label space for Web content, and does
-the content reveal where it must grow?
-\textbf{RQ4}: Does the DAG index beat a flat tag table on latency, and does
-facet gain navigate to a target?
+We answer seven research questions, the first four in the order of the
+pipeline.
+\textbf{RQ1} (Task~A): How many root types and types does the corpus
+support, how widely are they grounded, and how faithful are the citations?
+\textbf{RQ2} (Task~B): What is-a hierarchy do the types form, how are the
+edge weights distributed, and do two models agree on them?
+\textbf{RQ3} (Tasks~C and~D): Does the DAG serve as a label space for Web
+content, and does the content reveal where it must grow?
+\textbf{RQ4} (information retrieval): Does the DAG index beat a flat tag
+table on latency, and does facet gain navigate to a target?
 \textbf{RQ5}: How does the catalogue compare with expert taxonomies and with
 other ways of building one from the same corpus with the same model?
 \textbf{RQ6}: How much do the manifest, the citation requirement, the
@@ -17,11 +18,20 @@ definitions block, the effort setting and the model matter?
 \textbf{RQ7}: Does the ontology improve an independent classification of Web
 token descriptions whose labels were made without it?
 
+RQ1 and RQ2 are answered on the present form of taxonomy generation
+(\cref{sec:method:generation}). RQ3 to RQ7 were run before it, on the
+catalogue of the first version of Tasks~A and~B (\cref{app:first}): 93
+facets holding 317 types, linked by 279 is-a edges between facets, generated
+from the definitional sections of documents 1 to 24. Their text keeps the
+notation of facets (\cref{sec:method:maintain}), every mention of Task~A or
+Task~B in them refers to that first version, and they have not been
+repeated on the DAG of RQ2.
+
 \subsection{Experimental Setup}
 \label{sec:exp:setup}
 
 \textbf{Datasets.} \corpus is described in \cref{tab:corpus}. No benchmark
-exists for type induction, so \corpus is both the input and, via its
+exists for type generation, so \corpus is both the input and, via its
 citations, the ground truth for faithfulness. For RQ3 the
 content is DLT-Corpus~\cite{hernandez2026dltcorpus}, 37,440 scientific papers
 and 49,023 USPTO patents, of which we keep English items whose title or
@@ -50,9 +60,9 @@ production tags outside the gold set; both LLM taggers are also run with
 \texttt{claude-sonnet-5-5}. For retrieval, Boolean match on the
 flat tags, the supervised labels through our index, and BM25 over title and
 text with the query rendered as the facet's name, question and types.
-For type induction (RQ5), four alternative Task~A pipelines over the
-same corpus, model and output schema, so that the same verifier, Task~B and
-tagger apply to every catalogue: \emph{zero-shot}, which sees the task, the
+For type induction (RQ5), four alternative pipelines for the first version
+of Task~A over its corpus, model and output schema, so that the same
+verifier, Task~B and tagger apply to every catalogue: \emph{zero-shot}, which sees the task, the
 schema and the 24 document titles but no text; \emph{chunked RAG}, which
 splits the sections into 129 passages of at most 900 words, retrieves the
 BM25 top~8 for each of 40 model-written queries, runs the Task~A instructions
@@ -81,9 +91,13 @@ pairs, facets and implied ancestors, and on both.
 
 \textbf{Metrics.} For faithfulness, the share of citations whose quote the
 verifier finds in the cited document (exact or relabelled) and the rejection
-rate; smaller is better. For coverage, the number of facets, types, aliases, grounding documents
-per facet and recorded conflicts. For the hierarchy we report the structural counts and the objectives of
-\cref{sec:method:maintain}; for retrieval, latency against a flat scan with
+rate; smaller is better. For coverage, the number of root types and types,
+their aliases, facet questions and notes, and the documents that ground
+them. For the hierarchy we report the structural counts, the distribution of
+the edge weights under a parent, the measures of \cref{sec:method:dag}, and
+the agreement of two models as the correlation of their weights, the share
+of parents with the same top child type and the total variation distance
+between the two distributions under a parent; for retrieval, latency against a flat scan with
 identical results and the steps and bits a navigation needs to reach $k$
 items. For tagging against the gold set, micro- and macro-F$_1$ over
 (facet, type) labels and over facets; for retrieval on the gold
@@ -99,17 +113,24 @@ the main run's facets and precision of the variant's, and the share of citations
 RQ7, micro- and macro-F$_1$, precision and recall over the 28 site
 categories; a predicted name outside the list is dropped.
 
-\textbf{Implementation.} Tasks A and B use \texttt{claude-haiku-5-5} at
-effort \texttt{high} with thinking disabled, the corpus behind a one-hour
-prompt cache.
-Task~A is one streamed call with a 120,000-token output limit; Task~B is 93
-calls with six entries each, four in parallel; Task~C runs at effort \texttt{medium}
-with 6 to 24 items in flight; gold annotation uses \texttt{claude-opus-5-5}
-at effort \texttt{high}. All runs are API calls from a laptop; no GPU is
+\textbf{Implementation.} Task~A uses \texttt{claude-fable-5-2} with the
+corpus behind a one-hour prompt cache: one call at effort \texttt{high} for
+step~1 and one call per root type at effort \texttt{medium} for step~2,
+two in parallel, each streamed with an output limit of 128,000 tokens.
+Task~B uses \texttt{deepseek-v4-pro} with thinking disabled, temperature one
+and the \GenTopLogprobs\ most likely alternatives of the first generated
+token; \GenQuestions\ questions in \GenOrders\ orders are \GenProCalls\
+calls, 16 parent types in parallel, and the run is repeated on
+\texttt{deepseek-flash}. The first-version catalogue of RQ3 to RQ7 was
+generated and ordered with \texttt{claude-haiku-5-5} at effort
+\texttt{high} with thinking disabled (\cref{app:first}). Task~C runs at
+effort \texttt{medium} with 6 to 24 items in flight; gold annotation uses
+\texttt{claude-opus-5-5} at effort \texttt{high}. All runs are API calls,
+Task~A from a cluster job and the others from a laptop; no GPU is
 involved. The retrieval engine is pure Python over integer bitsets and is
 timed on one core of the same laptop. Gold-set systems
 are run \EvalRunsWord\ times, LLMs by sampling and the classifier by seed,
-and reported as mean $\pm$ sd; Task~A repeats are compared in \cref{sec:exp:rq1}.
+and reported as mean $\pm$ sd; repeats of Task~A are compared in \cref{sec:exp:rq1,app:first}.
 The RQ5 baselines, the RQ6 variants and their judge use
 \texttt{claude-haiku-5-5}; a baseline catalogue goes through the unchanged
 Task~B and tagger. RQ6 variants are run once each. The RQ7 LLM systems use
@@ -117,125 +138,242 @@ Task~B and tagger. RQ6 variants are run once each. The RQ7 LLM systems use
 classifiers use five-fold cross-validation repeated over three shuffles with
 balanced class weights, with tag features from the first tagging run.
 
-\subsection{RQ1: Facets and Types Generated and Their Faithfulness}
+\subsection{RQ1: Task A, Type Generation}
 \label{sec:exp:rq1}
 
-\begin{table}[t]
+\begin{table*}[t]
   \centering
-  \caption{Facets and types by category. Docs is the mean number of source documents
-  grounding a facet; Single counts facets grounded in one document;
-  Confl.\ counts facets whose notes record a disagreement between sources;
-  Verif.\ is the share of citations whose quote the verifier found in the cited
-  document, exact or relabelled. Single run.}
-  \label{tab:taska}
+  \caption{Types generated by Task~A, by root type. Inv.\ is the number of
+  working names in the step-1 inventory. Types counts the types below the
+  root type and Direct those directly under it in the tree read from the
+  definitions; Depth is the number of levels below the root type and Leaves
+  the number of types without a narrower type. Facet counts the types that
+  carry a facet question and Quest.\ the questions; Notes counts the types
+  with a recorded boundary difference; Docs is the number of documents
+  cited. Out.\ and Sec.\ are the output tokens in thousands, thinking
+  included, and the duration of the step-2 call; step~1 took
+  \GenAStepOneSec\ seconds and \GenAStepOneOut\ output tokens. Single run.}
+  \label{tab:types}
   \scriptsize
-  \input{tables/task_a_summary}
-\end{table}
+  \input{tables/gen_types}
+\end{table*}
 
+\textbf{What the corpus supports.} Step~1 returned \GenRoots\ root types
+with an inventory of \GenInventory\ working names, and step~2 wrote
+\GenBelow\ types under them, \GenTypes\ in all (\cref{tab:types}). We make
+the following observations. (1) The root types are the model's own and
+differ from the five areas that the prompt names. Assets divide into
+\ttype{digital asset} and \ttype{traditional asset or instrument},
+technology into \ttype{distributed ledger system} and \ttype{DLT technology
+component}, conduct into activities, single transactions and illicit
+activities, and the regulatory area into measures, risks and the documents
+that a rule requires; actors form one root type, and wallets and trading
+venues are root types of their own. The step-1 answer also records what it rejected: stablecoin, e-money
+token and security token as kinds of digital asset, service providers and
+issuers as kinds of ecosystem actor, and decentralised finance, which has no
+single home because its protocols are systems, its conduct is activity and
+its exchanges are venues. (2) The legal instruments shape the largest root
+types: regulatory measures, ecosystem actors and activities hold
+\GenTopThreeTypes\ of the \GenBelow\ types. \src{MiCA} is cited by
+\GenTopDocA\ types and the report of the President's Working Group by
+\GenTopDocB, ahead of the blockchain taxonomy of Tasca and Tessone
+(\GenTopDocC) and the 2021 FATF guidance (\GenTopDocD); \GenAcadOnly\ types
+cite academic papers only. (3) Most types rest on one document: \GenOneDoc\
+cite a single document, \GenMultiDoc\ cite two or three, and \GenMultiJur\
+cite instruments of more than one jurisdiction. (4) \GenAliasTypes\ types
+carry at least one alias, \GenAliases\ in all, \GenNotes\ carry a note on a
+boundary that sources draw differently, and \GenFacetTypes\ carry a facet
+question, \GenFacetQs\ questions in all. (5) \GenDupNames\ names are each
+used by two types under different root types, such as \ttype{chain-hopping}
+as an activity and as an illicit activity, although the prompt asks for
+unique names; their identifiers differ.
 
-\textbf{What the corpus supports.} The run produced 93 facets holding 317
-types, with 212 aliases (\cref{tab:taska}). We make the
-following observations. (1) Technology dimensions are the largest group,
-because the blockchain taxonomy of Tasca and Tessone contributes architectural
-dimensions that no legal instrument uses. (2) Asset and actor dimensions are the most
-widely shared: a facet in the asset category is grounded in 4.5 documents on average,
-and service-provider status in 13 of the 24. (3) Twenty facets rest on a single document, mostly distinctions the
-academic taxonomies draw and the law does not yet make. Every document is
-cited by at least one facet, the 2021 FATF guidance most, by 27.
+\textbf{The added papers.} \GenDocsCited\ of the \GenDocs\ documents are
+cited. \GenCyberTypes\ types cite the cybercrime study, \GenCyberIllicit\ of
+them under illicit activity, and \GenESGTypes\ cite the ESG study. No type
+cites the study of language models, in which the step-1 answer reports
+finding no classification of the domain, and none cites the Budapest
+Convention, whose definitions are generic terms of computer crime. A
+document without subject matter of the domain thus yields no type.
 
+\textbf{Faithfulness.} All \GenCites\ citations are found in the section
+they cite, \GenCitesSubstring\ as a substring under normalisation and
+\GenCitesWindow\ by the shingle window; none needed relabelling and none
+was rejected. The median quote has \GenQuoteWords\ words. In the first
+version of the task, with a smaller model and no lower bound on the length
+of a quote, 2.1\% of the citations were rejected and 1.5\% relabelled
+(\cref{app:first}). Verification checks existence, not relevance: whether a
+quote supports its type is left to the expert validation deferred to the
+next version (\cref{sec:conclusion}).
 
-Sixty-nine facets carry a note recording a disagreement between sources.
-The reference-asset facet of \cref{fig:one} is returned with five
-types, seven grounding documents across four jurisdictions, and a note
-recording the jurisdictional split (full record in the artefact).
+\textbf{Stability.} The same prompt and model, run on the corpus without
+documents 25 to 27, returned \GenPrevRoots\ root types and \GenPrevTypes\
+types. \GenPrevNameNew\% of the types of the present run have the name of a
+type of that run, and \GenPrevTermNew\% share a name or an alias with one
+(\GenPrevTermOld\% in the other direction, F$_1$ \GenPrevTermF). The classes
+largely recur under changed names, and the two runs differ in the level at
+which the model stops generalising. Matched by name or alias, \GenPrevRootsAgain\
+of the earlier root types are root types again, under the same name or a
+changed one. The other \GenPrevRootsBelow\ now sit below three broader root
+types: exemptions and supervisory measures below
+regulatory measure; network nodes, cryptographic techniques and ledger
+addresses below DLT technology component; and reserve assets and
+crypto-linked financial instruments below traditional asset or instrument. The comparison is not a
+pure repeat, since the corpus grew by \GenAddedTokens\ tokens (\GenAddedPct\%).
 
+\textbf{Cost.} The run is \GenACalls\ calls with \GenASeconds\ seconds of
+API time and \GenAOutTokens\ output tokens, thinking included. The largest
+call, for ecosystem actors, took \GenAMaxSec\ seconds and \GenAMaxOut\
+output tokens, below the limit of 128,000, and no answer was cut off. At
+list price the run costs \$\GenACost: \$\GenACostWrite\ to write the cached
+prefix once, \$\GenACostRead\ to read it in the 13 later calls,
+\$\GenACostIn\ for the uncached input and \$\GenACostOut\ for the output.
+The calls were made in two sessions, because a spending limit on the
+account stopped the first after three calls and the second resumed from the
+saved answers. \GenARepeated\ calls lost their connection and were asked
+again; the API reports no usage for the interrupted attempts, so they are
+not in these figures.
 
-\textbf{Faithfulness.} Of the 480 citations, 463 matched the cited section
-verbatim under normalisation, 7 were relabelled, and 10 were rejected, a
-rejection rate of 2.1\% (\cref{tab:taska}, last column), from 95.1\% for actor
-dimensions to 100\% for asset and activity dimensions. One cited label did not exist, a subsection heading inside
-the FinCEN guidance, and six named a wrong section of the right document; the
-verifier located the quote in all seven. \Cref{tab:errors} in \cref{app:results} lists the ten rejections with a
-diagnosis. Two
-quotes share no five-word sequence with the cited section. Three compress a
-definition, two drop the enumerated items of a statutory list, as in
-``'blockchain' means any technology (i) where data is shared across a
-network'', and three reproduce most of a sentence and then rephrase its end.
-They point at the right passage but are not verbatim, so we keep them as
-unverified. Every facet keeps at
-least one verified citation, but five types were supported only by a rejected
-quote and are therefore unverified.
-
-Verification checks existence, not relevance: whether the 470 verified
-citations support their facets and types is left to the expert validation deferred
-to the next version (\cref{sec:conclusion}). The run is one call of 302
-seconds with 85,729 output tokens and 235,298 cached input tokens,
-\$\BillTaskA\ at list price.
-
-\textbf{Stability.} A second Haiku run with the same prompt returned
-\AgHTypes\ facets, \AgHMatched\ of which match one of the first run's 93
-by name, question or alias (F$_1$ \AgHF, type Jaccard \AgHJaccard), with
-\AgHVerifiedPct\% of its \AgHCites\ citations verified; a
-\texttt{claude-sonnet-5-5} run, cut off at the output limit, returned
-\AgSTypes\ with \AgSMatched\ matched (F$_1$ \AgSF) and \AgSVerifiedPct\% of
-\AgSCites\ verified. Grounding holds across runs and models; the set of
-dimensions does not. \Cref{sec:exp:rq6} rescores these runs with an LLM judge
-beside the prompt ablations.
-
-\subsection{RQ2: The Is-a Hierarchy}
+\subsection{RQ2: Task B, the Is-a Relation and the DAG}
 \label{sec:exp:rq2}
 
+\begin{table*}[t]
+  \centering
+  \caption{The is-a DAG by root type. Parents is the number of types with
+  child types, Edges the number of is-a edges, Largest the largest number of
+  child types under one parent, and Quest.\ the number of questions per
+  order. Top $w$ is the median, over the parents with more than one child
+  type, of the largest weight under a parent. Bits/desc.\ is the information
+  gain of a random root-to-leaf descent, E[depth] its expected length, AUC
+  the area under the reach-a-leaf curve, and Eff.\,lv.\ the effective number
+  of leaves $2^{\entropy(r)}$ (\cref{sec:method:dag}); in the last row a
+  descent starts at a uniformly chosen root type. Single run per model.}
+  \label{tab:edges}
+  \scriptsize
+  \input{tables/gen_edges}
+\end{table*}
+
 \begin{table}[t]
   \centering
-  \caption{The is-a DAG by category after consolidation, no weight threshold.
-  Bits/desc.\ is the information gain of a random root-to-leaf descent;
-  E[depth] its expected length; AUC the area under the reach-a-leaf curve (1 when
-  every root is a leaf); Eff.\,lv.\ is the effective number of leaves
-  $2^{\entropy(r)}$ for the leaf-reach distribution $r$. Single run.}
-  \label{tab:taskb}
+  \caption{The two Task~B runs over the same corpus, Task~A output,
+  questions and orders. Label mass is the probability, at the token after
+  the sentence, of the alternatives that spell a label of the question. The
+  edges counted in the tenth row are those under parents with 2 to
+  \GenPerQuestion\ child types.}
+  \label{tab:taskbmodels}
   \scriptsize
-  \input{tables/task_b_summary}
+  \input{tables/gen_models}
 \end{table}
 
+\begin{table}[t]
+  \centering
+  \caption{The child types of \ttype{stablecoin} with the weights of both
+  models, the eight heaviest on \texttt{deepseek-v4-pro} listed. Cited from
+  gives the jurisdictions of the documents that the type cites.}
+  \label{tab:stablecoin}
+  \scriptsize
+  \input{tables/gen_case_stablecoin}
+\end{table}
 
-\textbf{Structure.} The 93 calls returned \BWeighted\ weighted candidate edges,
-of which consolidation kept \BEdges\ and dropped \BDropped\ for closing a cycle,
-with \BTies\ exact tie (\cref{tab:taskb}). We make the following observations.
-(1) Every category closes under a single root, the crypto-asset definitional
-criteria for assets, the governance model for technologies, service-provider
-status for actors, the service type for activities, and AML applicability for
-obligations; the model was free to return \emph{none} for any node and did so
-with median mass 0.13. (2) The DAG is deep and multi-parented: a node keeps
-\BMeanParents\ parents on average and up to \BMaxParents, the technology category
-reaches depth 14, and a random descent resolves \BBits\ bits before ending at
-one of \BEffLeaves\ effective leaves. (3) In the asset category the reference-asset dimension
-specialises the legal classification and carries the stablecoin class,
-redemption mechanism and tokenisation form beneath it, but second-choice
-parents carry nearly as much mass: \emph{legal classification} and
-\emph{stablecoin regulatory class} both received 0.32 as parents of
-\emph{reference asset}, and \BMutual\ node pairs were each proposed as the
-other's parent. The weights are coarse, with a
-median top weight of \BMedianTop, so we read them as rankings rather than
-calibrated probabilities. The \BCalls\ calls took \BSeconds\ seconds and read
-\BCacheTokens\ million cached tokens, \$\BillTaskB\ at list price; every
-stage's recorded usage is in \cref{tab:billing} (\cref{app:results}),
-\$\BillTotal\ in all.
+\textbf{Structure.} Reading the definitions places the \GenBelow\ types
+under \GenParents\ parent types. \GenDepthOne\ types (\GenDepthOnePct\%) sit
+directly under their root type, \GenDepthTwo\ at depth~2, \GenDepthThree\ at
+depth~3, \GenDepthFour\ at depth~4 and \GenDepthDeeper\ below that, down to
+depth~\GenMaxDepth\ under ecosystem actor; \GenLeaves\ types are leaves. A
+parent has a median of \GenKidsMedian\ child types. \GenSingle\ parents have
+one child type, and \GenLarge\ have more than \GenPerQuestion\ and hold
+\GenLargeEdges\ of the edges, led by the \GenKidsMax\ types directly under
+regulatory measure. The tree is therefore flat near its roots: most
+regulatory measures and regulatory documents are defined against the root
+type itself and form no intermediate class (\cref{tab:edges}).
+\GenFacetParents\ of the \GenParents\ parent types carry a facet question.
 
+\textbf{Weights.} The \GenAsked\ parents with more than one child type need
+\GenQuestions\ questions per order, \GenProCalls\ calls in all, and none
+failed. The labels held at least \GenProMassMin\ of the probability at the
+token after the sentence in every call and \GenProMassMed\ in the median
+call, so the model completes the sentence with a label as intended. In
+\GenProAllLabels\ of the calls every label was among the \GenTopLogprobs\
+alternatives, and in the remaining \GenProLabelsMissed\ a label outside
+them counted as zero. The weights under each parent sum to one within the
+rounding of the stored values. They are concentrated
+(\cref{tab:taskbmodels}): the largest weight under a parent has a median of
+\GenProTopMed\ and exceeds 0.9 under \GenProTopNinety\ parents, the
+effective number of child types $2^{\entropy(q_y)}$ has a median of
+\GenProEffKids\ against \GenKidsMedian\ child types, and \GenProMidSmall\
+of the \GenProMidEdges\ edges under parents with 2 to \GenPerQuestion\
+child types weigh less than 0.01. \Cref{tab:stablecoin} shows the pattern
+on the type of \cref{fig:one}: four of the \GenCaseKids\ child types of
+stablecoin hold \GenCaseTopFour\ of the weight, led by the two classes that
+statutes define, and the last \GenCaseTailN\ share \GenCaseTail.
 
-\textbf{Sensitivity to the threshold.} \Cref{fig:spectrum} (\cref{app:results}) sweeps a display
-threshold over the consolidated DAG. Hiding edges below 0.2 halves the edges
-and the bits per descent; at 0.4 a third of the nodes are roots and a descent
-resolves half a bit; above 0.6 the graph is a forest of singletons.
+\textbf{The DAG.} On these weights a random descent resolves \GenProBits\
+bits in \GenProDepth\ steps on average and ends at one of \GenProEff\
+effective leaves, \GenLeafPct\% of the \GenLeaves\ leaves, with an AUC of
+\GenProAUC\ (\cref{tab:edges}). We make two observations. (1) A flat root
+type resolves its bits in one wide step. Regulatory measure, with
+\GenDirectRegulatoryMeasure\ of its \GenNRegulatoryMeasure\ types directly
+under the root type, resolves \GenBitsRegulatoryMeasure\ bits at an
+expected depth of \GenDepthRegulatoryMeasure, while crypto-asset risk
+resolves \GenBitsCryptoAssetRisk\ bits over an expected depth of
+\GenDepthCryptoAssetRisk\ and has the lowest AUC, \GenAUCCryptoAssetRisk.
+(2) The concentration of the weights limits the leaves a descent reaches:
+\GenProNinety\ leaves hold 90\% of the descents.
 
-\textbf{Faithfulness of edges.} The entries carry \BCites\ citations, of which
-\BVerified\ (\BVerifiedPct\%) verify, \BRelabelled\ after relabelling, and
-\BRejected\ are rejected, a higher rejection rate than in Task~A. Only
-\BEntriesCited\ of the \BWeighted\ entries cite anything, allowed for
-low-probability entries, and \BTopNoCite\ top entries cite nothing, which is
-not. Rejected quotes are mostly short phrases from long sections, such as
-``Wrapped tokens''.
+\begin{table*}[t]
+  \centering
+  \caption{The five parent types on which the two models disagree most. TV
+  is the total variation distance between the two distributions over the
+  child types of the parent; the weight of each model's top child type is in
+  parentheses.}
+  \label{tab:disagree}
+  \scriptsize
+  \input{tables/gen_disagree}
+\end{table*}
 
-\subsection{RQ3: The DAG as a Label Space}
+\textbf{Agreement of two models.} A smaller model of the same provider,
+\texttt{deepseek-flash}, answers the same questions with weights
+that correlate with those of \texttt{deepseek-v4-pro} at Pearson
+$r = \GenAgrPearson$ and Spearman $\rho = \GenAgrSpearman$ over the
+\GenAgrEdges\ edges under parents with more than one child type. The two
+models give the largest weight to the same child type under \GenAgrTop\ of
+\GenAgrParents\ parents, and the total variation distance between their
+distributions under a parent has a median of \GenAgrTVmed\ and exceeds 0.5
+under \GenAgrTVhigh\ parents (\cref{tab:disagree}). The smaller model is the
+more concentrated: its largest weight exceeds 0.9 under \GenFlashTopNinety\
+parents against \GenProTopNinety, and a descent on its weights resolves
+\GenFlashBits\ bits and reaches \GenFlashEff\ effective leaves. The weights
+are thus stable as rankings across the two models and differ in how sharply
+they separate the first child type from the rest.
+
+\textbf{Cost.} Every call reads a prompt of about \GenProPromptK\ thousand
+tokens, \GenProCachePct\% of them from the cache on
+\texttt{deepseek-v4-pro}. That run took \GenProSeconds\ seconds and costs
+\$\GenProCost\ at the provider's list price for peak hours; the run on
+\texttt{deepseek-flash} took \GenFlashSeconds\ seconds and costs
+\$\GenFlashCost\ at the off-peak price. Tasks~A and~B together cost
+\$\GenTotalCost.
+
+\textbf{Limits.} Three properties of this form of Task~B bound what the
+weights can be used for. (1) Task~B weighs the edges that the definitions
+of Task~A imply and neither adds nor removes one, and no expert has judged
+them. A type has one parent, so a class that two sources place differently
+is filed once: \ttype{qualifying stablecoin}, defined as a UK qualifying
+cryptoasset, sits under \ttype{qualifying cryptoasset} and is absent from
+the child types of \ttype{stablecoin} in \cref{tab:stablecoin}, and the
+Basel \ttype{Group 1b cryptoasset} sits under \ttype{Group 1 cryptoasset}.
+(2) A weight is a share among siblings and does not test membership. In a
+probe with an earlier wording of the question, on the risk root type alone
+and without the corpus, a wallet type planted among the 20 types directly
+under the root type received a share of 0.002, more than eight genuine
+types; the form that marks each statement true or false gave it 0.001
+against at least 0.99 for every genuine type. (3) Under a parent with more
+than \GenPerQuestion\ child types a weight cannot exceed the share of its
+group. The \GenKidsMax\ types under regulatory measure are dealt into
+\GenLargeGroups\ groups, each holding at most \GenLargeBound\ of the mass,
+and the largest weight there is \GenLargeTop.
+
+\subsection{RQ3: Classification and Update (Tasks C and D)}
 \label{sec:exp:rq3}
 
 \begin{table*}[t]
@@ -308,7 +446,7 @@ queries \RetSonNode\ against \RetSonFlatNode), \RetDagNDCG\ against
 \RetBMLat\ microseconds per query; two-atom AND queries remain the weak case
 (\RetSonAnd).
 
-\subsection{RQ4: Retrieval over the DAG}
+\subsection{RQ4: Information Retrieval}
 \label{sec:exp:rq4}
 
 \begin{table*}[t]

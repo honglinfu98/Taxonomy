@@ -3,11 +3,12 @@
 \begin{figure}[t]
   \centering
   \input{figs/fig1_stablecoin}
-  \caption{One term, four sources, one induced facet. Each instrument
-  defines \term{stablecoin} by what the asset references, but the admissible
-  references differ by jurisdiction. \sys makes the dimension explicit as a
-  facet, keeps one type per jurisdictional position, and cites the section
-  each type comes from.}
+  \caption{One term, four sources, one type and its child types. Each
+  instrument defines \term{stablecoin} by what the asset references, but the
+  admissible references differ by jurisdiction. Task~A records stablecoin as
+  one type with the facet question that divides it and a citation for every
+  type. Task~B weighs the child types by the probability that the model names
+  each one as a kind of stablecoin.}
   \label{fig:one}
 \end{figure}
 
@@ -40,8 +41,9 @@ These sources disagree in a specific way. \Cref{fig:one} shows the term
 \term{stablecoin}. \src{MiCA} splits it into e-money tokens, which reference one
 official currency, and asset-referenced tokens, which reference anything else.
 The \src{GENIUS Act} and the UK regulations admit only a fiat currency as the
-reference. The Basel Committee admits a commodity and treats algorithmic
-stabilisation as a different category. No text names ``what the asset references'' as a
+reference. The Basel Committee admits a commodity such as gold as a reference
+asset and excludes mechanisms that reference other crypto-assets or adjust
+supply by protocol. No text names ``what the asset references'' as a
 dimension, yet each uses it to draw a legal or prudential boundary. We call such a dimension a \emph{facet}, a
 question along which definitions discriminate. Its answers are \emph{types}:
 classes of things, here the stablecoin that references one official currency,
@@ -61,23 +63,24 @@ learning with LLMs~\cite{babaeigiglou2023llms4ol} is evaluated on general-domain
 benchmarks where the gold hierarchy is known. Third, none of them ties an induced class to the passage that licenses it,
 which decides whether a compliance team can audit the result.
 
-In this paper we propose \sys, a framework that induces types, and the facets
-that divide them, from the definitions in a corpus of legal instruments and
-academic taxonomies and attaches provenance to every one. \sys builds a definitions-first corpus, in
-which each document is reduced to the sections that define or classify; it
-extracts facets with their types in one pass over the whole corpus held in a cached context,
-so that the model can recognise the same dimension under different names across
-sources; it requires a document index, an exact section label and a verbatim
-quote for every facet and every type; and it verifies each quote against
-the corpus, repairing wrong section labels and rejecting quotes it cannot find.
-It then orders the catalogue. The types of one facet share their parent type,
-so for each facet it asks for a cited probability distribution over the facets
-that may hold that parent, and consolidates the weighted edges greedily into a
-directed acyclic graph (DAG), so that a group of types can sit under more than
-one parent. The resulting ontology is a taxonomy in the sense given above: its
-classes are the types, is-a is the only relation between them, a facet only
-labels the group of sibling types that one question separates, and we extract
-neither non-taxonomic relations nor axioms. Every element of it cites its source. The ontology is then
+In this paper we propose \sys, a framework that induces the types of a domain,
+and the facet questions that divide them, from the definitions in a corpus of
+legal instruments and academic papers and attaches provenance to every type.
+\sys builds a definition-first corpus, in which each document opens with the
+sections that define or classify; it has a language model find the root types
+and then the types under each root, in two steps over the whole corpus held in
+a cached context, so that the model can recognise the same class under
+different names across sources; it requires a document index, an exact
+section label and a verbatim quote for every type; and it verifies each quote
+against the corpus, repairing wrong section labels and rejecting quotes it
+cannot find. It then orders the types. The definition of a type names its
+nearest broader class, which gives its parent. One question per parent lists
+the child types, and the weight of each is-a edge is the probability that the
+model, asked to complete ``one kind of B is'', writes the label of that child.
+The result is a directed acyclic graph (DAG) of types. It is a taxonomy in the sense given above: its
+classes are the types, is-a is the only relation between them, a facet question only
+names the criterion by which a type is divided, and we extract neither
+non-taxonomic relations nor axioms. Every type cites its source. The ontology is then
 put to work as a label space: Web content is tagged onto its nodes with evidence spans, the tags
 measure how much each branch discriminates and where items stop short of any
 child, and a discovery step proposes new types and facets at those nodes,
@@ -93,22 +96,23 @@ only when it narrows the content.
 \smallskip\noindent\textbf{Contributions.}
 \begin{itemize}
   \item We formalise type induction, in which a corpus of definitional
-    text yields the types it distinguishes, grouped under the facets, the
-    classification dimensions, that divide them, with provenance and without
-    a seed taxonomy or gold labels (\cref{sec:problem}).
-  \item We propose \sys, which combines a definitions-first corpus, single-pass
-    extraction over a cached whole-corpus context with mandatory citations, a
-    citation verifier, a per-facet is-a query consolidated into a DAG, and a
-    maintenance loop that tags content onto the DAG and grows it by measured
+    text yields the types it distinguishes, with the facet questions that
+    divide them, with provenance and without a seed taxonomy, a fixed list of
+    root types or gold labels (\cref{sec:problem}).
+  \item We propose \sys, which combines a definition-first corpus, two-step
+    type generation over a cached whole-corpus context with mandatory
+    citations, a citation verifier, is-a edges weighted by token probability,
+    and a maintenance loop that tags content onto the DAG and grows it by measured
     information gain, and a bitset index that retrieves and navigates the
     tagged content by the same gain (\cref{sec:method}).
-  \item We release \corpus, a definitions-first corpus of 24 documents across
-    four jurisdictions, and the resulting ontology of 93 facets holding 317
-    types, with 480 citations and 279 weighted is-a edges
-    (\cref{sec:exp:rq1,sec:exp:rq2}).
-  \item We evaluate on \corpus and DLT-Corpus (\cref{sec:exp}): 97.9\% of
-    citations verify, 69 facets record a cross-source conflict, the
-    hierarchy resolves \BBits\ bits per descent, \NIterWord\ maintenance
+  \item We release \corpus, a definition-first corpus of \GenDocs\ documents
+    from the EU, the UK, the US and international bodies, and the resulting
+    taxonomy of \GenRoots\ root types and \GenTypes\ types, with \GenCites\ citations
+    and \GenEdges\ weighted is-a edges (\cref{sec:exp:rq1,sec:exp:rq2}).
+  \item We evaluate on \corpus and DLT-Corpus (\cref{sec:exp}): all \GenCites\
+    citations verify, \GenNotes\ types record a boundary that sources draw
+    differently, and a random descent of the hierarchy resolves \GenProBits\ bits.
+    On the first version of the catalogue, \NIterWord\ maintenance
     iterations over the whole on-topic DLT-Corpus of \AllItems\ items verify
     \EvidMin--\EvidMax\% of tag evidence and add \AllAddedTypes\ facets, and the index answers queries over \RItems\
     items \RSpeedMin\ to \RSpeedMax\ times faster than a flat scan. On a 300-item gold set the DAG index reaches NDCG@10 \RetSonNDCG\ on

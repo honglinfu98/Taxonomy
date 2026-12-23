@@ -1,0 +1,15 @@
+Task B: complete one sentence about a type of the taxonomy.
+
+"One kind of 'Y' is 'X'" between two types means that X is-a Y: Y is a more general class of which X is a kind, every thing of type X is also a thing of type Y, and X answers a question by which the corpus divides the things of type Y. The relation is directional and not reflexive.
+
+PARENT TYPE (Y):
+{parent}
+
+CHILD TYPES (X): the {n} types that Task A's output places directly under Y{shown}. Each line gives a one-character label in brackets, then the name, the id and the definition of the type. Labels are case-sensitive, and a label stands for the name of its type:
+{options}
+
+Complete the sentence below with the label of one child type, using the corpus as the only evidence of how the sources relate these types. More than one child type is usually a kind of Y. Apply the tests to every child type and write the label of the one that passes them most clearly: the type X that the sources most plainly define or use as a kind of Y, with no other type between them. Return the sentence and nothing else:
+
+{opening}<label>]
+
+Rules: the brackets hold exactly one label from CHILD TYPES. Do not state probabilities and do not explain. The weight of every child type is the likelihood of its label as the next token after "{opening}", so the weights of the child types of Y sum to 1.

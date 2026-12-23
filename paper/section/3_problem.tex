@@ -2,77 +2,84 @@
 \label{sec:problem}
 
 \textbf{Corpus.} A corpus $\mathcal{D} = \set{d_i}$ is a set of source documents, each with metadata (document class, jurisdiction, year) and partitioned into labelled sections $d_i = \set{s_{i\ell}}$. Documents are
-\emph{legal instruments}, of which we keep the definitions articles,
-glossaries, classification conditions and business-model descriptions, or
-\emph{taxonomy frameworks}, academic papers that propose classification
-dimensions.
+\emph{legal instruments}, each opening with its definitional sections
+(definitions articles, glossaries, classification conditions and
+business-model descriptions) and continuing with the provisions that apply
+them, or \emph{academic papers} that classify the domain.
 
-\textbf{Type, term and facet.} A \emph{type} is a class of things that some
-section defines or sets apart, such as \ttype{e-money token} or
-\ttype{permissioned ledger}. A \emph{term} is a word or phrase by which a
-source names a type; sources may name one type differently. Type $u$
-\emph{is-a} type $u'$ when every thing of type $u$ is also of type $u'$. Five
-\emph{root types}, crypto-asset, DLT system, actor, activity, and obligation
-or risk, head the five categories, and every other type is a kind of one of
-them. A \emph{facet} $y$ is a question that divides one type, its
-\emph{parent type} $\pi(y)$, into the types $V(y)$ that answer it:
-\ttype{reference asset} asks of a stable-value token what it references, and
-\ttype{consensus mechanism} asks of a DLT system how its transactions are
-validated. Each $v \in V(y)$ is-a $\pi(y)$. A facet is the criterion of a
-division and not a type; it adds no relation of its own and only labels the
-group of sibling types that one question separates. A facet is
-\emph{grounded} in $\mathcal{D}$ when at least one section uses its question
-as a criterion, or defines several types that differ along it. A
-\emph{citation} is a triple $(i, \ell, q)$ naming a document index, an exact
-section label and a verbatim quote $q \subseteq s_{i\ell}$ of at most thirty
-words.
+\textbf{Type, term and facet question.} A \emph{type} is a class of things
+that some section defines or sets apart, such as \ttype{e-money token} or
+\ttype{permissioned ledger}; it has a membership test, the property that
+puts a thing in it. A \emph{term} is a word or phrase by which a source
+names a type; sources may name one type differently and may use one term for
+different types. Type $x$ \emph{is-a} type $y$ when every thing of type $x$
+is also of type $y$. A \emph{root type} is a type that is not a kind of any
+broader class the corpus names within the domain. Root types are not given
+in advance and their number is not fixed. A \emph{facet question} of a type
+is a question by which the corpus divides the things of that type into
+narrower types: of a stablecoin, what it references to maintain a stable
+value, and of a DLT system, how its transactions are validated. The narrower
+types that answer it are types in their own right, each a kind of the type
+the question is asked of. A facet question is the criterion of a division
+and not a type, and it adds no relation of its own. A type is
+\emph{grounded} in $\mathcal{D}$ when at least one section defines it or
+sets it apart, and a facet question is grounded when a section uses it as a
+criterion or defines several types that differ along it. A \emph{citation}
+is a triple $(i, \ell, q)$ naming a document index, an exact section label
+and a verbatim quote $q \subseteq s_{i\ell}$ of six to thirty words. A
+\emph{taxonomy} is an ontology without non-taxonomic relations or axioms:
+types are its nodes and is-a is its only relation.
 
-\textbf{Problem (type induction).} Given $\mathcal{D}$, produce a catalogue
-$\mathcal{Y} = \set{(y, V(y), Q(y), A(y), \eta(y))}$ of facets in which every
-facet $y$ and every type $v \in V(y)$ carries at least one citation in $Q(y)$, $A(y)$
-lists the names other sources use for $y$, and $\eta(y)$ records where sources
-disagree on $V(y)$ or on its thresholds, citing each side. No seed taxonomy, gold
-labels or training pairs are given.
+\textbf{Problem (type generation, Task~A).} Given $\mathcal{D}$, produce the
+set $\mathcal{T}$ of grounded types and the root types
+$\mathcal{R} \subseteq \mathcal{T}$ among them. Every type
+$u \in \mathcal{T}$ belongs to one root type and carries a definition
+$\delta(u)$ that states its nearest broader class and the property that sets
+it apart, the terms $A(u)$ by which sources name it, its facet questions
+$F(u)$, at least one citation in $Q(u)$, and a note $\eta(u)$ that records
+where sources draw its boundary differently. No seed taxonomy, gold labels,
+list of root types or training pairs are given, and no is-a edge is
+recorded.
 
-\textbf{Problem (is-a hierarchy).} The types of one facet answer one question
-asked of the same things, so they share their parent type, and the is-a edges
-are found one facet at a time: for each facet $x$, find the type $\pi(x)$ of
-which its types are kinds. That type is a root type or one of the types
-$V(y)$ of another facet $y$; in the second case we write $x \to y$, and $x$'s
-question is a further question about things that $y$'s question has sorted.
-Given $\mathcal{Y}$, produce a weighted DAG $G = (\mathcal{Y}, E, w)$ over the
-facets with $w(x \to y) \in (0, 1]$ an estimate of $P(\pi(x) \in V(y))$, every
-edge cited, and no cycle. An edge $x \to y$ stands for the is-a edges from
-every type of $x$ to its parent type in $y$, so $G$ is the taxonomy drawn
-with each group of sibling types as one node. A facet may have several
-parents, which is what makes $G$ a DAG rather than a tree.
+\textbf{Problem (is-a relation, Task~B).} Given $\mathcal{D}$ and
+$\mathcal{T}$, produce a weighted DAG $G = (\mathcal{T}, E, w)$ in which an
+edge $x \to y$ states that $x$ is-a $y$ with no other type of $\mathcal{T}$
+between them. With $\mathrm{ch}(y)$ the types directly under $y$, the
+weights satisfy $w(x \to y) \in [0, 1]$ and
+$\sum_{x \in \mathrm{ch}(y)} w(x \to y) = 1$. The weight of an edge is the
+likelihood that a language model reading $\mathcal{D}$ and $\mathcal{T}$
+names $x$ when it completes a sentence that asks for one kind of $y$, so the
+weights under a parent are a distribution over its child types. The weights
+are read from the token probabilities of the model and are not stated by it.
 
-\textbf{Problem (maintenance).} Given $G$ and a batch of content items, each
-tagged with a type $v \in V(y)$ under its facet $y$ and placed, by is-a, on
-every facet above $y$, measure how much a descent of $G$ discriminates the
-content and, at nodes whose items stop short of every child, propose new
-types of $y$ or new child facets of $y$, accepting a candidate only when it raises that measure and
-is supported by verified evidence. Additions are marked as candidates; the seed is
-never edited.
+\textbf{Problem (classification and update, Tasks~C and~D).} Given $G$ and
+a batch of content items, tag each item with the nodes of $G$ it is about,
+so that by is-a it also sits on every node above them; measure how much a
+descent of $G$ discriminates the content; and, at nodes whose items stop
+short of every child, propose new nodes, accepting a candidate only when it
+raises that measure and is supported by verified evidence. Additions are
+marked as candidates; the seed is never edited.
 
-\textbf{Problem (retrieval).} Given $G$, the tagged items and a Boolean
-query over facets, types and subtrees of $G$, return the items it denotes,
-ranked by how strongly each is a kind of what the queried nodes hold along the weighted
-is-a edges, with the child-facet or type split of $G$ that would narrow the result most.
+\textbf{Problem (information retrieval).} Given $G$, the tagged items and a
+Boolean query over nodes and subtrees of $G$, return the items it denotes,
+ranked by how strongly each is a kind of what the queried nodes hold along
+the weighted is-a edges, together with the facet question of $G$ that would
+narrow the result most.
 
 \textbf{Desiderata.}
 \begin{enumerate*}[label=(D\arabic*)]
   \item \emph{faithfulness}: every citation resolves to a passage that exists
     where it is said to exist;
-  \item \emph{coverage}: every document that grounds a facet is represented;
-  \item \emph{consistency}: one facet appears once, with aliases, and
-    conflicting types are kept with their jurisdiction rather than resolved;
-  \item \emph{cost}: induction over the full corpus fits a stated token budget.
+  \item \emph{coverage}: every document that grounds a type is represented;
+  \item \emph{consistency}: one class appears once, as one type with the
+    terms of its sources as aliases, and a boundary that sources draw
+    differently is recorded and not resolved;
+  \item \emph{cost}: generation over the full corpus fits a stated token budget.
 \end{enumerate*}
 
-\textbf{Design principles.} No gold catalogue of facets and types exists for any
+\textbf{Design principles.} No gold catalogue of types exists for any
 legal corpus, and building one is the annotation we want to reduce, so an LLM
-extracts and the effort moves to the input, restricted to definitional text,
-and to the output, constrained to cite and checked mechanically. Faithfulness
-ranks above recall: an ungrounded facet or type is dropped and an unfound quote
-stays flagged.
+generates and the effort moves to the input, a corpus that puts definitional
+text first, and to the output, constrained to cite and checked mechanically.
+Faithfulness ranks above recall: an ungrounded type is dropped and an unfound
+quote stays flagged.

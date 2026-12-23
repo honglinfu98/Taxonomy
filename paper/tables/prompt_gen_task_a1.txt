@@ -1,0 +1,26 @@
+Task A, step 1: find the root types and take an inventory of the types under each.
+
+Read the whole corpus. A root type is one of the most general classes of things that the corpus classifies in the domain of DLT and crypto-assets: a class that is not a kind of any broader class the corpus names within this domain. The corpus classifies, among other things, assets and tokens, DLT systems and their components, actors and service providers, activities, services and transactions, and obligations, risks and regulatory treatments. These are areas to look in, not a list of root types: decide the root types from the corpus. There is no fixed number of them, one area may hold several, and a class outside these areas is a root type too if the corpus classifies things under it. Two classes are separate root types when neither is a kind of the other and no grounded type covers both. Do not make a root type of a class that is a kind of another type you list.
+
+For each root type write its record and, under "inventory", the working names of every narrower type you noticed that is a kind of it, at every level of generality: the classes it is divided into, their sub-classes, and so on down to the most specific class a source defines. Follow each name by the indexes of the documents that define or use it. Go through the documents one by one for this, including the operative sections of the legal instruments and every dimension and class the academic taxonomies list. Put each candidate under exactly one root type, the one whose things it is a kind of. The inventory is the working list from which step 2 writes the type records, one call per root type, so completeness matters more than polish here: list a candidate when in doubt.
+
+Return a single JSON object with exactly this schema, keys in this order:
+
+{
+  "root_types": [
+    {
+      "id": "snake_case_identifier",
+      "name": "name of the root type as a kind of thing, at most 6 words",
+      "definition": "membership test, at most 30 words",
+      "aliases": ["terms by which the sources name this type"],
+      "facets": ["facet question by which the corpus divides this type, at most 20 words"],
+      "citations": [{"doc": 4, "section": "exact section label", "quote": "verbatim, 6 to 30 words"}],
+      "sources": {"documents": [4, 13], "jurisdictions": ["EU", "US"]},
+      "notes": "Source conflicts and boundary cases in at most 30 words, or an empty string.",
+      "inventory": ["working name of a narrower type (docs 2, 4, 13)"]
+    }
+  ],
+  "coverage_notes": "Classes considered as root types and rejected, with the reason, and sections found to contain no classification."
+}
+
+Order the root types by the number of documents that ground them, most first. There is no limit on the number of root types or of inventory entries. Keep quotes short and verbatim.

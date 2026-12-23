@@ -1,0 +1,18 @@
+balance check: $7.24 available, Task B on deepseek-flash is estimated at $2.32
+warm-up: 1,334 uncached input tokens, 624,768 read from cache (99.8%; 1s)
+25/203 parent types weighed (59s)
+50/203 parent types weighed (87s)
+75/203 parent types weighed (132s)
+100/203 parent types weighed (186s)
+125/203 parent types weighed (231s)
+150/203 parent types weighed (269s)
+175/203 parent types weighed (301s)
+200/203 parent types weighed (344s)
+203/203 parent types weighed (358s)
+203 parent types weighed, 1381 edges with a weight, 0 without; usage {'input_tokens': 584483, 'output_tokens': 1860, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 581303552, 'failed_calls': 0}; 0.999 of the prompt tokens read from cache; 358.8s
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/edges.json
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/edges.csv
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/taxonomy_types.json
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/edges.md
+exit 0
+Tue Dec 22 00:22:12 UTC 2026

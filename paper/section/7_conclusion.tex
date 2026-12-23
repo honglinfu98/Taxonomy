@@ -2,11 +2,12 @@
 \label{sec:conclusion}
 
 We proposed \sys, which induces the types of crypto-asset law and research,
-and the facets that divide them, from definitional text with a citation for
-every element, orders them into a DAG by one cited is-a query per facet, grows the DAG from
+and the facet questions that divide them, from definitional text with a
+citation for every type, weighs the is-a edges between the types by token
+probability, grows the DAG from
 tagged Web content by measured information gain and indexes that content on
-it. It produced 93 cited facets holding 317 types and \BEdges\ is-a
-edges; \NIterWord\ iterations tagged the whole
+it. It produced \GenRoots\ root types and \GenTypes\ cited types, linked by \GenEdges\ weighted
+is-a edges; on the first version of the catalogue, \NIterWord\ iterations tagged the whole
 on-topic DLT-Corpus of \AllItems\ items, verified \EvidMin--\EvidMax\% of tag
 evidence and added \AllAddedTypes\ facets for \$\AllCost. Against
 zero-shot, chunked RAG, RAPTOR and TnT-LLM pipelines over the same corpus and

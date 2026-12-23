@@ -1,5 +1,7 @@
-%% Figure 2: method overview (text width). Section numbers printed on the blocks; the italic
-%% last line of each module follows one example through the pipeline.
+%% Figure 2: the modules of the pipeline figure in detail (text width). Section numbers printed on
+%% the blocks; the italic last line of each module follows one example through the pipeline.
+%% First row: taxonomy generation (Tasks A and B). Second row: classification and update (Tasks C
+%% and D) on the label space of the first version. Third row: information retrieval.
 \providecommand{\exl}[1]{\\[3pt]{\scriptsize\itshape\color{blue!50!black}#1}}
 \begin{tikzpicture}[
   font=\footnotesize,
@@ -8,27 +10,27 @@
   io/.style={draw=gray!60, fill=white, rounded corners=2pt, text width=2.0cm, inner sep=3pt, align=center, font=\scriptsize},
   arr/.style={-{Latex[length=2mm]}, thick, gray!70!black},
   node distance=6mm and 4mm]
-  %% ==== first row: Part 1, establishment
-  \node[mod=orange] (corpus) {\textbf{4.1 Definitions-first corpus}\\[2pt]\scriptsize 24 PDFs (21 legal, 3 academic); per-PDF section ranges or regex markers; one XML file:\\[1pt]\texttt{<document index=4 jurisdiction=EU>}\\\texttt{\ \ <section label="Art.\ 2-3">}\\[1pt]32 sections, 97.8k words, 235k tokens\exl{e.g.\ MiCA Art.\ 3(7): ``\ldots one official currency''}};
-  \node[mod=blue, right=of corpus] (prompt) {\textbf{4.2--4.3 Grounded extraction}\\[2pt]\scriptsize System: instructions $\|$ corpus \textcolor{blue!60!black}{[cached 1h]}\\User: Task A + manifest of exact labels\\[1pt]One call, JSON out:\\\texttt{\{id, question, parent\_type,}\\\texttt{\ \ types[\{type, citations[}\\\texttt{\ \ \{doc,sec,quote\}]\}], notes\}}\exl{$\to$ reference asset: \{single official currency, \ldots\}}};
-  \node[mod=green, right=of prompt] (verify) {\textbf{4.4 Citation verifier}\\[2pt]\scriptsize normalise(quote) $\subseteq$ normalise(section)?\\else $\ge 80\%$ of 12-char shingles in one window\\else found under another label $\Rightarrow$ relabel\\else reject\\[1pt]480 cites: 463 ok, 7 relabelled, 10 rejected\exl{quote found in doc 4, ``Articles 2--3'' $\Rightarrow$ ok}};
-  \node[mod=purple, right=of verify] (hier) {\textbf{4.5 Is-a hierarchy (Task B)}\\[2pt]\scriptsize Catalogue of 93 facets as a 2nd cached block; per facet, one call: distribution over the facets of its category that may hold its parent type (+\,none), cited\\[1pt]Greedy acyclic consolidation $\Rightarrow$ DAG, 279 weighted edges, 5 roots\exl{reference asset under legal classification (0.32)}};
+  %% ==== first row: taxonomy generation
+  \node[mod=orange] (corpus) {\textbf{4.1.1 Definition-first corpus}\\[2pt]\scriptsize \GenDocs\ PDFs (\GenLegal\ legal, \GenPapers\ academic); per-PDF section ranges or regex markers; one XML file:\\[1pt]\texttt{<document index=4 jurisdiction=EU>}\\\texttt{\ \ <section label="Art.\ 2-3">}\\[1pt]\GenSections\ sections, \GenWordsK k words, \GenTokens\ tokens\exl{e.g.\ MiCA Art.\ 3(7): ``\ldots one official currency''}};
+  \node[mod=blue, right=of corpus] (prompt) {\textbf{4.1.2--4.1.3 Task A: types}\\[2pt]\scriptsize System: instructions $\|$ corpus \textcolor{blue!60!black}{[cached 1h]}\\User: step 1 root types + inventory; step 2 one call per root type + manifest of exact labels\\[1pt]JSON out, one record per type:\\\texttt{\{id, name, definition, aliases,}\\\texttt{\ \ facets[], citations[}\\\texttt{\ \ \{doc,sec,quote\}], notes\}}; every quote checked\exl{$\to$ stablecoin: 7 facet questions, 3 citations}};
+  \node[mod=green, right=of prompt] (verify) {\textbf{4.1.4 Task B: is-a edges}\\[2pt]\scriptsize System: instructions $\|$ corpus $\|$ Task A output \textcolor{blue!60!black}{[cached]}\\User: one parent type $y$, its child types under one-character labels; answer starts ``One kind of $y$ is [''\\[1pt]Weight = $P$(label) at the next token, renormalised over the labels; \GenOrders\ orders, shares sum to 1\exl{One kind of stablecoin is [F]: e-money token \GenExEmt}};
+  \node[mod=purple, right=of verify] (hier) {\textbf{4.1.5 DAG of the taxonomy}\\[2pt]\scriptsize Nodes: \GenTypes\ types, \GenRoots\ root types; edges: \GenEdges\ weighted is-a edges, \GenParents\ parent types; measures: bits per descent, AUC, effective leaves\\[1pt]Root types joined under ``DLT taxonomy''\exl{e-money token $\xrightarrow{\GenExEmt}$ stablecoin $\xrightarrow{\GenExStable}$ crypto-asset $\xrightarrow{\GenExCrypto}$ digital asset}};
   \draw[arr] (corpus) -- (prompt);
   \draw[arr] (prompt) -- (verify);
   \draw[arr] (verify) -- (hier);
-  %% ==== second row: Part 2, the DAG as label space and its maintenance
-  \node[modb=blue, anchor=north] at ([yshift=-4mm]prompt.south |- current bounding box.south) (tag) {\textbf{4.6 Tagging (Task C)}\\[2pt]\scriptsize Catalogue block (facets, type codes, parents) cached; per item: tags (facet, type, confidence, evidence $\le$20 words), proposals, off-topic; evidence verified, ancestors implied\exl{(consensus mechanism, proof of work; ``PoW validators'')}};
+  %% ==== second row: classification and update, on the label space of the first version
+  \node[modb=blue, anchor=north] at ([yshift=-4mm]prompt.south |- current bounding box.south) (tag) {\textbf{4.2.1 Tagging (Task C)}\\[2pt]\scriptsize Catalogue block (facets, type codes, parents) cached; per item: tags (facet, type, confidence, evidence $\le$20 words), proposals, off-topic; evidence verified, ancestors implied\exl{(consensus mechanism, proof of work; ``PoW validators'')}};
   \node[io, left=of tag] (content) {Web content\\[1pt]\tiny DLT-Corpus papers and patents, disjoint batches};
-    \node[modb=green, right=of tag] (measure) {\textbf{4.6 Measuring the DAG}\\[2pt]\scriptsize items on nodes and their is-a ancestors; per node: type entropy, branching gain, residual; bits/descent, AUC, effective leaves from content vs.\ prior\exl{DLT data structure: 95\% ``blockchain'', residual 60\%}};
-  \node[modb=orange, right=of measure] (discover) {\textbf{4.6 Discovery (Task D) \& evolution}\\[2pt]\scriptsize at impure nodes: residual items $\to$ candidate types / child facets; accept if support $\ge$5, gain $\ge$0.1 bit, evidence verified; consolidate $\to$ next version\exl{+ ledger partitioning topology (5 items, 0.3 bit)}};
+    \node[modb=green, right=of tag] (measure) {\textbf{4.2.2 Measuring the DAG}\\[2pt]\scriptsize items on nodes and their is-a ancestors; per node: type entropy, branching gain, residual; bits/descent, AUC, effective leaves from content vs.\ prior\exl{DLT data structure: 95\% ``blockchain'', residual 60\%}};
+  \node[modb=orange, right=of measure] (discover) {\textbf{4.2.2 Discovery (Task D) \& evolution}\\[2pt]\scriptsize at impure nodes: residual items $\to$ candidate types / child facets; accept if support $\ge$5, gain $\ge$0.1 bit, evidence verified; consolidate $\to$ next version\exl{+ ledger partitioning topology (5 items, 0.18 bit)}};
   \node[io, right=of discover] (v1) {v\VLastNum: \VLastNodes\ facets\\[1pt]\tiny \VLastEdges\ edges, \VLastValues\ types\\[2pt]$\circlearrowleft$ next batch};
   \draw[arr] (content) -- (tag);
   \draw[arr] (tag) -- (measure);
   \draw[arr] (measure) -- (discover);
   \draw[arr] (discover) -- (v1);
   \draw[arr] (hier.south) -- ++(0,-3mm) -| (tag.north);
-  %% ==== third row: Part 3, retrieval over the DAG
-  \node[mod=purple, anchor=north, text width=9.6cm, minimum height=1.2cm] at ([yshift=-4mm]measure.south |- current bounding box.south) (retr) {\textbf{4.7 Retrieval over the DAG}\\[2pt]\scriptsize Tagged items $\to$ bitsets per node: direct, per type, subtree closure. Query atoms $y$, $y!$, $y{=}v$, $y{\sim}\sigma$ (path strength), category; AND / OR / NOT as integer ops. Rank by confidence $\times$ best is-a path strength; generalise by lowest common ancestor; facet = next question by expected narrowing (the gain of 4.6)\exl{facet gain: \RGainBits\ bits resolved in \RGainSteps\ questions on average, \RRandBits\ bits for a random facet}};
+  %% ==== third row: information retrieval
+  \node[mod=purple, anchor=north, text width=9.6cm, minimum height=1.2cm] at ([yshift=-4mm]measure.south |- current bounding box.south) (retr) {\textbf{4.3 Retrieval over the DAG}\\[2pt]\scriptsize Tagged items $\to$ bitsets per node: direct, per type, subtree closure. Query atoms $y$, $y!$, $y{=}v$, $y{\sim}\sigma$ (path strength), category; AND / OR / NOT as integer ops. Rank by confidence $\times$ best is-a path strength; generalise by lowest common ancestor; facet = next question by expected narrowing (the gain of 4.2.2)\exl{facet gain: \RGainBits\ bits resolved in \RGainSteps\ questions on average, \RRandBits\ bits for a random facet}};
   \node[io, right=of retr, text width=2.3cm] (answer) {\RItems\ items\\[1pt]\tiny \RLatMin--\RLatMax\ $\mu$s per query, \RSpeedMin--\RSpeedMax$\times$ over a flat scan};
   \draw[arr] (v1.south) -- ++(0,-3mm) -| (answer.north);
   \draw[arr] (answer) -- (retr);

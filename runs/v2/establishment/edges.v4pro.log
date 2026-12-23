@@ -1,0 +1,20 @@
+balance check: $5.38 and CNY 300.00 available, Task B on deepseek-v4-pro is estimated at $32.02 (CNY 218.32)
+warm-up: 625,845 uncached input tokens, 256 read from cache (0.0%; 79s)
+warm-up: 122,797 uncached input tokens, 503,296 read from cache (80.4%; 227s)
+warm-up: 3,500 uncached input tokens, 622,592 read from cache (99.4%; 255s)
+25/203 parent types weighed (341s)
+50/203 parent types weighed (376s)
+75/203 parent types weighed (433s)
+100/203 parent types weighed (490s)
+125/203 parent types weighed (558s)
+150/203 parent types weighed (613s)
+175/203 parent types weighed (659s)
+200/203 parent types weighed (707s)
+203/203 parent types weighed (741s)
+203 parent types weighed, 1381 edges with a weight, 0 without; usage {'input_tokens': 1264641, 'output_tokens': 1860, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 580622464, 'failed_calls': 0}; 0.9978 of the prompt tokens read from cache; 741.5s
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/edges.v4pro.json
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/edges.v4pro.csv
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/taxonomy_types.v4pro.json
+-> /Users/Ryan/ucl thesis/taxonomy/runs/v2/establishment/edges.v4pro.md
+exit 0
+Tue Dec 22 01:53:06 UTC 2026

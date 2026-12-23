@@ -15,8 +15,8 @@ concepts; TaxoCom~\cite{lee2022taxocom} discovers
 new topic clusters under a partial hierarchy; ToTER~\cite{kang2024toter} uses
 a corpus taxonomy to improve retrieval. Taxonomies built from scratch~\cite{chu2019tifi,redi2019citation}
 decompose the task into stages with their own gold sets. Our work differs:
-there is no seed, and the nodes we induce are classification dimensions rather
-than leaf concepts, each anchored in a cited passage.
+there is no seed and no fixed list of root classes, and every node we induce is
+a class anchored in a cited passage.
 
 \paragraph{LLMs for classification, tagging and ontology learning.}
 LLMs induce taxonomies zero-shot or from a few examples~\cite{jain2022hypernymy,
@@ -31,7 +31,7 @@ an ontology; Graphusion~\cite{yang2025graphusion} fuses retrieved triples into
 a knowledge graph. These methods take the label space as
 given or generate it without provenance, and enrichment from a
 corpus~\cite{zhang2025teleclass,lee2022taxocom} has no criterion for when the
-taxonomy should change. We require every facet and type to cite a verified
+taxonomy should change. We require every type to cite a verified
 passage and admit content-derived additions only when they raise a measured
 information gain.
 
@@ -48,7 +48,7 @@ sources, which our verifier checks mechanically. Retrieval-augmented
 generation~\cite{lewis2020rag} and hierarchical retrieval~\cite{sarthi2024raptor}
 ground an LLM in chunks; we hold the whole definitional corpus in a cached
 context, despite the known loss of mid-context information~\cite{liu2024lost},
-because recognising one dimension under different names is a whole-corpus
+because recognising one class under different names is a whole-corpus
 judgement.
 
 \paragraph{Faceted search and the next question.}

@@ -1,0 +1,19 @@
+{
+ "id": "stablecoin",
+ "name": "stablecoin",
+ "definition": "A crypto-asset that aims to maintain a stable value relative to a specified asset or a pool or basket of assets.",
+ "aliases": ["stable-value token", "cryptoasset with stabilisation mechanism", "so-called stablecoin"],
+ "facets": [
+  "What does it reference to maintain a stable value?",
+  "By what mechanism is its value backed or stabilised?",
+  "Is it designed for use as a means of payment?",
+  "Can its issuer freeze or block units?",
+  "Who may redeem it directly with the issuer?",
+  "Is control over it centralised or decentralised?",
+  "Does it have reach across multiple jurisdictions?"
+ ],
+ "citations": [{"doc": 21, "section": "Glossary", "quote": "A crypto-asset that aims to maintain a stable value relative to a specified asset, or a pool or basket of assets."},
+  ... 2 more, from documents 15, 2],
+ "sources": {"documents": [2, 3, 13, 14, 15, 17, 18, 19, 20, 21, 22, 26], "jurisdictions": ["INTL", "US", "EU"]},
+ "notes": "FATF calls 'stablecoin' a marketing term, not a legal category. Its guidance treats mass-adoption potential as a risk factor."
+}

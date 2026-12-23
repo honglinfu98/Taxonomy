@@ -5,11 +5,11 @@
 %% the prompt listings are set inline (not floating) so they fill the columns.
 \begin{table*}[t]
   \centering
-  \caption{All ten rejected Task A citations. The verifier found no match for
-  the quote in the cited section; the diagnosis comes from comparing the quote
-  with the section text. Two quotes share no five-word sequence with the
-  section; the other eight are compressions or partial rewrites of a passage
-  that is there.}
+  \caption{All ten citations of the first version of Task~A that the verifier
+  rejected (\cref{app:first}). The verifier found no match for the quote in
+  the cited section; the diagnosis comes from comparing the quote with the
+  section text. Two quotes share no five-word sequence with the section; the
+  other eight are compressions or partial rewrites of a passage that is there.}
   \label{tab:errors}
   \scriptsize
   \input{tables/errors}
@@ -47,14 +47,28 @@
   on the judged collection; mean $\pm$ sd over \EvalRunsWord\ runs.}
   \label{tab:evalret}
   \scriptsize
-  \input{tables/eval_retrieval_paper}
+  \begin{minipage}{0.8\textwidth}\input{tables/eval_retrieval_paper}\end{minipage}
 \end{table*}
 
 \begin{table*}[t]
   \centering
-  \caption{Recorded API usage and cost of every stage at list price (USD);
-  cached tokens are read at a tenth of the input rate. Task~A and~B prompts
-  exceed 100K tokens and are priced on the long-prompt card.}
+  \caption{Recorded API usage and cost of the present Task~A run and of the
+  two Task~B runs at list price (USD). Task~A is the sum over both sessions
+  of the run; the cached column counts the prefix written once and the
+  prefixes read by the other calls. The Task~B run on
+  \texttt{deepseek-v4-pro} was made in the provider's peak hours and the run
+  on \texttt{deepseek-flash} in its off-peak hours.}
+  \label{tab:genbilling}
+  \scriptsize
+  \begin{minipage}{0.8\textwidth}\input{tables/gen_billing}\end{minipage}
+\end{table*}
+
+\begin{table*}[t]
+  \centering
+  \caption{Recorded API usage and cost of every stage of the first version at
+  list price (USD); cached tokens are read at a tenth of the input rate.
+  Task~A and~B prompts exceed 100K tokens and are priced on the long-prompt
+  card.}
   \label{tab:billing}
   \scriptsize
   \begin{minipage}{0.8\textwidth}\input{tables/billing_paper}\end{minipage}
@@ -63,42 +77,90 @@
 \begin{figure*}[t]
   \centering
   \input{figs/spectrum}
-  \caption{Sensitivity to the display threshold (\cref{sec:exp:rq2}): the
-  sub-DAG keeps only edges with weight at or above the x value. (a) kept edges,
-  roots and leaves; (b) information gain per descent; (c) AUC and effective
-  leaves as a fraction of the 93 nodes. Hiding edges below 0.4 keeps 64 edges
-  and leaves 30 roots.}
+  \caption{Sensitivity to the display threshold on the DAG of the first
+  version (\cref{app:first}): the sub-DAG keeps only edges with weight at or
+  above the x value. (a) kept edges, roots and leaves; (b) information gain
+  per descent; (c) AUC and effective leaves as a fraction of the 93 nodes.
+  Hiding edges below 0.4 keeps 64 edges and leaves 30 roots.}
   \label{fig:spectrum}
 \end{figure*}
 
+\section{The First Version of Tasks A and B}
+\label{app:first}
+
+The second and third stages and the experiments of
+\cref{sec:exp:rq3,sec:exp:rq4,sec:exp:rq5,sec:exp:rq6,sec:exp:rq7} were run
+on an earlier form of taxonomy generation, before Task~A and Task~B were
+separated into type generation and edge weighting. That form ran on the
+definitional sections of documents 1 to 24, 32 sections and 235,298 tokens,
+and drew the taxonomy with each group of sibling types as one node.
+
+\textbf{Task A.} One streamed call on \texttt{claude-haiku-5-5} at effort
+\texttt{high} with thinking disabled returned 93 facets holding 317 types
+and 480 citations in 302 seconds. The verifier found 463 quotes under the
+cited label, relabelled 7 and rejected 10 (\cref{tab:errors}).
+
+\textbf{Task B.} One call per facet asked the same model for a probability
+distribution over the other facets of its category that might hold its
+parent type, each entry with a rationale and citations. The model wrote the
+probabilities itself. The 93 calls returned \BWeighted\ entries, of which
+consolidation kept \BEdges\ edges, dropped \BDropped\ that would close a
+cycle and skipped three of probability zero, with \BTies\ exact tie. A facet
+keeps \BMeanParents\ parents on average. The probabilities are coarse: the
+largest one under a facet has a median of \BMedianTop, which is why the
+present Task~B reads the weights from the token distribution instead. The
+entries carry \BCites\ citations, of which \BVerified\ verify and
+\BRejected\ are rejected; \BEntriesCited\ of the \BWeighted\ entries cite
+anything and \BTopNoCite\ top entries cite nothing, so 109 of the \BEdges\
+kept edges carry no citation. The calls took \BSeconds\ seconds and read
+\BCacheTokens\ million cached tokens.
+
+\textbf{The DAG and its measures.} The 93 facets are the nodes and the
+\BEdges\ weighted edges join them; an edge stands for the is-a edges from
+the types of the child facet to their parent type in the parent facet. A
+random descent resolves \BBits\ bits and ends at one of \BEffLeaves\
+effective leaves. Of the \BEdges\ edges, 176 are implied by a longer path,
+and on the 103 that remain the same descent resolves 1.62 bits at an
+expected depth of 6.6, so the figure of \BBits\ bits counts the same
+information more than once. \Cref{fig:spectrum} sweeps a display threshold
+over this DAG. The catalogue of this version is the label space of
+\cref{sec:method:maintain,sec:method:retrieval}.
+
 \section{Prompts}
 \label{app:prompts}
-The system instructions (\cref{fig:promptsys}) precede the cached corpus and are
-identical for every task; the Task A user prompt (\cref{fig:prompttask}) is
-followed at run time by the manifest of document indexes and section labels;
-the Task B is-a prompt (\cref{fig:prompttaskb}) is sent once per facet,
-after the corpus and a second cached block holding the compact catalogue; the
-tagging prompt (\cref{fig:prompttag}) is sent once per item. The discovery
-prompt and the consolidation prompt are in the released artefact.
+The system instructions of Task~A (\cref{fig:promptsys}) precede the cached
+corpus and are the same in every Task~A call. The step-1 prompt
+(\cref{fig:prompta1}) is followed at run time by the manifest of document
+indexes and section labels. The step-2 prompt (\cref{fig:prompta2}) is sent
+once per root type, with the root list and the inventory of step~1 filled in,
+and the continuation (\cref{fig:prompta2c}) is appended when an answer was
+cut off. The system instructions of Task~B (\cref{fig:promptbsys}) precede
+the corpus and the output of Task~A in its system message, which is the same
+in every call. The Task~B question (\cref{fig:prompttaskb}) is sent once per
+parent type, group of child types and order. The tagging prompt
+(\cref{fig:prompttag}) is sent once per item. The discovery prompt and the
+consolidation prompt are in the released artefact.
 
-The three prompts of taxonomy generation are printed in their present form,
-which uses the vocabulary of \cref{sec:problem}. The run reported in
-\cref{sec:exp} used their first version, kept in the artefact. That version
-wrote \emph{term type} for a facet and \emph{value} for a type, did not ask
-Task~A for the parent type of a facet, and did not ask Task~B to name the
-parent type within the facet it chose. The tagging prompt is printed as it
-was run and keeps the earlier wording, as do the released files, in which a
-facet is a record of \texttt{term\_types} and its types are listed under
+The prompts of taxonomy generation are printed in their present form, which
+uses the vocabulary of \cref{sec:problem}. The tagging prompt is printed as
+it was run and keeps the earlier wording, as do the released files, in which
+a facet is a record of \texttt{term\_types} and its types are listed under
 \texttt{values}.
 
-%% The three prompts of taxonomy generation are set inline (captioned listings that break
-%% across columns): as figure* floats they stayed queued to the end of the document and
-%% pdflatex ran out of main memory at the final \clearpage. The short tagging prompt floats.
-\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={System instructions, present version.}, label=fig:promptsys, captionpos=b]{tables/prompt_system.txt}
+%% The prompts of taxonomy generation are set inline (captioned listings that break across
+%% columns): as figure* floats they stayed queued to the end of the document and pdflatex ran
+%% out of main memory at the final \clearpage. The short tagging prompt floats.
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task A system instructions, present form. They stand before the corpus in the system instruction of every Task A call.}, label=fig:promptsys, captionpos=b]{tables/prompt_gen_system.txt}
 
-\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task A user prompt, present version. The manifest appended at run time is one line per document: \texttt{doc 4 (Regulation (EU) 2023/1114 ...): "Articles 2-3: Scope and Definitions"}.}, label=fig:prompttask, captionpos=b]{tables/prompt_task_a.txt}
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task A step-1 prompt, present form, one call. The manifest appended at run time is one line per document: \texttt{doc 4 (Regulation (EU) 2023/1114 ...): "Articles 2-3: Scope and Definitions" | "Recitals" | ...}.}, label=fig:prompta1, captionpos=b]{tables/prompt_gen_task_a1.txt}
 
-\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task B is-a prompt, present version, sent once per facet $x$ with \texttt{\{child\}} and \texttt{\{child\_id\}} filled by the record of $x$, \texttt{\{candidates\}} by the other facets of its category, and \texttt{\{k\}} by the entry limit of six. The compact catalogue precedes it as a second cached system block after the corpus.}, label=fig:prompttaskb, captionpos=b]{tables/prompt_task_b.txt}
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task A step-2 prompt, present form, one call per root type, with \texttt{\{roots\}}, \texttt{\{root\_id\}}, \texttt{\{root\_name\}} and \texttt{\{inventory\}} filled by the root list and the inventory of step 1. The manifest is appended as in step 1.}, label=fig:prompta2, captionpos=b]{tables/prompt_gen_task_a2.txt}
+
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task A step-2 continuation, appended to the step-2 prompt when an answer was cut off at the output limit, with \texttt{\{done\}} listing the identifiers already written.}, label=fig:prompta2c, captionpos=b]{tables/prompt_gen_task_a2c.txt}
+
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task B system instructions, present form. They stand before the corpus and the output of Task A, one JSON record per type, in the system message of every Task B call.}, label=fig:promptbsys, captionpos=b]{tables/prompt_gen_task_b_system.txt}
+
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true, caption={Task B question, present form, sent once per parent type, group of child types and order, with \texttt{\{parent\}}, \texttt{\{n\}}, \texttt{\{shown\}}, \texttt{\{options\}} and \texttt{\{opening\}} filled by the record of the parent type and its child types. The answer is made to start with \texttt{\{opening\}} and the label is read as the next token.}, label=fig:prompttaskb, captionpos=b]{tables/prompt_gen_task_b.txt}
 
 \begin{figure}[tbp]
 \lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true]{tables/prompt_tag.txt}
@@ -110,14 +172,15 @@ system block that follows the instructions.}
 \section{Additional Results}
 \label{app:results}
 
-\Cref{fig:spectrum} is the threshold sweep of \cref{sec:exp:rq2}.
-\Cref{tab:errors}
-lists the rejected citations discussed there; \cref{tab:accepted} lists the
-facets the maintenance iterations added; \cref{tab:evaltag,tab:evalret}
-hold the gold-set evaluation of \cref{sec:exp:rq3}: \GItems\ held-out
-items were annotated twice by \texttt{\GModel} at effort high, and a (facet, type) label is gold when both passes assert it with verified evidence
-(pass agreement micro-F$_1$ \GAgreement\%, \GDropped\ labels dropped); no
-human labels are involved; each system is run \EvalRunsWord\ times. \Cref{tab:billing}
-is the billing of every stage. The seed catalogue, the case study,
-the category trees, the remaining prompts and the full DAG are in the
-released artefact.
+\Cref{fig:spectrum} is the threshold sweep on the DAG of the first version;
+\Cref{tab:errors} lists the citations that version's Task~A verifier
+rejected; \cref{tab:accepted} lists the facets the maintenance iterations
+added; \cref{tab:evaltag,tab:evalret} hold the gold-set evaluation of
+\cref{sec:exp:rq3}: \GItems\ held-out items were annotated twice by
+\texttt{\GModel} at effort high, and a (facet, type) label is gold when both
+passes assert it with verified evidence (pass agreement micro-F$_1$
+\GAgreement\%, \GDropped\ labels dropped); no human labels are involved; each
+system is run \EvalRunsWord\ times. \Cref{tab:genbilling} is the billing of
+the present Task~A and Task~B runs and \Cref{tab:billing} that of every
+stage of the first version. The seed catalogue, the case study, the category
+trees, the remaining prompts and the full DAG are in the released artefact.

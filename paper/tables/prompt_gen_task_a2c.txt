@@ -1,0 +1,3 @@
+An earlier answer for this root type was cut off at the output limit. These types are already written (ids):
+{done}
+Do not write them again. Write the remaining grounded types of this root type in the same schema; an empty "types" list is the right answer if none remains.

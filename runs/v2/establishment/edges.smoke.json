@@ -1,0 +1,249 @@
+{
+  "run": {
+    "task": "B",
+    "form": "is-a edges of Task A's taxonomy weighted by the token likelihood of \"One kind of 'Y' is 'X'\"; context = corpus + Task A output; one question per parent type",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "mode": "choice",
+    "parents_weighed": 4,
+    "edges_weighed": 19,
+    "orders": 2,
+    "per_question": 18,
+    "top_logprobs": 20,
+    "seed": 0,
+    "only": [
+      "crypto_asset_wallet"
+    ],
+    "limit": 0,
+    "weight": "probability of the label of X as the next token after the sentence \"One kind of 'Y' is [\", renormalised over the labels of the question and averaged over the orders; the weights of the types under one parent sum to 1; relative = weight x siblings",
+    "seconds": 158.1,
+    "timestamp": "2026-12-22T00:15:59+00:00",
+    "usage": {
+      "input_tokens": 742398,
+      "output_tokens": 8,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1760640,
+      "failed_calls": 0
+    },
+    "cache_read_share": 0.7034,
+    "off_peak_wait_seconds": 0,
+    "task_a": "2026-12-21T23:51:50+00:00"
+  },
+  "parents": [
+    {
+      "parent": "crypto_asset_wallet",
+      "name": "crypto-asset wallet",
+      "root": "crypto_asset_wallet",
+      "depth": 0,
+      "children": [
+        {
+          "child": "custodial_wallet",
+          "name": "custodial wallet",
+          "weight": 0.690161,
+          "relative": 8.9721,
+          "orders": 2
+        },
+        {
+          "child": "non_custodial_wallet",
+          "name": "non-custodial wallet",
+          "weight": 0.186813,
+          "relative": 2.4286,
+          "orders": 2
+        },
+        {
+          "child": "crypto_asset_account",
+          "name": "crypto-asset account",
+          "weight": 0.001147,
+          "relative": 0.0149,
+          "orders": 2
+        },
+        {
+          "child": "omnibus_wallet",
+          "name": "omnibus wallet",
+          "weight": 0.000103,
+          "relative": 0.0013,
+          "orders": 2
+        },
+        {
+          "child": "hot_wallet",
+          "name": "hot wallet",
+          "weight": 0.000609,
+          "relative": 0.0079,
+          "orders": 2
+        },
+        {
+          "child": "warm_wallet",
+          "name": "warm wallet",
+          "weight": 9.8e-05,
+          "relative": 0.0013,
+          "orders": 2
+        },
+        {
+          "child": "cold_wallet",
+          "name": "cold wallet",
+          "weight": 0.007858,
+          "relative": 0.1021,
+          "orders": 2
+        },
+        {
+          "child": "software_wallet",
+          "name": "software wallet",
+          "weight": 0.092187,
+          "relative": 1.1984,
+          "orders": 2
+        },
+        {
+          "child": "hardware_wallet",
+          "name": "hardware wallet",
+          "weight": 0.018123,
+          "relative": 0.2356,
+          "orders": 2
+        },
+        {
+          "child": "mobile_wallet",
+          "name": "mobile wallet",
+          "weight": 0.001508,
+          "relative": 0.0196,
+          "orders": 2
+        },
+        {
+          "child": "multiple_signature_wallet",
+          "name": "multiple-signature wallet",
+          "weight": 0.001,
+          "relative": 0.013,
+          "orders": 2
+        },
+        {
+          "child": "multi_party_computation_wallet",
+          "name": "multi-party computation wallet",
+          "weight": 0.000134,
+          "relative": 0.0017,
+          "orders": 2
+        },
+        {
+          "child": "privacy_wallet",
+          "name": "privacy wallet",
+          "weight": 0.00026,
+          "relative": 0.0034,
+          "orders": 2
+        }
+      ],
+      "raw_sum": 1.0,
+      "calls": 2,
+      "checks": [
+        {
+          "order": 0,
+          "statements": 13,
+          "sampled": "non_custodial_wallet",
+          "p_labels": 0.99989,
+          "p_other": 8.5e-05,
+          "p_unseen": 2.5e-05,
+          "labels_read": 13
+        },
+        {
+          "order": 1,
+          "statements": 13,
+          "sampled": "non_custodial_wallet",
+          "p_labels": 0.999911,
+          "p_other": 5.8e-05,
+          "p_unseen": 3.1e-05,
+          "labels_read": 13
+        }
+      ]
+    },
+    {
+      "parent": "non_custodial_wallet",
+      "name": "non-custodial wallet",
+      "root": "crypto_asset_wallet",
+      "depth": 1,
+      "children": [
+        {
+          "child": "single_signature_unhosted_wallet",
+          "name": "single-signature unhosted wallet",
+          "weight": 0.283321,
+          "relative": 1.1333,
+          "orders": 2
+        },
+        {
+          "child": "open_source_non_custodial_wallet",
+          "name": "open-source non-custodial wallet",
+          "weight": 0.570403,
+          "relative": 2.2816,
+          "orders": 2
+        },
+        {
+          "child": "closed_source_non_custodial_wallet",
+          "name": "closed-source non-custodial wallet",
+          "weight": 0.144337,
+          "relative": 0.5773,
+          "orders": 2
+        },
+        {
+          "child": "immutable_self_custodial_software_interface",
+          "name": "immutable self-custodial software interface",
+          "weight": 0.001939,
+          "relative": 0.0078,
+          "orders": 2
+        }
+      ],
+      "raw_sum": 1.0,
+      "calls": 2,
+      "checks": [
+        {
+          "order": 0,
+          "statements": 4,
+          "sampled": "open_source_non_custodial_wallet",
+          "p_labels": 0.999958,
+          "p_other": 3.3e-05,
+          "p_unseen": 9e-06,
+          "labels_read": 4
+        },
+        {
+          "order": 1,
+          "statements": 4,
+          "sampled": "single_signature_unhosted_wallet",
+          "p_labels": 0.999966,
+          "p_other": 2e-05,
+          "p_unseen": 1.3e-05,
+          "labels_read": 4
+        }
+      ]
+    },
+    {
+      "parent": "crypto_asset_account",
+      "name": "crypto-asset account",
+      "root": "crypto_asset_wallet",
+      "depth": 1,
+      "children": [
+        {
+          "child": "anonymous_crypto_asset_account",
+          "name": "anonymous crypto-asset account",
+          "weight": 1.0,
+          "relative": 1.0,
+          "orders": 0
+        }
+      ],
+      "raw_sum": 1.0,
+      "calls": 0,
+      "checks": []
+    },
+    {
+      "parent": "multiple_signature_wallet",
+      "name": "multiple-signature wallet",
+      "root": "crypto_asset_wallet",
+      "depth": 1,
+      "children": [
+        {
+          "child": "unhosted_multiple_signature_wallet",
+          "name": "unhosted multiple-signature wallet",
+          "weight": 1.0,
+          "relative": 1.0,
+          "orders": 0
+        }
+      ],
+      "raw_sum": 1.0,
+      "calls": 0,
+      "checks": []
+    }
+  ]
+}

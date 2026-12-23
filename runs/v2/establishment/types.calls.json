@@ -1,0 +1,186 @@
+{
+  "source": "payload logs of the two Task A sessions (cluster jobs 8078415 and 8078745, 2026-12-21); a call that lost its connection was asked again and only the completed call is listed",
+  "task_a": "2026-12-21T23:51:50+00:00",
+  "calls": [
+    {
+      "session": 1,
+      "step": 1,
+      "root": null,
+      "stop_reason": "end_turn",
+      "prompt_tokens": 832504,
+      "cache_creation_input_tokens": 827943,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 4561,
+      "output_tokens": 66636,
+      "seconds": 594
+    },
+    {
+      "session": 1,
+      "step": 2,
+      "root": "ecosystem_actor",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 837358,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 9415,
+      "output_tokens": 97441,
+      "seconds": 787
+    },
+    {
+      "session": 1,
+      "step": 2,
+      "root": "digital_asset",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 838241,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 10298,
+      "output_tokens": 69311,
+      "seconds": 575
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "regulatory_measure",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 837599,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 9656,
+      "output_tokens": 96835,
+      "seconds": 758
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "dlt_component",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 834701,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 6758,
+      "output_tokens": 49702,
+      "seconds": 415
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "dlt_system",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 835830,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 7887,
+      "output_tokens": 50331,
+      "seconds": 405
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "crypto_asset_transaction",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 834612,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 6669,
+      "output_tokens": 26666,
+      "seconds": 218
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "crypto_asset_risk",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 834946,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 7003,
+      "output_tokens": 37433,
+      "seconds": 303
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "crypto_asset_activity",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 836342,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 8399,
+      "output_tokens": 85041,
+      "seconds": 694
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "crypto_asset_wallet",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 833934,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 5991,
+      "output_tokens": 8008,
+      "seconds": 68
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "trading_venue",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 833956,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 6013,
+      "output_tokens": 15623,
+      "seconds": 127
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "illicit_activity",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 834711,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 6768,
+      "output_tokens": 38989,
+      "seconds": 310
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "traditional_asset",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 834315,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 6372,
+      "output_tokens": 28331,
+      "seconds": 228
+    },
+    {
+      "session": 2,
+      "step": 2,
+      "root": "regulatory_document",
+      "stop_reason": "end_turn",
+      "prompt_tokens": 834447,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 827943,
+      "input_tokens": 6504,
+      "output_tokens": 34145,
+      "seconds": 278
+    }
+  ],
+  "repeated": [
+    {
+      "session": 1,
+      "root": "digital_asset",
+      "error": "APIConnectionError"
+    },
+    {
+      "session": 2,
+      "root": "crypto_asset_activity",
+      "error": "APITimeoutError"
+    }
+  ]
+}

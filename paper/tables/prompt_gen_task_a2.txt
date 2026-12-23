@@ -1,0 +1,34 @@
+Task A, step 2: write the types that are kinds of one root type.
+
+ROOT TYPES found in step 1 (id: name. definition):
+{roots}
+
+This call covers the root type "{root_id}" ({root_name}) only. Write a record for every grounded type that is a kind of it, at every level of generality: the classes it is divided into, the classes those are divided into, and so on down to the most specific class a source defines. Types that are kinds of another root type are written by other calls over the same corpus: leave them out.
+
+INVENTORY of step 1 for this root type (working names, with the documents that use them):
+{inventory}
+
+The inventory is a starting list, not a limit. Go through the corpus again for this root type, including the operative sections of the legal instruments. Write every candidate that is grounded, merge candidates that name the same class, and add the grounded types the inventory missed. Every candidate ends in one of three places: as a type, as an alias of a type, or in "coverage_notes" with the reason it was left out.
+
+Under "facets" give, for each type, the questions by which the corpus divides it into narrower types; those narrower types are among the records you write. Leave the list empty for a type the corpus does not divide. Do not say which type answers which question: Task B establishes the is-a edges from the names, definitions and facet questions alone.
+
+Return a single JSON object with exactly this schema, keys in this order:
+
+{
+  "root": "{root_id}",
+  "types": [
+    {
+      "id": "snake_case_identifier, unique",
+      "name": "name of the type as a kind of thing, at most 6 words",
+      "definition": "membership test, at most 30 words: the nearest broader class in plain words and the property that sets this type apart",
+      "aliases": ["terms by which the sources name this type"],
+      "facets": ["facet question by which the corpus divides this type, at most 20 words"],
+      "citations": [{"doc": 4, "section": "exact section label", "quote": "verbatim, 6 to 30 words"}],
+      "sources": {"documents": [4, 13], "jurisdictions": ["EU", "US"]},
+      "notes": "Source conflicts and boundary cases in at most 30 words, or an empty string."
+    }
+  ],
+  "coverage_notes": "Inventory candidates left out, each with the reason."
+}
+
+Write broader classes before narrower ones, so that the general types are on the page first. There is no limit on the number of types: write every grounded one and do not stop while any remains unwritten. Do not pad the list either: a type that is not grounded stays out. Keep every field within its word limit. Keep quotes short and verbatim.

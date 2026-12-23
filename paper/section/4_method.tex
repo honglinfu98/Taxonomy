@@ -6,8 +6,8 @@
   \includegraphics[width=0.72\textwidth]{figs/taxonomy_pipeline.pdf}
   \caption{The \sys pipeline, read from left to right. \emph{Taxonomy
   generation}: legal documents and taxonomy literature are reduced to a
-  definitions-first corpus, which is held in a cached system instruction; the
-  LLM generates the types, grouped under facets, as the nodes (Task~A) and the is-a relations
+  definition-first corpus, which is held in a cached system instruction; the
+  LLM generates the types as the nodes (Task~A) and the is-a relation
   as the edges (Task~B) of the taxonomy DAG. \emph{Classification and
   update}: content is tagged onto the nodes of the DAG (Task~C), and the DAG
   maintains itself by adding the nodes that the tagged content calls for
@@ -18,205 +18,337 @@
   \label{fig:pipeline}
 \end{figure*}
 
-\begin{figure*}[t]
-  \centering
-  \input{figs/overview}
-  \caption{The modules of the pipeline of \cref{fig:pipeline} in detail. Definitional sections of 24 documents become one
-  XML corpus (4.1), which is held in a cached system prompt; one call with the
-  task prompt and a manifest of exact section labels returns facets with their types as JSON
-  (4.2--4.3); every citation is checked against the corpus and either accepted,
-  relabelled or rejected (4.4); one cited is-a query per facet gives the
-  weighted DAG (4.5). Second row: content is tagged onto the DAG, the tags
-  measure each node, and candidates discovered at impure nodes are consolidated
-  into the next catalogue version (4.6). Third row: the tagged items are
-  indexed on the DAG as bitsets and retrieved and navigated by the same gain
-  (4.7). The italic line under each module follows one example through the
-  pipeline.}
-  \label{fig:overview}
-\end{figure*}
+\sys has three stages (\cref{fig:pipeline}), and this section follows the
+figure box by box. Taxonomy generation (\cref{sec:method:generation})
+reduces the sources to a definition-first corpus, places the corpus in a
+cached system instruction, and has an LLM generate the types as the nodes
+(Task~A) and weigh the is-a relation between them as the edges (Task~B) of
+the taxonomy DAG. Classification and update (\cref{sec:method:maintain})
+tags content onto the DAG (Task~C) and lets the DAG maintain itself
+(Task~D). Information retrieval (\cref{sec:method:retrieval}) indexes the
+tagged items, precomputes a bitset for every node, and answers bit-operation
+queries and facet queries.
 
-\sys has three stages (\cref{fig:pipeline}): taxonomy generation (Part~1,
-Tasks~A and~B), classification and update (Part~2, Tasks~C and~D) and
-information retrieval (Part~3). \Cref{fig:overview} expands them into six
-modules, described in data-flow order: corpus construction, extraction,
-verification, hierarchy, maintenance and retrieval.
+\subsection{Taxonomy Generation}
+\label{sec:method:generation}
 
-\subsection{Definitions-First Corpus Construction}
+\subsubsection{Definition-First Corpus}
 \label{sec:method:corpus}
 
-We do not give the model whole statutes: a regulation such as \src{MiCA}
-defines its vocabulary in a few articles and spends the rest on obligations
-that refer back to them, so we take the definitions articles, glossaries,
-classification conditions and business-model descriptions and nothing else. \Cref{tab:corpus} lists the result: 21 legal
-instruments from the EU, the UK, the US and six international bodies, two
-academic taxonomies~\cite{tasca2019taxonomy,zhang2026cryptotaxonomy} and the
-DLT-Corpus paper~\cite{hernandez2026dltcorpus}, with reference lists and
-large tables removed.
+The sources are \GenLegal\ legal instruments from the EU, the UK, the US and
+six international bodies and \GenPapers\ academic papers (\cref{tab:corpus}):
+two taxonomies of blockchains and of
+crypto-assets~\cite{tasca2019taxonomy,zhang2026cryptotaxonomy}, the
+DLT-Corpus paper~\cite{hernandez2026dltcorpus}, a study of crypto-enabled
+cybercrime~\cite{cong2025cybercrime}, a study of research on the
+environmental, social and governance aspects of distributed
+ledgers~\cite{hernandez2025esg}, and a study of how language models learn
+taxonomies~\cite{sobotka2026latent}, which has no crypto-asset or DLT
+subject matter.
 
 \begin{table}[t]
   \centering
-  \caption{\corpus: the 24 source documents, the sections kept from each,
-  their length in thousands of words, and the number of facets that cite
-  each document in the run of \cref{sec:exp:rq1}.}
+  \caption{\corpus: the \GenDocs\ source documents, the sections kept from
+  each, their length in thousands of words, and the number of types in the
+  run of \cref{sec:exp:rq1} that cite each document.}
   \label{tab:corpus}
   \scriptsize
-  \input{tables/corpus}
+  \input{tables/gen_corpus}
 \end{table}
 
+A regulation such as \src{MiCA} defines its vocabulary in a few articles and
+spends the rest on provisions that refer back to them. The corpus is
+\emph{definition-first}: each legal instrument opens with its definitional
+sections, namely its definitions articles, glossaries, classification
+conditions and business-model descriptions. The parts that apply the
+definitions follow where the instrument is specific to crypto-assets: the
+recitals, the scope, the classification, authorisation and conduct
+provisions, and the substantive chapters of guidance and reports. We keep
+them because a class of things can also be set apart without a defined
+term, by a threshold, an exemption or a condition in an operative provision.
+Supervisory powers, penalties, transitional and final provisions,
+consequential amendments, jurisdiction tables, country examples,
+consultation feedback and taxation are left out. Of the three US
+market-structure bills, the full titles come from the most recent text, the
+Senate substitute of the \src{CLARITY Act}, together with Titles~I and~II of
+the House-passed text, and \src{FIT21} keeps its definitions only. The
+papers are given as body text, without front matter, reference lists,
+appendices and large tables.
+
 Each PDF is converted to text and cut by line ranges or regular-expression
-markers specified once per document; US bills need the layout-preserving mode,
-page footers are dropped, and the Senate print of the \src{CLARITY Act}, which
-reproduces the House text, contributes only the substitute's definitions and
-its network-token section. The corpus is one XML-tagged text file in which every document carries an
-integer index and metadata and is split into \texttt{<section label="...">}
-blocks, so a citation can name a document and a section unambiguously. The file
-holds 32 sections and 97.8 thousand words, which the model's tokeniser counts
-as 235,298 tokens.
+markers specified once per document; US bills need the layout-preserving
+mode, and page footers and running heads are dropped. The corpus is one
+XML-tagged text file in which every document carries an integer index and
+metadata (document type, jurisdiction, title, year) and is split into
+\texttt{<section label="...">} blocks, so a citation can name a document and
+a section unambiguously. The file holds \GenSections\ sections and
+\GenWordsK\ thousand words, which the tokeniser of the Task~A model counts
+as \GenTokens\ tokens. We hold it under a ceiling of \GenTokenLimit\ tokens,
+which leaves room in the one-million-token context of that model for the
+instructions, the task prompt and an answer of 128,000 tokens.
 
-\subsection{The Extraction Task (Task A)}
-\label{sec:method:task}
-
-
-The prompts are given in \cref{app:prompts} in their present form; the run
-reported in \cref{sec:exp} used their first version, which differs in wording
-as the appendix states. The system instructions
-define the objects of \cref{sec:problem} in the model's terms and state the grounding and quality
-rules; they precede the corpus and never change, so the cache survives every
-task. The user prompt states the scope (assets, DLT systems, actors, activities,
-obligations or risks), gives the JSON schema, asks for ordering by category
-and grounding count, and declares the corpus the only source of truth. An
-answer is a list of facets. Each names the type it divides, asks one
-question of the things of that type, and lists the types that answer it,
-each with a membership test as its definition and a citation; a type is
-named as a kind of thing, so that it can stand as a node of the taxonomy.
-
-\textbf{Manifest.} Our first run cited section labels from memory and got
-them wrong in 9\% of citations, with 65 facets. We therefore append a
-\emph{manifest}: one line per document listing its index, title and every
-exact section label, with the instruction that no other labels exist. The
-manifest is generated from the corpus at run time, so it cannot drift from the
-file the model sees.
-
-\subsection{One Call over a Cached Corpus}
+\subsubsection{Cached System Instruction}
 \label{sec:method:run}
 
-We place the whole corpus in the system prompt, after the stable instructions
-and behind a prompt-cache breakpoint~\cite{gim2024promptcache} with a one-hour lifetime; the task prompt
-is the user message. Every later call pays only for the uncached part. The choice is also methodological:
-recognising that \src{MiCA}'s ``referencing the value of one official
-currency'' and the \src{GENIUS Act}'s ``fixed amount of monetary value'' answer
-the same question needs both passages in view, which a retriever would have to
-anticipate. The cost of a run is therefore linear in the
-corpus size, with the corpus priced at the cache-read rate and only the task
-prompt and the output priced in full; we report measurements in
-\cref{sec:exp:rq1,sec:exp:rq2}.
+Every call of taxonomy generation reads the whole corpus, and each task
+places it in a system instruction that is the same in every call of that
+task. For Task~A the system instruction holds the instructions that no call
+changes, then the corpus behind a prompt-cache
+breakpoint~\cite{gim2024promptcache} with a one-hour lifetime. The
+instructions (\cref{app:prompts}) define the
+objects of \cref{sec:problem} in the model's terms, say how the taxonomy is
+used downstream, and state the grounding and quality rules. Because they
+never change, the first call writes a cached prefix of \GenCachedTokens\
+tokens and every later call reads it at the cache-read rate. The cost of a
+run is therefore linear in the corpus size, with the corpus priced once at
+the cache-write rate and afterwards at the cache-read rate, and only the
+task prompt and the output priced in full
+(\cref{sec:exp:rq1,sec:exp:rq2}).
 
-A single streamed call produces the output. We disable adaptive thinking, which on
-a first attempt spent more than 100,000 tokens without emitting text. We parse the JSON and, if a response is cut off by the output limit,
-salvage every complete facet and flag the result as truncated.
+In Task~A everything that varies is in the user message: the task prompt,
+followed by a \emph{manifest}, one line per document that lists its index, its title
+and every exact section label, with the instruction that no other labels
+exist. The manifest is generated from the corpus at run time, so it cannot
+drift from the file the model sees. An early run that cited section labels
+from memory got 9\% of them wrong.
 
-\subsection{Citation Verification}
-\label{sec:method:verify}
+Holding the whole corpus in view is also a methodological choice. Deciding
+whether \src{MiCA}'s ``referencing the value of one official currency'' and
+the \src{GENIUS Act}'s ``fixed amount of monetary value'' set apart one
+class or two needs both passages in view, which a retriever would have to
+anticipate.
 
+\textbf{The LLM.} Two models read the corpus in this stage. Task~A runs on
+\texttt{claude-fable-5-2}, whose context of one million tokens holds the
+corpus and whose answer may be 128,000 tokens long. Task~B needs the
+probability of a token, which that model's API does not return, so it runs
+on \texttt{deepseek-v4-pro}, whose API returns the log probabilities of the
+\GenTopLogprobs\ most likely alternatives at each generated token. Its cache
+is automatic and matches exact prefixes, so the system message of Task~B,
+which holds its instructions, the corpus and the output of Task~A, is
+byte-identical in every call.
+
+\subsubsection{Task A: Type Generation}
+\label{sec:method:task}
+
+Task~A generates the nodes of the taxonomy and nothing else. It finds the
+types that the corpus defines or sets apart, the root types among them, and
+records no is-a edge.
+
+\begin{figure}[t]
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true]{tables/gen_record_stablecoin.txt}
+\caption{The record of the type \ttype{stablecoin} as Task~A wrote it, with
+two of its three citations left out. The definition opens with the nearest
+broader class, \ttype{crypto-asset}, and the seven facet questions are the
+criteria by which the corpus divides the type.}
+\label{fig:typerecord}
+\end{figure}
+
+\textbf{Type record.} A type is returned as a record
+(\cref{fig:typerecord}). Its \emph{name} is a noun phrase that completes
+``this is a \ldots'', such as \ttype{e-money token}, and is unique among the
+types; the answer to a question, such as ``one official currency'', does not
+name a class. Its \emph{definition} is a membership test in two parts, the
+nearest broader class in plain words and the observable property that sets
+the type apart within it, as in ``a stablecoin that references exactly one
+official currency''. Its \emph{aliases} are the terms by which the sources
+name it. Its \emph{facet questions} are the questions by which the corpus
+divides it into narrower types, each worded as one question about one thing
+of the type and answered by naming a narrower type; a type that the corpus
+does not divide carries none. Its \emph{citations}, at least one and at most
+three, each give a document index, an exact section label and a verbatim
+quote of six to thirty words. Its \emph{notes} record
+where sources draw the boundary of the class differently. One class is one
+type: two sources that name a class differently give one type with two
+aliases, and a jurisdiction enters a name only when the class exists in that
+jurisdiction alone. A candidate that cannot be grounded is omitted, and a
+clearly grounded type from a single source is wanted as much as one that
+recurs.
+
+The prompt forbids the model to say which type is a kind of which, because
+the edges belong to Task~B. The first part of every definition nevertheless
+names a broader class, and Task~B reads its candidate edges from it
+(\cref{sec:method:hierarchy}).
+
+\textbf{Two steps.} One answer cannot hold every type of a corpus of this
+size: an answer is limited to 128,000 tokens, and the model's thinking,
+which cannot be switched off, counts against the limit. Task~A therefore
+runs in two steps over the same cached instruction.
+
+\emph{Step~1} is one call that returns the root types and an inventory. A
+root type is a class that is not a kind of any broader class the corpus
+names within the domain. The prompt names the areas that the corpus
+classifies (assets and tokens, DLT systems and their components, actors and
+service providers, activities, services and transactions, and obligations,
+risks and regulatory treatments) and states that these are areas to look in
+and are not a list of root types. The number of root types is open, one
+area may hold several, and two classes are separate root types when neither
+is a kind of the other and no grounded type covers both. For each root type
+the model writes its record and, as the inventory, the working name of every
+narrower type it noticed, each followed by the indexes of the documents that
+define or use it. It also lists the classes that it considered as root types
+and rejected, with the reason.
+
+\emph{Step~2} is one call per root type. The prompt lists every root type
+with its definition, so that the call knows what belongs elsewhere, and
+gives the inventory of its own root type as a starting list that sets no
+limit. The model goes through the corpus again, writes a record for every
+grounded type at every level of generality, merges candidates that name the
+same class, and adds the grounded types that the inventory missed. Broader
+classes are written before narrower ones, and the prompt sets no limit on
+the number of types.
+
+Step~1 runs alone at effort \texttt{high}, so that it writes the cache and
+so that a refusal or an answer without root types stops the run before
+step~2 is paid for. Step~2 runs at effort \texttt{medium} with two root
+types in parallel; in an earlier run of the same model at effort
+\texttt{high}, on a per-category form of the task, the four complete calls
+spent 84 to 125 thousand output tokens, thinking included, and a fifth answer
+reached the limit of 128,000. An
+answer that is cut off at the output limit is followed by a call that lists
+the identifiers already written and asks for the rest, with at most three
+calls per root type. Every answer is streamed to disk as it arrives. A valid
+JSON object is taken whole; otherwise the records are read one by one, so
+that a malformed record is skipped and a truncated answer keeps its complete
+records. The merged output lists the root types first and then the types of
+each root type, with identifiers made unique.
+
+\textbf{Citation verification.}\label{sec:method:verify}
 A quote may be invented, compressed or attached to the wrong section, so we
-check all of them. For each citation we
-look up the document and section, normalise both the quote and the section text
-to lower-case alphanumerics, and accept the quote if it is a substring. If it is
-not, we split the quote into 12-character shingles and accept it when at least
-80\% of them occur inside one window of the section twice the quote's length.
-The window tolerates footnote markers and PDF spacing and rejects a paraphrase
-stitched from distant phrases. When a quote fails under the cited label but
-passes under another label of the same document, we \emph{relabel} it,
-correcting the section, keeping the model's label alongside, and counting the
-citation as verified. Everything else is rejected; every citation carries a
-verified flag, and the rejection rate measures desideratum~(D1). Verification establishes that the quote exists where the
-model says it does; it does not establish that the quote supports the
-facet or type, a limit we return to in \cref{sec:exp:rq1}.
+check all of them. For each citation we look up the document and section,
+normalise both the quote and the section text to lower-case alphanumerics,
+and accept the quote if it is a substring. If it is not, we split the quote
+into 12-character shingles and accept it when at least 80\% of them occur
+inside one window of the section twice the quote's length. The window
+tolerates footnote markers and PDF spacing and rejects a paraphrase stitched
+from distant phrases. When a quote fails under the cited label but passes
+under another label of the same document, we \emph{relabel} it, correcting
+the section, keeping the model's label alongside, and counting the citation
+as verified. Everything else is rejected; every citation carries a verified
+flag, and the rejection rate measures desideratum~(D1). Verification
+establishes that the quote exists where the model says it does. It does not
+establish that the quote supports the type, a limit we return to in
+\cref{sec:exp:rq1}.
 
-\subsection{From Facets to an Is-a Hierarchy of Types (Task B)}
+\subsubsection{Task B: Is-a Relation}
 \label{sec:method:hierarchy}
 
-\textbf{One question per facet.} The types of a facet share their parent
-type, so with the catalogue $\mathcal{Y}$ in hand Task~B asks the model, once
-for each facet $x$, of which type the types of $x$ are kinds. The candidates
-are the other facets $y$ of the same category, each standing for the types
-it lists, plus \emph{none}, meaning that the types of $x$ are kinds of the
-root type of the category only, so that $x$ is an entry facet. The model
-states how probable it is that the parent type of $x$ is one of the types of
-$y$. The prompt is given in \cref{fig:prompttaskb}. One user message per $x$
-carries the definition of is-a from \cref{sec:problem} with three tests
-(every thing of a type of $x$ is a thing of the parent type; $x$'s question
-is asked of the things of that type; no other type lies between), the full
-record of $x$ and the candidates by identifier, name and question. The model
-returns at most six entries, each with the parent types it names in the
-candidate, a probability, a rationale of at most thirty words, and citations
-in the format of Task~A; the top entry, unless it is \emph{none}, must cite
-at least one passage. The run reported in \cref{sec:exp:rq2} used the first
-version of this prompt, which stopped at the candidate facet and did not
-name the type within it; its edges are therefore edges of $G$ between
-facets, each standing for the is-a edges of the child's types. The corpus and a second cached block holding the compact
-catalogue are read from cache, so each call sends only the record of $x$ and
-its candidates.
+Task~B establishes the edges of the taxonomy: which type is a kind of which,
+and with what weight. Its context is the corpus and the output of Task~A,
+and its questions follow the taxonomy that this output implies.
 
-\textbf{Normalisation.} We drop parents that are not in the candidate set, merge
-duplicates, remove the \emph{none} entry while keeping its mass as $p_{\text{none}}(x)$
-for reference, and renormalise the remaining weights to sum to one. Citations
-are verified exactly as in \cref{sec:method:verify}.
+\textbf{Edges.} Task~A wrote every definition as the nearest broader class
+followed by a distinguishing property, so the parent of a type can be read
+from its definition. A type $x$ that is not a root type has the parent
+$\pi(x)$: the type of the same root type whose name opens the definition of
+$x$, after a leading article or a phrase such as ``a kind of'', and its root
+type when the definition opens with no other type. The type \ttype{e-money
+token}, defined as ``a stablecoin that \ldots'', has the parent
+\ttype{stablecoin}, which is defined as ``a crypto-asset that \ldots'' and
+has the parent \ttype{crypto-asset}. A name may start within the first three
+words of a definition when only modifiers precede it, an alias must start at
+the first word, the earliest match wins and then the longest, and a type
+whose definition would close a loop is placed under its root type. The is-a
+edges are $E = \set{x \to \pi(x)}$, and $\mathrm{ch}(y)$ denotes the types
+directly under $y$.
 
-\textbf{Consolidation into a DAG.} Every weighted edge is a candidate. We take
-edges in decreasing weight and keep each one unless the parent already descends
-from the child, which would close a cycle; a mutual pair $x \to y$, $y \to x$
-thus resolves to the stronger direction, and an exact tie resolves by identifier
-order and is reported. No weight threshold is applied; a display threshold
-can hide weak edges later. The first kept edge of a node is its primary parent,
-which gives a tree view. Where the parent types are named, the taxonomy is
-also written out type by type: every type of $x$ goes under each named type
-of $y$ with the weight of the edge $x \to y$, and the types of a facet
-without a parent go under the root type of its category.
+\textbf{The statement of an edge.} An edge $x \to y$ is the statement
+\begin{equation*}
+  \text{``One kind of } y \text{ is } x\text{''}.
+\end{equation*}
+It means the same as ``$x$ is a $y$'' and puts the child type last, so that
+the likelihood of the edge is the likelihood of what follows ``One kind of
+$y$ is''. The model is never asked for a probability. In the first version
+of this task the model wrote probabilities itself, and they were coarse
+(\cref{app:first}); here the weight is read from the distribution of the
+next token.
 
-\subsection{The DAG as a Label Space and Its Maintenance}
-\label{sec:method:maintain}
+\begin{figure}[t]
+\lstinputlisting[basicstyle=\ttfamily\tiny, frame=single, breaklines=true]{tables/gen_question_wallet.txt}
+\caption{The Task~B question about the parent type \ttype{non-custodial
+wallet} in the first of its \GenOrders\ orders, shortened where marked, the
+prefix that starts the answer, and the weights read from the next token. The
+full prompt is in \cref{app:prompts}.}
+\label{fig:taskbprompt}
+\end{figure}
 
-Part~2 treats $G$ as the label space for Web content and runs the same loop
-over every batch: sample, tag (Task~C), measure and discover (Task~D), and
-evolve. Catalogue version $t$ is in force for one iteration; version 0 is the
-DAG of Part~1 and is never modified, later versions only add to it, and every
-facet, edge and type added after the seed carries a \emph{candidate} status
-with the iteration that produced it, so seed and discovered structure stay
-distinguishable. Batches are disjoint, the sampler excluding every item drawn
-before; an item is a title and abstract (for a patent, its abstract section)
-capped at 450 words, kept when it is in English and its title or abstract
-matches a fixed list of DLT terms (\cref{sec:exp:setup}).
+\textbf{Reading the weight.} The API returns the distribution of one
+generated token, and the name of a type takes several tokens, some of which
+it shares with its siblings. Each child type therefore stands under a
+one-character label. One question is asked per parent type $y$, from each
+root type down through every type that has types under it. The question
+shows the record of $y$ and, for each $x \in \mathrm{ch}(y)$, a label, the
+name and the definition of $x$ (\cref{fig:taskbprompt}). The answer is made
+to start with the sentence ``One kind of `$y$' is ['' by chat prefix
+completion, so that the first token the model generates is a label. Let
+$p(x)$ be the probability mass, among the \GenTopLogprobs\ alternatives
+returned for that token, of the alternatives that spell the label of $x$. A
+question holds at most \GenPerQuestion\ child types, so that every label
+fits among the alternatives. A parent with $n = |\mathrm{ch}(y)|$ child
+types above that number has them shuffled and dealt into
+$\lceil n/\GenPerQuestion \rceil$ groups whose sizes differ by at most one,
+and a group $g$ holds the share $|g|/n$ of the parent's mass. Every question
+is asked in $O = \GenOrders$ seeded orders of the list, with new groups in
+each order, and the readings are averaged, which cancels a preference for a
+label or for a place in the list:
+\begin{equation}
+  \label{eq:edgeweight}
+  w(x \to y) = \frac{1}{O} \sum_{o=1}^{O} \frac{|g_o(x)|}{n}\,
+  \frac{p_o(x)}{\sum_{x' \in g_o(x)} p_o(x')},
+\end{equation}
+where $g_o(x)$ is the group of $x$ in order $o$ and $p_o$ the reading of the
+question that shows this group. The second fraction renormalises over the
+labels of the question, and the question offers no option other than the
+child types, so the weights under a parent are a distribution,
+\begin{equation}
+  \label{eq:sumone}
+  \sum_{x \in \mathrm{ch}(y)} w(x \to y) = 1 .
+\end{equation}
+A type that is alone under its parent has weight one and is not asked about.
 
-\textbf{Tagging (Task C).} The model receives one cached system block, the
-\emph{catalogue}: every facet with its identifier, question, types as
-codes $v_1, v_2, \dots$ with their definitions, and its parents in $G$ with weights,
-listed as the facets it refines. The Part~1 corpus is not sent, so a
-request is the cached catalogue plus the item. The instructions
-(\cref{app:prompts}) state what a tag asserts, that the text is about,
-describes or clearly exhibits the category, and that a word used in passing
-is not a tag; that several types of one facet may apply; that the most
-specific applicable facet is preferred and ancestors are not repeated
-unless the text shows a type of their own; and that the model may propose, under
-a separate key and only when confident, at most three types or facets the
-catalogue lacks. For each item it returns tags $(y, v, \kappa, e)$, a facet, the code of one of its types, a confidence in $[0,1]$, and an evidence span of at most twenty
-words copied from the item, plus the proposals and an off-topic flag. We
-reject a tag whose facet is not in the catalogue; a type given as a code
-or a name is resolved to a type of that facet exactly, then by string similarity
-at ratio 0.85, and rejected otherwise; the confidence is clipped to $[0,1]$;
-every evidence span is checked against the title and text with the matcher of
-\cref{sec:method:verify}, and the result is recorded on the tag, which is kept
-either way and reported as verified or not. We record the ancestors of
-each tagged facet, under every edge of $G$, as the item's implied
-facets: a thing of a type is, by is-a, a thing of the parent type, which a facet above lists. The first item of a batch is tagged alone to write the cache, the rest
-with 6 to 24 requests in flight at effort \texttt{medium}; a response that is
-not valid JSON counts as an item with no tags. Proposals are grouped by the
-facet they target and become seeds for discovery.
+\textbf{What a weight says.} The weight of $x \to y$ is the share of $x$
+among the kinds of $y$: how readily the model, with the corpus in view,
+completes ``one kind of $y$ is'' with $x$ in place of one of its siblings.
+The prompt asks for the child type that passes three tests most clearly.
+Under \emph{subsumption}, the membership test of $x$ implies that of $y$ and
+the corpus defines or uses $x$ as a kind of $y$. Under \emph{facet}, $x$
+answers a facet question of $y$. Under \emph{directness}, no other type lies
+between them. A share falls as the number of siblings grows, so we also
+report the \emph{relative} weight $n\,w(x \to y)$, which is one for an even
+share. A share ranks the types under a parent. It is not the probability
+that the edge holds, and it cannot by itself show that a type does not
+belong under its parent (\cref{sec:exp:rq2}). The runner has a second form,
+in which every statement is marked true or false and the weight of an edge
+is the probability of \texttt{true}; that form gives each edge its own
+weight between zero and one and is not used in the runs reported here.
 
-\textbf{Metrics for maintenance.} The consolidated DAG of
-\cref{sec:method:hierarchy} is the label space that Part~2 maintains, so we
-attach to it three measures of how well it discriminates: how many bits a walk down the DAG resolves, how early that walk
-ends, and how many distinct leaves it reaches. All three are defined through
+\textbf{Requests.} Thinking is disabled, so the answer starts at once, and
+the temperature stays at one, at which the reported distribution is the one
+sampled from. The system message is the same in every call: the Task~B
+instructions, the corpus, and the output of Task~A as one JSON record per
+type (identifier, name, definition, aliases and facet questions, without
+citations and without a parent field), listed under its root type. The first
+calls are sent one at a time until one reads 90\% of its prompt from the
+cache, and the remaining parent types are then weighed 16 at a time.
+
+\subsubsection{The DAG of the Taxonomy}
+\label{sec:method:dag}
+
+The types of Task~A, the edges read from their definitions and the weights
+of Task~B form the taxonomy $G = (\mathcal{T}, E, w)$. Every type has one
+parent in the output of Task~A, so $G$ is a forest with one tree per root
+type, the special case of a DAG in which no node has two parents. We keep
+the general term because the later stages are written for a DAG: maintenance
+may place a new node under two parents (\cref{sec:method:selfmaintain}), and
+retrieval follows every path from a node to its ancestors
+(\cref{sec:method:retrieval}). For display the root types are joined under
+one node, named DLT taxonomy, by edges that are not is-a statements and
+carry no weight.
+
+\textbf{Measures of the DAG.} $G$ is the label space that the next stage
+maintains, so we attach to it three measures of how well it discriminates:
+how many bits a walk down the DAG resolves, how early that walk ends, and
+how many distinct leaves it reaches. All three are defined through
 one random walk that uses the DAG as a classifier would, and we illustrate
 each on the five-edge DAG of \cref{fig:toydag}, small enough to compute by
 hand.
@@ -247,27 +379,26 @@ hand.
                         &               &      & Liquid staking     & $.04$ & 2 \\
     \bottomrule
   \end{tabular}
-  \caption{A worked example for the three metrics. Top: a DAG of one root
-  and four leaves with the kept edge weights $w(x \to y)$; apart from the
-  root, each node is named after the type its facet divides, so that proof
-  of stake stands for the facet that asks a further question of
-  proof-of-stake systems. Bottom: the
+  \caption{A worked example for the three measures. Top: a DAG of one root
+  type and four leaf types with the edge weights $w(x \to y)$, which sum to
+  one under each parent as \cref{eq:sumone} requires. Bottom: the
   branching distributions and their entropies, and the leaf a random descent
   ends at with its probability and depth. The DAG resolves 1.55 bits per
   descent, has an AUC of 0.55 and 2.9 effective leaves.}
   \label{fig:toydag}
 \end{figure}
 
-At a node $y$ with children $\mathrm{ch}(y)$ the kept edge weights define a
+At a node $y$ with children $\mathrm{ch}(y)$ the edge weights define a
 branching distribution
 \begin{equation}
   q_y(x) = \frac{w(x \to y)}{\sum_{x' \in \mathrm{ch}(y)} w(x' \to y)}, \qquad x \in \mathrm{ch}(y),
   \label{eq:branch}
 \end{equation}
 the probability of stepping from $y$ to child $x$, so that heavy edges attract
-more of the walk. In the example the weights at each node already sum to one;
-in general they do not, since $w(x \to y)$ is the probability of $y$ as a
-parent of $x$, not a share of $y$. A \emph{random descent} starts at a
+more of the walk. The weights of Task~B sum to one at every node, as they
+do in the example, so there $q_y(x) = w(x \to y)$. The normalisation matters
+once maintenance has added an edge, which carries weight one until Task~B
+weighs it again. A \emph{random descent} starts at a
 uniformly chosen root, draws a child from $q_y$ at every node it visits, and
 ends when it reaches a leaf. The walk is a device rather than a step of the
 pipeline: it turns a static graph into a distribution over paths, so that
@@ -335,18 +466,75 @@ reported.
 Together the three expose three failures of a hierarchy: low bits per
 descent, branches that do not discriminate; AUC near one, a structure so flat
 that it adds little over a list; effective leaves far below the leaf count, a
-DAG wide on paper that a few branches dominate. We compute all three overall,
-per category, and for the sub-DAG obtained at every display threshold from 0
-to 1, where hiding an edge turns its child into a root, which is the
-sensitivity study of \cref{sec:exp:rq2}. On the example, hiding the edges
+DAG wide on paper that a few branches dominate. We compute all three overall
+and per root type (\cref{sec:exp:rq2}), and for the sub-DAG obtained by
+hiding the edges below a display threshold, where hiding an edge turns its
+child into a root. On the example, hiding the edges
 below $0.2$ detaches proof of authority and liquid staking into roots of their
 own: two of the three roots are then leaves, the remaining branch resolves
 $0.99$ bits, bits per descent fall from $1.55$ to $0.33$, and AUC rises to
-$0.84$ because two walks in three end at depth~0. That is the pattern the
-sweep reports on the real DAG.
+$0.84$ because two walks in three end at depth~0. A sweep of the threshold
+shows the same pattern on a generated DAG (\cref{app:first}).
 
-\textbf{Label space.} Tagging places an item on node $y$ and, by is-a, on every
-ancestor. Let $I$ be the items of the batch, $V(y)$ the types of facet
+\subsection{Classification and Update}
+\label{sec:method:maintain}
+
+The second stage treats $G$ as the label space for Web content and runs the
+same loop over every batch: sample, tag (Task~C), measure and discover
+(Task~D), and evolve.
+
+\textbf{Label space of this stage.} Tasks~C and~D and the retrieval stage
+were implemented and evaluated on the DAG of the first version of taxonomy
+generation (\cref{app:first}), which draws a taxonomy with each group of
+sibling types as one node. Such a node is a \emph{facet} $y$: one facet
+question together with the types $V(y)$ that answer it. An edge $x \to y$
+between two facets stands for the is-a edges from the types of $x$ to their
+parent type, which is one of the types in $V(y)$. On the DAG of
+\cref{sec:method:dag}, a facet corresponds to a parent type with one of its
+facet questions and the child types that answer it. The rest of this
+section and \cref{sec:method:retrieval} are written in the notation of
+facets, with $\mathcal{Y}$ the set of facets and $G = (\mathcal{Y}, E, w)$;
+the two stages have not yet been run on the DAG of types.
+
+Catalogue version $t$ is in force for one iteration; version 0 is the
+DAG of taxonomy generation and is never modified, later versions only add to it, and every
+facet, edge and type added after the seed carries a \emph{candidate} status
+with the iteration that produced it, so seed and discovered structure stay
+distinguishable. Batches are disjoint, the sampler excluding every item drawn
+before; an item is a title and abstract (for a patent, its abstract section)
+capped at 450 words, kept when it is in English and its title or abstract
+matches a fixed list of DLT terms (\cref{sec:exp:setup}).
+
+\subsubsection{Task C: Tagging Content}
+\label{sec:method:tagging}
+
+\textbf{Tagging (Task C).} The model receives one cached system block, the
+\emph{catalogue}: every facet with its identifier, question, types as
+codes $v_1, v_2, \dots$ with their definitions, and its parents in $G$ with weights,
+listed as the facets it refines. The corpus of taxonomy generation is not sent, so a
+request is the cached catalogue plus the item. The instructions
+(\cref{app:prompts}) state what a tag asserts, that the text is about,
+describes or clearly exhibits the category, and that a word used in passing
+is not a tag; that several types of one facet may apply; that the most
+specific applicable facet is preferred and ancestors are not repeated
+unless the text shows a type of their own; and that the model may propose, under
+a separate key and only when confident, at most three types or facets the
+catalogue lacks. For each item it returns tags $(y, v, \kappa, e)$, a facet, the code of one of its types, a confidence in $[0,1]$, and an evidence span of at most twenty
+words copied from the item, plus the proposals and an off-topic flag. We
+reject a tag whose facet is not in the catalogue; a type given as a code
+or a name is resolved to a type of that facet exactly, then by string similarity
+at ratio 0.85, and rejected otherwise; the confidence is clipped to $[0,1]$;
+every evidence span is checked against the title and text with the matcher of
+\cref{sec:method:verify}, and the result is recorded on the tag, which is kept
+either way and reported as verified or not. We record the ancestors of
+each tagged facet, under every edge of $G$, as the item's implied
+facets: a thing of a type is, by is-a, a thing of the parent type, which a facet above lists. The first item of a batch is tagged alone to write the cache, the rest
+with 6 to 24 requests in flight at effort \texttt{medium}; a response that is
+not valid JSON counts as an item with no tags. Proposals are grouped by the
+facet they target and become seeds for discovery.
+
+\textbf{Classification.} The tags of a batch are its classification: tagging
+places an item on node $y$ and, by is-a, on every ancestor. Let $I$ be the items of the batch, $V(y)$ the types of facet
 $y$, and $T$ the accepted tags, each a triple $(i, y, v)$ with $i \in I$,
 $y \in \mathcal{Y}$ and $v \in V(y)$ saying that item $i$ is about a thing of type $v$, one of the types of $y$.
 For node $y$ let
@@ -422,7 +610,14 @@ split into types and use the direct tags only, since these alone name a
 type of $y$; two describe how the node's items divide among its children
 and use the closure.
 
-\subsubsection{Type entropy}
+\subsubsection{Task D: Self-Maintenance}
+\label{sec:method:selfmaintain}
+
+Task~D reads the classification of a batch, measures every node on it with
+the four statistics, names the nodes where the DAG falls short, and adds
+nodes there when the content supports them.
+
+\paragraph{Type entropy.}
 For $v \in V(y)$ let
 \begin{equation}
   \label{eq:valcount}
@@ -455,7 +650,7 @@ equally and a floor of 0 if every item said PoS. At 0.92 bits the node's
 question still separates items on this content, though not as well as it
 could.
 
-\subsubsection{Dominance}
+\paragraph{Dominance.}
 The \emph{dominance} is $\max_v p_y(v)$, the share of the most frequent
 type, the same information as the type entropy in a blunter form that is
 easier to threshold: a node whose dominance is high has a question with, on
@@ -465,7 +660,7 @@ collapse threshold of 0.85 used by the proposals below. Nine items in ten
 saying PoS would give dominance 0.9 and, with $|S(y)| \ge 10$, the node
 would be reported as collapsed.
 
-\subsubsection{Residual fraction}
+\paragraph{Residual fraction.}
 The \emph{residual fraction} is $|R(y)|/|C(y)|$, the share of the node's
 items that stop at it rather than continuing to a child. It is zero when
 every item on $y$ is also on some child, so the children cover the node
@@ -479,7 +674,7 @@ real batch, enough such items would make $y$ a discovery target, and Task~D
 would be shown b and d and asked what question about consensus the catalogue
 does not yet pose.
 
-\subsubsection{Branching gain}
+\paragraph{Branching gain.}
 The \emph{branching gain} is the entropy of the empirical split of $C(y)$
 over the children and the residual,
 \begin{equation}
@@ -518,7 +713,7 @@ $\hat q_{\mathrm{stk}}(\mathrm{stop}) = 1$ and $g(\mathrm{stk}) = 0$.
 A random descent now starts at a root with probability proportional to its
 closure and at $y$ stops with $\hat q_y(\mathrm{stop})$ or moves to child
 $x$ with $\hat q_y(x)$; a node without children stops with probability one.
-From the descent we compute, as for the prior walk above, the expected
+From the descent we compute, as for the prior walk of \cref{sec:method:dag}, the expected
 bits resolved, the AUC of the reach-a-leaf curve, the expected depth, and
 the effective leaves $2^{\entropy(r)}$ for the distribution $r$ of the node
 a descent stops at, all from content rather than from the prior weights. The
@@ -599,11 +794,16 @@ and the accepted ones, what was added and the resulting facet, edge and type
 counts, and the tokens, cost at list price, API seconds, wall time and
 parallelism of its three stages.
 
-\subsection{Retrieval over the DAG}
+\subsection{Information Retrieval}
 \label{sec:method:retrieval}
 
-Part~3 turns the tagged content into an index on $G$ and answers queries with
-set algebra on the DAG instead of text search.
+The third stage turns the tagged content into an index on $G$, precomputes
+for every node the bitsets that queries need, and answers queries with set
+algebra on the DAG instead of text search. A facet question then narrows a
+result.
+
+\subsubsection{Index}
+\label{sec:method:index}
 
 \textbf{Index.} The index places the tagged items of every batch on the
 current version of $G$. Items are read batch by batch and numbered
@@ -655,6 +855,9 @@ the file when the index is built. Displaying an item seeks to that offset and
 parses one line, at the same cost wherever the line sits in the file.
 Matching, scoring and facets use only the postings and the records, so text
 is read for the results shown and for no others.
+
+\subsubsection{Precomputed Bitset}
+\label{sec:method:bitset}
 
 \textbf{Structure of $G$.} The index also precomputes, from $G$ alone, the
 structure that queries and their expansion use. Nodes are numbered as well,
@@ -729,6 +932,9 @@ more than delegated PoS and its sibling liquid staking, $0.9 \times 0.1 =
 of proof of stake. On version~\RCat\ the index builds in \RBuildSec\
 seconds, so it is rebuilt after each iteration, offsets included, rather
 than updated in place.
+
+\subsubsection{Bit-Operation Query}
+\label{sec:method:query}
 
 \begin{figure}[t]
   \centering
@@ -877,6 +1083,9 @@ an unknown facet or type is rejected. Neither route sees the result of the
 query it writes. Neither is evaluated in this paper, since the judged queries
 of \cref{sec:exp:rq3} and the workloads of \cref{sec:exp:rq4} are written in
 the query language directly.
+
+\subsubsection{Facet Question and Facet Query}
+\label{sec:method:facet}
 
 \textbf{Next question.} For a result set of $n$ items and a node $y$ it touches, the
 query nodes or, for a category query, the roots of that category, two kinds

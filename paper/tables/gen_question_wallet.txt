@@ -1,0 +1,22 @@
+PARENT TYPE (Y):
+{"id": "non_custodial_wallet", "name": "non-custodial wallet",
+ "definition": "A crypto-asset wallet, as software or hardware, that stores keys for the user so that only the user controls the assets and interacts directly with the ledger.",
+ "aliases": [...], "facets": ["Is the wallet's code open-source or proprietary?", "How many private keys must sign to effect a transaction?"]}
+
+CHILD TYPES (X): the 4 types that Task A's output places directly under Y. [...]
+[A] 'closed-source non-custodial wallet' (closed_source_non_custodial_wallet): A non-custodial wallet whose code is proprietary and not publicly available.
+[B] 'open-source non-custodial wallet' (open_source_non_custodial_wallet): A non-custodial wallet whose code is published as open source.
+[C] 'immutable self-custodial software interface' (immutable_self_custodial_software_interface): A self-custodial wallet interface implemented as software that cannot be changed after deployment.
+[D] 'single-signature unhosted wallet' (single_signature_unhosted_wallet): A non-custodial wallet in which a single key held by the owner gives the owner total independent control over the value.
+
+Complete the sentence below with the label of one child type, using the corpus as the only
+evidence of how the sources relate these types. [...] Return the sentence and nothing else:
+
+One kind of 'non-custodial wallet' is [<label>]
+
+--- start of the answer, sent as the prefix:  One kind of 'non-custodial wallet' is [
+--- weights read at the next token, mean of 5 orders:
+  single-signature unhosted wallet: 0.665
+  open-source non-custodial wallet: 0.260
+  closed-source non-custodial wallet: 0.060
+  immutable self-custodial software interface: 0.015
