@@ -56,7 +56,7 @@ if [[ "$SMOKE" -eq 1 ]]; then
   # outbound connections a compute node has, so submit -> watch -> email can be tested end to end.
   TAG="${TAG:-smoke}"; HRT="0:10:00"; TMEM="2G"
   CMD='python3 -c "import taxonomy.settings as s, sys; print(\"import ok: run\", s.RUN, \"python\", sys.version.split()[0])"
-for u in https://api.anthropic.com https://api.deepseek.com https://huggingface.co; do
+for u in https://api.anthropic.com https://api.deepseek.com https://huggingface.co https://modelflare.dev; do
   printf "outbound %s -> HTTP %s\n" "$u" "$(curl -s -m 10 -o /dev/null -w "%{http_code}" "$u" || echo fail)"
 done
 [ -f .env ] && echo ".env present on the cluster" || echo "no .env on the cluster (API-calling jobs need one)"

@@ -5,9 +5,9 @@
 #   bash scripts/hpc-common.sh open        # once: seed the SSH master
 #   bash scripts/hpc_sync.sh code          # taxonomy/, scripts/, requirements.txt, the corpus text
 #   bash scripts/hpc_sync.sh runs [v2]     # runs/<run>/ (inputs a job reads: catalogue, DAG, tags)
-#   bash scripts/hpc_sync.sh data [--raw]  # data/dlt_corpus/sample*.jsonl (--raw: the 3.3 GB shards too)
+#   bash scripts/hpc_sync.sh data [--raw]  # data/dlt_corpus/sample*.jsonl (--raw: the raw shards too)
 #   bash scripts/hpc_sync.sh env [--gpu]   # create/refresh the cluster venv from requirements.txt (--gpu: + requirements-gpu.txt)
-#   bash scripts/hpc_sync.sh keys          # copy ONLY the two API key lines of .env to the cluster (.env, mode 600)
+#   bash scripts/hpc_sync.sh keys          # copy ONLY the API key lines of .env to the cluster (.env, mode 600)
 #   bash scripts/hpc_sync.sh pull runs/v2/evolution/iter_03 [more paths]   # results back into place
 #   bash scripts/hpc_sync.sh status        # qstat + the newest experiments/ folders
 #
@@ -15,8 +15,8 @@
 # Everything lands under $HPC_RUN_HOME, where jobs run. Pushes never delete remote files,
 # and `runs` uses --update, so a result that is newer on the cluster is not overwritten.
 # code / runs / data never send .env. An API-calling job needs the keys on the cluster:
-# `keys` copies the ANTHROPIC_API_KEY and DEEPSEEK_API_KEY lines, and nothing else, to
-# $HPC_RUN_HOME/.env (mode 600); run it only if you want the keys stored there.
+# `keys` copies the ANTHROPIC_API_KEY, DEEPSEEK_API_KEY and MODELFLARE_API_KEY lines, and nothing
+# else, to $HPC_RUN_HOME/.env (mode 600); run it only if you want the keys stored there.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=./hpc-common.sh
@@ -29,7 +29,7 @@ REMOTE="$SSH_TARGET:$HPC_RUN_HOME"
 push_code(){
   remote_ssh "mkdir -p '$HPC_RUN_HOME'"
   ( cd "$ROOT_DIR" && git ls-files -z -c -o --exclude-standard -- \
-        taxonomy scripts requirements.txt requirements-gpu.txt setup_repo.sh .env.example README.md runs/README.md \
+        taxonomy scripts tests requirements.txt requirements-gpu.txt setup_repo.sh .env.example README.md runs/README.md \
         sources/context/taxonomy_corpus.txt \
       | perl -0 -ne 'chomp; print "$_\0" if -f $_' \
       | rsync -az --from0 --files-from=- -e "$SSH_CMD" "$ROOT_DIR/" "$REMOTE/" )
@@ -69,9 +69,9 @@ print(\"venv ok: python\", sys.version.split()[0], \"numpy\", numpy.__version__,
 }
 
 push_keys(){
-  local n; n=$(grep -c -E '^(ANTHROPIC_API_KEY|DEEPSEEK_API_KEY)=.+' "$ENV_FILE" || true)
-  [[ "$n" -ge 1 ]] || { echo "hpc_sync: no ANTHROPIC_API_KEY / DEEPSEEK_API_KEY set in $ENV_FILE" >&2; exit 1; }
-  grep -E '^(ANTHROPIC_API_KEY|DEEPSEEK_API_KEY)=.+' "$ENV_FILE" \
+  local n; n=$(grep -c -E '^(ANTHROPIC_API_KEY|DEEPSEEK_API_KEY|MODELFLARE_API_KEY)=.+' "$ENV_FILE" || true)
+  [[ "$n" -ge 1 ]] || { echo "hpc_sync: no ANTHROPIC_API_KEY / DEEPSEEK_API_KEY / MODELFLARE_API_KEY set in $ENV_FILE" >&2; exit 1; }
+  grep -E '^(ANTHROPIC_API_KEY|DEEPSEEK_API_KEY|MODELFLARE_API_KEY)=.+' "$ENV_FILE" \
     | remote_ssh "mkdir -p '$HPC_RUN_HOME' && umask 077 && cat > '$HPC_RUN_HOME/.env' && chmod 600 '$HPC_RUN_HOME/.env' && ls -l '$HPC_RUN_HOME/.env' | cut -d' ' -f1,3"
   echo "$n API key line(s) -> $REMOTE/.env (values not shown)"
 }

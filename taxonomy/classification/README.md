@@ -41,9 +41,11 @@ The mechanism is specified in **`MAINTENANCE.md`** (objects, measurements, accep
 rule, evolution, cost accounting, parameters, limitations). Versions, iterations and the
 evolution log live in `runs/{run}/evolution/` (`v0/` is the Part 1 seed, never modified).
 
+Task C determines relevance at the root. Papers, patents and sampled tweets enter classification without keyword screening. Historical runs below used a filtered pool; their sample offsets do not apply to the full corpus.
+
 | File | Role |
 |---|---|
-| `sample.py` | Draws a disjoint batch per iteration (`--iter`, `--fraction` of each dataset's size or `--per-source`). An item = title + abstract (patents: the `### Abstract` section), capped at 450 words; English, on-topic by keyword. |
+| `sample.py` | Draws a disjoint batch per iteration (`--iter`, `--fraction` of each dataset's size or `--per-source`). An item = title + abstract (patents: the `### Abstract` section), capped at 450 words; English papers; no topic prefilter. |
 | `fetch.py` | Downloads the DLT-Corpus shards from Hugging Face into `data/dlt_corpus/raw/`, skipping shards already present, and counts their rows: by default the 18 shards the pipeline reads (5 of scientific literature, 13 of patents), with `--only tweet` the 14 shards of DLT-Tweets. |
 | `embed.py` | One unit vector per item with `all-MiniLM-L6-v2` (384 dimensions), for neighbourhood and DBSCAN analyses: papers and patents by default, tweets with `--only tweet`; see "Item embeddings" below. Needs `requirements-gpu.txt`. |
 | `prompts.py` | `TAGGER_INSTRUCTIONS` (what a tag asserts, closed value lists, evidence rule, novel proposals) and the per-item `TAG_PROMPT`. |
@@ -75,7 +77,7 @@ python scripts/classify.py fetch      # all shards -> data/dlt_corpus/raw/ (3.5 
 python scripts/classify.py embed      # -> data/dlt_corpus/embeddings/all-MiniLM-L6-v2/
 ```
 
-Every English paper with a title and every patent with a title is embedded, on-topic or not.
+Every English paper with a title and every patent with a title is embedded.
 The text is the item the tagger sees (title, then the abstract or the start of the body capped
 at 450 words), built by the sampler's readers, so the ids match `sample*.jsonl` and the tags.
 The model reads at most 256 word pieces, fewer than many items hold. A longer item is cut into
@@ -85,7 +87,7 @@ token-weighted mean of the window vectors rescaled to unit length, so no text is
 | File | Content |
 |---|---|
 | `vectors.npy` | float32 array (N, 384); row i is the unit vector of item i. With unit vectors the Euclidean distance d and the cosine c obey d² = 2 − 2c. |
-| `items.jsonl` | Line i: `row`, `id`, `source`, `title`, `year`, `words`, `tokens`, `windows`, `on_topic` (the sampler's keyword filter). |
+| `items.jsonl` | Line i: `row`, `id`, `source`, `title`, `year`, `words`, `tokens`, `windows`. |
 | `meta.json` | Model, dimension, counts per source, norm check, device, library versions, time. |
 
 The folder is under `data/`, so it is gitignored and shared by all runs. On the cluster:

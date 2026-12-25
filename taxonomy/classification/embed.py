@@ -7,7 +7,7 @@
 Papers and patents. An item is what the tagger sees: the title plus the abstract (or the start
 of the body) capped at --max-words words, built by the sampler's readers, so ids and texts match
 sample*.jsonl and the tags. Every English paper with a title and every patent with a title in
-data/dlt_corpus/raw/ is embedded, on-topic or not; `on_topic` records the sampler's keyword filter.
+data/dlt_corpus/raw/ is embedded.
 
 Tweets (`--only tweet`, after `fetch --only tweet`). The text is the `tweet` field as published,
 with no cleaning. There are 22 million of them, so the output is one file per shard, written
@@ -24,7 +24,7 @@ Vectors are L2-normalised, so the Euclidean distance d and the cosine c obey d^2
 
 Outputs (default data/dlt_corpus/embeddings/<model name>/, shared by all runs, gitignored):
   vectors.npy   float32 array (N, dim), row i is the unit vector of item i (papers, then patents)
-  items.jsonl   line i: row, id, source, title, year, words, tokens, windows, on_topic
+  items.jsonl   line i: row, id, source, title, year, words, tokens, windows
   meta.json     model, dimension, counts per source, skipped rows, norms check, device, time
   tweets/vectors-000NN.npy   float32 (rows of raw/twt-000NN.parquet, dim); row i is the unit vector
                              of row i of that shard, so the id of a tweet is tweet:<NN>:<row>
@@ -37,7 +37,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import socket
 import sys
 import time
@@ -46,7 +45,7 @@ from pathlib import Path
 
 import numpy as np
 
-from taxonomy.classification.sample import KEYWORDS, cap, paper_items, patent_items, shards
+from taxonomy.classification.sample import cap, paper_items, patent_items, shards
 from taxonomy.settings import DATA, ROOT
 
 DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
@@ -130,10 +129,9 @@ def shown(path: Path) -> str:
 # --------------------------------------------------------------------------- papers and patents
 
 def embed_items(args, model, dim: int, device: str, gpu: str | None, versions: dict, out_dir: Path, sources: list[str]) -> None:
-    kw = re.compile(KEYWORDS, re.I)
     t0 = time.time()
     vectors, rows, pending = [], [], []
-    counts = {s: {"items": 0, "on_topic": 0, "multi_window": 0, "empty": 0} for s in sources}
+    counts = {s: {"items": 0, "multi_window": 0, "empty": 0} for s in sources}
 
     def flush() -> None:
         if not pending:
@@ -141,7 +139,7 @@ def embed_items(args, model, dim: int, device: str, gpu: str | None, versions: d
         vecs, n_tok, n_win = embed_block(model, [p["embed"] for p in pending], args.batch_size)
         for p, nt, nw in zip(pending, n_tok, n_win):
             rows.append({"row": len(rows), "id": p["id"], "source": p["source"], "title": p["title"], "year": p["year"],
-                         "words": p["words"], "tokens": nt, "windows": nw, "on_topic": p["on_topic"]})
+                         "words": p["words"], "tokens": nt, "windows": nw})
             counts[p["source"]]["multi_window"] += nw > 1
         vectors.append(vecs)
         pending.clear()
@@ -158,11 +156,9 @@ def embed_items(args, model, dim: int, device: str, gpu: str | None, versions: d
                 if not text:
                     counts[source]["empty"] += 1
                     continue
-                on_topic = bool(kw.search(it["title"] + " " + body))
                 pending.append({"id": it["id"], "source": source, "title": it["title"], "year": it["year"],
-                                "words": len(body.split()), "on_topic": on_topic, "embed": text})
+                                "words": len(body.split()), "embed": text})
                 counts[source]["items"] += 1
-                counts[source]["on_topic"] += on_topic
                 taken += 1
                 if len(pending) >= args.block:
                     flush()

@@ -3,7 +3,7 @@
     python -m taxonomy.classification.sample --iter K [--fraction 0.1 | --per-source N] [--seed 7]
 
 Writes data/dlt_corpus/sample_iter{K}.jsonl. --fraction draws that share of each source
-dataset's full size (papers 37,440; patents 49,023) from the on-topic pool, excluding every
+dataset's full size (papers 37,440; patents 49,023) from the available pool, excluding every
 item already drawn in earlier sample files, so iterations are disjoint batches.
 
 Reads the downloaded DLT-Corpus shards in data/dlt_corpus/raw/ (Hugging Face
@@ -15,10 +15,8 @@ data/dlt_corpus/sample.jsonl, one item per line:
 An item is the title plus the abstract (papers: the `abstract` field; patents: the
 "### Abstract" section of `text`), falling back to the first --max-words words of the body.
 Text is always capped at --max-words words so every item costs about the same to tag.
-Only English papers are kept, and only items whose title or abstract mentions a DLT term
-(--keywords regex), because both source datasets contain off-topic documents. Sampling is
-uniform at random with a fixed seed within the downloaded shards; download more shards into
-raw/ to widen the pool.
+Only English papers are kept. Sampling is uniform at random with a fixed seed within the
+downloaded shards; Task C determines relevance during classification.
 """
 from __future__ import annotations
 
@@ -33,9 +31,6 @@ import pyarrow.parquet as pq
 from taxonomy.settings import DATA
 
 RAW = DATA / "dlt_corpus" / "raw"
-KEYWORDS = (r"blockchain|distributed ledger|\bDLT\b|crypto[- ]?(currenc|asset|token)|bitcoin|ethereum|smart contract|"
-            r"\btokeni[sz]|stablecoin|\bDeFi\b|decentrali[sz]ed (finance|exchange|application|ledger)|"
-            r"consensus (protocol|mechanism|algorithm)|proof[- ]of[- ](work|stake)|\bNFT\b|digital asset|virtual asset|\bledger\b")
 SAMPLE = DATA / "dlt_corpus" / "sample.jsonl"
 DATASET_SIZE = {"paper": 37440, "patent": 49023}      # DLT-Corpus paper (Hernandez Cruz et al. 2026)
 
@@ -109,18 +104,16 @@ def main() -> None:
     ap.add_argument("--iter", type=int, default=None, help="iteration number; output sample_iter{K}.jsonl")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max-words", type=int, default=450)
-    ap.add_argument("--keywords", default=KEYWORDS, help="regex an item's title or text must match")
     args = ap.parse_args()
     rng = random.Random(args.seed + (args.iter or 0))
-    kw = re.compile(args.keywords, re.I)
     out_file = sample_path(args.iter) if args.iter else SAMPLE
     taken = already_sampled() if args.iter else set()
     out = []
     for name, loader in (("paper", load_papers), ("patent", load_patents)):
         pool_all = loader()
-        pool = [it for it in pool_all if kw.search(it["title"] + " " + cap(it["body"], args.max_words)) and it["id"] not in taken]
+        pool = [it for it in pool_all if it["id"] not in taken]
         n = args.per_source if args.per_source else (round(args.fraction * DATASET_SIZE[name]) if args.fraction else 150)
-        print(f"{name}: {len(pool)}/{len(pool_all)} on-topic and unused in the downloaded shards; drawing {n}")
+        print(f"{name}: {len(pool)}/{len(pool_all)} unused in the downloaded shards; drawing {n}")
         pick = rng.sample(pool, min(n, len(pool)))
         for it in pick:
             text = cap(it.pop("body"), args.max_words)

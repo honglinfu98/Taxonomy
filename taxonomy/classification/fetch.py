@@ -33,11 +33,20 @@ REFERENCE = {"paper": (DATASET_SIZE["paper"], "the DLT-Corpus paper"), "patent":
 
 
 def ssl_context() -> ssl.SSLContext:
+    """Verified TLS context: certifi when it is installed, else $SSL_CERT_FILE, else the system bundle.
+    A Python.org build on macOS ships without a CA bundle, so without certifi the bare default
+    context fails every download with CERTIFICATE_VERIFY_FAILED."""
     try:
         import certifi
         return ssl.create_default_context(cafile=certifi.where())
-    except Exception:  # noqa: BLE001
+    except ImportError:
+        pass
+    if os.environ.get("SSL_CERT_FILE"):
         return ssl.create_default_context()
+    for f in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt"):
+        if os.path.exists(f):
+            return ssl.create_default_context(cafile=f)
+    return ssl.create_default_context()
 
 
 def remote_size(url: str, ctx: ssl.SSLContext) -> int | None:

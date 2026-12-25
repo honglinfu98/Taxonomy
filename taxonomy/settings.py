@@ -7,7 +7,8 @@ taxonomy/settings.py -> taxonomy -> <repo root>); `ROOT` is the same path under 
     sources/context/    taxonomy papers (PDF) and the derived corpus files: taxonomy_corpus.txt
                         (extended, read by every run after v1) and taxonomy_corpus_v1.txt (run v1)
     reference/, WWW/    reading material, not read by any code
-    data/               downloaded DLT-Corpus shards and samples (gitignored, shared by all runs)
+    data/               downloaded DLT-Corpus shards and samples (gitignored, shared by all runs);
+                        TAXONOMY_DATA overrides this location
     runs/{run}/         every result of one version of the research
     paper/tables/       LaTeX tables written by the evaluation scripts
 
@@ -47,5 +48,8 @@ CORPUS_V1_FILE = CONTEXT / "taxonomy_corpus_v1.txt"
 CORPUS_EXTENDED_FILE = CONTEXT / "taxonomy_corpus.txt"
 CORPUS_FILE = CORPUS_V1_FILE if RUN == "v1" else CORPUS_EXTENDED_FILE
 
-DATA = ROOT / "data"
+# The DLT-Corpus data: the shards in data/dlt_corpus/raw and whatever is built from them. On the
+# cluster the repo root is $HPC_RUN_HOME, so this is the copy stored under /SAN; a job can also name
+# the directory with TAXONOMY_DATA.
+DATA = Path(os.environ.get("TAXONOMY_DATA", ROOT / "data"))
 PAPER_TABLES = ROOT / "paper" / "tables"
