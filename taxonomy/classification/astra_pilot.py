@@ -53,6 +53,9 @@ def payload_for(prefix, items, questions):
     prompts.append(f'Return exactly {len(tasks)} rows in items, one for EVERY task below in order. '
                    'Copy item and node exactly. Use only that row’s allowed_ids in chosen. '
                    'If no child is supported, choose its fallback alone with evidence for the parent. '
+                   'Do not emit descendants of listed options, even with zero confidence. At digital_asset, '
+                   'non_fungible_token is NOT an allowed id: if supported, select crypto_asset alone for that '
+                   'path. The next level will ask about non_fungible_token. '
                    'Never skip a task, including repeated item numbers under different nodes.\n'
                    + json.dumps(tasks))
     messages.append({'role': 'user', 'content': '\n\n'.join(prompts)})
