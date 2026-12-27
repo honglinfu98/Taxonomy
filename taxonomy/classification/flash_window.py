@@ -14,7 +14,6 @@ from types import SimpleNamespace
 from taxonomy.classification.deepseek_pilot import DeepSeekPilot, ds, tc
 
 MODEL = 'deepseek-flash'
-SIZE = 10
 
 
 class GroupJournal:
@@ -78,11 +77,12 @@ class Window(tc.Descent):
         self.groups = []
         self.spent = 0
         self.out = tc.OUT / self.args.tag
-        for start in range(0, len(self.items), SIZE):
+        self.group_size = self.args.group_size
+        for start in range(0, len(self.items), self.group_size):
             a = SimpleNamespace(**vars(self.args))
-            a.tag = f'{a.tag}/groups/{start // SIZE:03d}'
+            a.tag = f'{a.tag}/groups/{start // self.group_size:03d}'
             (tc.OUT / a.tag).mkdir(parents=True, exist_ok=True)
-            g = Group(a, self.tax, self.items[start:start + SIZE], GroupJournal(self.journal, start), self.system)
+            g = Group(a, self.tax, self.items[start:start + self.group_size], GroupJournal(self.journal, start), self.system)
             g.owner = self
             if self.groups:
                 g.prefix = self.groups[0].prefix
@@ -94,7 +94,7 @@ class Window(tc.Descent):
         tasks = defaultdict(lambda: defaultdict(list))
         for node, ids in frontier.items():
             for i in ids:
-                tasks[self.position[i] // SIZE][node].append(i)
+                tasks[self.position[i] // self.group_size][node].append(i)
         decisions = {}
         failed = set()
 
@@ -153,10 +153,13 @@ class Window(tc.Descent):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    tc.add_text_mode(parser)
     parser.add_argument('--date', required=True)
     parser.add_argument('--local', action='store_true')
     parser.add_argument('--window', choices=['midnight', 'morning', 'evening'], default='morning')
-    parser.add_argument('--count', type=int, default=1500, help='Number of scientific papers')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--count', type=int, default=1500, help='Number of scientific papers')
+    source.add_argument('--tweets', type=int, help='Classify this many sampled tweets only')
     parser.add_argument('--patents', type=int, default=0, help='Additional patents in the same run')
     parser.add_argument('--offset', type=int, default=0)
     parser.add_argument('--exclude-run', action='append', default=[], help='skip IDs from this prior run before sampling; repeatable')
@@ -169,19 +172,25 @@ def main():
     quotas = {'paper': opt.count}
     if opt.patents:
         quotas['patent'] = opt.patents
+    if opt.tweets is not None:
+        if opt.tweets <= 0 or opt.patents:
+            parser.error('Use a positive tweet count without patents')
+        quotas = {'tweet': opt.tweets}
     day = datetime.strptime(opt.date, '%Y-%m-%d').replace(tzinfo=timezone.utc).timestamp()
     first, last = {'midnight': (0, 1), 'morning': (4, 6), 'evening': (10, 24)}[opt.window]
     start, end = day + first * 3600, day + last * 3600
-    tag = f'flash{opt.count}_unfiltered' + (f'_offset{opt.offset}' if opt.offset else '')
+    tag = f'flash{opt.count}_{opt.text_mode}' + (f'_offset{opt.offset}' if opt.offset else '')
     if opt.patents:
-        tag = f'flash{opt.count}_papers_{opt.patents}_patents_unfiltered'
+        tag = f'flash{opt.count}_papers_{opt.patents}_patents_{opt.text_mode}'
+    if opt.tweets:
+        tag = f'flash{opt.tweets}_tweets_{opt.text_mode}' + (f'_offset{opt.offset}' if opt.offset else '')
     if not opt.local and not os.getenv('JOB_ID'):
         raise SystemExit('Use --local outside SGE')
     if time.time() >= end - 90:
         raise SystemExit('UTC window closed')
-    args = SimpleNamespace(types=tc.TYPES_FILE, tree=tc.TREE_FILE, items=tc.ITEMS, sources=list(quotas),
-        source_limits=quotas if opt.patents else {}, limit=sum(quotas.values()), offset=opt.offset, exclude_run=opt.exclude_run, per_source=0 if opt.offset else opt.count, model=MODEL, context='both', batch=1,
-        provider='deepseek', effort='disabled', workers=5, max_cost=20, tag=tag,
+    args = SimpleNamespace(types=tc.TYPES_FILE, tree=tc.TREE_FILE, items=tc.items_dir(opt.text_mode), text_mode=opt.text_mode, sources=list(quotas),
+        source_limits=quotas if opt.patents else {}, limit=sum(quotas.values()), offset=opt.offset, exclude_run=opt.exclude_run, per_source=0 if opt.offset else sum(quotas.values()), model=MODEL, context='both', batch=1,
+        provider='deepseek', effort='disabled', workers=5, max_cost=7 if opt.tweets else 20, tag=tag, group_size=25 if opt.tweets else 10,
         progress=10, retry_failed=False, dry_run=False, start=start, end=end)
     items = tc.load_items(args)
     ids = {x['id'] for x in items}

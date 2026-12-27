@@ -1,6 +1,6 @@
 """Part 2, Task C (v2): classify DLT-Corpus items by walking down the type tree of Tasks A and B.
 
-    python -m taxonomy.classification.task_c [--tag task_c] [--sources paper patent tweet]
+    python -m taxonomy.classification.task_c [--text-mode excerpt|full] [--tag TAG] [--sources paper patent tweet]
                                               [--per-source N] [--limit N] [--batch 1] [--workers 8]
                                               [--effort low] [--context both] [--max-cost USD] [--dry-run]
 
@@ -8,7 +8,7 @@ An item first meets the 13 root types; every type it is classified under is then
 level, until the paths end. An item may take several types at any node, so it may walk several
 branches. Its labels are the ends of its paths and nothing else: the leaves of the tree it reached,
 and, where a path stopped at a type that has child types, an "other" node created under that type.
-The edge of an "other" node carries no weight (null): Task D assigns it. An in-scope item without a matching root gets a root-level other.
+The edge of an "other" node carries no weight (null): Task B weights accepted new types. An in-scope item without a matching root gets a root-level other.
 Only off-topic items receive none.
 
 Each request classifies subjects at one node. The corpus and catalogue (--context) and a fixed
@@ -41,7 +41,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from taxonomy import llm_modelflare as mf
-from taxonomy.classification.task_c_prompts import INSTRUCTIONS, answer_schema, item_block, user_prompt
+from taxonomy.classification.task_c_items import FullItem, OUT as ITEMS, LEGACY_ITEMS, add_text_mode, items_dir
+from taxonomy.classification.task_c_prompts import INSTRUCTIONS, answer_schema, item_block, user_prompt, document_parts, merge_parts, PART_CHARS
 from taxonomy.establishment.term_types import quote_found
 from taxonomy.llm_context import load_corpus
 from taxonomy.settings import DATA, OUTPUT, ROOT
@@ -49,7 +50,6 @@ from taxonomy.settings import DATA, OUTPUT, ROOT
 OUT = OUTPUT / "classification"
 TYPES_FILE = OUTPUT / "establishment" / "types.json"                       # Task A: the types
 TREE_FILE = OUTPUT / "establishment" / "taxonomy_types.v4pro.json"         # Task B: the is-a edges
-ITEMS = DATA / "dlt_corpus" / "items"
 ROOT_ID = "DLT taxonomy"
 ROOT_DEFINITION = ("The taxonomy of distributed ledger technology and crypto-assets: every type below "
                    "is a kind of one of the root types.")
@@ -237,6 +237,10 @@ def load_items(args) -> list[dict]:
                     continue
                 row.pop("on_topic", None)  # Older item files include obsolete screening metadata.
                 seen.add(row["id"])
+                if getattr(args, 'text_mode', 'full') == 'full':
+                    row = FullItem(row, args.items)
+                elif 'text' not in row or row.get('text_mode') == 'full':
+                    raise ValueError('Excerpt mode requires the title and excerpt JSONL files')
                 items.append(row)
                 taken += 1
                 if quota and taken >= quota:
@@ -274,9 +278,7 @@ class Descent:
     def __init__(self, args, tax: Taxonomy, items: list[dict], journal: Journal, system: list[dict]):
         self.args, self.tax, self.items, self.journal, self.system = args, tax, items, journal, system
         # Prompt caches match prefixes, so never repack a group when its paths diverge.
-        self.blocks = [item_block(items[j:j + args.batch]) for j in range(0, len(items), args.batch)]
         self.position = {it["id"]: j for j, it in enumerate(items)}
-        self.haystack = {it["id"]: (it.get("title", "") + " " + it["text"]) for it in items}
         self.cl = None
         self.lock = threading.Lock()
         self.api_calls = 0
@@ -290,32 +292,42 @@ class Descent:
     def request(self, level: int, node: str, key: str, ids: list[str]) -> dict:
         """Send one batch (twice at most) and journal it; a failed batch gets answer None."""
         desc = self.tax.describe(node)
-        block = self.blocks[self.position[ids[0]] // self.args.batch]
+        start = self.position[ids[0]] // self.args.batch * self.args.batch
         keys = [str(self.position[i] % self.args.batch + 1) for i in ids]
-        prompt = user_prompt(desc, block, keys)
         schema = answer_schema(desc["options"], keys)
         usage, calls, answer, error = Counter(), 0, None, None
-        for _ in range(2):
-            calls += 1
-            if self.cl is None:
-                self.cl = mf.client()
-            try:
-                out = mf.ask(self.cl, system=self.system, user=prompt, schema=schema, model=self.args.model,
-                             effort=self.args.effort, max_tokens=1500 + 350 * len(ids))
-                usage.update(out["usage"])
-                answer, error = json.loads(out["text"])["items"], None
-            except mf.BadAnswer as e:
-                usage.update(e.usage)
-                error = str(e)
-            except (ValueError, KeyError, TypeError) as e:
-                error = f"malformed answer: {type(e).__name__}: {e}"[:300]
-            except Exception as e:                           # the SDK has retried already
-                error = f"{type(e).__name__}: {e}"[:300]
-            else:
-                # a second attempt when the answer is unusable: it covers no item, or only ids outside the options
-                if len({str(e.get("item")) for e in answer if e.get("item") in keys}) == len(ids):
-                    break
-                error = "incomplete answer: not every item was answered with the options given"
+        by_item = defaultdict(list)
+        for part in document_parts(self.items[start:start + self.args.batch]):
+            prompt = user_prompt(desc, item_block(part), keys)
+            for _ in range(2):
+                answer = None
+                calls += 1
+                if self.cl is None:
+                    self.cl = mf.client()
+                try:
+                    out = mf.ask(self.cl, system=self.system, user=prompt, schema=schema, model=self.args.model,
+                                 effort=self.args.effort, max_tokens=1500 + 350 * len(ids))
+                    usage.update(out["usage"])
+                    answer, error = json.loads(out["text"])["items"], None
+                except mf.BadAnswer as e:
+                    usage.update(e.usage)
+                    error = str(e)
+                except (ValueError, KeyError, TypeError) as e:
+                    error = f"malformed answer: {type(e).__name__}: {e}"[:300]
+                except Exception as e:                           # the SDK has retried already
+                    error = f"{type(e).__name__}: {e}"[:300]
+                else:
+                    # a second attempt when the answer is unusable: it covers no item, or only ids outside the options
+                    if len(answer) == len(keys) and {e["item"] for e in answer if e.get("chosen")} == set(keys):
+                        break
+                    error = "incomplete answer: not every item was answered with the options given"
+            if error:
+                answer = None
+                break
+            for row in answer:
+                by_item[row['item']].append(row)
+        if answer is not None:
+            answer = [merge_parts(by_item[k], desc) for k in keys]
         entry = {"level": level, "node": node, "key": key, "items": ids, "answer": answer, "error": error,
                  "usage": {k: usage.get(k, 0) for k in mf.USAGE_KEYS}, "api_calls": calls,
                  "seconds": round(time.time() - self.t0, 1), "model": self.args.model,
@@ -374,6 +386,8 @@ class Descent:
             if chosen is None:
                 out[i] = {"node": node, "chosen": [], "stop": False, "why": "unanswered"}
                 continue
+            item = self.items[self.position[i]]
+            haystack = item.get('title', '') + ' ' + item['text']
             best: dict[str, dict] = {}
             ignored = []
             stop = None
@@ -389,7 +403,7 @@ class Descent:
                     ev = str(c.get("evidence", "") or "")
                     if cid not in best or conf > best[cid]["confidence"]:
                         best[cid] = {"id": cid, "confidence": round(conf, 3), "evidence": ev,
-                                     "evidence_found": bool(ev) and quote_found(ev, self.haystack[i])}
+                                     "evidence_found": bool(ev) and quote_found(ev, haystack)}
             children = sorted(best.values(), key=lambda r: -r["confidence"])
             stop_conf = round(clamp(float(stop.get("confidence") or 0)), 3) if stop else None
             if children:
@@ -401,7 +415,7 @@ class Descent:
                 ev = str(stop.get("evidence") or "")
                 out[i] = {"node": node, "chosen": [], "stop": True, "ignored": ignored,
                           "why": "off_topic" if stop["id"] == "none" else "stop", "stop_confidence": stop_conf,
-                          "evidence": ev, "evidence_found": bool(ev) and quote_found(ev, self.haystack[i])}
+                          "evidence": ev, "evidence_found": bool(ev) and quote_found(ev, haystack)}
             elif not chosen:                              # an empty list: none of the child types applies
                 out[i] = {"node": node, "chosen": [], "stop": True, "why": "empty", "ignored": ignored,
                           "stop_confidence": None}
@@ -474,6 +488,7 @@ def run(args, descent_class=Descent) -> int:
         sys.exit("--batch must be positive")
     tax = Taxonomy(Path(args.types), Path(args.tree))
     items = load_items(args)
+    print(f"Task C input: {getattr(args, 'text_mode', 'full')}")
     if not items:
         sys.exit("no items to classify")
     catalogue = tax.catalogue_block()
@@ -483,11 +498,13 @@ def run(args, descent_class=Descent) -> int:
         return dry_run(args, tax, items, system, catalogue)
     config = {"model": args.model, "effort": args.effort, "batch": args.batch, "context": args.context,
               "sources": list(args.sources), "per_source": args.per_source, "limit": args.limit,
-              "selection": "unfiltered", "items": len(items), "items_dir": str(Path(args.items).resolve()),
+              "selection": "unfiltered", "text_mode": getattr(args, "text_mode", "full"), "part_chars": PART_CHARS, "items": len(items), "items_dir": str(Path(args.items).resolve()),
               "items_sha256": sha256_text("\n".join(json.dumps(it, sort_keys=True) for it in items)),
               "system_sha256": sha256_text(json.dumps(system, sort_keys=True)), **tax.files}
     if getattr(args, "offset", 0):
         config["offset"] = args.offset
+    if getattr(args, 'group_size', 10) != 10:
+        config['group_size'] = args.group_size
     if getattr(args, 'source_limits', None):
         config['source_limits'] = args.source_limits
     if getattr(args, 'exclude_run', []):
@@ -601,7 +618,7 @@ def write_outputs(out_dir: Path, args, tax: Taxonomy, items: list[dict], labels,
                       "items": n, "item_ids": sorted(direct[oid])})
     edges = [{"child": n["id"], "parent": n["parent"], "weight": None} for n in nodes]
     (out_dir / "other_nodes.json").write_text(json.dumps({
-        "weight": "held for Task D: every edge of an 'other' node has weight null",
+        "weight": "every edge of an 'other' node has weight null",
         "source": tax.files, "count": len(nodes),
         "nodes": nodes, "edges": edges},
         indent=1, ensure_ascii=False), encoding="utf-8")
@@ -674,7 +691,7 @@ def write_outputs(out_dir: Path, args, tax: Taxonomy, items: list[dict], labels,
     lines += [f"| {name} | {kind} | {c} |" for (_, name, kind), c in top]
     lines += ["", f"## \"other\" nodes ({len(nodes)})", "",
               "An item that reached a type with child types and matched none of them ends there. The edge of an "
-              "\"other\" node has no weight; Task D assigns it.", "",
+              "\"other\" node has no weight; Task B weights accepted new types.", "",
               "| other node | parent | items |", "|---|---|---|"]
     lines += [f"| `{n_['id']}` | {tax.name(n_['parent'])} | {n_['items']} |" for n_ in nodes[:60]]
     (out_dir / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -683,7 +700,7 @@ def write_outputs(out_dir: Path, args, tax: Taxonomy, items: list[dict], labels,
 def dry_run(args, tax: Taxonomy, items: list[dict], system: list[dict], catalogue: str) -> int:
     """Print the plan and the estimated cost of level 0 without sending a request."""
     desc = tax.describe(ROOT_ID)
-    first = items[: args.batch]
+    first = next(document_parts(items[: args.batch]))
     keys = [str(i) for i in range(1, len(first) + 1)]
     prompt = "\n".join(b["text"] for b in user_prompt(desc, item_block(first), keys))
     schema = answer_schema(desc["options"], keys)
@@ -721,15 +738,18 @@ def main() -> None:
     ap.add_argument("--context", default="both", choices=["both", "corpus", "catalogue", "none"],
                     help="cached blocks of the system prompt: the corpus and the Task A catalogue")
     ap.add_argument("--max-cost", type=float, default=0.0, help="stop when the list-price estimate reaches this many USD")
-    ap.add_argument("--tag", default="task_c", help="output folder under runs/{run}/classification/")
+    add_text_mode(ap)
+    ap.add_argument("--tag", help="output folder under runs/{run}/classification/")
     ap.add_argument("--types", default=str(TYPES_FILE), help="Task A output")
     ap.add_argument("--tree", default=str(TREE_FILE), help="Task B output (the is-a edges)")
-    ap.add_argument("--items", default=str(ITEMS), help="directory of the enumerated items")
+    ap.add_argument("--items", type=Path, help="directory of the enumerated items")
     ap.add_argument("--progress", type=int, default=20, help="print progress every N batches")
     ap.add_argument("--retry-failed", action="store_true",
                     help="send again the batches the journal records as failed (their earlier usage stays in the cost)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and the cost estimate; send nothing")
     args = ap.parse_args()
+    args.items = args.items or items_dir(args.text_mode)
+    args.tag = args.tag or f"task_c_{args.text_mode}"
     sys.exit(run(args))
 
 

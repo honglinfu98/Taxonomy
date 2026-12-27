@@ -20,7 +20,6 @@ class DeepSeekPilot(LevelPilot):
     def __init__(self, *args):
         super().__init__(*args)
         self.ready = 0
-        self.signature = None
         self.cny = 0
         if self.ledger.exists():
             saved = json.loads(self.ledger.read_text())
@@ -37,9 +36,6 @@ class DeepSeekPilot(LevelPilot):
             part['content'] for part in parts[:-len(self.items)-1])
         papers = '\n\n'.join(part['content'] for part in parts[-len(self.items)-1:-1])
         signature = tc.sha256_text(shared + '\0' + papers)
-        if self.signature and self.signature != signature:
-            raise SystemExit('DeepSeek prefix changed')
-        self.signature = signature
         messages = [{'role': 'system', 'content': shared},
                     {'role': 'user', 'content': papers + '\n\n' + parts[-1]['content']}]
         time.sleep(max(0, self.ready - time.monotonic()))
@@ -69,13 +65,14 @@ class DeepSeekPilot(LevelPilot):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    tc.add_text_mode(parser)
     parser.add_argument('--model', choices=TAGS, default='deepseek-v4-pro')
     parser.add_argument('--send', action='store_true')
     parser.add_argument('--resume', action='store_true')
     opts = parser.parse_args()
-    args = SimpleNamespace(types=tc.TYPES_FILE, tree=tc.TREE_FILE, items=tc.ITEMS, sources=['paper'],
+    args = SimpleNamespace(types=tc.TYPES_FILE, tree=tc.TREE_FILE, items=tc.items_dir(opts.text_mode), text_mode=opts.text_mode, sources=['paper'],
                            limit=10, per_source=10, model=opts.model, context='both', batch=1,
-                           provider='deepseek', effort='disabled', workers=1, max_cost=5, tag=TAGS[opts.model] + '_unfiltered',
+                           provider='deepseek', effort='disabled', workers=1, max_cost=5, tag=TAGS[opts.model] + '_' + opts.text_mode,
                            progress=10, retry_failed=False, dry_run=False)
     out = tc.OUT / args.tag
     if ds.BASE_URL.rstrip('/') != 'https://api.deepseek.com' or len(tc.load_items(args)) != 10:

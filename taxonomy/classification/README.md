@@ -1,4 +1,52 @@
-# Part 2: classification and DAG self-maintenance (in progress)
+# Classification input modes and type discovery (v2)
+
+Task C supports `--text-mode excerpt` and `--text-mode full` (default) in the item builder,
+classifier, pilots and scheduled Flash runner. Use `TASK_C_TEXT_MODE` in `scripts/_task_c.sh`.
+The same seed and source shards give the same item IDs in the same order. Neither mode filters by keyword.
+
+- `excerpt`: use the title and up to 450 words of the abstract. For abstracts shorter than 40 words,
+  use up to 450 words from the first 6,000 body characters. Tweets use the original 450-word cap.
+  New excerpts go to `items_excerpt/`; existing `items/` files work until that directory is created.
+- `full`: use the title and complete available body, or the complete tweet, from `items_full/`.
+
+Default run tags include the input mode. Reusing a tag with different inputs is refused.
+ Task D discovers candidate types and facets inside residual leaves. Task D does not repeat
+classification, recompute item embeddings, change the graph or run Task B.
+
+```bash
+python scripts/classify.py task_c_items --text-mode excerpt
+python scripts/classify.py task_c_items --text-mode full
+python scripts/classify.py task_c --text-mode excerpt --per-source 10 --dry-run
+python scripts/classify.py task_c --text-mode full --per-source 10 --dry-run
+# After completing a full-text Task C run, inspect the clusters offline:
+python scripts/classify.py task_d --run task_c_full --eps 0.25 --min-samples 5
+```
+
+`task_c_items --text-mode full` writes a shuffled metadata index and a byte-addressed `.texts` file for each source
+under `data/dlt_corpus/items_full/`. Keep each pair together. Preparation uses the `text` column
+for papers and patents and the entire `tweet` field for tweets. Empty bodies fail closed. Older
+`items/` excerpts and their classification results remain separate. Use a new run tag and repeat
+Task C before evaluating full-text discovery. The earlier cost estimates were for excerpts.
+
+The classifier reads bodies on demand and checks their hashes. Groups above 240,000 body
+characters are split into parts; this is a character budget, not a guarantee of provider token fit.
+It combines supported child IDs across parts and stops only if none apply. A positive child
+selection takes precedence over a stop; at the root, in-scope `other` takes precedence over `none`.
+
+Task D reads the completed run's direct `other` assignments. For each parent separately it runs
+cosine DBSCAN using existing 384-dimensional vectors from `--vectors` (default:
+`data/dlt_corpus/embeddings/all-MiniLM-L6-v2`). Supply `items.jsonl` and `vectors.npy` for
+papers/patents and `tweets/vectors-NNNNN.npy` for tweet shards. These are the existing semantic
+vectors, not newly embedded full texts. The example radius is illustrative, not calibrated.
+Noise and undersized populations remain residual. `--parent ID` restricts discovery to one branch.
+
+By default only `clusters.json` is written under `runs/<run>/maintenance/<tag>/`. With `--send`,
+DeepSeek receives the cluster texts and branch context (ancestors, parent, descendants, definitions,
+facets and aliases). Large clusters use evidence batches before synthesis. `proposals.jsonl` records
+candidate decisions or validation failures. Review the file before accepting any candidate. Use a
+fresh `--out` directory for each experiment. The procedure does not alter Task C labels.
+
+## Historical classification and maintenance (v1)
 
 The DAG is the label space. Content is tagged onto its nodes (Task C), the node statistics
 drive the three maintenance objectives, information gain, AUC of the reach-a-leaf curve and

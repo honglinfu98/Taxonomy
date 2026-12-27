@@ -9,7 +9,8 @@
     python scripts/classify.py tag --iter K              # Task C (v1): tag the batch with the latest catalogue
     python scripts/classify.py task_c_items              # enumerate papers, patents and tweets for Task C (v2)
     python scripts/classify.py task_c [--dry-run]        # Task C (v2): classify items by descending the type tree
-    python scripts/classify.py maintain --iter K         # node statistics, objectives, discovery (Task D)
+    python scripts/classify.py task_d --run TAG --eps E # Task D: residual clusters and branch-guided discovery
+    python scripts/classify.py maintain --iter K         # legacy v1 maintenance
     python scripts/classify.py evolve --iter K           # accepted candidates -> next catalogue version
     python scripts/classify.py track                     # evolution_track.{json,md} over all versions
     python scripts/classify.py dag_dashboard             # catalogue DAG as an HTML page
@@ -30,6 +31,7 @@ _TASKS = {
     "tag": "taxonomy.classification.tag",
     "task_c_items": "taxonomy.classification.task_c_items",
     "task_c": "taxonomy.classification.task_c",
+    "task_d": "taxonomy.classification.task_d",
     "maintain": "taxonomy.classification.maintain",
     "evolve": "taxonomy.classification.evolve",
     "track": "taxonomy.classification.track",

@@ -3,12 +3,10 @@
     python tests/test_task_c.py
 
 No request leaves the machine: `llm_modelflare.ask` is replaced by an answer derived from the item text
-and the node's child types, so the same batch always gets the same answer. The checks use the first 40
-papers of data/dlt_corpus/items/paper.jsonl and the real taxonomy of Tasks A and B.
+and the node's child types, so the same batch always gets the same answer. The checks use 40 synthetic full texts and the real taxonomy of Tasks A and B.
 """
 from __future__ import annotations
 
-from itertools import islice
 import hashlib
 import json
 import random
@@ -19,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from taxonomy.classification.task_c_items import write_index
 from taxonomy import llm_modelflare as mf            # noqa: E402
 from taxonomy.classification import task_c as tc    # noqa: E402
 
@@ -79,14 +78,10 @@ def main() -> int:
     tc.mf.ask = fake_ask
     tc.mf.client = lambda: object()
     items_dir = Path(tempfile.mkdtemp())
-    with (tc.ITEMS / "paper.jsonl").open(encoding="utf-8") as f:
-        rows = list(islice(map(json.loads, f), 40))
+    rows = [{'source': 'paper', 'title': f'Paper {i}', 'id': f'paper:{i}',
+             'text': 'long body ' * 300 + f'END {i}', 'year': 2023} for i in range(40)]
     rows[0]['on_topic'] = False
-    rows[1].pop('on_topic', None)
-    with (items_dir / "paper.jsonl").open("w", encoding="utf-8") as f:
-        for it in rows:
-            f.write(json.dumps(it) + "\n")
-
+    rows = write_index(rows, 'paper', items_dir, random.Random(7))
     def args(tag: str, **kw):
         a = types.SimpleNamespace(model="claude-sonnet-5-6", effort="low", batch=5, workers=4, sources=["paper"],
                                   per_source=0, limit=0, context="both", max_cost=0.0, tag=tag,

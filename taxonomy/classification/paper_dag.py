@@ -14,8 +14,11 @@ def dataset(folder):
         ids = [json.loads(line)['id'] for line in f]
     wanted = set(ids)
     records = {}
+    directory = Path(config.get('items_dir', ''))
+    if not config.get('items_dir') or not directory.is_dir():
+        directory = tc.items_dir(config['text_mode']) if 'text_mode' in config else tc.LEGACY_ITEMS
     for source in config['sources']:
-        with (tc.ITEMS / f'{source}.jsonl').open() as f:
+        with (directory / f'{source}.jsonl').open() as f:
             for line in f:
                 row = json.loads(line)
                 if row['id'] in wanted:
@@ -25,6 +28,8 @@ def dataset(folder):
                         row.setdefault('on_topic', True)  # Reproduce the original input hash after re-enumeration.
                     records[row['id']] = row
     papers = [records[i] for i in ids]
+    if config.get('text_mode') == 'full':
+        papers = [tc.FullItem(row, directory) for row in papers]
     digest = tc.sha256_text('\n'.join(json.dumps(p, sort_keys=True) for p in papers))
     if digest != config['items_sha256'] or any(config[k] != tax.files[k] for k in ('types_sha256', 'tree_sha256')):
         raise ValueError('Run inputs have changed')

@@ -96,7 +96,6 @@ class LevelPilot(tc.Descent):
         super().__init__(*args)
         self.prefix = "\n\n".join(b["text"] for b in self.system)
         self.ledger = tc.OUT / self.args.tag / 'cost.json'
-        self.shared = None
         self.misses = 0
 
     def run_level(self, level, frontier):
@@ -119,14 +118,27 @@ class LevelPilot(tc.Descent):
             groups = {}
             for node, number in pending:
                 groups.setdefault(node, []).append(number)
-            payload = payload_for(self.prefix, self.items, [(self.tax.describe(n), nums) for n, nums in groups.items()])
-            fingerprint = payload['prompt_cache_key']
-            if self.shared is not None and self.shared != fingerprint:
-                raise SystemExit('Unexpected prefix change')
-            self.shared = fingerprint
-            print(f'Level {level}: {len(pending)} pending decisions, prefix {fingerprint[:12]}', flush=True)
-            rows, counts = self.send_level(level, payload, fingerprint)
-            calls = 1
+            questions = [(self.tax.describe(n), nums) for n, nums in groups.items()]
+            answers = {pair: [] for pair in pending}
+            counts, calls = {}, 0
+            for part in tc.document_parts(self.items):
+                if self.spent + self.reserve > self.args.max_cost:
+                    return None
+                payload = payload_for(self.prefix, part, questions)
+                fingerprint = payload['prompt_cache_key']
+                print(f'Level {level}: {len(pending)} pending decisions, prefix {fingerprint[:12]}', flush=True)
+                rows, usage = self.send_level(level, payload, fingerprint)
+                calls += 1
+                for name, value in usage.items():
+                    counts[name] = counts.get(name, 0) + value
+                part_rows = {(r['node'], str(r['item'])): r for r in rows}
+                for pair, parts in answers.items():
+                    r = part_rows.get(pair)
+                    allowed = self.tax.describe(pair[0])['options']
+                    if r and r.get('chosen') and all(c['id'] in allowed for c in r['chosen']):
+                        parts.append(r)
+            rows = [tc.merge_parts(parts, self.tax.describe(pair[0])) for pair, parts in answers.items()
+                    if len(parts) == calls]
             for row in rows:
                 node, number = row['node'], str(row['item'])
                 if (node, number) not in pending:
@@ -194,13 +206,14 @@ class Pilot(LevelPilot):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    tc.add_text_mode(parser)
     parser.add_argument("--send", action="store_true")
     parser.add_argument("--resume", action="store_true")
     opts = parser.parse_args()
     send = opts.send
-    args = SimpleNamespace(types=tc.TYPES_FILE, tree=tc.TREE_FILE, items=tc.ITEMS, sources=["paper"],
+    args = SimpleNamespace(types=tc.TYPES_FILE, tree=tc.TREE_FILE, items=tc.items_dir(opts.text_mode), text_mode=opts.text_mode, sources=["paper"],
                            limit=10, per_source=10, model=MODEL, context="both", batch=1,
-                           effort="low", workers=1, max_cost=12, tag="astra10_unfiltered", progress=10,
+                           effort="low", workers=1, max_cost=12, tag=f"astra10_{opts.text_mode}", progress=10,
                            retry_failed=False, dry_run=False)
     papers = tc.load_items(args)
     if len(papers) != 10 or any(p["source"] != "paper" for p in papers):
