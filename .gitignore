@@ -26,3 +26,17 @@ experiments/
 # Downloaded datasets (DLT-Corpus shards, samples)
 data/
 runs/*/retrieval/index.pkl
+
+# Task C: batch caches, retry records, logs and temporary snapshots
+/runs/*/classification/**/groups/
+/runs/*/classification/**/cache.jsonl
+/runs/*/classification/**/invalid_*.json
+/runs/*/classification/**/journal.jsonl
+/runs/*/classification/**/traces.jsonl
+/runs/*/classification/**/*.log
+/runs/*/classification/*_before_completion/
+
+# Task D: request logs and intermediate row indices
+/runs/*/maintenance/**/*.log
+/runs/*/maintenance/**/discovery_calls.jsonl
+/runs/*/maintenance/**/*_rows.npy

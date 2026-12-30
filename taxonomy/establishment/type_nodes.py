@@ -192,18 +192,21 @@ def clean_roots(found: list) -> list[dict]:
 
 
 def run(model: str, roots_effort: str, effort: str, max_tokens: int, workers: int, rounds: int,
-        only: list[str] | None = None, roots_only: bool = False, offline: bool = False) -> tuple[dict, dict]:
+        only: list[str] | None = None, roots_only: bool = False, offline: bool = False,
+        *, output_dir=OUT_DIR, transport=None) -> tuple[dict, dict]:
     """Both steps: (result, run metadata). `offline` reads every answer from the saved files."""
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    json_out = output_dir / "types.json"
+    send = transport or ask
+    output_dir.mkdir(parents=True, exist_ok=True)
     corpus = load_corpus()
     listing = manifest(corpus, parse_corpus(corpus))
     extra = {} if model.startswith(NO_DISABLE) else {"thinking": {"type": "adaptive"}}
-    cl, limit, calls, t0 = (None if offline else client()), max_tokens, [], time.time()
+    cl, limit, calls, t0 = (None if offline or transport else client()), max_tokens, [], time.time()
 
     def request(user: str, eff: str) -> dict:
         return build_request(TYPE_INSTRUCTIONS, with_manifest(user, listing), model=model, max_tokens=limit, effort=eff, **extra)
 
-    if not offline:
+    if not offline and not transport:
         try:                                             # exact prompt length: free, and it sets the room left for an answer
             req = request(TASK_A_ROOTS_PROMPT, roots_effort)
             n_in = cl.messages.count_tokens(model=model, system=req["system"], messages=req["messages"]).input_tokens
@@ -215,13 +218,13 @@ def run(model: str, roots_effort: str, effort: str, max_tokens: int, workers: in
             raise SystemExit(f"the prompt leaves no room for an answer in the {CLAUDE_CONTEXT:,}-token context")
 
     # ---- step 1: root types and inventory
-    f = raw_file("roots")
+    f = output_dir / raw_file("roots").name
     if offline or (only and f.exists()):
         if not f.exists():
             raise SystemExit(f"{f} missing: step 1 has not been run")
         step1 = {"text": f.read_text(encoding="utf-8"), "reused": True}
     else:
-        step1 = ask(cl, request(TASK_A_ROOTS_PROMPT, roots_effort), f, "step 1 (root types)")
+        step1 = send(cl, request(TASK_A_ROOTS_PROMPT, roots_effort), f, "step 1 (root types)")
         calls.append({"step": 1, **{k: step1[k] for k in ("stop_reason", "seconds", "usage", "served_model")}})
     parsed1 = records(step1["text"], "root_types")
     roots = clean_roots(parsed1["root_types"])
@@ -237,8 +240,8 @@ def run(model: str, roots_effort: str, effort: str, max_tokens: int, workers: in
     # A saved answer is reused round by round. The number of rounds of the last run is in
     # types.json, so a file left by an older, longer run of the same root type is not read.
     saved_rounds: dict[str, int] = {}
-    if JSON_OUT.exists():
-        for c in json.loads(JSON_OUT.read_text(encoding="utf-8")).get("run", {}).get("per_call", []):
+    if json_out.exists():
+        for c in json.loads(json_out.read_text(encoding="utf-8")).get("run", {}).get("per_call", []):
             if c.get("step") == 2:
                 saved_rounds[c["root"]] = max(saved_rounds.get(c["root"], 0), c.get("round", 1))
 
@@ -252,7 +255,7 @@ def run(model: str, roots_effort: str, effort: str, max_tokens: int, workers: in
                                           inventory="\n".join(f"- {x}" for x in root.get("inventory") or []) or "- (none listed)")
         reuse = offline or bool(only and rid not in only)
         for k in range(1, (saved_rounds.get(rid, rounds) if reuse else rounds) + 1):
-            f = raw_file(rid, k)
+            f = output_dir / raw_file(rid, k).name
             if reuse:
                 if not f.exists():
                     break
@@ -263,7 +266,7 @@ def run(model: str, roots_effort: str, effort: str, max_tokens: int, workers: in
                     break
                 user = base if k == 1 else base + TASK_A_TYPES_CONTINUE.format(done=", ".join(t["id"] for t in got) or "(none)")
                 try:
-                    res = ask(cl, request(user, effort), f, f"step 2 ({rid}, round {k})")
+                    res = send(cl, request(user, effort), f, f"step 2 ({rid}, round {k})")
                 except Exception as e:                    # the request itself was refused; nothing was written
                     refused[rid] = f"{type(e).__name__}: {str(e)[:300]}"
                     print(f"step 2 ({rid}, round {k}): request refused ({refused[rid]})", file=sys.stderr, flush=True)
@@ -301,7 +304,7 @@ def run(model: str, roots_effort: str, effort: str, max_tokens: int, workers: in
                 f"step 2 stopped: the API refused a request ({first}).\n"
                 f"Answered and saved: {len(answered)} of {len(roots)} root types ({', '.join(answered) or 'none'}).\n"
                 f"Not answered: {', '.join(refused)}.\n"
-                f"{JSON_OUT.name} was not written. When the API accepts requests again, finish the run with the same "
+                f"{json_out.name} was not written. When the API accepts requests again, finish the run with the same "
                 f"options and\n    --only {','.join(refused)}")
 
     # ---- merge: root types first, then the types of each root type, ids unique

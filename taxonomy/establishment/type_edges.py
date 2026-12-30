@@ -348,7 +348,7 @@ def truth_probs(tokens: list[dict], labels: dict[str, str]) -> dict[str, dict]:
     return out
 
 
-def ask(system: str, y: dict, ids: list[str], n: int, by_id: dict[str, dict], model: str, mode: str = "choice") -> dict:
+def ask(system: str, y: dict, ids: list[str], n: int, by_id: dict[str, dict], model: str, mode: str = "choice", *, chat=None) -> dict:
     """One question in one order. "choice": the probability of every child type at the token after
     the sentence "One kind of 'Y' is [", under "choice". "each": the probability of `true` for
     every statement, under "truth"."""
@@ -356,7 +356,7 @@ def ask(system: str, y: dict, ids: list[str], n: int, by_id: dict[str, dict], mo
     messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt_for(y, ids, n, by_id, mode)}]
     if mode == "choice":
         start = opening(y)
-        resp = deepseek.chat(messages, model=model, max_tokens=4, temperature=1.0, logprobs=True, top_logprobs=TOP_LOGPROBS,
+        resp = (chat or deepseek.chat)(messages, model=model, max_tokens=4, temperature=1.0, logprobs=True, top_logprobs=TOP_LOGPROBS,
                              assistant_prefix=start)
         ch = resp["choices"][0]
         tokens = ((ch.get("logprobs") or {}).get("content")) or []
@@ -364,7 +364,7 @@ def ask(system: str, y: dict, ids: list[str], n: int, by_id: dict[str, dict], mo
                 "choice": label_probs(tokens, labels, start)}
     usage = dict.fromkeys(USAGE_KEYS, 0)
     for _ in range(2):                                       # JSON Output may return an empty answer: ask once more
-        resp = deepseek.chat(messages, model=model, max_tokens=12 * len(ids) + 24, temperature=1.0, logprobs=True,
+        resp = (chat or deepseek.chat)(messages, model=model, max_tokens=12 * len(ids) + 24, temperature=1.0, logprobs=True,
                              top_logprobs=TOP_LOGPROBS, json_mode=True)
         ch = resp["choices"][0]
         for key, v in deepseek.usage_row(resp.get("usage") or {}).items():
@@ -378,11 +378,13 @@ def ask(system: str, y: dict, ids: list[str], n: int, by_id: dict[str, dict], mo
 # ---------------------------------------------------------------- the run
 def run_task_b(data: dict, *, model: str, mode: str = "choice", orders: int = 5, per_question: int = 18, workers: int = 16,
                seed: int = 0, only: list[str] | None = None, limit: int = 0,
-               corpus: bool = True, warm_share: float = 0.9) -> tuple[list[dict], dict]:
+               corpus: bool = True, warm_share: float = 0.9,
+               reviewed_groups: list[dict] | None = None, chat=None) -> tuple[list[dict], dict]:
     """Weigh the types under every parent type; return (one record per parent, usage)."""
     by_id = {t["id"]: t for t in data["types"]}
     system = context(data, corpus)
-    todo = plan(data, per_question, only, limit, mode)
+    # Maintenance supplies the reviewed edges, never re-infers parents from definition wording.
+    todo = plan(data, per_question, only, limit, mode) if reviewed_groups is None else reviewed_groups
     usage = dict.fromkeys(USAGE_KEYS, 0)
     failed: list[str] = []
     lock = threading.Lock()                                 # usage and progress are written from several threads
@@ -390,7 +392,7 @@ def run_task_b(data: dict, *, model: str, mode: str = "choice", orders: int = 5,
     t0 = time.time()
 
     def call(y: dict, ids: list[str], n: int) -> dict:
-        r = ask(system, y, ids, n, by_id, model, mode)
+        r = ask(system, y, ids, n, by_id, model, mode, chat=chat)
         u = r["usage"]
         with lock:
             for key in USAGE_KEYS:
@@ -488,11 +490,11 @@ def run_task_b(data: dict, *, model: str, mode: str = "choice", orders: int = 5,
     return results, usage
 
 
-def taxonomy(data: dict, results: list[dict], mode: str = "choice") -> dict:
+def taxonomy(data: dict, results: list[dict], mode: str = "choice", *, parent_map=None) -> dict:
     """The taxonomy written out: every type with its parent, and every is-a edge with its weight.
     An edge under a parent that this run did not weigh (--only, --limit) has no weight."""
     by_id = {t["id"]: t for t in data["types"]}
-    parent = draft_tree(data)
+    parent = draft_tree(data) if parent_map is None else parent_map
     siblings: dict[str, int] = {}
     for y in parent.values():
         siblings[y] = siblings.get(y, 0) + 1

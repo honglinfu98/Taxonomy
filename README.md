@@ -1,5 +1,7 @@
 # Taxonomy
 
+For new runs, follow the [current Task A–D experiment protocol](docs/EXPERIMENT_PROTOCOL.md). It identifies the v2 baseline and distinguishes it from the historical runs below.
+
 Build a **dynamically self-maintaining DAG taxonomy** of cryptocurrency / DLT
 concepts, used to **tag content** and to **retrieve it fast** by walking the graph
 instead of searching flat text. Nodes are concepts (terms and the classification

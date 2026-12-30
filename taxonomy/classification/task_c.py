@@ -483,11 +483,11 @@ class Descent:
         return decisions
 
 
-def run(args, descent_class=Descent) -> int:
+def run(args, descent_class=Descent, *, selected_items=None) -> int:
     if args.batch < 1:
         sys.exit("--batch must be positive")
     tax = Taxonomy(Path(args.types), Path(args.tree))
-    items = load_items(args)
+    items = load_items(args) if selected_items is None else selected_items
     print(f"Task C input: {getattr(args, 'text_mode', 'full')}")
     if not items:
         sys.exit("no items to classify")
@@ -501,6 +501,8 @@ def run(args, descent_class=Descent) -> int:
               "selection": "unfiltered", "text_mode": getattr(args, "text_mode", "full"), "part_chars": PART_CHARS, "items": len(items), "items_dir": str(Path(args.items).resolve()),
               "items_sha256": sha256_text("\n".join(json.dumps(it, sort_keys=True) for it in items)),
               "system_sha256": sha256_text(json.dumps(system, sort_keys=True)), **tax.files}
+    if getattr(args, 'provider', None) == 'claude-code':
+        config.update(provider='claude-code', reference_access='searchable local files')
     if getattr(args, "offset", 0):
         config["offset"] = args.offset
     if getattr(args, 'group_size', 10) != 10:
@@ -520,9 +522,11 @@ def run(args, descent_class=Descent) -> int:
     cfg_path.write_text(json.dumps(config, indent=1, ensure_ascii=False), encoding="utf-8")
     journal = Journal(out_dir / "journal.jsonl")
     d = descent_class(args, tax, items, journal, system)
+    cli = getattr(args, 'provider', None) == 'claude-code'
+    estimate = 'CLI billing unavailable' if cli else f'estimate so far ${d.spent:.2f}'
     print(f"items from {Path(args.items).resolve()}; types from {tax.files['types']}; tree from {tax.files['tree']}", flush=True)
     print(f"{len(items)} items, batch {args.batch}, {args.workers} workers, model {args.model} at effort {args.effort}, "
-          f"context {args.context}; {len(journal.all())} batches on record; estimate so far ${d.spent:.2f}", flush=True)
+          f"context {args.context}; {len(journal.all())} batches on record; {estimate}", flush=True)
 
     labels: dict[str, list[dict]] = defaultdict(list)
     traces: dict[str, list[dict]] = defaultdict(list)
@@ -565,6 +569,7 @@ def run(args, descent_class=Descent) -> int:
             frontier = nxt
         if not complete:
             break
+    journal.file.close()
     entries = journal.all()
     level_stats = [level_stats_row(level, [e for e in entries if e["level"] == level], tax, args.model)
                    for level in sorted({e["level"] for e in entries})]
@@ -574,12 +579,16 @@ def run(args, descent_class=Descent) -> int:
             if l["id"] not in keep or (l["confidence"] or 0) > (keep[l["id"]]["confidence"] or 0):
                 keep[l["id"]] = l
         labels[i] = list(keep.values())
+    if cli:
+        for row in level_stats:
+            row['cost_usd'] = None
     write_outputs(out_dir, args, tax, items, labels, traces, off_topic, unanswered, journal, level_stats, complete, d)
     if not complete:
         print(f"run stopped early; resume with the same command (the journal keeps every answered batch)", flush=True)
         return 3
+    price_note = 'CLI billing unavailable' if cli else f'${d.spent:.2f} at list price'
     print(f"done: {sum(len(v) for v in labels.values())} labels over {sum(1 for v in labels.values() if v)} items, "
-          f"${d.spent:.2f} at list price, {time.time() - d.t0:.0f}s -> {out_dir}", flush=True)
+          f"{price_note}, {time.time() - d.t0:.0f}s -> {out_dir}", flush=True)
     return 0
 
 
@@ -669,6 +678,9 @@ def write_outputs(out_dir: Path, args, tax: Taxonomy, items: list[dict], labels,
         "seconds_this_run": round(time.time() - d.t0, 1),
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    if summary['provider'] == 'claude-code':
+        summary['cost_usd_list_price'] = None
+        summary['reference_access'] = 'searchable local files'
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
 
     s = summary
@@ -694,6 +706,8 @@ def write_outputs(out_dir: Path, args, tax: Taxonomy, items: list[dict], labels,
               "\"other\" node has no weight; Task B weights accepted new types.", "",
               "| other node | parent | items |", "|---|---|---|"]
     lines += [f"| `{n_['id']}` | {tax.name(n_['parent'])} | {n_['items']} |" for n_ in nodes[:60]]
+    if summary['provider'] == 'claude-code':
+        lines = [line.replace('$None at configured list prices', 'CLI billing unavailable').replace('$None', 'n/a').replace('cached context:', 'searchable context:') for line in lines]
     (out_dir / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

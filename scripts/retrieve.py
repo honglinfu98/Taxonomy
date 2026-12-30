@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Index the tagged content on the DAG and query it (Part 3).
 
+    python scripts/retrieve.py root_dialogue                            # replay root-to-leaf paper retrieval and score rankings
     python scripts/retrieve.py index                                    # build index.pkl from every tagged iteration
     python scripts/retrieve.py query 'consensus_mechanism="proof of stake" AND privacy_enhancement' -k 10
     python scripts/retrieve.py query --text "zero-knowledge proofs for private payments" [--llm]
@@ -16,6 +17,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 _TASKS = {
+    "root_dialogue": "taxonomy.retrieval.root_dialogue",
     "index": "taxonomy.retrieval.index",
     "query": "taxonomy.retrieval.query",
     "benchmark": "taxonomy.retrieval.benchmark",

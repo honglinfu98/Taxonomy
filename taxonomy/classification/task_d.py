@@ -3,7 +3,7 @@
     python scripts/classify.py task_d --run flash500_full --eps 0.25
 
 Default: offline DBSCAN only. --send requests branch-guided proposals from DeepSeek.
-No reclassification, embedding generation, taxonomy mutation or edge estimation.
+Standalone discovery never changes the taxonomy. --auto-update enables reviewed D -> B -> C -> D rounds.
 """
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def inputs(run, directory, tax):
                 if label['id'] != tc.other_id(parent) or (parent != tc.ROOT_ID and not tax.children.get(parent)):
                     raise ValueError('Invalid residual assignment')
                 leaves[parent].add(row['id'])
-    return records, leaves
+    return {r['id']: records[r['id']] for r in rows}, leaves
 
 
 def vectors(directory, records, wanted):
@@ -162,11 +162,11 @@ def validate(answer, ids, records, known):
     return answer
 
 
-def discover(group, records, tax, model):
+def discover(group, records, tax, model, *, chat=None):
     context = json.dumps(branch(tax, group['parent']), ensure_ascii=False)
     usage = []
     def ask(instruction, data):
-        response = ds.chat([{'role':'system', 'content':PROMPT + '\n' + context},
+        response = (chat or ds.chat)([{'role':'system', 'content':PROMPT + '\n' + context},
                             {'role':'user', 'content':instruction + '\n' + json.dumps(data, ensure_ascii=False)}],
                            model=model, json_mode=True, temperature=0, max_tokens=8192, max_retries=0)
         usage.append(response['usage'])
@@ -203,20 +203,35 @@ def main():
     ap.add_argument('--model', choices=ds.PEAK_PRICES, default='deepseek-flash')
     ap.add_argument('--send', action='store_true', help='Send cluster full texts to DeepSeek for candidate discovery')
     ap.add_argument('--out', type=Path)
+    ap.add_argument('--auto-update', action='store_true', help='Run reviewed D -> B -> C -> D rounds in a separate workspace')
+    ap.add_argument('--max-updates', type=int, default=1, help='Maximum B/C updates, always followed by D')
+    ap.add_argument('--max-usd', type=float, help='Required cumulative estimated USD cap for automatic updates')
     args = ap.parse_args()
     if not 0 < args.eps <= 2 or args.min_samples < 2:
         ap.error('Require 0 < eps <= 2 and min-samples >= 2')
-    tax = tc.Taxonomy(args.types, args.tree)
+    if args.max_usd is not None and not args.auto_update:
+        ap.error('--max-usd applies only to --auto-update')
+    if args.auto_update:
+        if not args.max_usd or not 0 < args.max_usd < float('inf'):
+            ap.error('--auto-update requires a positive finite --max-usd')
+        if not args.send or not args.out or args.max_updates < 1 or args.parent:
+            ap.error('--auto-update requires --send, a separate --out, positive --max-updates and no --parent')
+        from taxonomy.classification.maintenance_loop import run_loop
+        return run_loop(args)
     run = tc.OUT / args.run
+    run_discovery(args, run, args.out or OUTPUT / 'maintenance' / run.name)
+
+
+def run_discovery(args, run, out):
+    tax = tc.Taxonomy(args.types, args.tree)
     records, leaves = inputs(run, args.items, tax)
     if args.parent:
         if args.parent not in leaves:
-            ap.error('Unknown or empty residual parent')
+            raise SystemExit('Unknown or empty residual parent')
         leaves = {args.parent: leaves[args.parent]}
     wanted = {k for ids in leaves.values() if len(ids) >= args.min_samples for k in ids}
     matrix = vectors(args.vectors, records, wanted)
     groups = list(clusters(leaves, matrix, args.eps, args.min_samples))
-    out = args.out or OUTPUT / 'maintenance' / run.name
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'clusters.json').open('w') as f:
         json.dump(dict(run=run.name, eps=args.eps, min_samples=args.min_samples, groups=groups), f, indent=2)
@@ -226,7 +241,7 @@ def main():
         with (out / 'proposals.jsonl').open('x') as f:
             for group in eligible:
                 try:
-                    proposal = discover(group, records, tax, args.model)
+                    proposal = discover(group, records, tax, args.model, chat=getattr(args, 'budget', None))
                 except (ValueError, KeyError, TypeError, AttributeError) as exc:
                     proposal = dict(parent=group['parent'], cluster=group['cluster'], error=str(exc))
                 f.write(json.dumps(proposal, ensure_ascii=False) + '\n')

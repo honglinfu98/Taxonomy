@@ -46,6 +46,30 @@ facets and aliases). Large clusters use evidence batches before synthesis. `prop
 candidate decisions or validation failures. Review the file before accepting any candidate. Use a
 fresh `--out` directory for each experiment. The procedure does not alter Task C labels.
 
+## Optional automated updates (D → B → C → D)
+
+Standalone `task_d` still performs discovery only. To run a reviewed update, start with a complete
+full-text DeepSeek Flash run and a fresh workspace. This example is a **paid** command. Set `RUN`,
+`INDEX`, `WORKSPACE`, `EPS` and `USD_LIMIT` explicitly, and verify the off-peak window first.
+
+```bash
+python scripts/classify.py task_d --run "$RUN" --items "$INDEX" --out "$WORKSPACE" \
+  --eps "$EPS" --min-samples 5 --send --auto-update --max-updates 1 --max-usd "$USD_LIMIT"
+```
+
+Review `round_000/review.json` when candidates exist. Write `round_000/approved.json` as a JSON
+object mapping **only** approved proposal hashes to unique new type IDs, for example
+`{"<proposal hash>": "example_new_type"}`. `{}` rejects all proposals. Rerun the same command.
+Reviewed candidates are added under their proposed parent in a copy. B reweights every affected
+sibling set. C replays unaffected decisions and reruns changed branches. `round_001/` contains D's
+new clusters and proposals based on the refreshed labels. Higher limits allow more rounds under
+the same review rule. Neither a new root nor a second parent is added automatically.
+
+The budget is shared across the workspace. `usage.jsonl` records peak-price reservations and actual
+usage adjustments; unresolved requests retain the reservation. Each round keeps its own Task B scores,
+taxonomy and `classification/` results. A failed or interrupted stage must be inspected before restarting.
+No changes are applied to the source experiment. Do not edit previously approved rounds in place.
+
 ## Historical classification and maintenance (v1)
 
 The DAG is the label space. Content is tagged onto its nodes (Task C), the node statistics
